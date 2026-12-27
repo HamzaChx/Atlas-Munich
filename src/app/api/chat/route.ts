@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
     // search tools) feed its result back for a final answer — a Zellija turn
     // can now cost more than one model call, unlike before this rewrite.
     const result = streamText({
-      model: openai("gpt-5-nano"),
+      model: openai("gpt-6-luna"),
       system: systemPrompt,
       messages: conversation,
       maxOutputTokens: 8192,

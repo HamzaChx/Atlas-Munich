@@ -6,6 +6,15 @@ import { build } from "esbuild";
 const require = createRequire(import.meta.url);
 const local = (name) => new URL(name, import.meta.url);
 const iconNames = [
+  "archive",
+  "book-open",
+  "calendar-days",
+  "files",
+  "key-round",
+  "mail",
+  "mail-open",
+  "pin",
+  "ticket",
   "arrow-up-right",
   "briefcase-business",
   "chevron-left",

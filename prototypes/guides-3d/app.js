@@ -11,12 +11,19 @@ const catalog = [
     color: "#8f4735",
     tint: "#f7e5d7",
     icon: "house",
-    station: "Kitchen noticeboard",
+    station: "Entryway noticeboard",
+    hint: "Check the notice by the keys",
     collection: "House notes",
     theme: "flat",
     position: [-9.7, 2.67],
     marker: 4.83,
-    labels: { "find-apartment-munich": "Finding a flat" },
+    objects: {
+      "find-apartment-munich": {
+        label: "Finding a flat",
+        name: "Rental notice",
+        icon: "key-round",
+      },
+    },
   },
   {
     key: "kvr-residence",
@@ -24,16 +31,33 @@ const catalog = [
     color: "#5b4e83",
     tint: "#eee8fa",
     icon: "landmark",
-    station: "Service counter",
+    station: "Records wall",
+    hint: "Choose a records bay",
     collection: "Public records",
     theme: "civic",
     position: [0.1, -6.73],
     marker: 6.76,
-    labels: {
-      "first-30-days-munich": "First 30 days",
-      "anmeldung-city-registration": "Anmeldung",
-      "residence-permit-students": "Residence permit",
-      "change-or-leave-studies": "Changing studies",
+    objects: {
+      "first-30-days-munich": {
+        label: "First 30 days",
+        name: "Welcome envelope",
+        icon: "mail-open",
+      },
+      "anmeldung-city-registration": {
+        label: "Anmeldung",
+        name: "Registration forms",
+        icon: "files",
+      },
+      "residence-permit-students": {
+        label: "Residence permit",
+        name: "Permit booklet",
+        icon: "book-open",
+      },
+      "change-or-leave-studies": {
+        label: "Changing studies",
+        name: "Records binders",
+        icon: "archive",
+      },
     },
   },
   {
@@ -42,12 +66,19 @@ const catalog = [
     color: "#2b6b57",
     tint: "#e1eee3",
     icon: "heart-pulse",
-    station: "Reception desk",
+    station: "Waiting-room leaflets",
+    hint: "Pick a leaflet from the rack",
     collection: "Patient information",
     theme: "clinic",
     position: [8.8, -5.75],
     marker: 3.18,
-    labels: { "student-health-insurance": "Health insurance" },
+    objects: {
+      "student-health-insurance": {
+        label: "Health insurance",
+        name: "Patient leaflet",
+        icon: "heart-pulse",
+      },
+    },
   },
   {
     key: "university-life",
@@ -55,12 +86,19 @@ const catalog = [
     color: "#76551d",
     tint: "#f5ebce",
     icon: "graduation-cap",
-    station: "Lecture notes",
+    station: "Semester planner",
+    hint: "Open the chalkboard planner",
     collection: "Student handbook",
     theme: "lecture",
     position: [-8.8, -6.4],
     marker: 4.38,
-    labels: { "student-life-munich": "Student life" },
+    objects: {
+      "student-life-munich": {
+        label: "Student life",
+        name: "Chalkboard planner",
+        icon: "calendar-days",
+      },
+    },
   },
   {
     key: "career",
@@ -68,15 +106,20 @@ const catalog = [
     color: "#395782",
     tint: "#e6edf9",
     icon: "briefcase-business",
-    station: "Workshop files",
+    station: "Workshop directory",
+    hint: "Choose an item in the workshop",
     collection: "Career resources",
     theme: "loft",
     position: [8.7, 2.3],
     marker: 4.7,
-    labels: {
-      "find-werkstudent-job": "Student jobs",
-      "stay-after-graduation": "After graduation",
-      "first-tax-return": "Tax return",
+    objects: {
+      "find-werkstudent-job": { label: "Student jobs", name: "Job listings board", icon: "pin" },
+      "stay-after-graduation": {
+        label: "After graduation",
+        name: "Portfolio case",
+        icon: "briefcase-business",
+      },
+      "first-tax-return": { label: "Tax return", name: "Filing cabinet", icon: "archive" },
     },
   },
   {
@@ -85,14 +128,15 @@ const catalog = [
     color: "#466834",
     tint: "#e9efd9",
     icon: "store",
-    station: "Market counter",
+    station: "Market wayfinding",
+    hint: "Try the letterbox or ticket machine",
     collection: "Pocket guides",
     theme: "market",
     position: [0.18, 3.83],
     marker: 2.64,
-    labels: {
-      "letters-contracts-scams": "Letters & contracts",
-      "essential-apps-munich": "Essential apps",
+    objects: {
+      "letters-contracts-scams": { label: "Letters & contracts", name: "Letterbox", icon: "mail" },
+      "essential-apps-munich": { label: "Essential apps", name: "Ticket machine", icon: "ticket" },
     },
   },
 ];
@@ -221,12 +265,12 @@ function updateScene() {
   const district = districts[selected];
   if (district) {
     place.textContent = district.building.toUpperCase();
-    hint.innerHTML = `${icon("file-text")} Pick a file to open its guide`;
+    hint.innerHTML = `${icon(district.icon)} ${escapeHTML(district.hint)}`;
     pins.innerHTML = district.guides
-      .map(
-        (guide, index) =>
-          `<button type="button" class="pin file-pin" data-index="${index}" aria-pressed="${index === documentIndex}" style="${palette(district)}" aria-label="${escapeHTML(guide.title)}" hidden>${topicIcon(district, "file-text")}${escapeHTML(district.labels[guide.slug] ?? guide.title)}</button>`
-      )
+      .map((guide, index) => {
+        const object = district.objects[guide.slug];
+        return `<button type="button" class="pin file-pin" data-index="${index}" aria-pressed="${index === documentIndex}" style="${palette(district)}" aria-label="${escapeHTML(guide.title)}" hidden>${topicIcon(district, object?.icon ?? "file-text")}${escapeHTML(object?.label ?? guide.title)}</button>`;
+      })
       .join("");
   } else {
     place.textContent = "MUNICH, DE";
@@ -267,16 +311,17 @@ function findGuides(search) {
 }
 
 function roomContent(district) {
-  const rows = district.guides.map((guide, index) =>
-    directoryRow({
+  const rows = district.guides.map((guide, index) => {
+    const object = district.objects[guide.slug];
+    return directoryRow({
       title: guide.title,
-      detail: `${guide.readingTime} min read`,
+      detail: [object?.name, `${guide.readingTime} min`].filter(Boolean).join(" · "),
       district,
-      symbol: "file-text",
+      symbol: object?.icon ?? "file-text",
       action: "guide",
       index,
-    })
-  );
+    });
+  });
   return `${backButton(webglAvailable ? "Neighborhood" : "All guides", "map")}
     <div class="room-heading">
       ${sectionHeader(district.building, null, district.title, district.icon)}
@@ -286,6 +331,7 @@ function roomContent(district) {
 }
 
 function guideContent(district, guide) {
+  const object = district.objects[guide.slug];
   const documents = guide.dossier?.documents ?? [];
   const docItems = documents.map(
     ({ label, optional }) =>
@@ -300,7 +346,7 @@ function guideContent(district, guide) {
   );
   return `${backButton(mode === "list" ? "All guides" : district.building, "room")}
     <div class="room-heading open-file">
-      ${sectionHeader(guide.title, guide.summary, "Guide file", "file-text")}
+      ${sectionHeader(guide.title, guide.summary, object?.name ?? "Guide", object?.icon ?? "file-text")}
       <p class="guide-meta">${guide.readingTime} min read · Checked ${date}</p>
       <a class="read-link" href="${site}/${guide.slug}">Read full guide ${icon("arrow-up-right")}</a>
     </div>
@@ -428,8 +474,8 @@ pins.addEventListener("click", (event) => {
   if (button) select(Number(button.dataset.index));
 });
 
-const pinOffsets = [0, -26, 26, -54, 54, -82, 82]
-  .flatMap((x) => [0, -23, 23, -47, 47, -71, 71].map((y) => [x, y]))
+const pinOffsets = [0, -26, 26, -54, 54, -82, 82, -111, 111]
+  .flatMap((x) => [0, -23, 23, -47, 47, -71, 71, -96, 96, -123, 123].map((y) => [x, y]))
   .sort(([ax, ay], [bx, by]) => Math.hypot(ax, ay) - Math.hypot(bx, by));
 
 function layoutPins(points) {

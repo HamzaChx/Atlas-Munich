@@ -659,31 +659,6 @@ function buildTram(g) {
   rod(g, dark, [-0.11, 1.36, 0], [0.19, 1.36, 0], 0.031);
 }
 
-function paper(g, x, y, z, color = "#fff4d6", rotation = 0) {
-  const page = groupAt(g, x, y, z);
-  page.rotation.y = rotation;
-  box(page, color, 0, 0, 0, 0.47, 0.013, 0.63);
-  for (let i = 0; i < 4; i++)
-    box(page, "#9fa9a4", -0.018, 0.009, i * 0.085 - 0.12, 0.29 - i * 0.023, 0.004, 0.015);
-  return page;
-}
-
-function table(g, x, z, w = 2.45, d = 1.24, y = 1.0, color = wood) {
-  box(g, color, x, y, z, w, 0.127, d);
-  for (const dx of [-w / 2 + 0.12, w / 2 - 0.12]) {
-    for (const dz of [-d / 2 + 0.12, d / 2 - 0.12])
-      box(g, dark, x + dx, y / 2, z + dz, 0.087, y, 0.087);
-  }
-  return y + 0.071;
-}
-
-function chair(g, x, z, color) {
-  box(g, color, x, 0.49, z, 0.62, 0.13, 0.57);
-  box(g, color, x, 0.79, z - 0.25, 0.6, 0.54, 0.12);
-  for (const dx of [-0.23, 0.23])
-    for (const dz of [-0.19, 0.19]) box(g, wood, x + dx, 0.25, z + dz, 0.062, 0.51, 0.062);
-}
-
 function bookshelf(g, x, z, color) {
   box(g, wood, x, 1.09, z, 1.58, 2.11, 0.38);
   for (let row = 0; row < 3; row++) {
@@ -764,40 +739,19 @@ function couch(g, x, z, width, color) {
   }
 }
 
-function board(g, x, y, z, width, height, surface) {
-  box(g, "#9d704b", x, y, z, width + 0.16, height + 0.16, 0.13);
-  box(g, surface, x, y, z + 0.075, width, height, 0.036);
-  for (let i = 0; i < 5; i++) {
-    const px = x + width * ((i + 0.5) / 5 - 0.5);
-    const py = y + (i % 2 ? 0.16 : -0.12) * height;
-    box(
-      g,
-      i % 2 ? "#f3d9b2" : cream,
-      px,
-      py,
-      z + 0.103,
-      width * 0.13,
-      height * 0.35,
-      0.016
-    ).rotation.z = (i - 2) * 0.055;
-    box(g, "#a76c56", px, py + height * 0.14, z + 0.119, 0.043, 0.045, 0.025);
+function guideObject(layer, slug, x, y, z, pinHeight) {
+  const object = groupAt(layer, x, y, z);
+  layer.userData.guides.set(slug, { object, anchor: new T.Vector3(x, pinHeight, z) });
+  return object;
+}
+
+function printedLines(g, x, y, z, width, count, color = "#8b978a") {
+  for (let i = 0; i < count; i++) {
+    box(g, color, x - i * width * 0.045, y - i * 0.088, z, width * (1 - 0.15 * i), 0.022, 0.01);
   }
 }
 
-function baseCounter(g, x, z, w, d, bodyColor, topColor, y = 0.98) {
-  box(g, bodyColor, x, y * 0.5, z, w - 0.09, y, d - 0.05);
-  box(g, topColor, x, y, z, w, 0.115, d);
-  box(g, topColor, x, 0.13, z + d / 2 - 0.011, w - 0.1, 0.12, 0.044);
-  return y + 0.065;
-}
-
-function laptop(g, x, y, z) {
-  box(g, "#3d494c", x, y + 0.036, z, 0.59, 0.045, 0.42);
-  box(g, "#5a797e", x, y + 0.196, z - 0.19, 0.59, 0.31, 0.05).rotation.x = -0.18;
-  box(g, "#b8cdbb", x, y + 0.204, z - 0.156, 0.44, 0.22, 0.008).rotation.x = -0.18;
-}
-
-function flatRoom(g) {
+function flatRoom(g, targets) {
   floor(g, -0.5, 0, 8.8, 6.9, "#ad7a5e", "#d9ab84");
   floor(g, 3.1, -1.65, 3.25, 3.6, "#ad7a5e", "#dac2a0");
   tileFloor(g, 3.1, -1.65, 3.25, 3.6, 0.35, ["#e9d8b8", "#aeaaa0"]);
@@ -824,14 +778,25 @@ function flatRoom(g) {
   rod(g, "#789186", [3.15, 0.97, -3.15], [3.15, 1.25, -3.15], 0.033);
   rod(g, "#789186", [3.15, 1.25, -3.15], [2.91, 1.25, -3.05], 0.028);
   herbPot(g, -4.16, -2.8);
-  const y = table(g, 1.64, 1.62, 2.34, 1.2, 0.83, "#b17853");
-  chair(g, 1.17, 0.73, "#a76b53");
-  chair(g, 2.24, 0.73, "#74846c");
-  piece(g, cylinder, "#e2c29e", 2.32, y + 0.11, 1.7, 0.096, 0.22, 0.096);
-  return [[1.52, y, 1.62, 2.12, 1.15]];
+  // Entryway rail with a pinned rental notice and the apartment keys.
+  const entry = guideObject(targets, "find-apartment-munich", 1.45, 0, -0.29, 2.46);
+  box(entry, "#d5a284", 0, 0.1, 0.025, 1.89, 0.15, 0.52);
+  box(entry, "#e1b599", 0, 0.98, 0.02, 1.7, 1.92, 0.2);
+  box(entry, cream, 0, 1.95, 0.025, 1.79, 0.11, 0.29);
+  box(entry, "#94694e", -0.12, 1.38, 0.157, 1.26, 0.92, 0.1);
+  box(entry, "#b6916e", -0.12, 1.39, 0.214, 1.15, 0.81, 0.025);
+  box(entry, "#fff3d4", -0.27, 1.41, 0.239, 0.51, 0.66, 0.024).rotation.z = 0.11;
+  box(entry, "#a96853", -0.3, 1.62, 0.257, 0.31, 0.105, 0.013);
+  printedLines(entry, -0.28, 1.46, 0.257, 0.32, 3);
+  piece(entry, ball, "#9d6352", -0.29, 1.71, 0.268, 0.046, 0.046, 0.027);
+  const keys = groupAt(entry, 0.31, 1.47, 0.258);
+  piece(keys, new T.TorusGeometry(0.083, 0.017, 8, 18), "#b28b49", 0, 0, 0);
+  box(keys, "#c49b58", -0.025, -0.145, 0, 0.053, 0.21, 0.033).rotation.z = -0.21;
+  box(keys, "#c49b58", 0.006, -0.234, 0, 0.091, 0.037, 0.033);
+  box(entry, "#855b44", 0, 0.28, 0.152, 1.54, 0.24, 0.092);
 }
 
-function civicRoom(g) {
+function civicRoom(g, targets) {
   floor(g, 0, 0, 10.64, 7.04, "#979384", "#d5c7b1");
   tileFloor(g, 0, 0, 10.64, 7.04, 0.46, ["#e5d6be", "#a9a39a"]);
   box(g, "#b29183", 0, 1.78, -3.38, 10.6, 3.53, 0.24);
@@ -870,22 +835,50 @@ function civicRoom(g) {
       0
     );
   }
-  const slots = [
-    [-3.52, -1.2],
-    [-1.08, -1.2],
-    [1.71, 0.63],
-    [3.9, 0.63],
+  // Four recessed records bays are part of a single wall, with a different item in each.
+  const records = [
+    { slug: "first-30-days-munich", x: -3.88, y: 1.38, pin: 2.45, color: "#b68360" },
+    { slug: "anmeldung-city-registration", x: -1.3, y: 1.4, pin: 2.42, color: "#758c75" },
+    { slug: "residence-permit-students", x: 1.3, y: 1.32, pin: 2.35, color: "#966b6d" },
+    { slug: "change-or-leave-studies", x: 3.88, y: 1.46, pin: 2.52, color: "#72878a" },
   ];
-  return slots.map(([x, z]) => {
-    const y = baseCounter(g, x, z, 1.94, 0.93, "#875d50", "#bb9577");
-    box(g, "#bb9475", x, 0.58, z + 0.46, 1.57, 0.56, 0.07);
-    box(g, "#6b4f48", x, 0.59, z + 0.51, 1.4, 0.4, 0.041);
-    piece(g, cylinder, "#c4a372", x + 0.58, y + 0.08, z - 0.26, 0.1, 0.15, 0.1);
-    return [x, y, z + 0.055, 1.92, 0.93];
+  records.forEach(({ slug, x, y, pin, color }, i) => {
+    const bay = guideObject(targets, slug, x, y, -2.849, pin);
+    box(bay, "#725a4e", 0, -0.05, 0, 1.38, 1.32, 0.32);
+    box(bay, "#554a45", 0, 0.11, 0.182, 1.24, 0.87, 0.04);
+    box(bay, "#b58e70", 0, -0.31, 0.245, 1.43, 0.15, 0.44);
+    box(bay, "#a47d61", 0, 0.55, 0.23, 1.41, 0.13, 0.43);
+    box(bay, color, 0, -0.56, 0.196, 1.23, 0.25, 0.09);
+    if (i === 0) {
+      box(bay, "#e5c7a2", 0, 0.08, 0.26, 0.87, 0.62, 0.16).rotation.z = -0.1;
+      rod(bay, "#b3896a", [-0.46, 0.33, 0.35], [0, -0.01, 0.35], 0.024);
+      rod(bay, "#b3896a", [0.41, 0.33, 0.35], [0, -0.01, 0.35], 0.024);
+      piece(bay, ball, "#98665e", 0, -0.01, 0.367, 0.07, 0.07, 0.035);
+    } else if (i === 1) {
+      for (let j = 0; j < 3; j++) {
+        const form = groupAt(bay, (j - 1) * 0.21, 0.08 + j * 0.038, 0.249 + j * 0.034);
+        form.rotation.z = (j - 1) * 0.23;
+        box(form, j % 2 ? "#dae5c9" : "#f4e3bf", 0, 0, 0, 0.46, 0.62, 0.049);
+        printedLines(form, 0, 0.1, 0.035, 0.29, 3, color);
+      }
+    } else if (i === 2) {
+      box(bay, "#694f61", 0, 0.1, 0.268, 0.54, 0.71, 0.14).rotation.z = 0.12;
+      piece(bay, new T.TorusGeometry(0.105, 0.019, 8, 19), "#d8bc85", -0.026, 0.12, 0.349);
+      box(bay, "#d8bc85", -0.01, -0.057, 0.348, 0.28, 0.024, 0.012);
+    } else {
+      for (let j = 0; j < 4; j++) {
+        const binder = groupAt(bay, -0.35 + j * 0.218, 0.1, 0.263);
+        binder.rotation.z = -j * 0.045;
+        box(binder, j % 2 ? "#ad8d65" : color, 0, 0, 0, 0.173, 0.59, 0.19);
+        box(binder, cream, 0, 0.038, 0.105, 0.085, 0.3, 0.014);
+      }
+    }
   });
+  box(g, "#945f62", 0, 0.093, 0.85, 3.9, 0.023, 3.16);
+  for (const x of [-1.77, 1.77]) box(g, "#d1a878", x, 0.11, 0.86, 0.054, 0.009, 3.0);
 }
 
-function clinicRoom(g) {
+function clinicRoom(g, targets) {
   floor(g, 0, 0, 9.71, 6.43, "#829387", "#bdc0a9");
   tileFloor(g, 0, 0, 9.71, 6.43, 0.43, ["#d9ddd0", "#acc4b7"]);
   box(g, "#c6ddd0", 0, 1.25, -3.13, 9.72, 2.51, 0.21);
@@ -893,8 +886,14 @@ function clinicRoom(g) {
   box(g, "#f0e5c8", 0, 1.31, -2.949, 9.72, 0.073, 0.085);
   windowAt(g, -2.66, 1.74, -2.924, 2.1, 1.03);
   windowAt(g, 2.15, 1.74, -2.924, 2.03, 1.03);
-  couch(g, -2.72, 0.22, 2.39, "#699182");
-  board(g, -3.45, 1.65, -2.88, 1.04, 0.61, "#a4b99e");
+  for (const x of [-3.7, -2.8, -1.9]) {
+    box(g, "#78988b", x, 0.48, -1.65, 0.66, 0.13, 0.63);
+    box(g, "#78988b", x, 0.79, -1.92, 0.68, 0.55, 0.14).rotation.x = -0.12;
+    for (const dx of [-0.22, 0.22]) {
+      for (const dz of [-0.2, 0.2]) box(g, "#82918b", x + dx, 0.28, -1.65 + dz, 0.046, 0.46, 0.046);
+    }
+  }
+  herbPot(g, -4.28, 1.91);
   for (const [x, z] of [
     [1.32, -2.6],
     [1.32, -0.3],
@@ -924,15 +923,27 @@ function clinicRoom(g) {
       piece(stretcher, ball, dark, x, 0.11, z, 0.075, 0.07, 0.068);
     }
   }
-  herbPot(g, -4.28, 1.91);
-  const y = baseCounter(g, 0.09, 1.83, 2.38, 0.91, "#78998c", "#e7dfc8");
-  laptop(g, -0.57, y, 1.79);
-  box(g, "#537d71", 0.12, 0.61, 2.3, 0.4, 0.105, 0.049);
-  box(g, "#537d71", 0.12, 0.61, 2.3, 0.105, 0.4, 0.051);
-  return [[0.59, y, 1.87, 2.1, 1.0]];
+  // Upright leaflet rack in the waiting area.
+  const rack = guideObject(targets, "student-health-insurance", -0.48, 0, 1.14, 2.43);
+  box(rack, "#629283", 0, 0.13, 0.11, 1.48, 0.14, 0.58);
+  for (const x of [-0.65, 0.65]) rod(rack, "#748f88", [x, 0.18, 0.14], [x, 1.91, -0.19], 0.041);
+  const face = groupAt(rack, 0, 1.11, -0.04);
+  face.rotation.x = -0.16;
+  box(face, "#82ab9b", 0, 0, 0, 1.47, 1.66, 0.12);
+  box(face, "#e0ead8", 0, 0.63, 0.072, 1.31, 0.25, 0.04);
+  box(face, "#528579", 0, 0.632, 0.101, 0.257, 0.057, 0.014);
+  box(face, "#528579", 0, 0.632, 0.101, 0.057, 0.17, 0.014);
+  for (const y of [-0.46, 0.075]) {
+    for (const x of [-0.43, 0, 0.43]) {
+      box(face, "#e8ead5", x, y + 0.081, 0.092, 0.32, 0.43, 0.07);
+      box(face, x === 0 ? "#719f89" : "#a5ba93", x, y + 0.194, 0.134, 0.24, 0.11, 0.013);
+      printedLines(face, x, y + 0.08, 0.136, 0.23, 2);
+    }
+    box(face, "#55887b", 0, y - 0.085, 0.16, 1.39, 0.12, 0.18);
+  }
 }
 
-function lectureRoom(g) {
+function lectureRoom(g, targets) {
   floor(g, 0, 0, 10.1, 7.28, "#ba8864", "#d5ad84");
   box(g, "#ead0a4", 0, 1.53, -3.46, 9.99, 3.04, 0.23);
   box(g, "#d5b48a", -4.93, 1.32, -0.98, 0.2, 2.65, 4.73);
@@ -941,44 +952,50 @@ function lectureRoom(g) {
     box(g, "#d6bb92", x, 2.79, -3.29, 1.74, 0.26, 0.24);
     rod(g, "#dfc292", [x, 2.79, -3.34], [x, 2.79, -2.94], 0.036);
   }
-  box(g, "#8f654b", 0, 1.6, -3.25, 6.88, 1.81, 0.14);
-  box(g, "#41675c", 0, 1.6, -3.16, 6.59, 1.6, 0.055);
-  for (const [x, y, w] of [
-    [-2.38, 2.06, 0.95],
-    [-2.32, 1.84, 0.74],
-    [-2.47, 1.61, 1.04],
-    [1.77, 1.74, 0.81],
-    [1.91, 1.47, 0.48],
-  ])
-    box(g, "#a9b5a0", x, y, -3.121, w, 0.021, 0.012);
-  const triangle = [
-    [-0.77, 1.26, -3.119],
-    [0.12, 1.97, -3.119],
-    [0.65, 1.26, -3.119],
-  ];
-  for (let i = 0; i < triangle.length; i++)
-    rod(g, "#a9b5a0", triangle[i], triangle[(i + 1) % triangle.length], 0.014);
+  const chalkboard = guideObject(targets, "student-life-munich", 0, 1.6, -3.22, 2.98);
+  box(chalkboard, "#8f654b", 0, 0, 0, 6.88, 1.81, 0.14);
+  box(chalkboard, "#41675c", 0, 0, 0.09, 6.59, 1.6, 0.055);
+  box(chalkboard, "#b38e63", 0, -0.75, 0.17, 6.71, 0.076, 0.225);
+  for (const [x, y, width] of [
+    [-2.16, 0.5, 1.08],
+    [-2.09, 0.3, 1.23],
+    [-2.28, 0.085, 0.85],
+    [-2.13, -0.14, 1.15],
+    [-2.28, -0.37, 0.85],
+  ]) {
+    box(chalkboard, "#b8c2a8", x, y, 0.125, width, 0.029, 0.017);
+  }
+  for (const x of [-0.73, 0.04, 0.81, 1.58, 2.35, 3.04])
+    box(chalkboard, "#97b496", x, -0.1, 0.125, 0.024, 1.04, 0.016);
+  for (const y of [-0.62, -0.27, 0.08, 0.42])
+    box(chalkboard, "#97b496", 1.155, y, 0.125, 3.77, 0.023, 0.016);
+  for (const [x, y] of [
+    [-0.37, 0.26],
+    [0.44, -0.095],
+    [1.18, -0.42],
+    [1.97, 0.26],
+    [2.67, -0.1],
+  ]) {
+    box(chalkboard, "#d4c38d", x, y, 0.133, 0.28, 0.066, 0.013).rotation.z = -0.07;
+  }
+  box(chalkboard, "#eed8a8", -1.48, -0.69, 0.21, 0.18, 0.039, 0.047).rotation.y = 0.12;
   box(g, "#ba8760", 0, 0.16, -2.2, 8.86, 0.22, 2.1);
   for (let row = 0; row < 3; row++) {
     const z = -0.29 + row * 1.11;
     const elevation = 0.1 + row * 0.2;
     for (const x of [-2.61, 2.61]) {
       box(g, "#bd956e", x, elevation / 2, z, 3.58, elevation, 1.1);
-      box(g, "#a57a5a", x, elevation + 0.58, z - 0.34, 3.47, 0.12, 0.36);
-      box(g, "#785d4a", x, elevation + 0.29, z - 0.34, 3.28, 0.48, 0.11);
       for (let i = 0; i < 5; i++) {
         const seat = x - 1.29 + i * 0.64;
-        box(g, "#9a564d", seat, elevation + 0.3, z + 0.32, 0.49, 0.1, 0.39);
-        box(g, "#9a564d", seat, elevation + 0.5, z + 0.46, 0.49, 0.36, 0.13);
+        box(g, "#a86153", seat, elevation + 0.3, z + 0.13, 0.49, 0.115, 0.48);
+        box(g, "#985147", seat, elevation + 0.52, z + 0.36, 0.49, 0.47, 0.12).rotation.x = -0.12;
+        box(g, "#736050", seat + 0.27, elevation + 0.32, z + 0.19, 0.055, 0.31, 0.36);
       }
     }
   }
-  const y = baseCounter(g, 0.06, -1.89, 1.25, 0.74, "#765740", "#ad825b", 1.12);
-  rod(g, dark, [-0.34, y, -2.09], [-0.32, y + 0.3, -2.09], 0.024);
-  return [[0.14, y, -1.79, 1.3, 0.83]];
 }
 
-function loftRoom(g) {
+function loftRoom(g, targets) {
   floor(g, 0, 0, 10.36, 7.57, "#808683", "#abaeaa");
   for (let i = -4; i <= 4; i++) box(g, "#929995", i * 1.11, 0.068, 0, 0.025, 0.012, 7.51);
   box(g, "#b78871", 0, 1.62, -3.66, 10.35, 3.25, 0.23);
@@ -998,34 +1015,85 @@ function loftRoom(g) {
     rod(g, "#536969", [x, 3.18, -3.39], [x + 1.25, 3.92, -3.38], 0.068);
   }
   rod(g, "#536969", [-4.87, 3.24, -3.39], [4.89, 3.24, -3.39], 0.1);
-  board(g, -3.7, 1.91, -3.31, 1.4, 0.7, "#8a8980");
-  const slots = [
-    [-2.85, -0.93],
-    [0.02, 1.29],
-    [3.07, -0.32],
-  ];
-  const y0 = table(g, -2.7, -0.96, 2.57, 1.06, 0.91, "#bd9069");
-  chair(g, -2.43, -1.78, "#678381");
-  laptop(g, -3.37, y0, -0.99);
-  const y1 = baseCounter(g, 0.03, 1.29, 2.46, 1.36, "#687e7d", "#d8b18b");
-  box(g, "#8b9b8b", -0.57, y1 + 0.017, 1.27, 0.91, 0.03, 0.64);
-  paper(g, -0.59, y1 + 0.036, 1.3, "#eddbb4", 0.22);
-  const y2 = baseCounter(g, 3.05, -0.32, 2.33, 1.01, "#9a7965", "#c5a180");
-  box(g, "#647171", 3.62, y2 + 0.15, -0.48, 0.62, 0.29, 0.52);
-  box(g, cream, 3.63, y2 + 0.306, -0.48, 0.42, 0.018, 0.34);
-  [y0, y1, y2].forEach((y, i) => slots[i].push(y));
-  return slots.map(([x, z, y]) => [x + 0.22, y, z, 1.86, 1.04]);
+  // Job listings on a freestanding wire grid.
+  const jobs = guideObject(targets, "find-werkstudent-job", -3.21, 0, -0.59, 2.74);
+  const steel = "#526c69";
+  for (const x of [-1.13, 1.13]) {
+    box(jobs, steel, x, 0.15, 0.13, 0.28, 0.15, 0.88);
+    rod(jobs, steel, [x, 0.17, 0], [x, 2.31, 0], 0.053);
+  }
+  for (let i = 0; i < 10; i++) {
+    const x = -1.11 + i * 0.247;
+    rod(jobs, steel, [x, 0.62, 0], [x, 2.26, 0], 0.023);
+  }
+  for (let i = 0; i < 8; i++) {
+    const y = 0.63 + i * 0.235;
+    rod(jobs, steel, [-1.13, y, 0], [1.13, y, 0], 0.027);
+  }
+  for (const [x, y, color, angle] of [
+    [-0.65, 1.69, "#ecd6a5", 0.11],
+    [0.037, 1.45, "#9eb4ad", -0.12],
+    [0.64, 1.85, cream, 0.075],
+    [-0.63, 1.02, "#c48d74", -0.06],
+  ]) {
+    const listing = groupAt(jobs, x, y, 0.052);
+    listing.rotation.z = angle;
+    box(listing, color, 0, 0, 0, 0.43, 0.55, 0.04);
+    printedLines(listing, 0, 0.1, 0.029, 0.29, 3, steel);
+    box(listing, "#9c7756", 0, 0.275, 0.029, 0.097, 0.07, 0.038);
+  }
+
+  // A portfolio case stands open beside the workshop tool wall.
+  const portfolio = guideObject(targets, "stay-after-graduation", -0.14, 0, 1.52, 1.56);
+  box(portfolio, "#617b78", 0, 0.33, 0.095, 1.25, 0.54, 0.9);
+  box(portfolio, "#ae9a77", 0, 0.61, 0.11, 1.18, 0.074, 0.82);
+  box(portfolio, "#55706e", 0, 0.91, -0.4, 1.31, 0.65, 0.14).rotation.x = -0.19;
+  box(portfolio, "#d1b278", 0, 0.94, -0.297, 1.1, 0.33, 0.029).rotation.x = -0.19;
+  for (let i = 0; i < 3; i++) {
+    const portfolioSheet = box(
+      portfolio,
+      i % 2 ? "#e5cfa5" : cream,
+      (i - 1) * 0.22,
+      0.658 + i * 0.018,
+      0.1,
+      0.45,
+      0.024,
+      0.61
+    );
+    portfolioSheet.rotation.y = (i - 1) * 0.23;
+  }
+  for (const x of [-0.44, 0.44]) box(portfolio, "#d0ad67", x, 0.49, 0.562, 0.082, 0.14, 0.042);
+
+  // The tax file is stored in a tall metal cabinet.
+  const tax = guideObject(targets, "first-tax-return", 3.53, 0, -0.95, 2.31);
+  box(tax, "#81908b", 0, 0.93, 0, 1.39, 1.82, 0.72);
+  for (const y of [0.36, 0.86, 1.37]) {
+    box(tax, "#708781", 0, y, 0.402, 1.24, 0.44, 0.105);
+    box(tax, "#d6c59e", 0, y + 0.1, 0.462, 0.32, 0.083, 0.037);
+    rod(tax, "#ba9d67", [-0.13, y - 0.052, 0.48], [0.13, y - 0.052, 0.48], 0.039);
+  }
+  box(tax, "#617671", 0, 1.64, 0.54, 1.24, 0.19, 0.42);
+  box(tax, "#e1ce9b", 0, 1.75, 0.63, 0.81, 0.07, 0.43).rotation.y = -0.12;
+
+  box(g, "#aa835f", 0.08, 1.43, -3.228, 2.71, 1.31, 0.082);
+  for (let i = 0; i < 5; i++) {
+    const x = -0.98 + i * 0.52;
+    rod(g, "#4e6460", [x, 1.14 + (i % 2) * 0.23, -3.15], [x, 1.72, -3.15], 0.047);
+    piece(g, new T.TorusGeometry(0.13, 0.034, 7, 16), "#536b66", x, 1.72, -3.13);
+  }
+  for (const x of [-2.7, 2.7]) {
+    box(g, "#bd9b58", x, 0.083, 2.63, 2.0, 0.014, 0.105);
+    rod(g, "#bd9b58", [x - 1.0, 0.085, 2.63], [x - 1.0, 0.085, 2.0], 0.041);
+  }
 }
 
-function marketRoom(g) {
+function marketRoom(g, targets) {
   floor(g, 0, 0, 9.86, 6.68, "#a29e83", "#c7bda0");
   tileFloor(g, 0, 0, 9.86, 6.68, 0.34, ["#cfc2a7", "#d8cbb1", "#cbbd9e", "#bcb39c"]);
   box(g, "#e2d3b5", 0, 0.095, 3.18, 9.87, 0.18, 0.31);
   for (let i = 0; i < 12; i++) box(g, "#b7ad93", -4.61 + i * 0.83, 0.193, 3.18, 0.019, 0.011, 0.29);
   canopy(g, -2.62, 2.29, -1.61, 3.45, 2.47, "#5b8569");
   canopy(g, 2.51, 2.43, -1.87, 3.35, 2.39, "#a05f5c");
-  const y0 = baseCounter(g, -2.7, -0.07, 2.61, 1.03, "#6c8974", "#cfab82");
-  const y1 = baseCounter(g, 2.47, 0.4, 2.4, 1.02, "#a87766", "#dfb890");
   for (let i = 0; i < 5; i++) {
     const x = -3.93 + i * 0.62;
     box(g, "#a78360", x, 0.48, -1.82, 0.57, 0.75, 0.77);
@@ -1051,25 +1119,36 @@ function marketRoom(g) {
   box(g, "#415b51", 0.02, 0.62, -1.58, 0.85, 0.98, 0.092).rotation.x = 0.11;
   for (let i = 0; i < 4; i++)
     box(g, "#c3bb9d", 0.02, 0.45 + i * 0.14, -1.48 - i * 0.013, 0.47 - i * 0.07, 0.018, 0.013);
-  const phone = groupAt(g, 2.96, y1, 0.63);
-  phone.rotation.y = -0.23;
-  box(phone, dark, 0, 0.018, 0, 0.3, 0.045, 0.53);
-  box(phone, "#9db4a0", 0, 0.045, 0, 0.251, 0.01, 0.424);
-  for (let i = 0; i < 4; i++)
-    box(
-      phone,
-      "#e7d4a7",
-      ((i % 2) - 0.5) * 0.11,
-      0.052,
-      (Math.floor(i / 2) - 0.5) * 0.115,
-      0.062,
-      0.005,
-      0.062
-    );
-  return [
-    [-2.75, y0, 0.03, 2.53, 1.04],
-    [2.3, y1, 0.4, 2.32, 1.02],
+  // A letterbox and a transit ticket machine sit at opposite ends of the market.
+  const mail = guideObject(targets, "letters-contracts-scams", -2.59, 0, 1.34, 2.16);
+  const red = "#a85d55";
+  box(mail, "#8c7c64", 0, 0.123, 0, 0.82, 0.15, 0.63);
+  for (const x of [-0.24, 0.24]) box(mail, "#6a6660", x, 0.43, 0, 0.13, 0.7, 0.21);
+  box(mail, red, 0, 1.094, 0, 1.02, 0.81, 0.54);
+  box(mail, "#ba7861", 0, 1.532, 0.005, 1.1, 0.12, 0.61);
+  box(mail, "#714f47", 0, 1.284, 0.276, 0.72, 0.111, 0.047);
+  box(mail, cream, -0.08, 1.286, 0.366, 0.47, 0.029, 0.27).rotation.x = -0.13;
+  box(mail, "#eed7b2", -0.03, 1.014, 0.283, 0.33, 0.18, 0.02);
+  rod(mail, red, [-0.18, 1.085, 0.301], [-0.03, 0.984, 0.301], 0.013);
+  rod(mail, red, [0.12, 1.085, 0.301], [-0.03, 0.984, 0.301], 0.013);
+
+  const ticket = guideObject(targets, "essential-apps-munich", 2.67, 0, 1.17, 2.5);
+  box(ticket, "#777d70", 0, 0.13, 0, 0.9, 0.15, 0.6);
+  box(ticket, "#4f7772", 0, 0.95, 0, 0.89, 1.71, 0.57);
+  box(ticket, "#c7cfad", 0, 1.53, 0.297, 0.72, 0.37, 0.054);
+  box(ticket, "#638f86", 0, 1.548, 0.328, 0.54, 0.265, 0.021);
+  const path = [
+    [-0.207, 1.493, 0.344],
+    [-0.07, 1.557, 0.344],
+    [0.056, 1.519, 0.344],
+    [0.196, 1.603, 0.344],
   ];
+  for (let i = 1; i < path.length; i++) rod(ticket, "#e8d3a6", path[i - 1], path[i], 0.012);
+  for (const mark of path) piece(ticket, ball, "#ddd6a9", ...mark, 0.026, 0.026, 0.012);
+  box(ticket, "#b6c1a8", 0.16, 1.183, 0.313, 0.24, 0.11, 0.044);
+  box(ticket, "#404f4c", -0.12, 1.015, 0.313, 0.42, 0.092, 0.04);
+  box(ticket, cream, -0.11, 0.974, 0.355, 0.29, 0.1, 0.013);
+  box(ticket, "#728a7f", 0, 1.853, 0, 0.98, 0.133, 0.63);
 }
 
 const roomBuilders = [flatRoom, civicRoom, clinicRoom, lectureRoom, loftRoom, marketRoom];
@@ -1077,27 +1156,24 @@ const roomBuilders = [flatRoom, civicRoom, clinicRoom, lectureRoom, loftRoom, ma
 function interior(scene, district, index) {
   const room = groupAt(scene);
   const position = groupAt(room);
-  const stations = roomBuilders[index](position);
-  const furniture = [];
-  const anchors = [];
-  stations.slice(0, district.guides.length).forEach(([x, y, z, width, depth], i) => {
-    const folder = groupAt(position, x, y, z);
-    folder.rotation.y = -0.16 + i * 0.11;
-    box(folder, district.color, 0, 0, 0, 0.66, 0.031, 0.78);
-    paper(folder, -0.037, 0.03, 0, cream, -0.14);
-    paper(folder, 0.049, 0.047, 0.017, "#fff8de", 0.16);
-    box(folder, "#c59847", 0.31, 0.035, -0.12, 0.27, 0.025, 0.027, -0.43);
-    const hit = new T.Mesh(block);
-    hit.position.set(x, y - 0.11, z);
-    hit.scale.set(width, 0.69, depth);
-    hit.userData.index = i;
-    hit.updateMatrixWorld();
-    furniture.push(hit);
-    anchors[i] = new T.Vector3(x, y + (index === 5 ? 2.06 : 1.0), z);
-  });
+  const targets = groupAt(room);
+  targets.userData.guides = new Map();
+  roomBuilders[index](position, targets);
   bake(position);
+
+  const objects = [];
+  const anchors = district.guides.map((guide, guideIndex) => {
+    const target = targets.userData.guides.get(guide.slug);
+    if (!target) return null;
+    bake(target.object);
+    for (const mesh of target.object.children) {
+      mesh.userData.index = guideIndex;
+      objects.push(mesh);
+    }
+    return target.anchor;
+  });
   room.visible = false;
-  return { room, anchors, furniture };
+  return { room, anchors, objects };
 }
 
 export function startScene(host, districts, events) {
@@ -1175,6 +1251,7 @@ export function startScene(host, districts, events) {
 
   function project(positions) {
     return positions.map((point) => {
+      if (!point) return null;
       const projected = point.clone().project(camera);
       return {
         x: (projected.x / 2 + 0.5) * width,
@@ -1278,7 +1355,7 @@ export function startScene(host, districts, events) {
       1 - ((event.clientY - rect.top) / rect.height) * 2
     );
     ray.setFromCamera(mouse, camera);
-    const targets = active === null ? outdoorTargets : rooms[active].furniture;
+    const targets = active === null ? outdoorTargets : rooms[active].objects;
     return ray.intersectObjects(targets)[0]?.object.userData.index;
   }
 

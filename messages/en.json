@@ -233,6 +233,163 @@
     },
     "headline": "We were new here too"
   },
+  "neighborhood": {
+    "lead": "Student life,",
+    "accent": "mapped.",
+    "intro": "Find your feet in Munich. Pick a building to find the guides, practical steps and papers you’ll need.",
+    "map": "3D map",
+    "route": "First 30 days",
+    "mapLabel": "Interactive guide neighborhood",
+    "destinations": "Map destinations",
+    "town": "Munich, DE",
+    "backTown": "Back to town",
+    "orbit": "Drag to orbit",
+    "pick": "Pick a building",
+    "illustrated": "Illustrated map",
+    "camera": "Map camera controls",
+    "rotate": "Rotate map",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Reset view",
+    "loading": "Loading the 3D neighborhood…",
+    "directory": "Neighborhood directory",
+    "where": "Where to?",
+    "choose": "Choose a building on the map or in the directory.",
+    "arrival": "Arrival route",
+    "startAnywhere": "Follow the stops that apply to you. You can start anywhere.",
+    "numbered": "Pick a numbered stop",
+    "stop": "Stop {current} of {total} · {building}",
+    "previous": "Previous stop",
+    "next": "Next stop",
+    "allStops": "All stops",
+    "overviewLink": "Read the arrival guide",
+    "prepare": "What to prepare",
+    "optional": "If applicable",
+    "open": "Read full guide",
+    "sections": "Inside this guide",
+    "viewLabel": "Choose a guide view",
+    "buildingLabel": "{topic} · {building}",
+    "routeBuildingLabel": "{topic} · {building} · Stops {stops}",
+    "guideItems": "Guide objects",
+    "buildings": {
+      "flat": {
+        "name": "The Shared Flat",
+        "station": "Entryway noticeboard",
+        "hint": "Check the notice by the keys",
+        "collection": "House notes"
+      },
+      "civic": {
+        "name": "The Town Hall",
+        "station": "Records wall",
+        "hint": "Choose a records bay",
+        "collection": "Public records"
+      },
+      "clinic": {
+        "name": "The Health Centre",
+        "station": "Waiting-room leaflets",
+        "hint": "Pick a leaflet from the rack",
+        "collection": "Patient information"
+      },
+      "lecture": {
+        "name": "The University",
+        "station": "Semester planner",
+        "hint": "Open the chalkboard planner",
+        "collection": "Student handbook"
+      },
+      "loft": {
+        "name": "The Job Centre",
+        "station": "Workshop directory",
+        "hint": "Choose an item in the workshop",
+        "collection": "Career resources"
+      },
+      "market": {
+        "name": "The Corner Shop",
+        "station": "Market wayfinding",
+        "hint": "Try the letterbox or ticket machine",
+        "collection": "Pocket guides"
+      }
+    },
+    "objects": {
+      "find-apartment-munich": {
+        "label": "Finding a flat",
+        "name": "Rental notice"
+      },
+      "first-30-days-munich": {
+        "label": "First 30 days",
+        "name": "Welcome envelope"
+      },
+      "anmeldung-city-registration": {
+        "label": "Anmeldung",
+        "name": "Registration forms"
+      },
+      "residence-permit-students": {
+        "label": "Residence permit",
+        "name": "Permit booklet"
+      },
+      "change-or-leave-studies": {
+        "label": "Changing studies",
+        "name": "Records binders"
+      },
+      "student-health-insurance": {
+        "label": "Health insurance",
+        "name": "Patient leaflet"
+      },
+      "student-life-munich": {
+        "label": "Student life",
+        "name": "Chalkboard planner"
+      },
+      "find-werkstudent-job": {
+        "label": "Student jobs",
+        "name": "Jobs board"
+      },
+      "stay-after-graduation": {
+        "label": "After graduation",
+        "name": "Portfolio case"
+      },
+      "first-tax-return": {
+        "label": "Tax return",
+        "name": "Filing cabinet"
+      },
+      "letters-contracts-scams": {
+        "label": "Letters & contracts",
+        "name": "Letterbox"
+      },
+      "essential-apps-munich": {
+        "label": "Essential apps",
+        "name": "Ticket machine"
+      }
+    },
+    "stops": {
+      "housing": {
+        "title": "Find a place to live",
+        "action": "Ask whether you can register at the address before you commit to a room."
+      },
+      "insurance": {
+        "title": "Arrange health insurance",
+        "action": "Choose your cover and ask your insurer to send the notice to your university."
+      },
+      "registration": {
+        "title": "Register your address",
+        "action": "Book a Bürgerbüro appointment. Ask for the move-in confirmation when you get the keys."
+      },
+      "banking": {
+        "title": "Set up banking and a SIM",
+        "action": "Set up a phone number and a bank account for forms, rent and bills."
+      },
+      "university": {
+        "title": "Finish your enrolment",
+        "action": "Check your admission letter, confirm the insurance notice and pay the semester fee."
+      },
+      "permit": {
+        "title": "Prepare your residence permit",
+        "action": "If you need a residence permit, use the guide to check when to apply and what to submit."
+      },
+      "post": {
+        "title": "Check your post",
+        "action": "Keep official letters with their envelopes so you can check dates and follow up."
+      }
+    }
+  },
   "categories": {
     "rent-housing": {
       "title": "Housing",

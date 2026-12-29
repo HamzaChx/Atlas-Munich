@@ -233,6 +233,163 @@
     },
     "headline": "Nous aussi, on a débarqué ici"
   },
+  "neighborhood": {
+    "lead": "La vie étudiante",
+    "accent": "sur la carte",
+    "intro": "Prenez vos repères à Munich. Choisissez un bâtiment pour découvrir les guides, les démarches et les documents à préparer.",
+    "map": "Carte 3D",
+    "route": "30 premiers jours",
+    "mapLabel": "Quartier interactif des guides",
+    "destinations": "Destinations sur la carte",
+    "town": "Munich, DE",
+    "backTown": "Retour au quartier",
+    "orbit": "Glissez pour tourner",
+    "pick": "Choisissez un bâtiment",
+    "illustrated": "Carte illustrée",
+    "camera": "Commandes de la carte",
+    "rotate": "Tourner la carte",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "reset": "Réinitialiser la vue",
+    "loading": "Chargement du quartier en 3D…",
+    "directory": "Annuaire du quartier",
+    "where": "Où aller ?",
+    "choose": "Choisissez un bâtiment sur la carte ou dans l’annuaire.",
+    "arrival": "Parcours d’arrivée",
+    "startAnywhere": "Suivez les étapes qui vous concernent. Vous pouvez commencer où vous voulez.",
+    "numbered": "Choisissez une étape numérotée",
+    "stop": "Étape {current} sur {total} · {building}",
+    "previous": "Étape précédente",
+    "next": "Étape suivante",
+    "allStops": "Toutes les étapes",
+    "overviewLink": "Lire le guide d’arrivée",
+    "prepare": "À préparer",
+    "optional": "Si nécessaire",
+    "open": "Lire le guide complet",
+    "sections": "Dans ce guide",
+    "viewLabel": "Choisir une vue des guides",
+    "buildingLabel": "{topic} · {building}",
+    "routeBuildingLabel": "{topic} · {building} · Étapes {stops}",
+    "guideItems": "Objets des guides",
+    "buildings": {
+      "flat": {
+        "name": "La colocation",
+        "station": "Panneau de l’entrée",
+        "hint": "Regardez l’annonce près des clés",
+        "collection": "Notes de la colocation"
+      },
+      "civic": {
+        "name": "L’hôtel de ville",
+        "station": "Mur des dossiers",
+        "hint": "Choisissez un casier",
+        "collection": "Dossiers administratifs"
+      },
+      "clinic": {
+        "name": "Le centre de santé",
+        "station": "Coin brochures",
+        "hint": "Prenez une brochure sur le présentoir",
+        "collection": "Informations aux patients"
+      },
+      "lecture": {
+        "name": "L’université",
+        "station": "Planning du semestre",
+        "hint": "Ouvrez le planning au tableau",
+        "collection": "Livret étudiant"
+      },
+      "loft": {
+        "name": "L’atelier des carrières",
+        "station": "Annuaire de l’atelier",
+        "hint": "Choisissez un objet dans l’atelier",
+        "collection": "Ressources pour l’emploi"
+      },
+      "market": {
+        "name": "Le marché",
+        "station": "Repères du marché",
+        "hint": "Essayez la boîte aux lettres ou le distributeur",
+        "collection": "Guides de poche"
+      }
+    },
+    "objects": {
+      "find-apartment-munich": {
+        "label": "Trouver un logement",
+        "name": "Annonce de location"
+      },
+      "first-30-days-munich": {
+        "label": "30 premiers jours",
+        "name": "Enveloppe de bienvenue"
+      },
+      "anmeldung-city-registration": {
+        "label": "Anmeldung",
+        "name": "Formulaires d’inscription"
+      },
+      "residence-permit-students": {
+        "label": "Titre de séjour",
+        "name": "Livret du permis"
+      },
+      "change-or-leave-studies": {
+        "label": "Changer d’études",
+        "name": "Classeurs"
+      },
+      "student-health-insurance": {
+        "label": "Assurance maladie",
+        "name": "Brochure pour les patients"
+      },
+      "student-life-munich": {
+        "label": "Vie étudiante",
+        "name": "Planning au tableau"
+      },
+      "find-werkstudent-job": {
+        "label": "Jobs étudiants",
+        "name": "Panneau d’offres"
+      },
+      "stay-after-graduation": {
+        "label": "Après le diplôme",
+        "name": "Porte-documents"
+      },
+      "first-tax-return": {
+        "label": "Déclaration fiscale",
+        "name": "Armoire à dossiers"
+      },
+      "letters-contracts-scams": {
+        "label": "Courriers et contrats",
+        "name": "Boîte aux lettres"
+      },
+      "essential-apps-munich": {
+        "label": "Applis utiles",
+        "name": "Distributeur de billets"
+      }
+    },
+    "stops": {
+      "housing": {
+        "title": "Trouver un logement",
+        "action": "Avant de vous engager, vérifiez que vous pourrez déclarer cette adresse."
+      },
+      "insurance": {
+        "title": "Organiser votre assurance maladie",
+        "action": "Choisissez votre couverture et demandez à votre caisse d’envoyer l’attestation à l’université."
+      },
+      "registration": {
+        "title": "Déclarer votre adresse",
+        "action": "Prenez rendez-vous au Bürgerbüro. Demandez l’attestation d’emménagement à la remise des clés."
+      },
+      "banking": {
+        "title": "Ouvrir un compte et obtenir une SIM",
+        "action": "Prévoyez un numéro de téléphone et un compte bancaire pour les démarches, le loyer et les factures."
+      },
+      "university": {
+        "title": "Finaliser votre inscription",
+        "action": "Consultez votre lettre d’admission, vérifiez l’attestation d’assurance et payez les frais de semestre."
+      },
+      "permit": {
+        "title": "Préparer votre titre de séjour",
+        "action": "Si un titre de séjour vous concerne, le guide explique quand déposer la demande et quels documents joindre."
+      },
+      "post": {
+        "title": "Vérifier votre courrier",
+        "action": "Gardez les courriers officiels avec leurs enveloppes pour suivre les dates et répondre."
+      }
+    }
+  },
   "categories": {
     "rent-housing": {
       "title": "Logement",

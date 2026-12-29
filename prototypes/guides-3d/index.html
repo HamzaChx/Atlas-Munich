@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fffdf7" />
+    <title>Student life, mapped · Atlas Munich</title>
+    <style>
+      /* INLINE_STYLES */
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <a class="wordmark" href="https://atlasmunich.de/">
+          <img class="brand-mark" src="INLINE_LOGO" alt="" width="34" height="34" />Atlas Munich
+        </a>
+        <span class="header-divider"></span>
+        <span class="header-label">Guides</span>
+        <a class="original" href="https://atlasmunich.de/guides"
+          >Current guides <span data-icon="arrow-up-right"></span
+        ></a>
+      </header>
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <div class="kicker"><span></span> THE STUDENT NEIGHBORHOOD</div>
+            <h1 id="page-title">Student life, <em>mapped.</em></h1>
+          </div>
+          <p>
+            Find your feet in Munich. Pick a building to find the guides, practical steps and papers
+            you’ll need.
+          </p>
+        </section>
+
+        <div class="workspace">
+          <section class="stage" aria-label="Interactive guide neighborhood" tabindex="-1">
+            <div id="canvas-host" class="canvas-host" aria-hidden="true"></div>
+            <div id="pins" class="pins" aria-label="Map destinations"></div>
+            <div class="stage-top">
+              <div class="stage-location">
+                <button id="back-to-town" class="stage-back" type="button" hidden>
+                  <span data-icon="chevron-left"></span>Back to town
+                </button>
+                <div class="stage-place">
+                  <span data-icon="map-pin"></span><span id="place-name">MUNICH, DE</span>
+                </div>
+              </div>
+              <div class="scene-tools" aria-label="Map camera controls">
+                <button
+                  id="rotate"
+                  title="Rotate map"
+                  aria-label="Rotate map"
+                  data-icon="rotate-cw"
+                ></button>
+                <button id="zoom-in" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button>
+                <button
+                  id="zoom-out"
+                  title="Zoom out"
+                  aria-label="Zoom out"
+                  data-icon="minus"
+                ></button>
+                <button
+                  id="reset"
+                  title="Reset view"
+                  aria-label="Reset view"
+                  data-icon="scan"
+                ></button>
+              </div>
+            </div>
+            <div class="stage-bottom">
+              <span id="map-hint"
+                ><span data-icon="move"></span> Drag to orbit
+                <span class="hint-divider"></span> Pick a building to enter</span
+              ><span class="model-note">Illustrated map</span>
+            </div>
+          </section>
+
+          <aside class="guide-panel" aria-label="Guide directory" data-setting="street">
+            <div class="directory-sign">
+              <span class="sign-emblem" data-icon="signpost"></span>
+              <span id="directory-sign">Neighborhood directory</span>
+            </div>
+            <div class="panel-top">
+              <div class="view-switch" aria-label="Browse mode">
+                <button type="button" id="map-mode" aria-pressed="true">
+                  <span data-icon="map"></span>Map
+                </button>
+                <button type="button" id="route-mode" aria-pressed="false">
+                  <span data-icon="route"></span>First 30 days
+                </button>
+                <button type="button" id="list-mode" aria-pressed="false">
+                  <span data-icon="list"></span>All guides
+                </button>
+              </div>
+              <label class="search"
+                ><span data-icon="search"></span
+                ><input
+                  id="search"
+                  type="search"
+                  placeholder="Find a guide…"
+                  aria-label="Find a guide"
+              /></label>
+            </div>
+            <div id="panel" class="panel-content"></div>
+            <span id="search-status" class="visually-hidden" role="status"></span>
+          </aside>
+        </div>
+        <footer><span>Atlas Munich · Guides concept</span></footer>
+      </main>
+    </div>
+    <script>
+      /* INLINE_SCRIPT */
+    </script>
+  </body>
+</html>

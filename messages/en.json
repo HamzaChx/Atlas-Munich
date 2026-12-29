@@ -263,11 +263,9 @@
     "searchPlaceholder": "Search in {category}..."
   },
   "guidePage": {
-    "resources": "Resources",
     "frequentlyAsked": "Frequently asked questions",
     "helpfulResources": "Helpful resources",
     "continueLearning": "Keep reading",
-    "bottomCTAAllGuides": "All guides",
     "shareThisGuide": "Share this guide",
     "minRead": "min read",
     "onThisPage": "On this page",
@@ -295,10 +293,10 @@
       "print": "Print checklist",
       "checked": "Checked against {source} on {date}"
     },
-    "stepPrompt": {
-      "stuck": "Stuck on this step?",
-      "ask": "Ask {name}",
-      "question": "I'm reading your guide \"{guide}\" and I'm stuck at this step: {step}. Can you help me?"
+    "ask": {
+      "title": "Still have a question?",
+      "action": "Ask {name}",
+      "question": "I've read your guide \"{guide}\" and still have a question. Can you help me?"
     },
     "warning": "Careful",
     "updates": {

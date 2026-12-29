@@ -15,20 +15,18 @@ export function GuideTasks({ tasks, className }: { tasks: Guide[]; className?: s
       {tasks.map((task) => {
         const fact = task.dossier?.facts[0];
         return (
-          <li key={task.slug} className="border-t border-border last:border-b">
+          <li key={task.slug} className="border-t border-border first:border-t-0 first:[&>a]:pt-0">
             <Link
               href={`/guides/${task.slug}`}
-              className="group flex items-start justify-between gap-6 py-6 outline-none focus-visible:ring-2 focus-visible:ring-zellige sm:py-8"
+              className="group flex items-start justify-between gap-6 py-6 outline-none focus-visible:ring-2 focus-visible:ring-zellige"
             >
               <span className="min-w-0">
-                <span className="display-section block max-w-[32ch] group-hover:text-zellige">
-                  {task.title}
-                </span>
-                <span className="mt-3 block max-w-[60ch] text-pretty text-base leading-relaxed text-zinc-700 sm:text-lg sm:leading-relaxed">
+                <span className="display-section block group-hover:text-zellige">{task.title}</span>
+                <span className="mt-2 block text-pretty text-[1.0625rem] leading-relaxed text-zinc-700">
                   {task.summary}
                 </span>
                 {fact && (
-                  <span className="mt-2 block max-w-[60ch] text-pretty text-base leading-relaxed text-zinc-800">
+                  <span className="mt-1.5 block text-pretty text-base leading-relaxed text-zinc-800">
                     <span className="font-semibold text-zinc-900">{kinds(fact.kind)}: </span>
                     {fact.value}
                   </span>
@@ -38,7 +36,7 @@ export function GuideTasks({ tasks, className }: { tasks: Guide[]; className?: s
                   <ChecklistProgress slug={task.slug} needed={neededPapers(task)} />
                 </span>
               </span>
-              <ArrowRightIcon className="mt-2 size-6 shrink-0 text-zellige" aria-hidden="true" />
+              <ArrowRightIcon className="mt-1.5 size-5 shrink-0 text-zellige" aria-hidden="true" />
             </Link>
           </li>
         );

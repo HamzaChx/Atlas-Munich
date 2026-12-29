@@ -1,11 +1,10 @@
 // ============================================
 // Which persona owns a guide
 //
-// A guide is handed over by the assistant who owns its topic: the dossier card
-// wears that persona's tint and every "Stuck on this step?" prompt opens their
-// chat. Career sits with Dalilah because the rules that decide whether a
+// A guide ends with the assistant who owns its topic: "Still have a question?"
+// opens their chat. Career sits with Dalilah because the rules that decide whether a
 // student may work (the 140-day limit) are residence law. Useful apps have no
-// owner, so those guides carry no prompts.
+// owner, so those guides carry no prompt.
 // ============================================
 
 import type { CategoryKey } from "@/types";

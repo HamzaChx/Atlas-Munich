@@ -3,108 +3,67 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { GuideSection } from "@/types";
 
 interface TableOfContentsProps {
-  sections: GuideSection[];
+  sections: { id: string; title: string }[];
+  /** Number the entries like the steps they lead to. */
+  ordered?: boolean;
+  /** False when the caller already heads the list itself. */
+  headed?: boolean;
   className?: string;
-  label?: string;
 }
 
-export function TableOfContents({ sections, className, label }: TableOfContentsProps) {
+export function TableOfContents({
+  sections,
+  ordered,
+  headed = true,
+  className,
+}: TableOfContentsProps) {
   const t = useTranslations("guidePage");
-  const heading = label ?? t("onThisPage");
   const [activeId, setActiveId] = React.useState<string>("");
 
   React.useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveId(entry.target.id);
         });
       },
-      {
-        rootMargin: "-80px 0px -80% 0px",
-        threshold: 0,
-      }
+      { rootMargin: "-80px 0px -80% 0px", threshold: 0 }
     );
-
-    sections.forEach((section) => {
-      const element = document.getElementById(section.id);
+    sections.forEach(({ id }) => {
+      const element = document.getElementById(id);
       if (element) observer.observe(element);
-
-      section.subsections?.forEach((sub) => {
-        const subElement = document.getElementById(sub.id);
-        if (subElement) observer.observe(subElement);
-      });
     });
-
     return () => observer.disconnect();
   }, [sections]);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 100;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      });
-    }
-  };
-
   return (
-    <nav className={cn("space-y-1", className)} aria-label={t("onThisPage")}>
-      {/* Pass label="" when the caller already heads the list itself. */}
-      {heading && (
-        <p className="mb-3 px-4 font-display text-lg font-semibold tracking-[-0.02em] text-zinc-900">
-          {heading}
+    <nav className={className} aria-label={t("onThisPage")}>
+      {headed && (
+        <p className="mb-2 font-display text-lg font-semibold tracking-[-0.02em] text-zinc-900">
+          {t("onThisPage")}
         </p>
       )}
-      <ul className="space-y-1 text-[0.9375rem]">
-        {sections.map((section) => (
+      <ol className="text-[0.9375rem]">
+        {sections.map((section, index) => (
           <li key={section.id}>
             <a
               href={`#${section.id}`}
-              onClick={(e) => handleClick(e, section.id)}
+              aria-current={activeId === section.id ? "location" : undefined}
               className={cn(
-                "block rounded-2xl px-4 py-2 leading-snug outline-none transition-colors focus-visible:ring-2 focus-visible:ring-zellige",
+                "flex gap-2.5 rounded-md py-1.5 leading-snug outline-none transition-colors focus-visible:ring-2 focus-visible:ring-zellige",
                 activeId === section.id
-                  ? "bg-zellige-soft font-semibold text-zellige"
+                  ? "font-semibold text-zellige"
                   : "text-zinc-600 hover:text-zinc-900"
               )}
             >
+              {ordered && <span className="tabular-nums">{index + 1}</span>}
               {section.title}
             </a>
-            {section.subsections && section.subsections.length > 0 && (
-              <ul className="mt-1 space-y-1">
-                {section.subsections.map((sub) => (
-                  <li key={sub.id}>
-                    <a
-                      href={`#${sub.id}`}
-                      onClick={(e) => handleClick(e, sub.id)}
-                      className={cn(
-                        "block rounded-2xl py-1.5 pl-8 pr-4 leading-snug outline-none transition-colors focus-visible:ring-2 focus-visible:ring-zellige",
-                        activeId === sub.id
-                          ? "bg-zellige-soft font-semibold text-zellige"
-                          : "text-zinc-600 hover:text-zinc-900"
-                      )}
-                    >
-                      {sub.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
           </li>
         ))}
-      </ul>
+      </ol>
     </nav>
   );
 }

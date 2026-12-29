@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 export function FromMoroccoNote({ children }: { children: React.ReactNode }) {
   const t = useTranslations("guidePage");
   return (
-    <aside className="max-w-[42.5rem] rounded-2xl bg-tint-bloom px-5 py-4 text-base leading-relaxed text-foreground">
+    <aside className="max-w-[40rem] rounded-2xl bg-tint-bloom px-5 py-4 text-base leading-relaxed text-foreground">
       <p className="font-semibold text-bloom">{t("fromMorocco")}</p>
       {children}
     </aside>

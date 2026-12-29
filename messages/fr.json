@@ -263,11 +263,9 @@
     "searchPlaceholder": "Rechercher dans {category}..."
   },
   "guidePage": {
-    "resources": "Ressources",
     "frequentlyAsked": "Questions fréquemment posées",
     "helpfulResources": "Ressources utiles",
     "continueLearning": "Continuer la lecture",
-    "bottomCTAAllGuides": "Tous les guides",
     "shareThisGuide": "Partager ce guide",
     "minRead": "min de lecture",
     "onThisPage": "Sur cette page",
@@ -295,10 +293,10 @@
       "print": "Imprimer la liste",
       "checked": "Vérifié auprès de {source} le {date}"
     },
-    "stepPrompt": {
-      "stuck": "Bloqué à cette étape ?",
-      "ask": "Demander à {name}",
-      "question": "Je lis votre guide « {guide} » et je bloque à cette étape : {step}. Pouvez-vous m'aider ?"
+    "ask": {
+      "title": "Encore une question ?",
+      "action": "Demander à {name}",
+      "question": "J'ai lu votre guide « {guide} » et j'ai encore une question. Pouvez-vous m'aider ?"
     },
     "warning": "Attention",
     "updates": {

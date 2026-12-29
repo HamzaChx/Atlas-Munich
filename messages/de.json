@@ -267,11 +267,9 @@
     "officialSource": "Offizielle Quelle",
     "checkSource": "Offizielle Quelle prüfen",
     "checkedAgo": "Vor {months, plural, one {# Monat} other {# Monaten}} geprüft",
-    "resources": "Ressourcen",
     "frequentlyAsked": "Häufig gestellte Fragen",
     "helpfulResources": "Hilfreiche Ressourcen",
     "continueLearning": "Weitere Ratgeber",
-    "bottomCTAAllGuides": "Alle Ratgeber",
     "shareThisGuide": "Diesen Ratgeber teilen",
     "minRead": "Min. Lesezeit",
     "onThisPage": "Auf dieser Seite",
@@ -295,10 +293,10 @@
       "print": "Checkliste drucken",
       "checked": "Geprüft anhand von {source} am {date}"
     },
-    "stepPrompt": {
-      "stuck": "Hängst du bei diesem Schritt?",
-      "ask": "{name} fragen",
-      "question": "Ich lese deinen Ratgeber „{guide}“ und hänge bei diesem Schritt: {step}. Kannst du mir helfen?"
+    "ask": {
+      "title": "Noch eine Frage?",
+      "action": "{name} fragen",
+      "question": "Ich habe deinen Ratgeber „{guide}“ gelesen und noch eine Frage. Kannst du mir helfen?"
     },
     "warning": "Achtung",
     "updates": {

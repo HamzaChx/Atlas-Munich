@@ -5,7 +5,6 @@ import {
   Breadcrumbs,
   TableOfContents,
   GuideFaqEntry,
-  GuideCard,
   ShareButton,
   ReadingProgress,
 } from "@/components/shared";
@@ -15,12 +14,12 @@ import { GuideInlineMarkdown, GuideMarkdown } from "@/components/shared/GuideMar
 import { GuideUpdates } from "@/components/shared/GuideUpdates";
 import { GuideTasks } from "@/components/shared/GuideTasks";
 import { MovedSections } from "@/components/shared/MovedSections";
-import { GuideStepPrompt } from "@/components/shared/GuideStepPrompt";
+import { GuideAsk } from "@/components/shared/GuideAsk";
 import Image from "next/image";
 import { GUIDE_ART } from "@/lib/category-accents";
-import { neededPapers } from "@/lib/guide-text";
 import { personaForCategory } from "@/lib/guide-personas";
 import { freshnessAt } from "@/lib/date";
+import { firstSentence } from "@/lib/text";
 import {
   guides,
   getChildGuides,
@@ -31,9 +30,14 @@ import {
 import { localizeGuide, localizeGuides } from "@/data/guides-i18n";
 import { getCategoryByKey } from "@/data/categories";
 import { categoryHref } from "@/data/hubs";
-import { ArrowUpRightIcon, WarningIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  CaretDownIcon,
+  WarningIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { BASE_URL, localizedUrl, alternatesFor } from "@/lib/urls";
 import { OG_LOCALE } from "@/lib/metadata";
 import type { Locale } from "@/i18n/routing";
@@ -97,7 +101,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const founderLink =
   "font-semibold text-zinc-900 underline decoration-current/30 underline-offset-4";
 
-const sideHeading = "mb-4 font-display text-lg font-semibold tracking-[-0.02em] text-zinc-900";
+/** The page is one column of blocks; a hairline and the same air part them. */
+const block =
+  "mt-10 border-t border-border pt-10 first:mt-0 first:border-t-0 first:pt-0 sm:mt-12 sm:pt-12";
+
+const blockTitle = "display-section text-zinc-900";
+
+/** One link per row, for the official pages and for the guides to read next. */
+const rowLink =
+  "group flex items-start justify-between gap-6 rounded-md py-4 outline-none print:block focus-visible:ring-2 focus-visible:ring-zellige";
+const rowTitle = "block text-lg font-semibold leading-snug text-zinc-900 group-hover:text-zellige";
+const rowText = "mt-1 block text-pretty text-base leading-normal text-zinc-600";
+
+/** Shorter guides are read in one go, so a table of contents only adds to them. */
+const CONTENTS_FROM = 4;
 
 export default async function GuidePage({ params }: PageProps) {
   const { locale, slug } = await params;
@@ -117,10 +134,9 @@ export default async function GuidePage({ params }: PageProps) {
   const tExplorer = await getTranslations("hubs.explorer");
   const tNav = await getTranslations("nav");
   const tCategories = await getTranslations("categories");
-  const tStep = await getTranslations("guidePage.stepPrompt");
 
   const category = getCategoryByKey(guide.categoryKey);
-  // The assistant who owns this topic answers the prompts.
+  // The assistant who owns this topic takes the questions left at the end.
   const persona = personaForCategory(guide.categoryKey);
 
   const localizedGuide = await localizeGuide(guide, locale);
@@ -144,6 +160,9 @@ export default async function GuidePage({ params }: PageProps) {
       : []),
     { label: localizedGuide.title },
   ];
+  /* On screen one step up is enough: the overview, or else the topic. The title
+     is the next thing on the page, so the trail does not repeat it. */
+  const trail = [breadcrumbs[0], breadcrumbs[breadcrumbs.length - 2]];
 
   /* Locale-aware, so the French page does not declare the English URL as its
      own main entity. */
@@ -204,33 +223,8 @@ export default async function GuidePage({ params }: PageProps) {
   const resources = localizedGuide.resources ?? [];
   const faqs = localizedGuide.faqs ?? [];
 
-  const resourceList = (
-    <ul className="space-y-4">
-      {resources.map((resource) => (
-        <li key={resource.id}>
-          <a
-            href={resource.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block rounded-md outline-none focus-visible:ring-2 focus-visible:ring-zellige focus-visible:ring-offset-4 focus-visible:ring-offset-ground"
-          >
-            <span className="flex items-start justify-between gap-3 text-[0.9375rem] font-semibold leading-snug text-zinc-900 decoration-current/40 underline-offset-4 group-hover:underline">
-              {resource.title}
-              <ArrowUpRightIcon
-                className="mt-0.5 h-4 w-4 shrink-0 text-zellige"
-                aria-hidden="true"
-              />
-            </span>
-            {resource.description && (
-              <span className="mt-1 block text-sm leading-relaxed text-zinc-600">
-                {resource.description}
-              </span>
-            )}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
+  const showContents = localizedGuide.sections.length >= CONTENTS_FROM;
+  const contents = localizedGuide.sections.map(({ id, title }) => ({ id, title }));
 
   return (
     <div className="min-h-screen bg-ground">
@@ -241,90 +235,121 @@ export default async function GuidePage({ params }: PageProps) {
       <ReadingProgress guideSlug={guide.slug} />
       {tasks.length > 0 && <MovedSections moved={getMovedSections(guide.slug)} />}
 
-      <section className="page-shell pt-5 sm:pt-8">
-        <div className="mb-6 flex items-center justify-between gap-8 sm:mb-10">
-          <div className="min-w-0">
-            {/* The title is the next thing on the page, so the trail stops
-                one short of repeating it. */}
-            <Breadcrumbs items={breadcrumbs.slice(0, -1)} className="mb-4 sm:mb-6" />
-            <h1 className="display-title max-w-[26ch] [overflow-wrap:anywhere]">
-              {localizedGuide.title}
-            </h1>
-            <p className="mt-4 max-w-[40rem] text-pretty text-base leading-normal text-zinc-600 sm:text-lg">
-              {localizedGuide.summary}
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[0.9375rem] text-zinc-700">
-              <span>
-                {tasks.length > 0
-                  ? tExplorer("guides", { count: tasks.length })
-                  : `${localizedGuide.readingTime} ${t("minRead")}`}
-                {author && ` ${t("by")} ${author}`}
-              </span>
-              {/* When the facts were last checked, and against what. */}
-              <GuideFreshness
-                verifiedAt={guide.lastVerified}
-                source={guide.primarySource}
-                initial={freshnessAt(guide.lastVerified)}
-              />
-            </div>
+      {/* Two columns from the title down: the guide on the left, what the
+          reader has to bring and remember on the right. On a phone the card
+          comes between the title and the first step. */}
+      <div className="page-shell grid grid-cols-1 pb-12 pt-5 sm:pb-16 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-14 xl:grid-cols-[minmax(0,1fr)_23rem] xl:gap-x-20">
+        <div className="min-w-0">
+          <Breadcrumbs items={trail} className="mb-4 sm:mb-6" />
+          <h1 className="display-title [overflow-wrap:anywhere] [--title-size:clamp(2rem,3.6vw,3rem)]">
+            {localizedGuide.title}
+          </h1>
+          <p className="mt-4 max-w-[38rem] text-pretty text-lg leading-normal text-zinc-700">
+            {localizedGuide.summary}
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.9375rem] text-zinc-600">
+            <span>
+              {tasks.length > 0
+                ? tExplorer("guides", { count: tasks.length })
+                : `${localizedGuide.readingTime} ${t("minRead")}`}
+              {author && ` ${t("by")} ${author}`}
+            </span>
+            {/* When the facts were last checked, and against what. */}
+            <GuideFreshness
+              verifiedAt={guide.lastVerified}
+              source={guide.primarySource}
+              initial={freshnessAt(guide.lastVerified)}
+            />
           </div>
-
-          <Image
-            src={GUIDE_ART[guide.categoryKey]}
-            alt=""
-            width={256}
-            height={256}
-            sizes="208px"
-            className="hidden size-44 object-contain md:block lg:mr-16 lg:size-52 print:hidden"
-          />
         </div>
-        {localizedGuide.dossier && (
-          <GuideDossier
-            slug={guide.slug}
-            guideTitle={localizedGuide.title}
-            dossier={localizedGuide.dossier}
-            verifiedAt={guide.lastVerified}
-            source={guide.primarySource}
-          />
-        )}
-      </section>
 
-      {/* ========== CONTENT ========== */}
-      <section className="page-shell py-8 sm:py-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
-          <article className="min-w-0">
-            {/* Dated changes, before the prose that states today's figures */}
-            {localizedGuide.updates && localizedGuide.updates.length > 0 && (
-              <GuideUpdates className="mb-8 lg:mb-12" updates={localizedGuide.updates} />
-            )}
+        <Image
+          src={GUIDE_ART[guide.categoryKey]}
+          alt=""
+          width={256}
+          height={256}
+          sizes="192px"
+          className="hidden size-48 self-end justify-self-center object-contain lg:block print:hidden"
+        />
 
-            {localizedGuide.sections.length > 0 && (
-              <TableOfContents className="mb-8 lg:hidden" sections={localizedGuide.sections} />
-            )}
+        <aside className="mt-8 min-w-0 empty:hidden lg:col-start-2 lg:row-start-2 lg:mt-6">
+          {localizedGuide.dossier && (
+            <GuideDossier
+              slug={guide.slug}
+              guideTitle={localizedGuide.title}
+              dossier={localizedGuide.dossier}
+              verifiedAt={guide.lastVerified}
+              source={guide.primarySource}
+            />
+          )}
+          {/* Follows the reader once the card has scrolled away. */}
+          {showContents && (
+            <TableOfContents
+              className="sticky top-28 mt-10 hidden lg:block print:hidden"
+              sections={contents}
+              ordered={guide.ordered}
+            />
+          )}
+        </aside>
 
-            {tasks.length > 0 && <GuideTasks tasks={tasks} />}
+        <article className="mt-10 min-w-0 max-w-[45rem] lg:col-start-1 lg:row-start-2 lg:mt-12">
+          {showContents && (
+            <details className="group mb-10 rounded-2xl border border-border bg-card lg:hidden print:hidden">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-2xl px-5 font-semibold text-zinc-900 outline-none focus-visible:ring-2 focus-visible:ring-zellige [&::-webkit-details-marker]:hidden">
+                {t("onThisPage")}
+                <CaretDownIcon
+                  className="size-5 text-zellige transition-transform duration-150 group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <TableOfContents
+                className="px-5 pb-4 [&_a]:min-h-11 [&_a]:items-center"
+                sections={contents}
+                ordered={guide.ordered}
+                headed={false}
+              />
+            </details>
+          )}
 
-            <div className="space-y-10 sm:space-y-14">
+          {/* Dated changes, before the prose that states today's figures */}
+          {localizedGuide.updates && localizedGuide.updates.length > 0 && (
+            <GuideUpdates className="mb-10 sm:mb-12" updates={localizedGuide.updates} />
+          )}
+
+          {tasks.length > 0 && <GuideTasks tasks={tasks} />}
+
+          {localizedGuide.sections.length > 0 && (
+            <div>
               {localizedGuide.sections.map((section, index) => (
-                <section key={section.id} id={section.id} className="scroll-mt-28">
+                <section
+                  key={section.id}
+                  id={section.id}
+                  className={cn(
+                    block,
+                    "relative scroll-mt-20 first:scroll-mt-28",
+                    localizedGuide.ordered && "sm:pl-12"
+                  )}
+                >
                   {/* The number is only shown when the order matters, so it
                       always means "do this next". */}
-                  <h2 className="display-section max-w-[32ch]">
+                  <h2 className={blockTitle}>
                     {localizedGuide.ordered && (
-                      <span className="mr-3 tabular-nums text-zellige">{index + 1}</span>
+                      <span className="mr-3 tabular-nums text-zellige sm:absolute sm:left-0 sm:mr-0">
+                        {index + 1}
+                      </span>
                     )}
                     {section.title}
                   </h2>
                   {/* The answer first: enough on its own for a reader who
-                        is standing in a queue. */}
-                  <p className="mb-6 mt-4 max-w-[56ch] text-lg font-medium leading-relaxed text-pretty text-zinc-900 sm:text-xl sm:leading-relaxed">
+                      is standing in a queue. */}
+                  <p className="mb-5 mt-3 max-w-[40rem] text-pretty text-lg font-semibold leading-relaxed text-zinc-900">
                     {section.answer}
                   </p>
 
                   <GuideMarkdown>{section.content}</GuideMarkdown>
 
                   {section.warning && (
-                    <div className="mt-6 flex max-w-[42.5rem] items-start gap-3.5 rounded-2xl bg-tint-saffron px-5 py-4">
+                    <div className="mt-6 flex max-w-[40rem] items-start gap-3 rounded-2xl bg-tint-saffron px-5 py-4">
                       <WarningIcon
                         className="mt-1 h-5 w-5 shrink-0 text-acc-saffron"
                         aria-hidden="true"
@@ -336,40 +361,89 @@ export default async function GuidePage({ params }: PageProps) {
                     </div>
                   )}
 
-                  {/* Subsections */}
                   {section.subsections?.map((sub) => (
-                    <div key={sub.id} id={sub.id} className="mt-9 scroll-mt-28">
-                      <h3 className="mb-3 max-w-[68ch] display-wide font-display text-xl font-semibold tracking-[-0.025em] text-balance text-zinc-900 sm:text-2xl">
+                    <div key={sub.id} id={sub.id} className="mt-8 scroll-mt-28">
+                      <h3 className="mb-2 text-balance font-display text-xl font-semibold tracking-[-0.02em] text-zinc-900">
                         {sub.title}
                       </h3>
                       <GuideMarkdown>{sub.content}</GuideMarkdown>
                     </div>
                   ))}
-
-                  {persona && (
-                    <GuideStepPrompt
-                      className="mt-7"
-                      persona={persona}
-                      question={tStep("question", {
-                        guide: localizedGuide.title,
-                        step: section.title,
-                      })}
-                      stuckLabel={tStep("stuck")}
-                      askLabel={tStep("ask", { name: persona.name })}
-                    />
-                  )}
                 </section>
               ))}
             </div>
+          )}
 
-            {resources.length > 0 && (
-              <section className="mt-16 lg:hidden">
-                <h2 className={sideHeading}>{t("helpfulResources")}</h2>
-                {resourceList}
-              </section>
-            )}
+          {persona && localizedGuide.sections.length > 0 && (
+            <GuideAsk
+              className="mt-10 sm:mt-12"
+              persona={persona}
+              title={t("ask.title")}
+              label={t("ask.action", { name: persona.name })}
+              question={t("ask.question", { guide: localizedGuide.title })}
+            />
+          )}
 
-            <p className="mt-16 text-[0.9375rem] text-zinc-600">
+          {faqs.length > 0 && (
+            <section className="mt-12 sm:mt-16">
+              <h2 className={cn(blockTitle, "mb-5")}>{t("frequentlyAsked")}</h2>
+              <GuideFaqEntry faqs={faqs} />
+            </section>
+          )}
+
+          {resources.length > 0 && (
+            <section className="mt-12 sm:mt-16">
+              <h2 className={cn(blockTitle, "mb-3")}>{t("helpfulResources")}</h2>
+              <ul className="divide-y divide-border">
+                {resources.map((resource) => (
+                  <li key={resource.id}>
+                    <a
+                      href={resource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={rowLink}
+                    >
+                      <span className="min-w-0">
+                        <span className={rowTitle}>{resource.title}</span>
+                        {resource.description && (
+                          <span className={rowText}>{resource.description}</span>
+                        )}
+                      </span>
+                      <ArrowUpRightIcon
+                        className="mt-1 size-5 shrink-0 text-zellige"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {relatedGuides.length > 0 && (
+            <section className="no-print mt-12 sm:mt-16">
+              <h2 className={cn(blockTitle, "mb-3")}>{t("continueLearning")}</h2>
+              <ul className="divide-y divide-border">
+                {relatedGuides.slice(0, 3).map((related) => (
+                  <li key={related.slug}>
+                    <Link href={`/guides/${related.slug}`} className={rowLink}>
+                      <span className="min-w-0">
+                        <span className={rowTitle}>{related.title}</span>
+                        <span className={rowText}>{firstSentence(related.summary)}</span>
+                      </span>
+                      <ArrowRightIcon
+                        className="mt-1 size-5 shrink-0 text-zellige"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-border pt-6">
+            <p className="text-[0.9375rem] text-zinc-600">
               {t.rich("maintainedBy", {
                 hamza: (chunks) => (
                   <a
@@ -393,56 +467,14 @@ export default async function GuidePage({ params }: PageProps) {
                 ),
               })}
             </p>
-          </article>
-
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 -ml-4 max-h-[calc(100dvh-7rem)] space-y-10 overflow-y-auto overscroll-contain pb-4 pl-4">
-              {localizedGuide.sections.length > 0 && (
-                <TableOfContents className="-ml-4" sections={localizedGuide.sections} />
-              )}
-              {resources.length > 0 && (
-                <div>
-                  <h2 className={sideHeading}>{t("resources")}</h2>
-                  {resourceList}
-                </div>
-              )}
-              <ShareButton
-                text={t("shareThisGuide")}
-                className="min-h-11 w-full rounded-full border-transparent bg-muted text-[0.9375rem] font-semibold text-zinc-900 shadow-none"
-              />
-            </div>
-          </aside>
-        </div>
-
-        {faqs.length > 0 && (
-          <div className="mt-12 grid gap-x-16 gap-y-8 sm:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <h2 className="display-section text-zinc-900">{t("frequentlyAsked")}</h2>
-            <GuideFaqEntry faqs={faqs} />
+            <ShareButton
+              size="default"
+              text={t("shareThisGuide")}
+              className="no-print shadow-none"
+            />
           </div>
-        )}
-
-        {/* ========== WHERE NEXT ========== */}
-        <div className="no-print mt-12 sm:mt-16">
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-            <h2 className="display-section text-zinc-900">{t("continueLearning")}</h2>
-            <Link href="/guides" className={buttonVariants({ variant: "outline" })}>
-              {t("bottomCTAAllGuides")}
-            </Link>
-          </div>
-          {relatedGuides.length > 0 && (
-            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-              {relatedGuides.slice(0, 4).map((related) => (
-                <GuideCard
-                  key={related.slug}
-                  guide={related}
-                  fact={related.dossier?.facts[0]}
-                  needed={neededPapers(related)}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+        </article>
+      </div>
     </div>
   );
 }

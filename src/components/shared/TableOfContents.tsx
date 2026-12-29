@@ -9,11 +9,9 @@ interface TableOfContentsProps {
   sections: GuideSection[];
   className?: string;
   label?: string;
-  /** The topic's tint and accent, worn by the section being read. */
-  activeClass: string;
 }
 
-export function TableOfContents({ sections, className, label, activeClass }: TableOfContentsProps) {
+export function TableOfContents({ sections, className, label }: TableOfContentsProps) {
   const t = useTranslations("guidePage");
   const heading = label ?? t("onThisPage");
   const [activeId, setActiveId] = React.useState<string>("");
@@ -76,9 +74,9 @@ export function TableOfContents({ sections, className, label, activeClass }: Tab
               href={`#${section.id}`}
               onClick={(e) => handleClick(e, section.id)}
               className={cn(
-                "block rounded-2xl px-4 py-2 leading-snug outline-none transition-colors focus-visible:ring-2 focus-visible:ring-(--guide-accent)",
+                "block rounded-2xl px-4 py-2 leading-snug outline-none transition-colors focus-visible:ring-2 focus-visible:ring-zellige",
                 activeId === section.id
-                  ? cn("font-semibold", activeClass)
+                  ? "bg-zellige-soft font-semibold text-zellige"
                   : "text-zinc-600 hover:text-zinc-900"
               )}
             >
@@ -92,9 +90,9 @@ export function TableOfContents({ sections, className, label, activeClass }: Tab
                       href={`#${sub.id}`}
                       onClick={(e) => handleClick(e, sub.id)}
                       className={cn(
-                        "block rounded-2xl py-1.5 pl-8 pr-4 leading-snug outline-none transition-colors focus-visible:ring-2 focus-visible:ring-(--guide-accent)",
+                        "block rounded-2xl py-1.5 pl-8 pr-4 leading-snug outline-none transition-colors focus-visible:ring-2 focus-visible:ring-zellige",
                         activeId === sub.id
-                          ? cn("font-semibold", activeClass)
+                          ? "bg-zellige-soft font-semibold text-zellige"
                           : "text-zinc-600 hover:text-zinc-900"
                       )}
                     >

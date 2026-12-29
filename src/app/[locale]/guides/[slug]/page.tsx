@@ -11,12 +11,12 @@ import {
 } from "@/components/shared";
 import { GuideFreshness } from "@/components/shared/GuideFreshness";
 import { GuideDossier } from "@/components/shared/GuideDossier";
-import { GuideMarkdown } from "@/components/shared/GuideMarkdown";
+import { GuideInlineMarkdown, GuideMarkdown } from "@/components/shared/GuideMarkdown";
 import { GuideUpdates } from "@/components/shared/GuideUpdates";
 import { GuideStepPrompt } from "@/components/shared/GuideStepPrompt";
 import Image from "next/image";
 import { GUIDE_ART } from "@/lib/category-accents";
-import { CATEGORY_ACCENTS } from "@/lib/category-accents";
+import { neededPapers } from "@/lib/guide-text";
 import { personaForCategory } from "@/lib/guide-personas";
 import { freshnessAt } from "@/lib/date";
 import { guides, getGuideBySlug, getRelatedGuides } from "@/data/guides";
@@ -25,7 +25,7 @@ import { getCategoryByKey } from "@/data/categories";
 import { categoryHref } from "@/data/hubs";
 import { ArrowUpRightIcon, WarningIcon } from "@phosphor-icons/react/dist/ssr";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
 import { BASE_URL, localizedUrl, alternatesFor } from "@/lib/urls";
 import { OG_LOCALE } from "@/lib/metadata";
 import type { Locale } from "@/i18n/routing";
@@ -111,14 +111,12 @@ export default async function GuidePage({ params }: PageProps) {
   const tStep = await getTranslations("guidePage.stepPrompt");
 
   const category = getCategoryByKey(guide.categoryKey);
-  // The assistant who owns this topic: tints the dossier, answers the prompts.
+  // The assistant who owns this topic answers the prompts.
   const persona = personaForCategory(guide.categoryKey);
 
   const localizedGuide = await localizeGuide(guide, locale);
   // The related-guide cards at the foot of the page need the overlay too.
   const relatedGuides = await localizeGuides(getRelatedGuides(guide), locale);
-
-  const accent = CATEGORY_ACCENTS[guide.categoryKey];
 
   const localizedCategoryTitle = category
     ? tCategories(`${category.key}.title`)
@@ -197,12 +195,12 @@ export default async function GuidePage({ params }: PageProps) {
             href={resource.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-md outline-none focus-visible:ring-2 focus-visible:ring-(--guide-accent) focus-visible:ring-offset-4 focus-visible:ring-offset-ground"
+            className="group block rounded-md outline-none focus-visible:ring-2 focus-visible:ring-zellige focus-visible:ring-offset-4 focus-visible:ring-offset-ground"
           >
             <span className="flex items-start justify-between gap-3 text-[0.9375rem] font-semibold leading-snug text-zinc-900 decoration-current/40 underline-offset-4 group-hover:underline">
               {resource.title}
               <ArrowUpRightIcon
-                className={cn("mt-0.5 h-4 w-4 shrink-0", accent.acc)}
+                className="mt-0.5 h-4 w-4 shrink-0 text-zellige"
                 aria-hidden="true"
               />
             </span>
@@ -218,16 +216,12 @@ export default async function GuidePage({ params }: PageProps) {
   );
 
   return (
-    <div
-      className="min-h-screen bg-ground"
-      /* The one topic colour of this page: list markers, links, focus. */
-      style={{ "--guide-accent": accent.line } as React.CSSProperties}
-    >
+    <div className="min-h-screen bg-ground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ReadingProgress fill={accent.dot} guideSlug={guide.slug} />
+      <ReadingProgress guideSlug={guide.slug} />
 
       <section className="page-shell pt-5 sm:pt-8">
         <div className="mb-6 flex items-center justify-between gap-8 sm:mb-10">
@@ -269,7 +263,6 @@ export default async function GuidePage({ params }: PageProps) {
             slug={guide.slug}
             guideTitle={localizedGuide.title}
             dossier={localizedGuide.dossier}
-            accent={accent}
             verifiedAt={guide.lastVerified}
             source={guide.primarySource}
           />
@@ -286,11 +279,7 @@ export default async function GuidePage({ params }: PageProps) {
             )}
 
             {localizedGuide.sections.length > 0 && (
-              <TableOfContents
-                className="mb-8 lg:hidden"
-                sections={localizedGuide.sections}
-                activeClass={cn(accent.tint, accent.acc)}
-              />
+              <TableOfContents className="mb-8 lg:hidden" sections={localizedGuide.sections} />
             )}
 
             <div className="space-y-10 sm:space-y-14">
@@ -300,7 +289,7 @@ export default async function GuidePage({ params }: PageProps) {
                       always means "do this next". */}
                   <h2 className="display-section max-w-[32ch]">
                     {localizedGuide.ordered && (
-                      <span className={cn("mr-3 tabular-nums", accent.acc)}>{index + 1}</span>
+                      <span className="mr-3 tabular-nums text-zellige">{index + 1}</span>
                     )}
                     {section.title}
                   </h2>
@@ -318,9 +307,9 @@ export default async function GuidePage({ params }: PageProps) {
                         className="mt-1 h-5 w-5 shrink-0 text-acc-saffron"
                         aria-hidden="true"
                       />
-                      <p className="min-w-0 [overflow-wrap:anywhere] text-base leading-relaxed text-pretty text-zinc-900">
+                      <p className="min-w-0 [overflow-wrap:anywhere] text-base leading-relaxed text-pretty text-zinc-900 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4">
                         <strong className="font-semibold">{t("warning")}: </strong>
-                        {section.warning}
+                        <GuideInlineMarkdown>{section.warning}</GuideInlineMarkdown>
                       </p>
                     </div>
                   )}
@@ -387,11 +376,7 @@ export default async function GuidePage({ params }: PageProps) {
           <aside className="hidden lg:block">
             <div className="sticky top-24 -ml-4 max-h-[calc(100dvh-7rem)] space-y-10 overflow-y-auto overscroll-contain pb-4 pl-4">
               {localizedGuide.sections.length > 0 && (
-                <TableOfContents
-                  className="-ml-4"
-                  sections={localizedGuide.sections}
-                  activeClass={cn(accent.tint, accent.acc)}
-                />
+                <TableOfContents className="-ml-4" sections={localizedGuide.sections} />
               )}
               {resources.length > 0 && (
                 <div>
@@ -410,7 +395,7 @@ export default async function GuidePage({ params }: PageProps) {
         {faqs.length > 0 && (
           <div className="mt-12 grid gap-x-16 gap-y-8 sm:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <h2 className="display-section text-zinc-900">{t("frequentlyAsked")}</h2>
-            <GuideFaqEntry faqs={faqs} topic={guide.categoryKey} />
+            <GuideFaqEntry faqs={faqs} />
           </div>
         )}
 
@@ -418,21 +403,19 @@ export default async function GuidePage({ params }: PageProps) {
         <div className="no-print mt-12 sm:mt-16">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <h2 className="display-section text-zinc-900">{t("continueLearning")}</h2>
-            <Link
-              href="/guides"
-              className={cn(
-                "inline-flex min-h-11 items-center rounded-full px-5 font-semibold outline-none focus-visible:ring-2 focus-visible:ring-(--guide-accent)",
-                accent.tint,
-                accent.acc
-              )}
-            >
+            <Link href="/guides" className={buttonVariants({ variant: "outline" })}>
               {t("bottomCTAAllGuides")}
             </Link>
           </div>
           {relatedGuides.length > 0 && (
             <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
               {relatedGuides.slice(0, 4).map((related) => (
-                <GuideCard key={related.slug} guide={related} />
+                <GuideCard
+                  key={related.slug}
+                  guide={related}
+                  fact={related.dossier?.facts[0]}
+                  needed={neededPapers(related)}
+                />
               ))}
             </div>
           )}

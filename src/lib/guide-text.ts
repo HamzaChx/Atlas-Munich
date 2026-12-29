@@ -1,4 +1,4 @@
-import type { GuideSection } from "@/types";
+import type { Guide, GuideSection } from "@/types";
 
 /**
  * Everything a section says, as one markdown text, for readers that are not
@@ -7,4 +7,11 @@ import type { GuideSection } from "@/types";
  */
 export function sectionBody({ answer, content, warning }: GuideSection): string {
   return [answer, content, warning].filter(Boolean).join("\n\n");
+}
+
+/** The papers every reader needs: all but those marked "if it applies". */
+export function neededPapers({ dossier }: Pick<Guide, "dossier">): string[] {
+  const documents = dossier?.documents ?? [];
+  const needed = documents.filter((doc) => !doc.optional);
+  return (needed.length > 0 ? needed : documents).map((doc) => doc.id);
 }

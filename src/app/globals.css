@@ -29,6 +29,11 @@
   --color-bloom: var(--bloom);
   --color-tint-bloom: var(--tint-bloom);
 
+  /* WhatsApp's own greens, for the group's panel only */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-deep: #075e54;
+  --color-whatsapp-ink: #04332d;
+
   --color-majorelle-deep: var(--majorelle-deep);
   --color-majorelle-deeper: var(--majorelle-deeper);
   --color-tile-blue: var(--tile-blue);
@@ -395,10 +400,7 @@
    was never installed, so the old prose-* classes did nothing and paragraphs
    ran together with no gap. This scoped set covers what the guides actually
    use: paragraphs, bold-led checklists (grouped into ul.guide-terms by
-   src/lib/rehype-term-lists.ts), plain lists, emphasis, inline code, links.
-   --guide-accent is set per category by a utility class on the same element,
-   so it is only ever read here (with a brand-green fallback), never declared:
-   this unlayered rule would otherwise beat the utility. */
+   src/lib/rehype-term-lists.ts), plain lists, emphasis, inline code, links. */
 .guide-prose {
   max-width: 68ch;
   font-size: 1.0625rem;
@@ -449,7 +451,7 @@
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: var(--guide-accent, var(--zellige));
+  background: var(--zellige);
 }
 
 .guide-prose li + li {
@@ -462,7 +464,7 @@
 }
 
 .guide-prose ol > li::marker {
-  color: var(--guide-accent, var(--zellige));
+  color: var(--zellige);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -487,7 +489,7 @@
 }
 
 .guide-prose a {
-  color: var(--guide-accent, var(--zellige));
+  color: var(--zellige);
   font-weight: 600;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;

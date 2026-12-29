@@ -10,10 +10,10 @@
 
 import * as React from "react";
 
-import type { CategoryKey, FAQ } from "@/types";
+import type { FAQ } from "@/types";
 import { FaqItem } from "./FaqItem";
 
-export function GuideFaqEntry({ faqs, topic }: { faqs: FAQ[]; topic: CategoryKey }) {
+export function GuideFaqEntry({ faqs }: { faqs: FAQ[] }) {
   React.useEffect(() => {
     const openFromHash = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
@@ -31,7 +31,7 @@ export function GuideFaqEntry({ faqs, topic }: { faqs: FAQ[]; topic: CategoryKey
   return (
     <div className="space-y-2">
       {faqs.map((faq) => (
-        <FaqItem key={faq.id} faq={faq} topic={topic} className="scroll-mt-28" />
+        <FaqItem key={faq.id} faq={faq} className="scroll-mt-28" />
       ))}
     </div>
   );

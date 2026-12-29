@@ -4,15 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 
 interface ReadingProgressProps {
-  /** Flat fill, the guide's topic colour. */
-  fill: string;
   /** When set, fires a one-time analytics event per read-depth milestone. */
   guideSlug?: string;
 }
 
 const MILESTONES = [50, 100];
 
-export function ReadingProgress({ fill, guideSlug }: ReadingProgressProps) {
+export function ReadingProgress({ guideSlug }: ReadingProgressProps) {
   const [progress, setProgress] = useState(0);
   const firedMilestonesRef = useRef<Set<number>>(new Set());
 
@@ -40,7 +38,7 @@ export function ReadingProgress({ fill, guideSlug }: ReadingProgressProps) {
   return (
     <div className="no-print pointer-events-none fixed inset-x-0 top-0 z-50 h-1">
       <div
-        className={`h-full ${fill} transition-[width] duration-75`}
+        className="h-full bg-zellige transition-[width] duration-75"
         style={{ width: `${progress}%` }}
       />
     </div>

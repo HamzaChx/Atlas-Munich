@@ -2,19 +2,21 @@ import Image from "next/image";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
-
-const topics = [
-  ["housing", "/guides/find-apartment-munich", "bg-tint-saffron"],
-  ["paperwork", "/guides#kvr-residence", "bg-tint-blue"],
-  ["health", "/guides/student-health-insurance", "bg-tint-green"],
-  ["study", "/guides#university-life", "bg-tint-plum"],
-  ["work", "/guides#career", "bg-tint-terra"],
-  ["map", "/map", "bg-tint-teal"],
-] as const;
+import { START_TOPICS } from "@/data/topics";
+import { GUIDE_ART } from "@/lib/category-accents";
 
 export function Doors() {
   const t = useTranslations("home");
+  const tTopics = useTranslations("categories");
+  const doors = [
+    ...START_TOPICS.map(({ key, href }) => ({
+      key,
+      href,
+      art: GUIDE_ART[key],
+      name: tTopics(`${key}.title`),
+    })),
+    { key: "map", href: "/map", art: "/illustrations/map.webp", name: t("mapTopic") },
+  ];
 
   return (
     <section aria-labelledby="topics" className="page-shell">
@@ -33,29 +35,31 @@ export function Doors() {
         </Link>
       </div>
       <ul className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6 lg:gap-4">
-        {topics.map(([key, href, tint]) => (
+        {doors.map(({ key, href, art, name }) => (
           <li key={key}>
             <Link
               href={href}
-              className={cn(
-                "flex h-full flex-col items-center justify-between gap-1 rounded-2xl px-1 py-3 sm:rounded-[1.25rem] motion-safe:transition-transform motion-safe:hover:-translate-y-1 sm:gap-3 sm:p-4 lg:pt-5",
-                tint
-              )}
+              className="group atlas-panel flex h-full flex-col items-center gap-1 px-1 py-3 transition-colors hover:border-zellige sm:items-stretch sm:gap-3 sm:p-4 lg:pt-5"
             >
               <Image
-                src={`/illustrations/${key}.webp`}
+                src={art}
                 alt=""
                 width={256}
                 height={256}
                 sizes="(min-width: 1024px) 100px, 72px"
-                className="size-14 sm:size-[4.5rem] object-contain lg:size-[6.25rem]"
+                className="size-14 object-contain sm:mx-auto sm:size-[4.5rem] lg:size-[6.25rem]"
               />
-              <span className="flex w-full items-center justify-center gap-1 text-[0.875rem] max-[359px]:text-[0.8125rem] sm:justify-between font-semibold lg:text-base xl:text-lg leading-tight tracking-tight sm:text-lg">
-                {t(`topics.${key}`)}
+              <span className="flex w-full items-center justify-center gap-1 text-[0.875rem] max-[359px]:text-[0.8125rem] sm:justify-between font-semibold lg:text-base xl:text-lg leading-tight tracking-tight group-hover:text-zellige sm:text-lg">
+                {name}
                 <ArrowUpRightIcon
                   aria-hidden="true"
                   className="hidden size-[18px] shrink-0 sm:block"
                 />
+              </span>
+              {/* What is inside, in the words a newcomer will meet. Left out on
+                  phones, where three narrow columns have no room for it. */}
+              <span className="hidden text-pretty text-sm leading-snug text-zinc-600 sm:-mt-2 sm:block">
+                {t(`topicHints.${key}`)}
               </span>
             </Link>
           </li>

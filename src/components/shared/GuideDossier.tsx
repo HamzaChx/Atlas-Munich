@@ -7,11 +7,11 @@
 // the cost, where to go, and a checklist of what to bring. It opens the guide
 // because that is the panic question; the prose below explains.
 //
-// It is a white sheet lying on the guide's coloured head. On wide screens the facts sit
-// left and the checklist right, so both fit one look.
+// On wide screens the facts and the booking button sit left and the checklist
+// right, so all of it fits one look. Only the papers everyone needs count
+// towards "ready"; the ones marked "if it applies" can be ticked too.
 //
-// Ticks live in this browser only, keyed by document id so they survive a
-// language switch. If storage is blocked they still work for the visit.
+// Ticks are kept in this browser, see src/lib/checklist.ts.
 // "Print checklist" prints this card alone on one page (see .print-dossier in
 // globals.css); an ordinary Ctrl+P still prints the whole guide.
 // ============================================
@@ -24,46 +24,22 @@ import { ArrowUpRightIcon, CheckIcon, PrinterIcon } from "@phosphor-icons/react/
 import { cn } from "@/lib/utils";
 import { fmtLongDate } from "@/lib/date";
 import type { GuideDossier as Dossier } from "@/types";
-import type { CategoryAccent } from "@/lib/category-accents";
+import { neededPapers } from "@/lib/guide-text";
+import { readTicks, writeTicks } from "@/lib/checklist";
 
 interface GuideDossierProps {
   slug: string;
   guideTitle: string;
   dossier: Dossier;
-  /** The guide's topic colour. */
-  accent: Pick<CategoryAccent, "acc" | "dot">;
   verifiedAt: string;
   source: { title: string; url: string };
   className?: string;
-}
-
-const storageKey = (slug: string) => `atlas:dossier:${slug}`;
-
-function readTicks(slug: string, validIds: string[]): Set<string> {
-  try {
-    const raw = window.localStorage.getItem(storageKey(slug));
-    const ids: unknown = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(ids)) return new Set();
-    return new Set(ids.filter((id): id is string => validIds.includes(id)));
-  } catch {
-    return new Set();
-  }
-}
-
-function writeTicks(slug: string, ticks: Set<string>) {
-  try {
-    if (ticks.size === 0) window.localStorage.removeItem(storageKey(slug));
-    else window.localStorage.setItem(storageKey(slug), JSON.stringify([...ticks]));
-  } catch {
-    // Private mode or blocked storage: ticks last for this visit only.
-  }
 }
 
 export function GuideDossier({
   slug,
   guideTitle,
   dossier,
-  accent,
   verifiedAt,
   source,
   className,
@@ -118,13 +94,12 @@ export function GuideDossier({
   };
 
   const documentsMode = dossier.documentsMode ?? "bring";
-  const total = dossier.documents.length;
-  const done = ticks.size;
+  const needed = neededPapers({ dossier });
+  const total = needed.length;
+  const done = needed.filter((id) => ticks.has(id)).length;
   const allDone = total > 0 && done === total;
   // "If it applies" only means something next to items that are not optional.
   const markOptional = dossier.documents.some((d) => !d.optional);
-
-  const { acc, dot: accBg } = accent;
 
   return (
     <section
@@ -153,24 +128,37 @@ export function GuideDossier({
         )}
       >
         {/* Facts */}
-        {dossier.facts.length > 0 && (
-          <dl className="grid grid-cols-1 content-start gap-y-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-6">
-            {dossier.facts.map((fact) => (
-              <div key={fact.id} className="contents">
-                <dt className={cn("text-[0.9375rem] font-semibold sm:pt-0.5", acc)}>
-                  {t(`kinds.${fact.kind}`)}
-                </dt>
-                <dd
-                  className={cn(
-                    "-mt-3.5 text-[1.0625rem] leading-relaxed text-zinc-800 text-pretty sm:mt-0",
-                    fact.kind === "deadline" && "font-semibold text-zinc-900"
-                  )}
-                >
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        {(dossier.facts.length > 0 || dossier.action) && (
+          <div>
+            <dl className="grid grid-cols-1 content-start gap-y-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-6">
+              {dossier.facts.map((fact) => (
+                <div key={fact.id} className="contents">
+                  <dt className="text-[0.9375rem] font-semibold text-zinc-600 sm:pt-0.5">
+                    {t(`kinds.${fact.kind}`)}
+                  </dt>
+                  <dd
+                    className={cn(
+                      "-mt-3.5 text-[1.0625rem] leading-relaxed text-zinc-800 text-pretty sm:mt-0",
+                      fact.kind === "deadline" && "font-semibold text-zinc-900"
+                    )}
+                  >
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {dossier.action && (
+              <a
+                href={dossier.action.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ className: "dossier-screen-only mt-7" })}
+              >
+                {dossier.action.title}
+                <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+              </a>
+            )}
+          </div>
         )}
 
         {/* Documents */}
@@ -182,7 +170,7 @@ export function GuideDossier({
               </h3>
               <p
                 aria-live="polite"
-                className={cn("dossier-screen-only text-sm font-semibold tabular-nums", acc)}
+                className="dossier-screen-only text-sm font-semibold tabular-nums text-zellige"
               >
                 {t("progress", { done, total })}
               </p>
@@ -205,7 +193,7 @@ export function GuideDossier({
                         className={cn(
                           "dossier-box mt-[0.2rem] flex h-[1.375rem] w-[1.375rem] shrink-0 items-center justify-center rounded-md border-2 transition-[background-color,border-color] duration-150 ease-out",
                           "peer-focus-visible:ring-2 peer-focus-visible:ring-zellige/60 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background",
-                          checked ? cn(accBg, "border-transparent") : cn(acc, "border-current/45")
+                          checked ? "border-transparent bg-zellige" : "border-zellige/45"
                         )}
                       >
                         <CheckIcon
@@ -226,7 +214,7 @@ export function GuideDossier({
                           {doc.label}
                         </span>
                         {markOptional && doc.optional && (
-                          <span className={cn("ml-2 text-xs font-semibold", acc)}>
+                          <span className="ml-2 text-sm font-medium text-zinc-600">
                             {t("optional")}
                           </span>
                         )}
@@ -247,14 +235,22 @@ export function GuideDossier({
               })}
             </ul>
 
-            <div className="dossier-screen-only mt-2 flex min-h-6 flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+            <div className="dossier-screen-only mt-2 flex flex-wrap items-center gap-x-6 gap-y-1 text-[0.9375rem]">
+              <button
+                type="button"
+                onClick={printSheet}
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-zellige underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current"
+              >
+                <PrinterIcon className="h-4 w-4" aria-hidden="true" />
+                {t("print")}
+              </button>
               {allDone && (
-                <p className={cn("inline-flex items-center gap-1.5 font-semibold", acc)}>
+                <p className="inline-flex items-center gap-1.5 font-semibold text-zellige">
                   <CheckIcon className="h-4 w-4" weight="bold" aria-hidden="true" />
                   {documentsMode === "bring" ? t("readyBring") : t("readyPrepare")}
                 </p>
               )}
-              {done > 0 && (
+              {ticks.size > 0 && (
                 <button
                   type="button"
                   onClick={clear}
@@ -265,34 +261,6 @@ export function GuideDossier({
               )}
             </div>
           </div>
-        )}
-      </div>
-
-      {/* Actions */}
-      <div className="dossier-screen-only mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-        {dossier.action && (
-          <a
-            href={dossier.action.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonVariants()}
-          >
-            {dossier.action.title}
-            <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
-          </a>
-        )}
-        {total > 0 && (
-          <button
-            type="button"
-            onClick={printSheet}
-            className={cn(
-              "inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current",
-              acc
-            )}
-          >
-            <PrinterIcon className="h-4 w-4" aria-hidden="true" />
-            {t("print")}
-          </button>
         )}
       </div>
 

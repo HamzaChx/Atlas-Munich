@@ -4,6 +4,7 @@ import { GuideCard, SearchBar } from "@/components/shared";
 import { TroubleField, troubleLink } from "@/components/shared/TroubleField";
 import { getFeaturedGuides } from "@/data/guides";
 import { localizeGuides } from "@/data/guides-i18n";
+import { neededPapers } from "@/lib/guide-text";
 
 export default async function NotFound() {
   const locale = await getLocale();
@@ -28,7 +29,12 @@ export default async function NotFound() {
           <h2 className="display-section text-zinc-900">{t("notFoundPopularGuides")}</h2>
           <div className="mt-8 grid gap-3 sm:gap-4 md:grid-cols-3">
             {guides.map((guide) => (
-              <GuideCard key={guide.slug} guide={guide} />
+              <GuideCard
+                key={guide.slug}
+                guide={guide}
+                fact={guide.dossier?.facts[0]}
+                needed={neededPapers(guide)}
+              />
             ))}
           </div>
         </section>

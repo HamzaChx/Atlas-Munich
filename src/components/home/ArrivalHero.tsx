@@ -2,10 +2,20 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { buttonVariants } from "@/components/ui/button";
+import { guides } from "@/data/guides";
 import { Link } from "@/i18n/navigation";
+import { neededPapers } from "@/lib/guide-text";
+import { ContinueGuide } from "./ContinueGuide";
 
 export async function ArrivalHero() {
   const t = await getTranslations("home");
+  const tTree = await getTranslations("tree");
+
+  const checklists = guides.map((guide) => ({
+    slug: guide.slug,
+    label: tTree(`${guide.slug}._`),
+    needed: neededPapers(guide),
+  }));
 
   return (
     <section className="page-shell grid items-center gap-y-6 pb-8 pt-6 sm:py-10 md:grid-cols-[46%_54%] lg:py-12">
@@ -17,12 +27,12 @@ export async function ArrivalHero() {
         <p className="mt-4 max-w-[27rem] text-pretty text-lg leading-snug text-zinc-600 lg:mt-6 lg:text-xl">
           {t("heroSubtitle")}
         </p>
-        <Link
-          href="/guides/first-30-days-munich"
-          className={buttonVariants({ size: "lg", className: "mt-6 lg:mt-8" })}
-        >
-          {t("heroCta")} <ArrowRightIcon size={18} aria-hidden="true" />
-        </Link>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 lg:mt-8">
+          <Link href="/guides/first-30-days-munich" className={buttonVariants({ size: "lg" })}>
+            {t("heroCta")} <ArrowRightIcon size={18} aria-hidden="true" />
+          </Link>
+          <ContinueGuide guides={checklists} />
+        </div>
       </div>
       <Image
         src="/illustrations/balcony.webp"

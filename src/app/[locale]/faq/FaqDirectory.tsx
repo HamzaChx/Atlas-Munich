@@ -151,7 +151,7 @@ export function FaqDirectory({ topics }: { topics: FaqTopicView[] }) {
 
                 <div className="space-y-2">
                   {topic.visible.map((faq) => (
-                    <FaqItem key={faq.id} faq={faq} topic={topic.key} className="scroll-mt-24" />
+                    <FaqItem key={faq.id} faq={faq} className="scroll-mt-24" />
                   ))}
                 </div>
               </section>

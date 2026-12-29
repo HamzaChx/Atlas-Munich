@@ -48,3 +48,12 @@ export function GuideMarkdown({ children, className }: { children: string; class
     </div>
   );
 }
+
+/** Links and emphasis inside a single line of text, without a wrapping block. */
+export function GuideInlineMarkdown({ children }: { children: string }) {
+  return (
+    <ReactMarkdown components={{ ...components, p: ({ children }) => <>{children}</> }}>
+      {children}
+    </ReactMarkdown>
+  );
+}

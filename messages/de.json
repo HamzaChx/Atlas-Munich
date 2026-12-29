@@ -38,13 +38,14 @@
     "popular": "Beliebt",
     "doorsTitle": "Themen entdecken",
     "allGuides": "Alle Guides",
-    "topics": {
-      "housing": "Wohnen",
-      "paperwork": "Papierkram",
-      "health": "Gesundheit",
-      "study": "Studium",
-      "work": "Arbeit",
-      "map": "Stadtplan"
+    "mapTopic": "Stadtplan",
+    "topicHints": {
+      "rent-housing": "Suche, Kaution, Vertrag",
+      "kvr-residence": "Anmeldung, Aufenthaltstitel",
+      "health-insurance": "Versicherung, Arztsuche",
+      "university-life": "Einschreibung, Gebühren, Ticket",
+      "career": "Studierendenjobs, Steuer",
+      "map": "Halal-Essen, Moscheen"
     },
     "showcase": {
       "community": {
@@ -209,12 +210,8 @@
     "topics": "Themen"
   },
   "about": {
-    "title": "Über uns",
-    "subtitle": "Ein kostenloser Guide zum Ankommen in München, geschrieben von Freiwilligen, die das selbst erlebt haben.",
     "howToContribute": "So kannst du mitmachen",
-    "getInTouch": "Kontakt aufnehmen",
     "story": {
-      "title": "Warum es diesen Guide gibt",
       "p1": "Als marokkanische Studierende nach München zu ziehen heißt: Papierkram auf Deutsch, eine schwierige Wohnungssuche und nicht zu wissen, wo es halal gibt.",
       "p2": "Wir haben aufgeschrieben, was bei uns funktioniert hat. Freiwillige halten die Guides aktuell, und das Projekt ist kostenlos und Open Source."
     },
@@ -227,7 +224,6 @@
       "share": "Teilen"
     },
     "contributors": {
-      "title": "Mitwirkende",
       "contributeOnGithub": "GitHub öffnen",
       "roles": {
         "hamza": "Gründung und Community",
@@ -239,27 +235,27 @@
   },
   "categories": {
     "rent-housing": {
-      "title": "Miete & Wohnung",
+      "title": "Wohnen",
       "description": "Wohnung finden, was ein Vermieter fragen darf, Mietvertrag und Schutz vor Betrug."
     },
     "kvr-residence": {
-      "title": "KVR & Aufenthaltstitel",
-      "description": "Deine ersten 30 Tage, Anmeldung, Aufenthaltstitel und Studienwechsel."
+      "title": "Papierkram",
+      "description": "Deine ersten 30 Tage, Anmeldung, Aufenthaltstitel beim KVR und Studienwechsel."
     },
     "health-insurance": {
-      "title": "Gesundheit & Versicherung",
+      "title": "Gesundheit",
       "description": "Studentische Krankenversicherung, Arztsuche, Notrufnummern und Hilfe in seelischen Krisen."
     },
     "university-life": {
-      "title": "Universitätsleben",
+      "title": "Studium",
       "description": "Gebühren, Studierendenausweis, Ticket, Kursanmeldung, Bibliotheken und wo du Hilfe bekommst."
     },
     "career": {
-      "title": "Karriere & Jobs",
+      "title": "Arbeit",
       "description": "Studierendenjobs, Bleiben nach dem Abschluss, Blaue Karte EU und die erste Steuererklärung."
     },
     "useful-apps": {
-      "title": "Alltag & Apps",
+      "title": "Alltag",
       "description": "Briefe, Verträge und Betrug, dazu die Apps für Verkehr, Bank und Alltag."
     }
   },
@@ -318,10 +314,6 @@
     "community": "Community",
     "rights": "Alle Rechte vorbehalten.",
     "links": {
-      "housingRent": "Wohnung & Miete",
-      "kvrResidence": "KVR & Aufenthalt",
-      "universityLife": "Universitätsleben",
-      "careerJobs": "Karriere & Jobs",
       "halalPlaces": "Halal-Orte",
       "faq": "FAQ",
       "usefulApps": "Nützliche Apps",
@@ -330,8 +322,7 @@
       "contact": "Kontakt",
       "privacy": "Datenschutz",
       "terms": "Nutzungsbedingungen",
-      "aiTools": "Hilfe holen",
-      "health": "Krankenversicherung"
+      "aiTools": "Hilfe holen"
     }
   },
   "search": {
@@ -359,8 +350,8 @@
     "qrInstructions": "Mit dem Handy scannen und beitreten",
     "whatsappOption": "WhatsApp öffnen",
     "qrOption": "Code scannen",
-    "qrModalTitle": "Zum Beitreten scannen",
-    "closeQr": "Schließen"
+    "closeQr": "Schließen",
+    "qrEnlarge": "Zum Vergrößern klicken"
   },
   "common": {
     "loading": "Lädt...",
@@ -2661,10 +2652,7 @@
     "guidesTitle": "Guides",
     "helpersTitle": "Hilfe bekommen bei",
     "questionsTitle": "Häufige Fragen",
-    "faqGeneralTopic": "Allgemein",
     "faqTopicCount": "{count} Fragen",
-    "faqSearchPlaceholder": "In diesem Thema suchen",
-    "faqNoResults": "Keine Fragen gefunden.",
     "map": {
       "title": "Finde deine Ecke",
       "subtitle": "Wo wohnen, wo essen, wo lernen. Eine Karte, sortiert danach, wie weit alles von dir entfernt ist."
@@ -2686,7 +2674,12 @@
     "community": {
       "title": "Komm auf einen Tee",
       "subtitle": "Marokkanische Studierende und Berufstätige, die schon in München sind, eine Nachricht entfernt."
-    }
+    },
+    "faqFoodTopic": "Halal-Essen",
+    "faqTopics": "Themen",
+    "faqGuides": "Guides: {topic}",
+    "faqOpenMap": "Karte öffnen",
+    "faqAll": "Alle Fragen"
   },
   "tree": {
     "_heading": "In vier Wörtern finden",

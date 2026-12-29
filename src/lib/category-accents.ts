@@ -1,44 +1,31 @@
 import type { CategoryKey } from "@/types";
 
 /**
- * One flat hue per guide category, matching the /guides index, so a topic
- * wears the same colour wherever it appears. Literal class strings, so
- * Tailwind can see every one of them; `line` and `pale` are the raw tokens
- * for CSS that draws.
+ * One hue per topic, for the guide tree only: there the colour tells the
+ * branches apart. Everywhere else a topic is named, not coloured. Literal
+ * class strings, so Tailwind can see every one of them; `line` and `pale` are
+ * the raw tokens for the drawing.
  */
-export interface CategoryAccent {
-  tint: string;
+interface CategoryAccent {
   acc: string;
-  dot: string;
   line: string;
-  /** The raw tint token, the pale partner of `line`. */
   pale: string;
 }
 
-const accent = (hue: string): CategoryAccent => ({
-  tint: `bg-tint-${hue}`,
-  acc: `text-acc-${hue}`,
-  dot: `bg-acc-${hue}`,
+const accent = (acc: string, hue: string): CategoryAccent => ({
+  acc,
   line: `var(--acc-${hue})`,
   pale: `var(--tint-${hue})`,
 });
 
-/* Spelled out in full below as well: Tailwind only generates classes it can
-   find as complete strings in the source.
-   bg-tint-terra text-acc-terra bg-acc-terra
-   bg-tint-blue text-acc-blue bg-acc-blue
-   bg-tint-green text-acc-green bg-acc-green
-   bg-tint-plum text-acc-plum bg-acc-plum
-   bg-tint-saffron text-acc-saffron bg-acc-saffron
-   bg-tint-teal text-acc-teal bg-acc-teal */
 export const CATEGORY_ACCENTS: Record<CategoryKey, CategoryAccent> = {
-  "rent-housing": accent("saffron"),
-  "kvr-residence": accent("blue"),
-  "university-life": accent("plum"),
-  career: accent("terra"),
-  "useful-apps": accent("teal"),
-  "health-insurance": accent("green"),
-  "halal-food": accent("teal"),
+  "rent-housing": accent("text-acc-saffron", "saffron"),
+  "kvr-residence": accent("text-acc-blue", "blue"),
+  "university-life": accent("text-acc-plum", "plum"),
+  career: accent("text-acc-terra", "terra"),
+  "useful-apps": accent("text-acc-teal", "teal"),
+  "health-insurance": accent("text-acc-green", "green"),
+  "halal-food": accent("text-acc-teal", "teal"),
 };
 
 export const GUIDE_ART: Record<CategoryKey, string> = {

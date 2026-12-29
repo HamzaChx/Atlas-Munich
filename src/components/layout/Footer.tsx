@@ -1,20 +1,9 @@
 import { Link } from "@/i18n/navigation";
+import { START_TOPICS } from "@/data/topics";
 import { Brand } from "./Brand";
 import { useTranslations } from "next-intl";
 
-/* Topic links go to the guide itself, not to the hub it sits on: a reader
-   who clicks "Housing & Rent" expects the housing guide, not the map. */
 const linkColumns = [
-  {
-    titleKey: "guides",
-    links: [
-      { labelKey: "links.housingRent", href: "/guides/find-apartment-munich" },
-      { labelKey: "links.kvrResidence", href: "/guides/residence-permit-students" },
-      { labelKey: "links.health", href: "/guides/student-health-insurance" },
-      { labelKey: "links.universityLife", href: "/guides/student-life-munich" },
-      { labelKey: "links.careerJobs", href: "/guides#find-werkstudent-job" },
-    ],
-  },
   {
     titleKey: "resources",
     links: [
@@ -36,32 +25,43 @@ const linkColumns = [
 
 export function Footer() {
   const t = useTranslations("footer");
+  const tTopics = useTranslations("categories");
+  const columns = [
+    {
+      key: "guides",
+      links: START_TOPICS.map(({ key, href }) => ({ href, name: tTopics(`${key}.title`) })),
+    },
+    ...linkColumns.map(({ titleKey, links }) => ({
+      key: titleKey,
+      links: links.map(({ labelKey, href }) => ({ href, name: t(labelKey) })),
+    })),
+  ];
 
   return (
     <footer className="page-shell pb-[calc(6rem+env(safe-area-inset-bottom,0px))] md:pb-8">
-      <div className="rounded-[1.75rem] bg-tint-blue p-5 sm:p-8 lg:px-10 lg:pt-10">
+      <div className="border-t border-border pt-6 sm:pt-10">
         <div className="grid gap-0 sm:gap-6 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="mb-4 sm:col-span-3 sm:mb-0 lg:col-span-1">
             <Brand />
           </div>
-          {linkColumns.map((column) => {
-            const label = t(column.titleKey);
+          {columns.map((column) => {
+            const label = t(column.key);
             const links = (
               <ul className="sm:mt-2">
                 {column.links.map((link) => (
-                  <li key={link.labelKey}>
+                  <li key={link.href}>
                     <Link
                       href={link.href}
                       className="inline-flex min-h-11 sm:min-h-10 items-center text-[0.9375rem] text-zinc-600 underline-offset-4 outline-none transition-colors duration-200 hover:text-zinc-900 hover:underline focus-visible:text-zellige"
                     >
-                      {t(link.labelKey)}
+                      {link.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             );
             return (
-              <div key={column.titleKey}>
+              <div key={column.key}>
                 <details className="group sm:hidden">
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-display font-semibold [&::-webkit-details-marker]:hidden">
                     {label}

@@ -2,7 +2,6 @@ export { SearchBar } from "./SearchBar";
 export { GuideCard } from "./GuideCard";
 export { Breadcrumbs } from "./Breadcrumbs";
 export { TableOfContents } from "./TableOfContents";
-export { FaqTopicGrid } from "./FaqTopicGrid";
 export { GuideFaqEntry } from "./GuideFaqEntry";
 export { PlacesMap } from "./PlacesMap";
 export { LocationControl } from "./LocationControl";

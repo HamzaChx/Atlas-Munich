@@ -38,13 +38,14 @@
     "popular": "À voir",
     "doorsTitle": "Par thème",
     "allGuides": "Tous les guides",
-    "topics": {
-      "housing": "Logement",
-      "paperwork": "Démarches",
-      "health": "Santé",
-      "study": "Études",
-      "work": "Travail",
-      "map": "Plan de ville"
+    "mapTopic": "Plan de ville",
+    "topicHints": {
+      "rent-housing": "Recherche, caution, bail",
+      "kvr-residence": "Anmeldung, titre de séjour",
+      "health-insurance": "Assurance, médecins",
+      "university-life": "Inscription, frais, transports",
+      "career": "Jobs étudiants, impôts",
+      "map": "Restaurants halal, mosquées"
     },
     "showcase": {
       "community": {
@@ -209,12 +210,8 @@
     "topics": "Thèmes"
   },
   "about": {
-    "title": "À propos",
-    "subtitle": "Un guide gratuit pour s'installer à Munich, écrit par des bénévoles qui sont passés par là.",
     "howToContribute": "Comment contribuer",
-    "getInTouch": "Nous contacter",
     "story": {
-      "title": "Pourquoi ce guide existe",
       "p1": "Arriver à Munich en tant qu'étudiant marocain, c'est des démarches en allemand, une recherche de logement difficile, et ne pas savoir où trouver du halal.",
       "p2": "Nous avons noté ce qui a marché pour nous. Des bénévoles tiennent les guides à jour, et le projet est gratuit et open source."
     },
@@ -227,7 +224,6 @@
       "share": "Partager"
     },
     "contributors": {
-      "title": "Contributeurs",
       "contributeOnGithub": "Ouvrir GitHub",
       "roles": {
         "hamza": "Création du projet et communauté",
@@ -239,27 +235,27 @@
   },
   "categories": {
     "rent-housing": {
-      "title": "Logement & Location",
+      "title": "Logement",
       "description": "Trouver un logement, ce qu'un propriétaire peut demander, le contrat et comment éviter les arnaques."
     },
     "kvr-residence": {
-      "title": "KVR & Titre de Séjour",
-      "description": "Vos 30 premiers jours, la déclaration d'adresse (Anmeldung), le titre de séjour et le changement d'études."
+      "title": "Démarches",
+      "description": "Vos 30 premiers jours, la déclaration d'adresse (Anmeldung), le titre de séjour au KVR et le changement d'études."
     },
     "health-insurance": {
-      "title": "Santé & Assurance",
+      "title": "Santé",
       "description": "Assurance maladie étudiante, recherche d'un médecin, numéros de garde et soutien psychologique."
     },
     "university-life": {
-      "title": "Vie Universitaire",
+      "title": "Études",
       "description": "Frais, carte d'étudiant, titre de transport, inscription aux cours, bibliothèques et où trouver de l'aide."
     },
     "career": {
-      "title": "Carrière & Emploi",
+      "title": "Travail",
       "description": "Emplois étudiants, rester après le diplôme, carte bleue européenne et première déclaration d'impôts."
     },
     "useful-apps": {
-      "title": "Quotidien & Applications",
+      "title": "Quotidien",
       "description": "Lettres, contrats et arnaques, et les applis pour les transports, la banque et le quotidien."
     }
   },
@@ -318,10 +314,6 @@
     "community": "Communauté",
     "rights": "Tous droits réservés.",
     "links": {
-      "housingRent": "Logement & Location",
-      "kvrResidence": "KVR & Titre de séjour",
-      "universityLife": "Vie universitaire",
-      "careerJobs": "Carrière & Emploi",
       "halalPlaces": "Lieux halal",
       "faq": "FAQ",
       "usefulApps": "Applications utiles",
@@ -330,8 +322,7 @@
       "contact": "Contact",
       "privacy": "Politique de confidentialité",
       "terms": "Conditions d'utilisation",
-      "aiTools": "Se faire aider",
-      "health": "Assurance maladie"
+      "aiTools": "Se faire aider"
     }
   },
   "search": {
@@ -359,8 +350,8 @@
     "qrInstructions": "Scannez avec votre téléphone pour rejoindre le groupe",
     "whatsappOption": "Ouvrir WhatsApp",
     "qrOption": "Scanner le code",
-    "qrModalTitle": "Scannez pour rejoindre",
-    "closeQr": "Fermer"
+    "closeQr": "Fermer",
+    "qrEnlarge": "Cliquez pour agrandir"
   },
   "common": {
     "loading": "Chargement...",
@@ -2649,10 +2640,7 @@
     "guidesTitle": "Guides",
     "helpersTitle": "Se faire aider pour",
     "questionsTitle": "Questions fréquentes",
-    "faqGeneralTopic": "Général",
     "faqTopicCount": "{count} questions",
-    "faqSearchPlaceholder": "Rechercher dans ce sujet",
-    "faqNoResults": "Aucune question ne correspond à votre recherche.",
     "map": {
       "title": "Trouvez votre coin",
       "subtitle": "Où vivre, où manger, où travailler. Une seule carte, triée selon la distance qui vous en sépare."
@@ -2690,7 +2678,12 @@
       "viewList": "Liste",
       "allTopics": "Tous",
       "filterLabel": "Filtrer par sujet"
-    }
+    },
+    "faqFoodTopic": "Cuisine halal",
+    "faqTopics": "Thèmes",
+    "faqGuides": "Guides : {topic}",
+    "faqOpenMap": "Ouvrir la carte",
+    "faqAll": "Toutes les questions"
   },
   "tree": {
     "_heading": "Trouvez en quatre mots",

@@ -13,7 +13,6 @@ import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { CATEGORY_ACCENTS } from "@/lib/category-accents";
 import type { ExplorerTopic } from "@/lib/guide-tree-server";
 
 /** Case- and accent-insensitive, so "demenagement" finds "déménagement". */
@@ -60,7 +59,6 @@ interface Hit {
   href: string;
   label: string;
   context: string;
-  dot: string;
 }
 
 const MOST = 8;
@@ -71,18 +69,17 @@ function findHits(topics: ExplorerTopic[], query: string): Hit[] {
   const guides: Hit[] = [];
   const sections: Hit[] = [];
   for (const topic of topics) {
-    const { dot } = CATEGORY_ACCENTS[topic.key];
     for (const guide of topic.guides) {
       const names = [guide.title, guide.label];
-      if (matches(query, [guide.title, guide.label, guide.summary, topic.title]))
-        guides.push({ href: guide.href, label: guide.title, context: topic.title, dot });
+      if (matches(query, [guide.title, guide.label, guide.summary, topic.title, topic.description]))
+        guides.push({ href: guide.href, label: guide.title, context: topic.title });
       for (const section of guide.sections) {
         const context = `${topic.title} · ${guide.label}`;
         if (matches(query, [section.label, section.title, section.excerpt], names))
-          sections.push({ href: section.href, label: section.label, context, dot });
+          sections.push({ href: section.href, label: section.label, context });
         for (const child of section.children)
           if (matches(query, [child.label], names))
-            sections.push({ href: child.href, label: child.label, context, dot });
+            sections.push({ href: child.href, label: child.label, context });
       }
     }
   }
@@ -180,10 +177,6 @@ export function GuideSearch({
                     i === active && "bg-muted"
                   )}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", hit.dot)}
-                  />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold text-zinc-900">
                       <Highlight text={hit.label} query={trimmed} />

@@ -8,12 +8,12 @@ import { getAssistantsForHub, isLive } from "@/data/assistants";
 import { guides } from "@/data/guides";
 import { localizeGuides } from "@/data/guides-i18n";
 import { getGuideExplorer } from "@/lib/guide-tree-server";
-import { FaqTopicGrid } from "@/components/shared";
 import { PageHead } from "@/components/shared/PageHead";
 import { getFaqsByHub } from "@/data/faqs";
 import { localizeFaqs } from "@/data/faqs-i18n";
 import { faqPageJsonLd } from "@/lib/structured-data";
 import { LifestyleGuides } from "./LifestyleGuides";
+import { QuestionExplorer } from "./QuestionExplorer";
 import type { HubKey } from "@/types";
 
 /**
@@ -97,10 +97,16 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
 
         {hubFaqs.length > 0 && (
           <section id="questions" className="mt-12 scroll-mt-24 sm:mt-16">
-            <h2 className="display-section text-zinc-900">{t("questionsTitle")}</h2>
-            <div className="mt-5">
-              <FaqTopicGrid faqs={hubFaqs} />
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <h2 className="display-section text-zinc-900">{t("questionsTitle")}</h2>
+              <Link
+                href="/faq"
+                className="flex min-h-11 shrink-0 items-center gap-1.5 font-semibold text-zellige underline-offset-4 hover:underline"
+              >
+                {t("faqAll")} <ArrowRightIcon size={18} aria-hidden="true" />
+              </Link>
             </div>
+            <QuestionExplorer faqs={hubFaqs} />
           </section>
         )}
       </div>

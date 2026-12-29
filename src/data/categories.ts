@@ -4,7 +4,7 @@ export const categories: Category[] = [
   {
     id: 1,
     key: "rent-housing",
-    title: "Rent & Housing",
+    title: "Housing",
     description:
       "Finding a flat, what a landlord may ask, rental contracts, and how to avoid scams.",
     icon: "Home",
@@ -13,16 +13,16 @@ export const categories: Category[] = [
   {
     id: 2,
     key: "kvr-residence",
-    title: "KVR & Residence Permit",
+    title: "Paperwork",
     description:
-      "Your first 30 days, registering your address (Anmeldung), residence permits, and changing your studies.",
+      "Your first 30 days, registering your address (Anmeldung), residence permits at the KVR, and changing your studies.",
     icon: "FileText",
     color: "from-emerald-500 to-teal-500",
   },
   {
     id: 6,
     key: "health-insurance",
-    title: "Health & Insurance",
+    title: "Health",
     description:
       "Student health insurance, finding a doctor, on-call numbers, and mental health support.",
     icon: "HeartPulse",
@@ -31,7 +31,7 @@ export const categories: Category[] = [
   {
     id: 3,
     key: "university-life",
-    title: "University Life",
+    title: "Study",
     description:
       "Fees, student card, transport ticket, course registration, libraries, and where to get help.",
     icon: "GraduationCap",
@@ -40,7 +40,7 @@ export const categories: Category[] = [
   {
     id: 4,
     key: "career",
-    title: "Career & Jobs",
+    title: "Work",
     description:
       "Student jobs, staying after graduation, the EU Blue Card, and your first tax return.",
     icon: "Briefcase",
@@ -49,7 +49,7 @@ export const categories: Category[] = [
   {
     id: 5,
     key: "useful-apps",
-    title: "Everyday Life & Apps",
+    title: "Daily life",
     description:
       "Letters, contracts and scams, plus the apps for transport, banking and daily life.",
     icon: "Smartphone",

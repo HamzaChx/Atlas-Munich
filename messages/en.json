@@ -38,13 +38,14 @@
     "popular": "Popular",
     "doorsTitle": "Explore by topic",
     "allGuides": "All guides",
-    "topics": {
-      "housing": "Housing",
-      "paperwork": "Paperwork",
-      "health": "Healthcare",
-      "study": "Study",
-      "work": "Work",
-      "map": "City map"
+    "mapTopic": "City map",
+    "topicHints": {
+      "rent-housing": "Flats, deposits, contracts",
+      "kvr-residence": "Anmeldung, residence permit",
+      "health-insurance": "Insurance, doctors",
+      "university-life": "Enrolment, fees, ticket",
+      "career": "Student jobs, tax return",
+      "map": "Halal food, mosques"
     },
     "showcase": {
       "community": {
@@ -209,12 +210,8 @@
     "topics": "Topics"
   },
   "about": {
-    "title": "About",
-    "subtitle": "A free guide to settling in Munich, written by volunteers who have been through it.",
     "howToContribute": "How to contribute",
-    "getInTouch": "Get in touch",
     "story": {
-      "title": "Why we built this",
       "p1": "Moving to Munich as a Moroccan student means paperwork in German, a hard search for a flat, and not knowing where to find halal food.",
       "p2": "We wrote down what worked for us. Volunteers keep the guides up to date, and the project is free and open source."
     },
@@ -227,7 +224,6 @@
       "share": "Share"
     },
     "contributors": {
-      "title": "Contributors",
       "contributeOnGithub": "Open GitHub",
       "roles": {
         "hamza": "Founder & Community Lead",
@@ -239,27 +235,27 @@
   },
   "categories": {
     "rent-housing": {
-      "title": "Rent & Housing",
+      "title": "Housing",
       "description": "Finding a flat, what a landlord may ask, rental contracts, and how to avoid scams."
     },
     "kvr-residence": {
-      "title": "KVR & Residence Permit",
-      "description": "Your first 30 days, registering your address (Anmeldung), residence permits, and changing your studies."
+      "title": "Paperwork",
+      "description": "Your first 30 days, registering your address (Anmeldung), residence permits at the KVR, and changing your studies."
     },
     "health-insurance": {
-      "title": "Health & Insurance",
+      "title": "Health",
       "description": "Student health insurance, finding a doctor, on-call numbers, and mental health support."
     },
     "university-life": {
-      "title": "University Life",
+      "title": "Study",
       "description": "Fees, student card, transport ticket, course registration, libraries, and where to get help."
     },
     "career": {
-      "title": "Career & Jobs",
+      "title": "Work",
       "description": "Student jobs, staying after graduation, the EU Blue Card, and your first tax return."
     },
     "useful-apps": {
-      "title": "Everyday Life & Apps",
+      "title": "Daily life",
       "description": "Letters, contracts and scams, plus the apps for transport, banking and daily life."
     }
   },
@@ -318,10 +314,6 @@
     "community": "Community",
     "rights": "All rights reserved.",
     "links": {
-      "housingRent": "Housing and rent",
-      "kvrResidence": "KVR and residence",
-      "universityLife": "University life",
-      "careerJobs": "Career and jobs",
       "halalPlaces": "Halal places",
       "faq": "FAQ",
       "usefulApps": "Useful apps",
@@ -330,8 +322,7 @@
       "contact": "Contact",
       "privacy": "Privacy policy",
       "terms": "Terms and conditions",
-      "aiTools": "Get help",
-      "health": "Health insurance"
+      "aiTools": "Get help"
     }
   },
   "search": {
@@ -359,8 +350,8 @@
     "qrInstructions": "Scan with your phone to join",
     "whatsappOption": "Open WhatsApp",
     "qrOption": "Scan the code",
-    "qrModalTitle": "Scan to join",
-    "closeQr": "Close"
+    "closeQr": "Close",
+    "qrEnlarge": "Click to enlarge"
   },
   "common": {
     "loading": "Loading...",
@@ -2637,10 +2628,7 @@
     "guidesTitle": "Guides",
     "helpersTitle": "Get help with",
     "questionsTitle": "Common questions",
-    "faqGeneralTopic": "General",
     "faqTopicCount": "{count} questions",
-    "faqSearchPlaceholder": "Search this topic",
-    "faqNoResults": "No questions match your search.",
     "map": {
       "title": "Find your corner",
       "subtitle": "Where to live, where to eat, where to study. One map, sorted by how far things are from you."
@@ -2678,7 +2666,12 @@
       "viewList": "List",
       "allTopics": "All",
       "filterLabel": "Filter by topic"
-    }
+    },
+    "faqFoodTopic": "Halal food",
+    "faqTopics": "Topics",
+    "faqGuides": "{topic} guides",
+    "faqOpenMap": "Open the map",
+    "faqAll": "All questions"
   },
   "tree": {
     "_heading": "Find it in four words",

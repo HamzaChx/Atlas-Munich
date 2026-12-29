@@ -81,31 +81,16 @@ export function GuideFreshness({ verifiedAt, source, initial, className }: Guide
   );
 }
 
-/** One line for cards: coloured dot plus either the date or the age. */
-export function FreshnessBadge({
-  verifiedAt,
-  initial,
-  className,
-}: {
-  verifiedAt: string;
-  initial: Freshness;
-  className?: string;
-}) {
+/** On cards, only when a guide is overdue a check. The date itself is on the guide. */
+export function StaleBadge({ verifiedAt, initial }: { verifiedAt: string; initial: Freshness }) {
   const t = useTranslations("guidePage");
-  const locale = useLocale();
   const { stale, months } = useFreshness(verifiedAt, initial);
+  if (!stale) return null;
 
   return (
-    <span className={cn("inline-flex items-center gap-1.5", className)}>
-      <span
-        aria-hidden="true"
-        className={cn("h-1.5 w-1.5 rounded-full", stale ? "bg-acc-saffron" : "bg-acc-green")}
-      />
-      <time dateTime={verifiedAt}>
-        {stale
-          ? t("checkedAgo", { months })
-          : t("lastVerified", { date: fmtLongDate(verifiedAt, locale) })}
-      </time>
+    <span className="inline-flex items-center gap-1.5">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-acc-saffron" />
+      <time dateTime={verifiedAt}>{t("checkedAgo", { months })}</time>
     </span>
   );
 }

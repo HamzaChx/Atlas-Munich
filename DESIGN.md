@@ -8,13 +8,15 @@ Lead with one headline, one sentence, one button and one picture: Moroccan tea o
 
 ## The Moroccan side
 
-The site's identity comes from its content, never from patterns or motifs. Red (`--bloom`, `--tint-bloom`) is kept for it: the WhatsApp panel and the "From Morocco" note in guides. Write a note as a markdown blockquote (`> ...`), and only for advice that is specific to Moroccans. Rules that apply to everyone stay in the text.
+The site's identity comes from its content, never from patterns or motifs. Red (`--bloom`, `--tint-bloom`) is kept for the "From Morocco" note in guides. The WhatsApp panel wears WhatsApp's own green, and its QR code opens large on a click. Write a note as a markdown blockquote (`> ...`), and only for advice that is specific to Moroccans. Rules that apply to everyone stay in the text.
 
 ## Navigation
 
 - On phones, keep Home, Guides, Ask, Map and Menu in reach. In a conversation, the composer takes that space and Menu moves to the header.
 - Keep the language control visible, including in chat. Preserve the current path, search and selected topic across language changes.
-- Start with a filterable list of guides. Respect the reader's saved view. Keep the date, official source and preparation checklist close to the guide title.
+- Start with a filterable list of guides. Respect the reader's saved view. A guide's card says one sentence and the fact that matters most, usually the deadline, never a cut-off summary. Keep the date, official source and preparation checklist close to the guide title. Only the papers everyone needs count towards "ready", and Home leads a returning reader back to the checklist they started.
+- Open the full list with "Your first 30 days" on a cobalt card, twice the width of the others, with its steps as links. It shows the order of things, so it comes before the topics.
+- Show common questions by topic, with the drawings as buttons. On a wide screen the questions stay on the left and the answer opens beside them; on a phone it opens under its question. No drawers or pop-ups for reading. The first sentence of an answer is set large, so write it as the answer itself ("Hard, but doable.").
 - On the map page, the map does the work: one search across every place, one "Near me" button and five topics above it. No further filters, and no list repeating the pins below it.
 - In Ask, lead with the reader’s language and keep the Darija alongside it.
 
@@ -22,11 +24,15 @@ The header and mobile tabs float inside the viewport with room for device safe a
 
 Use the shared Button component or its buttonVariants helper for actions and links. Keep visible labels wherever space allows. For compact controls, use Phosphor with accessible labels.
 
+## About
+
+One screen, built like the first screen of Home: the title, two short paragraphs and two buttons on the left, the founders' photos on the right. No panels, no oversized type, no drawings.
+
 ## Visual system
 
 Use warm paper (#FFFDF7), navy ink (#112445) and cobalt (#174FC5) for primary actions. Page titles are one short name in navy, the same word as in the navigation: no accent colour, no underline, no "Munich". Guides keep the city in `metaTitle`, for search engines and shared links. Use Archivo for titles and Hanken Grotesk for reading. Let illustrations carry detail, and keep text and controls on solid surfaces. The app uses one light palette, including the offline screen, install manifest and map. Keep text out of images so each label can wrap and translate.
 
-Use the same page width, header, title treatment and button styles on every route. Keep the map heading out of the way on phones. Reserve topic colours for illustrations, selected details and markers. Use white cards with a fine border for reading, cobalt for actions and a 44px minimum target for primary controls. Keep the bottom navigation visible on Ask until a conversation opens.
+Use the same page width, header, title treatment and button styles on every route. Keep the map heading out of the way on phones. Topics have one name each, from `categories`, and no colour of their own: only the illustrations, the guide tree and the map's pins use topic colours. Use white cards with a fine border for reading, but give each page one larger, coloured piece so it is never only a grid of equal white cards, cobalt for actions and a 44px minimum target for primary controls. Keep the bottom navigation visible on Ask until a conversation opens.
 
 The cleanup drew on the Unslop design skill by Damir Sokolovsky (@heydamir), licensed under CC BY 4.0.
 

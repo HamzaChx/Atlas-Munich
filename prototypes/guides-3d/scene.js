@@ -122,25 +122,6 @@ function door(g, x, y, z, color = dark, width = 0.72, height = 1.12) {
   box(g, stone, x, y + 0.045, z + 0.22, width + 0.26, 0.09, 0.44);
 }
 
-function awning(g, x, y, z, w, color) {
-  const count = 9;
-  for (let j = 0; j < count; j++) {
-    const shade = j % 2 ? cream : color;
-    const slat = box(
-      g,
-      shade,
-      x + w * ((j + 0.5) / count - 0.5),
-      y,
-      z,
-      w / count + 0.003,
-      0.064,
-      0.67
-    );
-    slat.rotation.x = 0.27;
-    box(g, shade, slat.position.x, y - 0.12, z + 0.32, w / count + 0.003, 0.16, 0.04);
-  }
-}
-
 function gable(g, x, y, z, w, d, rise, color, facade) {
   const triangle = new T.Shape();
   triangle.moveTo(-w / 2, 0);
@@ -211,8 +192,17 @@ function townhouse(g, x, w, h, facade, roof, shutters) {
 
 function housing(g) {
   terrace(g, 6.15, 4.65, "#e9cda6");
-  townhouse(g, -1.6, 2.44, 2.46, "#eeb97d", "#aa5041", "#526b54");
-  townhouse(g, 1.05, 2.72, 2.83, "#ead0a4", "#bc614d", "#526b67");
+  townhouse(g, -1.6, 2.44, 2.03, "#e29378", "#a85843", "#526b54");
+  townhouse(g, 1.05, 2.72, 2.61, "#f0d7aa", "#bc614d", "#526b67");
+  for (const x of [-2.18, 0.38, 1.72]) {
+    box(g, "#ac7356", x, 1.38, 1.32, 0.49, 0.13, 0.24);
+    for (let i = 0; i < 4; i++) {
+      shrub(g, x - 0.17 + i * 0.11, 1.36, 0.079, 1.44);
+      piece(g, ball, "#c46c64", x - 0.17 + i * 0.11, 1.52, 1.38, 0.039, 0.042, 0.04);
+    }
+  }
+  box(g, "#dfd8bd", 0.83, 0.19, 1.68, 0.67, 0.25, 0.53);
+  bikeRack(g, -2.27, 1.56);
   for (let i = 0; i < 13; i++) {
     const x = -2.72 + i * 0.425;
     box(g, "#f7e6bc", x, 0.3, 2.12, 0.08, 0.44, 0.07);
@@ -221,108 +211,251 @@ function housing(g) {
   for (const x of [-2.46, -0.2, 1.81]) shrub(g, x, 1.79, 0.29);
 }
 
-function paperwork(g) {
-  terrace(g, 5.95, 4.66, "#dcd5c5");
-  box(g, "#e2d9bf", 0, 1.27, 0, 4.65, 2.42, 2.7);
-  box(g, "#b86950", 0, 2.49, 0, 4.81, 0.21, 2.88);
-  box(g, "#e9d8b8", 0, 1.56, 1.34, 2.28, 2.83, 0.91);
-  gable(g, 0, 2.98, 1.34, 2.3, 0.98, 0.83, "#a85d4d", "#e7d2af");
-  for (const x of [-1.77, -1.18, 1.19, 1.78]) windowAt(g, x, 1.82, 1.374, 0.31, 0.56);
-  for (const x of [-0.67, 0.67]) windowAt(g, x, 2.08, 1.82, 0.33, 0.6);
-  door(g, 0, 0.12, 1.82, "#535d78", 0.71, 1.27);
-  piece(g, cylinder, "#e8d3ad", 0, 2.62, 1.84, 0.268, 0.085, 0.268).rotation.x = Math.PI / 2;
-  piece(g, cylinder, "#f8f2d8", 0, 2.62, 1.893, 0.22, 0.029, 0.22).rotation.x = Math.PI / 2;
-  rod(g, dark, [0, 2.62, 1.914], [0.075, 2.75, 1.914], 0.017);
-  rod(g, dark, [0, 2.62, 1.914], [-0.12, 2.65, 1.914], 0.014);
-  for (const x of [-1.94, 1.94]) shrub(g, x, 1.86, 0.33);
-  for (const side of [-1, 1]) {
-    box(g, "#ad6854", side * 1.83, 2.85, -0.39, 0.87, 0.65, 0.89);
-    roofDome(g, side * 1.83, 3.19, -0.39, 0.58, "#55796b");
+function arch(g, color, x, y, z, width, spring, depth, pointed = false) {
+  const shape = new T.Shape();
+  const r = width / 2;
+  const outer = r + width * 0.13;
+  const rise = pointed ? 1.42 : 1;
+  for (const [radius, reverse] of [
+    [outer, false],
+    [r, true],
+  ]) {
+    for (let i = 0; i <= 24; i++) {
+      const t = (Math.PI * (reverse ? 24 - i : i)) / 24;
+      const xx = Math.cos(t) * radius;
+      const yy = Math.sin(t) ** (pointed ? 1.7 : 1) * radius * rise;
+      if (!reverse && i === 0) shape.moveTo(xx, yy);
+      else shape.lineTo(xx, yy);
+    }
   }
-  windowAt(g, 2.35, 1.82, -0.6, 0.48, 0.63, Math.PI / 2);
+  shape.closePath();
+  piece(g, new T.ExtrudeGeometry(shape, { depth, bevelEnabled: false }), color, x, y + spring, z);
+  for (const side of [-1, 1]) {
+    const post = x + (side * (outer + r)) / 2;
+    box(g, color, post, y + spring / 2, z + depth / 2, outer - r, spring, depth);
+    box(g, color, post, y + 0.055, z + depth / 2, (outer - r) * 1.45, 0.11, depth * 1.25);
+  }
 }
 
-function roofDome(g, x, y, z, radius, color) {
-  const profile = [
-    [0, 0],
-    [0.76, 0],
-    [1, 0.25],
-    [0.94, 0.53],
-    [0.58, 0.77],
-    [0.23, 1.07],
-    [0, 1.24],
-  ].map(([px, py]) => new T.Vector2(px * radius, py * radius));
-  piece(g, new T.LatheGeometry(profile, 16), color, x, y, z);
-  piece(g, ball, "#b59558", x, y + radius * 1.2, z, 0.056, 0.064, 0.056);
+function hipRoof(g, x, y, z, width, depth, rise, color) {
+  const w = width / 2;
+  const d = depth / 2;
+  const ridge = w * 0.68;
+  const corners = [
+    [-w, 0, -d],
+    [w, 0, -d],
+    [w, 0, d],
+    [-w, 0, d],
+    [-ridge, rise, 0],
+    [ridge, rise, 0],
+  ];
+  const faces = [0, 4, 5, 0, 5, 1, 1, 5, 2, 2, 5, 4, 2, 4, 3, 3, 4, 0];
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new T.Float32BufferAttribute(
+      faces.flatMap((i) => corners[i]),
+      3
+    )
+  );
+  geometry.setAttribute("uv", new T.Float32BufferAttribute(new Float32Array(faces.length * 2), 2));
+  geometry.computeVertexNormals();
+  piece(g, geometry, color, x, y, z);
+  const height = y + rise + 0.035;
+  rod(g, color, [x - ridge, height, z], [x + ridge, height, z], 0.035);
+  for (const side of [-1, 1]) {
+    for (let i = 1; i < 7; i++) {
+      const t = i / 7;
+      const half = w + (ridge - w) * t;
+      rod(
+        g,
+        color,
+        [x - half, y + rise * t + 0.019, z + side * d * (1 - t)],
+        [x + half, y + rise * t + 0.019, z + side * d * (1 - t)],
+        0.027
+      );
+    }
+  }
+}
+
+function pinnacle(g, x, y, z, width, color) {
+  box(g, color, x, y + width * 0.37, z, width, width * 0.73, width);
+  const spire = new T.ConeGeometry(width * 0.69, width * 1.95, 4);
+  piece(g, spire, "#5f6b66", x, y + width * 1.73, z, 1, 1, 1, Math.PI / 4);
+}
+
+function paperwork(g) {
+  const ash = "#ddd0ba";
+  const brick = "#a36b61";
+  terrace(g, 6.55, 4.68, "#c8bcaa");
+  box(g, brick, 0, 1.47, -0.28, 5.78, 2.8, 2.36);
+  box(g, "#c7bca9", 0, 0.44, 0.94, 5.81, 0.74, 0.22);
+  box(g, ash, 0, 2.55, -0.28, 5.9, 0.18, 2.54);
+  hipRoof(g, 0, 2.88, -0.28, 5.92, 2.6, 0.55, "#746968");
+  for (const x of [-2.32, -1.55, -0.77, 0, 0.77, 1.55, 2.32]) {
+    box(g, "#685450", x, 0.56, 1.069, 0.53, 0.91, 0.055);
+    arch(g, ash, x, 0.1, 1.09, 0.49, 0.61, 0.13, true);
+    if (Math.abs(x) > 0.6) {
+      windowAt(g, x, 1.91, 0.93, 0.3, 0.77);
+      arch(g, ash, x, 1.49, 0.99, 0.33, 0.72, 0.06, true);
+    }
+  }
+  for (const x of [-2.75, -1.78, 1.78, 2.75]) {
+    box(g, ash, x, 1.49, 1.04, 0.16, 2.8, 0.21);
+    pinnacle(g, x, 2.83, 1.05, 0.26, ash);
+  }
+  box(g, ash, 0, 2.91, 0.34, 1.16, 3.58, 1.27);
+  box(g, brick, 0, 3.08, 0.993, 0.79, 2.61, 0.08);
+  for (const side of [-1, 1]) {
+    box(g, ash, side * 0.61, 3.23, 0.96, 0.16, 3.25, 0.17);
+    pinnacle(g, side * 0.61, 4.82, 0.94, 0.18, ash);
+    windowAt(g, side * 0.23, 4.25, 1.06, 0.2, 0.57);
+  }
+  const clock = piece(g, cylinder, cream, 0, 3.49, 1.082, 0.28, 0.08, 0.28);
+  clock.rotation.x = Math.PI / 2;
+  rod(g, dark, [0, 3.49, 1.126], [0.105, 3.57, 1.126], 0.015);
+  rod(g, dark, [0, 3.49, 1.126], [-0.061, 3.66, 1.126], 0.015);
+  box(g, ash, 0, 4.74, 0.34, 1.32, 0.2, 1.43);
+  piece(g, new T.ConeGeometry(0.82, 1.39, 4), "#596763", 0, 5.5, 0.34, 1, 1, 1, Math.PI / 4);
+  rod(g, ash, [0, 6.13, 0.34], [0, 6.45, 0.34], 0.034);
+  for (const x of [-1.89, 1.89]) {
+    box(g, "#7b514d", x, 0.085, 1.84, 0.82, 0.035, 0.52);
+    for (let i = 0; i < 3; i++) shrub(g, x - 0.27 + i * 0.27, 1.84, 0.17);
+  }
 }
 
 function study(g) {
-  terrace(g, 5.75, 4.5, "#e1d5b9");
-  box(g, "#d6ac6f", 0, 1.27, -0.27, 4.4, 2.39, 2.64);
-  box(g, "#aa7a46", 0, 2.48, -0.27, 4.5, 0.15, 2.75);
-  box(g, "#e9cf9d", 0, 1.6, 0.03, 2.34, 3.04, 2.55);
-  gable(g, 0, 3.13, 0.03, 2.34, 2.55, 0.66, "#587566", "#eace98");
-  for (const x of [-1.78, -1.33, 1.33, 1.78]) windowAt(g, x, 1.93, 1.07, 0.26, 0.63);
-  for (const x of [-0.63, 0, 0.63]) windowAt(g, x, 2.42, 1.33, 0.39, 0.67);
-  door(g, 0, 0.15, 1.34, "#48665b", 0.88, 1.3);
-  for (const x of [-0.91, 0.91]) {
-    piece(g, cylinder, cream, x, 0.88, 1.73, 0.1, 1.57, 0.1);
-    box(g, stone, x, 1.67, 1.73, 0.27, 0.12, 0.26);
+  const ivory = "#e9c790";
+  const sand = "#c9a678";
+  terrace(g, 6.2, 4.65, "#dfd2b4");
+  box(g, sand, 0, 1.16, -0.32, 5.64, 2.2, 2.6);
+  box(g, ivory, 0, 1.65, 0.12, 3.14, 3.2, 2.39);
+  hipRoof(g, 0, 2.24, -0.31, 5.81, 2.62, 0.39, "#8c745d");
+  hipRoof(g, 0, 3.18, 0.1, 3.4, 2.68, 0.43, "#8c745d");
+  box(g, "#f2d9a8", 0, 2.28, 0.12, 3.22, 0.12, 2.46);
+  box(g, "#f2d9a8", 0, 3.09, 0.12, 3.27, 0.15, 2.5);
+  for (const x of [-2.3, -1.82, 1.82, 2.3]) windowAt(g, x, 1.47, 1.0, 0.28, 0.58);
+  for (const x of [-1.01, 0, 1.01]) {
+    box(g, "#506658", x, 0.86, 1.354, 0.63, 1.48, 0.11);
+    arch(g, cream, x, 0.19, 1.43, 0.62, 1.04, 0.21);
+    windowAt(g, x, 2.66, 1.34, 0.44, 0.44);
   }
-  box(g, stone, 0, 1.78, 1.59, 2.2, 0.15, 0.64);
-  for (let i = 0; i < 3; i++) box(g, stone, 0, 0.075 + 0.05 * i, 1.84 - 0.09 * i, 1.76, 0.1, 0.46);
-  box(g, "#d9c7a6", 0, 0.42, 1.34, 0.2, 0.03, 0.04);
-  tree(g, -2.2, 1.46, 0.68);
-  tree(g, 2.23, 1.46, 0.68);
+  for (let i = 0; i < 3; i++) box(g, stone, 0, 0.1 + 0.06 * i, 1.85 - i * 0.1, 3.41, 0.13, 0.51);
+  for (const x of [-2.5, 2.5]) {
+    piece(g, cylinder, stone, x, 0.21, 1.7, 0.35, 0.32, 0.35);
+    piece(g, cylinder, "#83a79f", x, 0.38, 1.7, 0.29, 0.088, 0.29);
+    piece(g, cylinder, stone, x, 0.42, 1.7, 0.075, 0.19, 0.075);
+  }
 }
 
 function health(g) {
-  terrace(g, 5.25, 4.28, "#cfdad1");
-  box(g, "#d7e3d6", 0, 1.16, -0.13, 3.9, 2.2, 2.72);
-  box(g, "#578578", 0, 2.3, -0.13, 4.06, 0.18, 2.88);
-  box(g, "#d9e8d8", 0, 2.42, -0.13, 3.87, 0.13, 2.7);
-  box(g, "#79a18a", -0.18, 0.99, 1.35, 1.55, 1.83, 0.39);
-  door(g, -0.18, 0.09, 1.56, "#38645c", 0.8, 1.2);
-  box(g, cream, -0.18, 1.55, 1.57, 0.37, 0.1, 0.08);
-  box(g, cream, -0.18, 1.55, 1.575, 0.1, 0.37, 0.08);
-  for (const x of [-1.34, 1.25]) windowAt(g, x, 1.28, 1.25, 0.79, 0.98);
-  windowAt(g, 1.96, 1.28, -0.16, 1.14, 0.98, Math.PI / 2);
-  for (const x of [-1.34, 1.23]) {
-    box(g, "#849c80", x, 0.2, 1.8, 0.83, 0.26, 0.43);
-    for (let i = -1; i < 2; i++) shrub(g, x + i * 0.23, 1.8, 0.14, 0.31);
+  const ochre = "#dca87f";
+  const mint = "#688d77";
+  terrace(g, 5.75, 4.69, "#cbd8c3");
+  for (const x of [-1.3, 1.3]) {
+    box(g, ochre, x, 1.36, -0.24, 2.37, 2.58, 2.25);
+    hipRoof(g, x, 2.6, -0.24, 2.47, 2.4, 0.88, "#a36955");
+    box(g, "#e5c4a0", x, 0.47, 0.91, 2.4, 0.19, 0.19);
+    for (const dx of [-0.54, 0.52]) {
+      windowAt(g, x + dx, 1.81, 0.94, 0.52, 0.83, 0, mint);
+      windowAt(g, x + dx, 0.95, 0.94, 0.48, 0.51);
+    }
   }
-  for (const x of [-0.79, 0.3, 0.92]) box(g, "#91aba0", x, 2.58, -0.29, 0.31, 0.17, 0.52);
+  box(g, mint, 0, 0.87, 1.25, 1.62, 1.59, 0.91);
+  hipRoof(g, 0, 1.65, 1.25, 1.82, 1.19, 0.48, "#628577");
+  door(g, 0, 0.09, 1.72, "#436e60", 0.72, 1.13);
+  for (const x of [-1.68, 1.68]) {
+    box(g, "#b0b592", x, 0.17, 1.55, 0.99, 0.22, 0.48);
+    for (let i = -1; i <= 1; i++) shrub(g, x + i * 0.31, 1.55, 0.18, 0.25);
+  }
+  box(g, cream, 0, 1.43, 1.76, 0.33, 0.085, 0.06);
+  box(g, cream, 0, 1.43, 1.77, 0.085, 0.33, 0.06);
+}
+
+function sawRoof(g, x, y, z, w, depth, rise) {
+  const roof = box(g, "#586c70", x, y + rise / 2, z, Math.hypot(w, rise), 0.112, depth);
+  roof.rotation.z = Math.atan2(rise, w);
+  box(g, "#749392", x + w / 2, y + rise / 2, z, 0.09, rise, depth);
+  for (let i = -2; i <= 2; i++)
+    box(
+      g,
+      "#404f53",
+      x + w / 2 + 0.051,
+      y + rise / 2,
+      z + (i * depth) / 5,
+      0.055,
+      rise + 0.06,
+      0.065
+    );
+  const end = new T.Shape();
+  end.moveTo(-w / 2, 0);
+  end.lineTo(w / 2, 0);
+  end.lineTo(w / 2, rise);
+  end.closePath();
+  const front = new T.ExtrudeGeometry(end, { depth: 0.075, bevelEnabled: false });
+  for (const side of [-1, 1]) piece(g, front, "#b28676", x, y, z + (side * depth) / 2);
 }
 
 function work(g) {
-  terrace(g, 5.3, 4.27, "#d4d3dd");
-  box(g, "#a4acc6", -0.21, 1.59, -0.29, 3.22, 3.02, 2.63);
-  box(g, "#d2cbd8", 1.32, 1.11, -0.07, 1.27, 2.11, 2.25);
-  box(g, "#6b7594", -0.21, 3.12, -0.29, 3.37, 0.19, 2.8);
-  box(g, "#777999", 1.3, 2.22, -0.07, 1.4, 0.15, 2.4);
-  for (let floor = 0; floor < 2; floor++) {
-    for (const x of [-1.34, -0.66, 0.02, 0.7])
-      windowAt(g, x, 1.62 + floor * 0.81, 1.04, 0.45, 0.52);
+  const brick = "#a57368";
+  terrace(g, 5.65, 4.7, "#bac3ba");
+  box(g, brick, 0, 1.29, -0.24, 4.72, 2.43, 2.73);
+  for (let i = -1; i <= 1; i++) sawRoof(g, i * 1.57, 2.5, -0.24, 1.51, 2.85, 0.72);
+  for (const x of [-1.5, 0, 1.5]) {
+    box(g, "#ba8973", x, 1.11, 1.16, 1.3, 1.83, 0.14);
+    windowAt(g, x, 1.53, 1.25, 0.89, 0.78);
   }
-  door(g, -0.69, 0.08, 1.05, "#4f5c80", 0.7, 1.09);
-  windowAt(g, 1.91, 1.37, 0.04, 0.95, 0.63, Math.PI / 2);
-  awning(g, -0.69, 1.27, 1.48, 1.02, "#5f749b");
-  box(g, cream, -0.31, 3.29, -0.36, 1.03, 0.22, 0.95);
-  box(g, "#647b8a", -0.31, 3.42, -0.36, 0.86, 0.088, 0.76);
-  tree(g, -2.04, 1.35, 0.71);
-  for (const x of [1.01, 1.36, 1.69]) shrub(g, x, 1.41, 0.18);
+  door(g, -1.53, 0.1, 1.26, "#4e6467", 0.84, 1.05);
+  box(g, "#5e7779", 0.86, 0.75, 1.31, 1.53, 1.1, 0.12);
+  for (let i = 0; i < 8; i++) box(g, "#6b8586", 0.86, 0.27 + i * 0.13, 1.385, 1.53, 0.024, 0.016);
+  windowAt(g, 2.38, 1.56, -0.12, 1.15, 0.88, Math.PI / 2);
+  piece(g, cylinder, "#a57060", -1.9, 2.75, -1.4, 0.23, 3.12, 0.23);
+  piece(g, cylinder, "#7c5e55", -1.9, 4.34, -1.4, 0.276, 0.17, 0.276);
+  for (const x of [0.62, 1.45]) box(g, "#d4ad61", x, 0.22, 1.63, 0.076, 0.31, 0.09);
+}
+
+function canopy(g, x, y, z, width, depth, color) {
+  for (const dx of [-width * 0.45, width * 0.45]) {
+    for (const dz of [-depth * 0.44, depth * 0.44])
+      box(g, "#5e6f5c", x + dx, y / 2, z + dz, 0.095, y, 0.095);
+  }
+  const count = 11;
+  for (let i = 0; i < count; i++) {
+    const px = x + ((i + 0.5) / count - 0.5) * width;
+    const stripe = i % 2 ? "#f2e5bf" : color;
+    box(g, stripe, px, y + 0.045, z, width / count + 0.005, 0.083, depth).rotation.x = 0.1;
+    box(g, stripe, px, y - 0.095, z + depth / 2, width / count + 0.005, 0.14, 0.049);
+  }
 }
 
 function daily(g) {
-  terrace(g, 4.62, 3.56, "#e5d7a8");
-  box(g, "#e7c48e", 0, 0.91, -0.21, 3.52, 1.71, 2.27);
-  box(g, "#bd714d", 0, 1.78, -0.21, 3.69, 0.12, 2.42);
-  gable(g, 0, 1.86, -0.21, 3.52, 2.28, 0.72, "#bf774d", "#e5c08b");
-  door(g, -0.51, 0.08, 0.96, "#765a48", 0.56, 0.96);
-  windowAt(g, 0.72, 0.87, 0.96, 0.91, 0.7);
-  awning(g, 0.07, 1.43, 1.24, 2.74, "#467c79");
-  windowAt(g, 1.77, 0.98, -0.32, 1.1, 0.73, Math.PI / 2);
-  for (const x of [-1.62, 1.57]) shrub(g, x, 1.33, 0.26);
+  terrace(g, 5.15, 3.76, "#d9d0ad");
+  for (const [x, z, color] of [
+    [-1.28, -0.1, "#527d61"],
+    [1.32, 0.21, "#a2695c"],
+  ]) {
+    box(g, color, x, 0.46, z, 2.14, 0.82, 1.55);
+    for (let i = 0; i < 7; i++)
+      box(g, "#bec28f", x - 0.89 + i * 0.3, 0.46, z + 0.788, 0.024, 0.69, 0.025);
+    box(g, "#cca174", x, 0.91, z, 2.25, 0.13, 1.62);
+    canopy(g, x, 1.84, z, 2.37, 1.93, color);
+    for (const dx of [-0.67, -0.15, 0.39]) {
+      box(g, "#bb996a", x + dx, 1.02, z + 0.34, 0.42, 0.16, 0.42);
+      for (let i = 0; i < 5; i++)
+        piece(
+          g,
+          ball,
+          i % 2 ? "#d89452" : "#c16e4b",
+          x + dx - 0.12 + (i % 3) * 0.12,
+          1.14,
+          z + 0.26 + Math.floor(i / 3) * 0.13,
+          0.064,
+          0.064,
+          0.064
+        );
+    }
+  }
+  box(g, "#456456", 2.18, 0.59, 1.55, 0.63, 0.76, 0.12).rotation.x = 0.14;
 }
 
 const modelBuilders = [housing, paperwork, health, study, work, daily];
@@ -431,6 +564,25 @@ function plotGround(g) {
     person(g, x, z, shirt, rotation);
   bikeRack(g, -10.73, -3.87);
   bikeRack(g, 9.95, 0.04);
+  const directory = groupAt(g, -3.72, 0, 0.94);
+  for (const x of [-0.44, 0.44]) box(directory, "#45685b", x, 0.69, 0, 0.075, 1.37, 0.088);
+  box(directory, "#37594d", 0, 1.12, 0, 1.05, 0.67, 0.1);
+  box(directory, "#f5e8cb", 0, 1.12, 0.063, 0.91, 0.52, 0.029);
+  for (let i = 0; i < 3; i++) {
+    for (const x of [-0.24, 0.19]) {
+      box(
+        directory,
+        ["#a26855", "#627d74", "#b69e68"][i],
+        x - 0.1,
+        1.26 - i * 0.15,
+        0.086,
+        0.083,
+        0.075,
+        0.019
+      );
+      box(directory, "#9d9c83", x + 0.068, 1.26 - i * 0.15, 0.087, 0.19, 0.026, 0.02);
+    }
+  }
   const bridgeX = -4.92;
   const bridgeZ = river(bridgeX);
   box(g, "#beb49b", bridgeX, 0.15, bridgeZ, 1.55, 0.37, 4.31);
@@ -566,144 +718,382 @@ function herbPot(g, x, z) {
   }
 }
 
+function floor(g, x, z, width, depth, base, surface) {
+  box(g, base, x, -0.22, z, width + 0.06, 0.43, depth + 0.06);
+  box(g, surface, x, 0.018, z, width, 0.078, depth);
+}
+
+function tileFloor(g, x, z, width, depth, size, colors) {
+  const columns = Math.floor(width / size);
+  const rows = Math.floor(depth / size);
+  for (let i = 0; i < columns; i++) {
+    for (let j = 0; j < rows; j++) {
+      box(
+        g,
+        colors[(i + j) % colors.length],
+        x + (i + 0.5 - columns / 2) * size,
+        0.062,
+        z + (j + 0.5 - rows / 2) * size,
+        size - 0.018,
+        0.018,
+        size - 0.018
+      );
+    }
+  }
+}
+
+function couch(g, x, z, width, color) {
+  box(g, color, x, 0.36, z, width, 0.47, 0.98);
+  box(g, color, x, 0.75, z - 0.39, width, 0.47, 0.27);
+  for (const side of [-1, 1]) {
+    box(g, color, x + side * (width / 2 - 0.11), 0.6, z, 0.22, 0.35, 0.98);
+    box(g, wood, x + side * (width / 2 - 0.18), 0.13, z, 0.085, 0.27, 0.73);
+  }
+  for (let i = -1; i <= 1; i++) {
+    box(g, "#d4b576", x + i * width * 0.24, 0.62, z + 0.07, width * 0.22, 0.11, 0.65);
+    box(
+      g,
+      i % 2 ? "#e5c494" : "#b87b62",
+      x + i * width * 0.24,
+      0.78,
+      z - 0.26,
+      0.38,
+      0.31,
+      0.16
+    ).rotation.z = i * 0.24;
+  }
+}
+
+function board(g, x, y, z, width, height, surface) {
+  box(g, "#9d704b", x, y, z, width + 0.16, height + 0.16, 0.13);
+  box(g, surface, x, y, z + 0.075, width, height, 0.036);
+  for (let i = 0; i < 5; i++) {
+    const px = x + width * ((i + 0.5) / 5 - 0.5);
+    const py = y + (i % 2 ? 0.16 : -0.12) * height;
+    box(
+      g,
+      i % 2 ? "#f3d9b2" : cream,
+      px,
+      py,
+      z + 0.103,
+      width * 0.13,
+      height * 0.35,
+      0.016
+    ).rotation.z = (i - 2) * 0.055;
+    box(g, "#a76c56", px, py + height * 0.14, z + 0.119, 0.043, 0.045, 0.025);
+  }
+}
+
+function baseCounter(g, x, z, w, d, bodyColor, topColor, y = 0.98) {
+  box(g, bodyColor, x, y * 0.5, z, w - 0.09, y, d - 0.05);
+  box(g, topColor, x, y, z, w, 0.115, d);
+  box(g, topColor, x, 0.13, z + d / 2 - 0.011, w - 0.1, 0.12, 0.044);
+  return y + 0.065;
+}
+
+function laptop(g, x, y, z) {
+  box(g, "#3d494c", x, y + 0.036, z, 0.59, 0.045, 0.42);
+  box(g, "#5a797e", x, y + 0.196, z - 0.19, 0.59, 0.31, 0.05).rotation.x = -0.18;
+  box(g, "#b8cdbb", x, y + 0.204, z - 0.156, 0.44, 0.22, 0.008).rotation.x = -0.18;
+}
+
+function flatRoom(g) {
+  floor(g, -0.5, 0, 8.8, 6.9, "#ad7a5e", "#d9ab84");
+  floor(g, 3.1, -1.65, 3.25, 3.6, "#ad7a5e", "#dac2a0");
+  tileFloor(g, 3.1, -1.65, 3.25, 3.6, 0.35, ["#e9d8b8", "#aeaaa0"]);
+  for (let i = 0; i < 28; i++)
+    box(g, i % 2 ? "#dfb28c" : "#d4a47f", -4.74 + i * 0.223, 0.064, 0, 0.208, 0.015, 6.87);
+  box(g, "#f1d9b5", -0.57, 1.15, -3.4, 8.7, 2.3, 0.23);
+  box(g, "#e5b69a", -4.86, 1.15, -0.92, 0.22, 2.3, 4.97);
+  box(g, "#e2b199", 1.38, 0.86, -2.12, 0.2, 1.71, 2.4);
+  box(g, cream, 1.38, 1.76, -2.12, 0.3, 0.1, 2.43);
+  windowAt(g, -2.79, 1.7, -3.259, 1.47, 1.02, 0, "#7b9276");
+  windowAt(g, 3.32, 1.73, -3.259, 1.36, 0.89);
+  couch(g, -2.61, -2.4, 2.85, "#5b826d");
+  bookshelf(g, 0.1, -3.02, "#65917e");
+  box(g, "#a65f4d", -2.19, 0.091, 0.21, 3.44, 0.028, 2.5);
+  for (let i = 0; i < 8; i++) box(g, "#e3b477", -3.55 + i * 0.38, 0.11, 0.21, 0.052, 0.008, 2.32);
+  piece(g, cylinder, wood, -2.32, 0.41, 0.12, 0.78, 0.12, 0.57);
+  for (const x of [-2.64, -1.99]) box(g, wood, x, 0.21, 0.12, 0.07, 0.37, 0.48);
+  for (const x of [2.05, 2.87, 3.69, 4.26]) {
+    box(g, "#748b71", x, 0.46, -2.87, 0.77, 0.83, 0.92);
+    box(g, cream, x, 0.91, -2.87, 0.83, 0.119, 1.01);
+    box(g, wood, x, 0.61, -2.38, 0.19, 0.043, 0.052);
+  }
+  box(g, "#697d76", 2.88, 0.979, -2.81, 0.48, 0.016, 0.49);
+  rod(g, "#789186", [3.15, 0.97, -3.15], [3.15, 1.25, -3.15], 0.033);
+  rod(g, "#789186", [3.15, 1.25, -3.15], [2.91, 1.25, -3.05], 0.028);
+  herbPot(g, -4.16, -2.8);
+  const y = table(g, 1.64, 1.62, 2.34, 1.2, 0.83, "#b17853");
+  chair(g, 1.17, 0.73, "#a76b53");
+  chair(g, 2.24, 0.73, "#74846c");
+  piece(g, cylinder, "#e2c29e", 2.32, y + 0.11, 1.7, 0.096, 0.22, 0.096);
+  return [[1.52, y, 1.62, 2.12, 1.15]];
+}
+
+function civicRoom(g) {
+  floor(g, 0, 0, 10.64, 7.04, "#979384", "#d5c7b1");
+  tileFloor(g, 0, 0, 10.64, 7.04, 0.46, ["#e5d6be", "#a9a39a"]);
+  box(g, "#b29183", 0, 1.78, -3.38, 10.6, 3.53, 0.24);
+  box(g, "#e1cbb0", 0, 3.52, -3.34, 10.6, 0.15, 0.32);
+  for (const x of [-3.88, -1.3, 1.3, 3.88]) {
+    box(g, "#7d6968", x, 1.4, -3.24, 1.54, 2.72, 0.05);
+    arch(g, "#e6d5bd", x, 0.09, -3.18, 1.32, 2.11, 0.2, true);
+    for (let i = -2; i <= 2; i++) box(g, "#b78b6e", x + i * 0.23, 1.12, -3.13, 0.19, 1.2, 0.12);
+  }
+  for (const [x, z] of [
+    [-5.0, -0.3],
+    [4.96, -2.0],
+  ]) {
+    piece(g, cylinder, "#e6d3b9", x, 1.54, z, 0.18, 2.98, 0.18);
+    box(g, "#d9c2aa", x, 0.23, z, 0.5, 0.31, 0.5);
+    box(g, "#d9c2aa", x, 3.02, z, 0.48, 0.21, 0.48);
+    rod(g, "#d2ae8a", [x, 3.05, z], [x, 3.55, -3.36], 0.064);
+  }
+  for (const x of [-1.4, 0, 1.4]) {
+    piece(g, cylinder, "#a78050", x, 0.35, 2.47, 0.04, 0.57, 0.04);
+    piece(g, cylinder, "#8d744e", x, 0.09, 2.47, 0.13, 0.07, 0.13);
+    piece(g, ball, "#b79b65", x, 0.66, 2.47, 0.075, 0.075, 0.075);
+  }
+  for (const x of [-0.7, 0.7]) {
+    const points = [
+      new T.Vector3(x - 0.7, 0.61, 2.47),
+      new T.Vector3(x, 0.44, 2.47),
+      new T.Vector3(x + 0.7, 0.61, 2.47),
+    ];
+    piece(
+      g,
+      new T.TubeGeometry(new T.CatmullRomCurve3(points), 12, 0.036, 6, false),
+      "#a16c6c",
+      0,
+      0,
+      0
+    );
+  }
+  const slots = [
+    [-3.52, -1.2],
+    [-1.08, -1.2],
+    [1.71, 0.63],
+    [3.9, 0.63],
+  ];
+  return slots.map(([x, z]) => {
+    const y = baseCounter(g, x, z, 1.94, 0.93, "#875d50", "#bb9577");
+    box(g, "#bb9475", x, 0.58, z + 0.46, 1.57, 0.56, 0.07);
+    box(g, "#6b4f48", x, 0.59, z + 0.51, 1.4, 0.4, 0.041);
+    piece(g, cylinder, "#c4a372", x + 0.58, y + 0.08, z - 0.26, 0.1, 0.15, 0.1);
+    return [x, y, z + 0.055, 1.92, 0.93];
+  });
+}
+
+function clinicRoom(g) {
+  floor(g, 0, 0, 9.71, 6.43, "#829387", "#bdc0a9");
+  tileFloor(g, 0, 0, 9.71, 6.43, 0.43, ["#d9ddd0", "#acc4b7"]);
+  box(g, "#c6ddd0", 0, 1.25, -3.13, 9.72, 2.51, 0.21);
+  box(g, "#6d9a89", 0, 0.66, -2.999, 9.72, 1.303, 0.075);
+  box(g, "#f0e5c8", 0, 1.31, -2.949, 9.72, 0.073, 0.085);
+  windowAt(g, -2.66, 1.74, -2.924, 2.1, 1.03);
+  windowAt(g, 2.15, 1.74, -2.924, 2.03, 1.03);
+  couch(g, -2.72, 0.22, 2.39, "#699182");
+  board(g, -3.45, 1.65, -2.88, 1.04, 0.61, "#a4b99e");
+  for (const [x, z] of [
+    [1.32, -2.6],
+    [1.32, -0.3],
+    [4.14, -2.6],
+  ])
+    rod(g, "#859994", [x, 0.08, z], [x, 2.48, z], 0.035);
+  rod(g, "#859994", [1.32, 2.48, -0.3], [1.32, 2.48, -2.6], 0.037);
+  rod(g, "#859994", [1.32, 2.48, -2.6], [4.14, 2.48, -2.6], 0.037);
+  for (let i = 0; i < 18; i++)
+    box(
+      g,
+      i % 2 ? "#89ab9b" : "#a8c4ac",
+      1.32 + (i % 2) * 0.046,
+      1.51,
+      -2.54 + i * 0.125,
+      0.082,
+      1.81,
+      0.131
+    );
+  const stretcher = groupAt(g, 2.92, 0, -1.24);
+  box(stretcher, "#638d80", 0, 0.49, 0, 1.1, 0.19, 2.33);
+  box(stretcher, "#dce9d9", 0, 0.65, 0, 1.08, 0.17, 2.26);
+  box(stretcher, cream, 0, 0.81, -0.82, 0.86, 0.15, 0.44).rotation.x = 0.12;
+  for (const x of [-0.39, 0.39]) {
+    for (const z of [-0.76, 0.76]) {
+      box(stretcher, "#879d91", x, 0.31, z, 0.085, 0.44, 0.085);
+      piece(stretcher, ball, dark, x, 0.11, z, 0.075, 0.07, 0.068);
+    }
+  }
+  herbPot(g, -4.28, 1.91);
+  const y = baseCounter(g, 0.09, 1.83, 2.38, 0.91, "#78998c", "#e7dfc8");
+  laptop(g, -0.57, y, 1.79);
+  box(g, "#537d71", 0.12, 0.61, 2.3, 0.4, 0.105, 0.049);
+  box(g, "#537d71", 0.12, 0.61, 2.3, 0.105, 0.4, 0.051);
+  return [[0.59, y, 1.87, 2.1, 1.0]];
+}
+
+function lectureRoom(g) {
+  floor(g, 0, 0, 10.1, 7.28, "#ba8864", "#d5ad84");
+  box(g, "#ead0a4", 0, 1.53, -3.46, 9.99, 3.04, 0.23);
+  box(g, "#d5b48a", -4.93, 1.32, -0.98, 0.2, 2.65, 4.73);
+  for (const z of [-2.64, -1.51, -0.46]) windowAt(g, -4.81, 1.82, z, 0.68, 1.1, Math.PI / 2);
+  for (const x of [-3.33, -1.14, 1.14, 3.33]) {
+    box(g, "#d6bb92", x, 2.79, -3.29, 1.74, 0.26, 0.24);
+    rod(g, "#dfc292", [x, 2.79, -3.34], [x, 2.79, -2.94], 0.036);
+  }
+  box(g, "#8f654b", 0, 1.6, -3.25, 6.88, 1.81, 0.14);
+  box(g, "#41675c", 0, 1.6, -3.16, 6.59, 1.6, 0.055);
+  for (const [x, y, w] of [
+    [-2.38, 2.06, 0.95],
+    [-2.32, 1.84, 0.74],
+    [-2.47, 1.61, 1.04],
+    [1.77, 1.74, 0.81],
+    [1.91, 1.47, 0.48],
+  ])
+    box(g, "#a9b5a0", x, y, -3.121, w, 0.021, 0.012);
+  const triangle = [
+    [-0.77, 1.26, -3.119],
+    [0.12, 1.97, -3.119],
+    [0.65, 1.26, -3.119],
+  ];
+  for (let i = 0; i < triangle.length; i++)
+    rod(g, "#a9b5a0", triangle[i], triangle[(i + 1) % triangle.length], 0.014);
+  box(g, "#ba8760", 0, 0.16, -2.2, 8.86, 0.22, 2.1);
+  for (let row = 0; row < 3; row++) {
+    const z = -0.29 + row * 1.11;
+    const elevation = 0.1 + row * 0.2;
+    for (const x of [-2.61, 2.61]) {
+      box(g, "#bd956e", x, elevation / 2, z, 3.58, elevation, 1.1);
+      box(g, "#a57a5a", x, elevation + 0.58, z - 0.34, 3.47, 0.12, 0.36);
+      box(g, "#785d4a", x, elevation + 0.29, z - 0.34, 3.28, 0.48, 0.11);
+      for (let i = 0; i < 5; i++) {
+        const seat = x - 1.29 + i * 0.64;
+        box(g, "#9a564d", seat, elevation + 0.3, z + 0.32, 0.49, 0.1, 0.39);
+        box(g, "#9a564d", seat, elevation + 0.5, z + 0.46, 0.49, 0.36, 0.13);
+      }
+    }
+  }
+  const y = baseCounter(g, 0.06, -1.89, 1.25, 0.74, "#765740", "#ad825b", 1.12);
+  rod(g, dark, [-0.34, y, -2.09], [-0.32, y + 0.3, -2.09], 0.024);
+  return [[0.14, y, -1.79, 1.3, 0.83]];
+}
+
+function loftRoom(g) {
+  floor(g, 0, 0, 10.36, 7.57, "#808683", "#abaeaa");
+  for (let i = -4; i <= 4; i++) box(g, "#929995", i * 1.11, 0.068, 0, 0.025, 0.012, 7.51);
+  box(g, "#b78871", 0, 1.62, -3.66, 10.35, 3.25, 0.23);
+  box(g, "#ae816d", -5.08, 1.34, -1.45, 0.23, 2.7, 4.23);
+  for (let i = 0; i < 14; i++) {
+    const y = 0.14 + i * 0.211;
+    box(g, "#d1a996", 0, y, -3.536, 10.28, 0.025, 0.009);
+    for (let j = 0; j < 17; j++)
+      box(g, "#d1a996", -4.82 + j * 0.57 + (i % 2) * 0.26, y + 0.105, -3.535, 0.024, 0.204, 0.009);
+  }
+  for (const x of [-3.14, 0, 3.14]) {
+    windowAt(g, x, 2.08, -3.5, 2.24, 1.51);
+    box(g, "#557475", x, 2.08, -3.39, 0.06, 1.5, 0.071);
+  }
+  for (const x of [-4.78, 0, 4.78]) {
+    box(g, "#465e60", x, 1.63, -3.38, 0.13, 3.24, 0.23);
+    rod(g, "#536969", [x, 3.18, -3.39], [x + 1.25, 3.92, -3.38], 0.068);
+  }
+  rod(g, "#536969", [-4.87, 3.24, -3.39], [4.89, 3.24, -3.39], 0.1);
+  board(g, -3.7, 1.91, -3.31, 1.4, 0.7, "#8a8980");
+  const slots = [
+    [-2.85, -0.93],
+    [0.02, 1.29],
+    [3.07, -0.32],
+  ];
+  const y0 = table(g, -2.7, -0.96, 2.57, 1.06, 0.91, "#bd9069");
+  chair(g, -2.43, -1.78, "#678381");
+  laptop(g, -3.37, y0, -0.99);
+  const y1 = baseCounter(g, 0.03, 1.29, 2.46, 1.36, "#687e7d", "#d8b18b");
+  box(g, "#8b9b8b", -0.57, y1 + 0.017, 1.27, 0.91, 0.03, 0.64);
+  paper(g, -0.59, y1 + 0.036, 1.3, "#eddbb4", 0.22);
+  const y2 = baseCounter(g, 3.05, -0.32, 2.33, 1.01, "#9a7965", "#c5a180");
+  box(g, "#647171", 3.62, y2 + 0.15, -0.48, 0.62, 0.29, 0.52);
+  box(g, cream, 3.63, y2 + 0.306, -0.48, 0.42, 0.018, 0.34);
+  [y0, y1, y2].forEach((y, i) => slots[i].push(y));
+  return slots.map(([x, z, y]) => [x + 0.22, y, z, 1.86, 1.04]);
+}
+
+function marketRoom(g) {
+  floor(g, 0, 0, 9.86, 6.68, "#a29e83", "#c7bda0");
+  tileFloor(g, 0, 0, 9.86, 6.68, 0.34, ["#cfc2a7", "#d8cbb1", "#cbbd9e", "#bcb39c"]);
+  box(g, "#e2d3b5", 0, 0.095, 3.18, 9.87, 0.18, 0.31);
+  for (let i = 0; i < 12; i++) box(g, "#b7ad93", -4.61 + i * 0.83, 0.193, 3.18, 0.019, 0.011, 0.29);
+  canopy(g, -2.62, 2.29, -1.61, 3.45, 2.47, "#5b8569");
+  canopy(g, 2.51, 2.43, -1.87, 3.35, 2.39, "#a05f5c");
+  const y0 = baseCounter(g, -2.7, -0.07, 2.61, 1.03, "#6c8974", "#cfab82");
+  const y1 = baseCounter(g, 2.47, 0.4, 2.4, 1.02, "#a87766", "#dfb890");
+  for (let i = 0; i < 5; i++) {
+    const x = -3.93 + i * 0.62;
+    box(g, "#a78360", x, 0.48, -1.82, 0.57, 0.75, 0.77);
+    box(g, "#cba87c", x, 0.89, -1.82, 0.56, 0.18, 0.78);
+    for (let j = 0; j < 12; j++) {
+      piece(
+        g,
+        ball,
+        ["#bf7650", "#d29b53", "#8b9a64", "#b96b5d", "#95a165"][i],
+        x - 0.18 + (j % 3) * 0.171,
+        1.015 + (j % 2) * 0.022,
+        -2.1 + Math.floor(j / 3) * 0.17,
+        0.093,
+        0.091,
+        0.092
+      );
+    }
+  }
+  for (const z of [-2.27, -1.46, -0.65]) {
+    box(g, "#925f59", 3.75, 0.76, z, 0.38, 1.37, 0.74);
+    for (let i = 0; i < 4; i++) box(g, cream, 3.535, 0.33 + i * 0.27, z, 0.055, 0.17, 0.52);
+  }
+  box(g, "#415b51", 0.02, 0.62, -1.58, 0.85, 0.98, 0.092).rotation.x = 0.11;
+  for (let i = 0; i < 4; i++)
+    box(g, "#c3bb9d", 0.02, 0.45 + i * 0.14, -1.48 - i * 0.013, 0.47 - i * 0.07, 0.018, 0.013);
+  const phone = groupAt(g, 2.96, y1, 0.63);
+  phone.rotation.y = -0.23;
+  box(phone, dark, 0, 0.018, 0, 0.3, 0.045, 0.53);
+  box(phone, "#9db4a0", 0, 0.045, 0, 0.251, 0.01, 0.424);
+  for (let i = 0; i < 4; i++)
+    box(
+      phone,
+      "#e7d4a7",
+      ((i % 2) - 0.5) * 0.11,
+      0.052,
+      (Math.floor(i / 2) - 0.5) * 0.115,
+      0.062,
+      0.005,
+      0.062
+    );
+  return [
+    [-2.75, y0, 0.03, 2.53, 1.04],
+    [2.3, y1, 0.4, 2.32, 1.02],
+  ];
+}
+
+const roomBuilders = [flatRoom, civicRoom, clinicRoom, lectureRoom, loftRoom, marketRoom];
+
 function interior(scene, district, index) {
   const room = groupAt(scene);
   const position = groupAt(room);
-  const accents = ["#a65644", "#596187", "#4d8372", "#ac8142", "#6f7799", "#547d78"];
-  const walls = ["#e8c994", "#dad6d4", "#c9ded0", "#e6ce9e", "#d4d8e5", "#e4d7ae"];
-  const accent = accents[index];
-  box(position, "#a7ad95", 0, -0.28, 0, 10.1, 0.53, 7.8);
-  box(position, "#d2a77e", 0, -0.025, 0, 10.0, 0.13, 7.7);
-  for (let i = 0; i < 33; i++) {
-    const x = -4.85 + 0.303 * i;
-    box(position, i % 2 ? "#d9b38b" : "#dcb791", x, 0.052, 0, 0.289, 0.02, 7.65);
-    for (let j = -2; j < 3; j++)
-      box(position, "#c69f7c", x, 0.064, j * 1.62 + (i % 2) * 0.58, 0.273, 0.006, 0.012);
-  }
-  box(position, walls[index], 0, 1.27, -3.72, 10.04, 2.55, 0.28);
-  box(position, walls[index], -4.88, 1.27, -1.32, 0.29, 2.55, 4.65);
-  box(position, cream, 0, 2.57, -3.72, 10.1, 0.1, 0.33);
-  box(position, cream, -4.88, 2.57, -1.32, 0.34, 0.1, 4.65);
-  for (let x = -4.12; x < 4.4; x += 0.73)
-    box(position, "#efe2ca", x, 0.45, -3.55, 0.032, 0.68, 0.046);
-  box(position, "#f2dfc1", 0, 0.81, -3.52, 9.75, 0.1, 0.1);
-  windowAt(position, -1.97, 1.66, -3.55, 1.6, 1.1);
-  windowAt(position, 0.05, 1.66, -3.55, 1.6, 1.1);
-  box(position, cream, -4.7, 0.12, -1.28, 0.1, 0.23, 4.49);
-  box(position, accent, 0.42, 0.08, 0.74, 5.85, 0.026, 3.16);
-  box(position, "#efdeba", 0.42, 0.096, 0.74, 5.64, 0.013, 2.96);
-  box(position, accent, 0.42, 0.105, 0.74, 5.48, 0.009, 2.8);
-  for (let i = -5; i <= 5; i++) {
-    box(position, "#e8d8ba", 0.42 + i * 0.46, 0.113, 1.95, 0.15, 0.004, 0.055);
-    box(position, "#e8d8ba", 0.42 + i * 0.46, 0.113, -0.47, 0.15, 0.004, 0.055);
-  }
-  herbPot(position, 4.29, -2.96);
-  bookshelf(position, 2.97, -3.2, accent);
-  const art = groupAt(position, -4.68, 1.68, -1.54);
-  art.rotation.y = Math.PI / 2;
-  for (let i = -1; i <= 1; i++) {
-    box(art, wood, i * 0.81, 0, 0, 0.66, 0.76, 0.07);
-    box(art, cream, i * 0.81, 0, 0.04, 0.56, 0.65, 0.05);
-    box(art, accent, i * 0.81, 0, 0.075, 0.32, 0.385, 0.016, i * 0.18);
-  }
-  if (index === 0) {
-    box(position, wood, -3.35, 0.29, -1.38, 1.62, 0.37, 2.77);
-    box(position, "#eee3cb", -3.35, 0.54, -1.38, 1.58, 0.31, 2.7);
-    box(position, accent, -3.35, 0.72, -1.04, 1.59, 0.079, 1.91);
-    box(position, cream, -3.35, 0.75, -2.36, 1.16, 0.18, 0.46);
-    box(position, wood, -3.35, 0.61, -2.79, 1.71, 1.12, 0.16);
-  } else if (index === 2) {
-    box(position, "#56796c", -3.48, 0.4, -1.12, 1.06, 0.66, 2.38);
-    box(position, "#deeee2", -3.48, 0.76, -1.12, 1.1, 0.16, 2.44);
-    const rest = box(position, "#deeee2", -3.48, 0.89, -2.09, 1.1, 0.16, 0.75);
-    rest.rotation.x = 0.3;
-    box(position, cream, -3.48, 0.98, -2.08, 0.77, 0.12, 0.42);
-  } else if (index === 1) {
-    for (let row = 0; row < 3; row++) {
-      for (let col = 0; col < 4; col++) {
-        const y = 0.37 + row * 0.42;
-        const z = -2.76 + col * 0.44;
-        box(position, wood, -4.32, y, z, 0.47, 0.39, 0.419);
-        box(position, "#bd9672", -4.073, y, z, 0.026, 0.337, 0.365);
-        box(position, "#e7d2a4", -4.051, y + 0.04, z, 0.028, 0.057, 0.144);
-      }
-    }
-  } else if (index === 5) {
-    for (const [x, z, size] of [
-      [-3.68, -0.75, 0.76],
-      [-3.61, 0.14, 0.57],
-      [-3.68, -0.75, 0.59],
-    ]) {
-      const y = size === 0.59 ? 0.89 : 0.38;
-      box(position, "#bd8a55", x, y, z, size, size, size);
-      box(position, "#e9c78e", x, y + size / 2 + 0.002, z, size, 0.017, 0.11);
-    }
-    table(position, -3.36, -2.17, 1.69, 0.79, 0.89, "#8c7457");
-    box(position, dark, -3.43, 1.04, -2.15, 0.56, 0.19, 0.45);
-    box(position, "#b6c3a9", -3.43, 1.14, -2.13, 0.26, 0.032, 0.21);
-  } else {
-    box(position, wood, -3.72, 0.49, -0.74, 1.08, 0.86, 2.56);
-    box(position, "#d9ae80", -3.72, 0.96, -0.74, 1.19, 0.134, 2.69);
-    for (const z of [-1.4, -0.74, -0.08]) {
-      box(position, accent, -3.15, 0.51, z, 0.13, 0.59, 0.59);
-      box(position, cream, -3.06, 0.54, z, 0.042, 0.047, 0.19);
-    }
-  }
-
-  const offsets =
-    district.guides.length === 4
-      ? [
-          [-1.42, -1.15],
-          [1.32, -1.15],
-          [-1.42, 1.75],
-          [1.56, 1.75],
-        ]
-      : district.guides.length === 3
-        ? [
-            [-1.31, -0.96],
-            [1.55, -0.96],
-            [0.2, 1.82],
-          ]
-        : district.guides.length === 2
-          ? [
-              [-1.11, 0.05],
-              [1.72, 1.46],
-            ]
-          : [[0.68, 0.52]];
+  const stations = roomBuilders[index](position);
   const furniture = [];
   const anchors = [];
-  district.guides.forEach((guide, i) => {
-    const [x, z] = offsets[i];
-    const y = table(position, x, z, offsets.length === 1 ? 2.66 : 1.89, 1.07, 0.87, "#b17b56");
-    chair(position, x + 0.24, z - 0.81, accent);
-    const folder = groupAt(position, x - 0.2, y, z + 0.045);
-    folder.rotation.y = -0.16;
-    box(folder, accent, 0, 0, 0, 0.64, 0.03, 0.76);
-    paper(folder, -0.034, 0.025, 0, cream, -0.12);
-    paper(folder, 0.044, 0.044, 0.019, "#fff8de", 0.16);
-    box(position, "#c59847", x + 0.34, y + 0.023, z + 0.075, 0.27, 0.025, 0.027, -0.43);
-    piece(position, cylinder, "#e5d6b7", x + 0.56, y + 0.071, z - 0.35, 0.078, 0.14, 0.078);
-    rod(position, dark, [x - 0.62, y, z - 0.35], [x - 0.62, y + 0.42, z - 0.35], 0.025);
-    piece(
-      position,
-      new T.ConeGeometry(0.15, 0.19, 12, 1, true),
-      accent,
-      x - 0.62,
-      y + 0.39,
-      z - 0.35
-    );
-    if (index === 4) {
-      box(position, dark, x + 0.42, y + 0.022, z + 0.21, 0.53, 0.037, 0.33);
-      const screen = box(position, "#56697b", x + 0.42, y + 0.15, z + 0.059, 0.53, 0.27, 0.04);
-      screen.rotation.x = -0.2;
-    }
+  stations.slice(0, district.guides.length).forEach(([x, y, z, width, depth], i) => {
+    const folder = groupAt(position, x, y, z);
+    folder.rotation.y = -0.16 + i * 0.11;
+    box(folder, district.color, 0, 0, 0, 0.66, 0.031, 0.78);
+    paper(folder, -0.037, 0.03, 0, cream, -0.14);
+    paper(folder, 0.049, 0.047, 0.017, "#fff8de", 0.16);
+    box(folder, "#c59847", 0.31, 0.035, -0.12, 0.27, 0.025, 0.027, -0.43);
     const hit = new T.Mesh(block);
-    hit.position.set(x, y - 0.12, z);
-    hit.scale.set(1.75, 0.64, 1.02);
+    hit.position.set(x, y - 0.11, z);
+    hit.scale.set(width, 0.69, depth);
     hit.userData.index = i;
     hit.updateMatrixWorld();
     furniture.push(hit);
-    anchors.push(new T.Vector3(x, y + 1.01, z));
+    anchors[i] = new T.Vector3(x, y + (index === 5 ? 2.06 : 1.0), z);
   });
   bake(position);
   room.visible = false;
@@ -759,18 +1149,17 @@ export function startScene(host, districts, events) {
   const ground = groupAt(board);
   plotGround(ground);
   bake(ground);
-  const outdoorTargets = districts.map((district, index) => {
-    const [x, z] = district.position;
-    const building = groupAt(board, x, 0.02, z);
-    modelBuilders[index](building);
-    bake(building);
-    const hit = new T.Mesh(block);
-    hit.position.set(x, 1.38, z);
-    hit.scale.set(4.5, 2.82, 2.69);
-    hit.userData.index = index;
-    hit.updateMatrixWorld();
-    return hit;
-  });
+  const outdoorTargets = districts
+    .map((district, index) => {
+      const [x, z] = district.position;
+      const building = groupAt(board, x, 0.02, z);
+      modelBuilders[index](building);
+      bake(building);
+      for (const mesh of building.children) mesh.userData.index = index;
+      building.updateMatrixWorld(true);
+      return building.children;
+    })
+    .flat();
   const tram = groupAt(board, -6.9, 0.044, -0.98);
   buildTram(tram);
   bake(tram);
@@ -808,7 +1197,7 @@ export function startScene(host, districts, events) {
 
   function fit() {
     const aspect = width / Math.max(1, height);
-    const span = active === null ? Math.max(36.8, 23.8 * aspect) : Math.max(12.7, 9.3 * aspect);
+    const span = active === null ? Math.max(36.8, 23.8 * aspect) : Math.max(13.8, 10.1 * aspect);
     camera.left = -span / 2;
     camera.right = span / 2;
     camera.top = span / aspect / 2;
@@ -828,8 +1217,16 @@ export function startScene(host, districts, events) {
   function reset() {
     cancelAnimationFrame(zoomFrame);
     const inRoom = active !== null;
-    camera.position.set(...(inRoom ? [7.6, 9.7, 13.9] : [14.1, 24.9, 29]));
-    controls.target.set(0, inRoom ? 0.29 : 0.04, inRoom ? -0.04 : -0.42);
+    const roomAngles = [
+      [6.2, 10.2, 15.4],
+      [6.8, 11.6, 15.0],
+      [8, 12.1, 14.8],
+      [7, 11.7, 15.4],
+      [8.9, 10.6, 16.0],
+      [6.7, 12.7, 14.4],
+    ];
+    camera.position.set(...(inRoom ? roomAngles[active] : [14.1, 24.9, 29]));
+    controls.target.set(0, inRoom ? 1.1 : 0.04, inRoom ? -0.04 : -0.42);
     camera.zoom = 1;
     camera.updateProjectionMatrix();
     controls.update();

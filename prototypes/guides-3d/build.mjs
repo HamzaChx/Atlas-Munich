@@ -24,6 +24,7 @@ const iconNames = [
   "rotate-cw",
   "scan",
   "search",
+  "signpost",
   "store",
 ];
 const icons = Object.fromEntries(

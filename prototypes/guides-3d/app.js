@@ -11,6 +11,9 @@ const catalog = [
     color: "#8f4735",
     tint: "#f7e5d7",
     icon: "house",
+    station: "Kitchen noticeboard",
+    collection: "House notes",
+    theme: "flat",
     position: [-9.7, 2.67],
     marker: 4.83,
     labels: { "find-apartment-munich": "Finding a flat" },
@@ -21,8 +24,11 @@ const catalog = [
     color: "#5b4e83",
     tint: "#eee8fa",
     icon: "landmark",
+    station: "Service counter",
+    collection: "Public records",
+    theme: "civic",
     position: [0.1, -6.73],
-    marker: 4.84,
+    marker: 6.76,
     labels: {
       "first-30-days-munich": "First 30 days",
       "anmeldung-city-registration": "Anmeldung",
@@ -36,6 +42,9 @@ const catalog = [
     color: "#2b6b57",
     tint: "#e1eee3",
     icon: "heart-pulse",
+    station: "Reception desk",
+    collection: "Patient information",
+    theme: "clinic",
     position: [8.8, -5.75],
     marker: 3.18,
     labels: { "student-health-insurance": "Health insurance" },
@@ -46,8 +55,11 @@ const catalog = [
     color: "#76551d",
     tint: "#f5ebce",
     icon: "graduation-cap",
+    station: "Lecture notes",
+    collection: "Student handbook",
+    theme: "lecture",
     position: [-8.8, -6.4],
-    marker: 4.61,
+    marker: 4.38,
     labels: { "student-life-munich": "Student life" },
   },
   {
@@ -56,8 +68,11 @@ const catalog = [
     color: "#395782",
     tint: "#e6edf9",
     icon: "briefcase-business",
+    station: "Workshop files",
+    collection: "Career resources",
+    theme: "loft",
     position: [8.7, 2.3],
-    marker: 4.15,
+    marker: 4.7,
     labels: {
       "find-werkstudent-job": "Student jobs",
       "stay-after-graduation": "After graduation",
@@ -70,8 +85,11 @@ const catalog = [
     color: "#466834",
     tint: "#e9efd9",
     icon: "store",
+    station: "Market counter",
+    collection: "Pocket guides",
+    theme: "market",
     position: [0.18, 3.83],
-    marker: 3.36,
+    marker: 2.64,
     labels: {
       "letters-contracts-scams": "Letters & contracts",
       "essential-apps-munich": "Essential apps",
@@ -89,7 +107,10 @@ const guideIndex = districts.flatMap((district, districtIndex) =>
 );
 
 const host = document.querySelector("#canvas-host");
+const stage = host.closest(".stage");
 const panel = document.querySelector("#panel");
+const cabinet = document.querySelector(".guide-panel");
+const sign = document.querySelector("#directory-sign");
 const pins = document.querySelector("#pins");
 const query = document.querySelector("#search");
 const searchStatus = document.querySelector("#search-status");
@@ -98,6 +119,7 @@ const listMode = document.querySelector("#list-mode");
 const place = document.querySelector("#place-name");
 const hint = document.querySelector("#map-hint");
 const narrow = window.matchMedia("(max-width: 840px)");
+const compact = window.matchMedia("(max-width: 540px)");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 let mode = "map";
 let selected = null;
@@ -179,7 +201,12 @@ function openRoom(index, focus = true) {
   documentIndex = null;
   query.value = "";
   updateScene();
-  renderPanel(focus);
+  const focusScene = focus && narrow.matches && webglAvailable;
+  renderPanel(focus && !focusScene);
+  if (focusScene) {
+    stage.focus({ preventScroll: true });
+    stage.scrollIntoView({ behavior: reduced.matches ? "instant" : "smooth", block: "nearest" });
+  }
 }
 
 function openGuide(districtIndex, index, focus = true) {
@@ -194,11 +221,11 @@ function updateScene() {
   const district = districts[selected];
   if (district) {
     place.textContent = district.building.toUpperCase();
-    hint.innerHTML = `${icon("file-text")} Pick a folder to open its guide`;
+    hint.innerHTML = `${icon("file-text")} Pick a file to open its guide`;
     pins.innerHTML = district.guides
       .map(
         (guide, index) =>
-          `<button type="button" class="pin" data-index="${index}" style="${palette(district)}" aria-label="${escapeHTML(guide.title)}" hidden>${topicIcon(district, "file-text")}${escapeHTML(district.labels[guide.slug] ?? guide.title)}</button>`
+          `<button type="button" class="pin file-pin" data-index="${index}" aria-pressed="${index === documentIndex}" style="${palette(district)}" aria-label="${escapeHTML(guide.title)}" hidden>${topicIcon(district, "file-text")}${escapeHTML(district.labels[guide.slug] ?? guide.title)}</button>`
       )
       .join("");
   } else {
@@ -251,11 +278,11 @@ function roomContent(district) {
     })
   );
   return `${backButton(webglAvailable ? "Neighborhood" : "All guides", "map")}
-    <div class="room-heading" style="${palette(district)}">
-      ${sectionHeader(district.building, district.description, district.title.toUpperCase(), district.icon)}
+    <div class="room-heading">
+      ${sectionHeader(district.building, null, district.title, district.icon)}
     </div>
-    <h3>Guides in this building</h3>
-    <div class="directory">${rows.join("")}</div>`;
+    <h3 class="shelf-label">${escapeHTML(district.collection)}</h3>
+    <div class="directory room-shelf">${rows.join("")}</div>`;
 }
 
 function guideContent(district, guide) {
@@ -272,12 +299,12 @@ function guideContent(district, guide) {
       `<li><a href="${site}/${guide.slug}#${section.id}">${icon("arrow-up-right")}${escapeHTML(section.title)}</a></li>`
   );
   return `${backButton(mode === "list" ? "All guides" : district.building, "room")}
-    <div class="room-heading" style="${palette(district)}">
-      ${sectionHeader(guide.title, guide.summary, district.title.toUpperCase(), district.icon)}
+    <div class="room-heading open-file">
+      ${sectionHeader(guide.title, guide.summary, "Guide file", "file-text")}
       <p class="guide-meta">${guide.readingTime} min read · Checked ${date}</p>
       <a class="read-link" href="${site}/${guide.slug}">Read full guide ${icon("arrow-up-right")}</a>
     </div>
-    ${docItems.length ? `<h3>Documents to prepare</h3><ul class="document-list" style="${palette(district)}">${docItems.join("")}</ul>` : ""}
+    ${docItems.length ? `<section class="file-checklist"><h3>Documents to prepare</h3><ul class="document-list">${docItems.join("")}</ul></section>` : ""}
     <h3>Inside this guide</h3>
     <ul class="section-links">${links.join("")}</ul>
     ${guide.primarySource ? `<a class="source-link" href="${escapeHTML(guide.primarySource.url)}">Official source ${icon("arrow-up-right")}</a>` : ""}`;
@@ -305,6 +332,11 @@ function renderPanel(focus = false) {
   const search = query.value.trim();
   if (!search) searchStatus.textContent = "";
   const district = districts[selected];
+  const active = search ? null : district;
+  cabinet.dataset.setting = active?.theme ?? "street";
+  cabinet.style.setProperty("--topic", active?.color ?? "#2f6154");
+  cabinet.style.setProperty("--tint", active?.tint ?? "#e5ebe0");
+  sign.textContent = active?.station ?? "Neighborhood directory";
   if (search || (!district && mode === "list")) {
     panel.innerHTML = searchContent(search);
   } else if (district && documentIndex !== null) {
@@ -321,7 +353,7 @@ function renderPanel(focus = false) {
         index,
       })
     );
-    panel.innerHTML = `${sectionHeader("Explore the neighborhood", null, "DESTINATIONS")}<div class="directory">${rows.join("")}</div>`;
+    panel.innerHTML = `${sectionHeader("Where to?", "Choose a stop on the map or the directory.", null)}<div class="directory street-directory">${rows.join("")}</div>`;
   }
   panel.scrollTop = 0;
   if (focus) {
@@ -337,7 +369,7 @@ function renderPanel(focus = false) {
 
 function unavailable() {
   webglAvailable = false;
-  document.querySelector(".stage").classList.add("no-webgl");
+  stage.classList.add("no-webgl");
   mapMode.disabled = true;
   mapMode.title = "3D map requires WebGL";
   setMode("list");
@@ -396,27 +428,62 @@ pins.addEventListener("click", (event) => {
   if (button) select(Number(button.dataset.index));
 });
 
+const pinOffsets = [0, -26, 26, -54, 54, -82, 82]
+  .flatMap((x) => [0, -23, 23, -47, 47, -71, 71].map((y) => [x, y]))
+  .sort(([ax, ay], [bx, by]) => Math.hypot(ax, ay) - Math.hypot(bx, by));
+
+function layoutPins(points) {
+  const width = host.clientWidth;
+  const height = host.clientHeight;
+  const placed = [];
+  const visible = Array.from(pins.children)
+    .filter((pin, index) => {
+      const point = points[index];
+      pin.hidden =
+        !point || point.x < -24 || point.x > width + 24 || point.y < -15 || point.y > height + 38;
+      return !pin.hidden;
+    })
+    .map((pin) => ({
+      pin,
+      point: points[Number(pin.dataset.index)],
+      halfWidth: pin.offsetWidth / 2,
+      pinHeight: pin.offsetHeight,
+    }));
+  for (const { pin, point, halfWidth, pinHeight } of visible) {
+    let x = point.x;
+    let y = point.y;
+    if (compact.matches) {
+      for (const [dx, dy] of pinOffsets) {
+        const candidateX = Math.max(halfWidth + 6, Math.min(width - halfWidth - 6, point.x + dx));
+        const candidateY = Math.max(pinHeight + 48, Math.min(height - 94, point.y + dy));
+        if (
+          placed.some(
+            (other) =>
+              Math.abs(other.x - candidateX) < other.halfWidth + halfWidth + 4 &&
+              candidateY > other.y - other.pinHeight - 4 &&
+              candidateY - pinHeight < other.y + 4
+          )
+        )
+          continue;
+        x = candidateX;
+        y = candidateY;
+        break;
+      }
+    }
+    placed.push({ x, y, halfWidth, pinHeight });
+    const deltaX = point.x - x;
+    const deltaY = point.y + 11 - y;
+    pin.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -100%)`;
+    pin.style.zIndex = String(Math.round((1 - point.depth) * 100));
+    pin.style.setProperty("--stem-length", `${Math.hypot(deltaX, deltaY)}px`);
+    pin.style.setProperty("--stem-angle", `${Math.atan2(-deltaX, deltaY)}rad`);
+  }
+}
+
 renderPanel();
 updateScene();
 try {
-  camera = startScene(host, districts, {
-    select,
-    unavailable,
-    project(points) {
-      const bounds = host.getBoundingClientRect();
-      Array.from(pins.children).forEach((pin, index) => {
-        const point = points[index];
-        if (!point) return;
-        pin.hidden =
-          point.x < -24 ||
-          point.x > bounds.width + 24 ||
-          point.y < -15 ||
-          point.y > bounds.height + 38;
-        pin.style.transform = `translate(${Math.round(point.x)}px, ${Math.round(point.y)}px) translate(-50%, -100%)`;
-        pin.style.zIndex = String(Math.round((1 - point.depth) * 100));
-      });
-    },
-  });
+  camera = startScene(host, districts, { select, unavailable, project: layoutPins });
 } catch (error) {
   console.warn("Atlas Munich 3D preview fell back to the guide list.", error);
   unavailable();

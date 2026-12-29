@@ -16,7 +16,7 @@ import { GuideFreshness } from "@/components/shared/GuideFreshness";
 import { GuideDossier } from "@/components/shared/GuideDossier";
 import { GuideStepPrompt } from "@/components/shared/GuideStepPrompt";
 import { personaForCategory } from "@/lib/guide-personas";
-import { freshnessAt } from "@/lib/date";
+import { fmtUpdated, freshnessAt } from "@/lib/date";
 import { guides, getGuideBySlug, getRelatedGuides } from "@/data/guides";
 import { localizeGuide, localizeGuides } from "@/data/guides-i18n";
 import { getCategoryByKey } from "@/data/categories";
@@ -218,10 +218,9 @@ export default async function GuidePage({ params }: PageProps) {
         dateModified: guide.lastUpdated,
         inLanguage: locale,
         articleSection: localizedCategoryTitle,
-        author: {
-          "@type": guide.author ? "Person" : "Organization",
-          name: guide.author ?? "Atlas Munich Team",
-        },
+        author: guide.author
+          ? { "@type": "Person", name: guide.author }
+          : [{ "@id": `${BASE_URL}/#hamza-chaouki` }, { "@id": `${BASE_URL}/#mohamed-nejjar` }],
         publisher: { "@id": `${BASE_URL}/#organization` },
         mainEntityOfPage: guideUrl,
         isBasedOn: guide.primarySource.url,
@@ -472,6 +471,33 @@ export default async function GuidePage({ params }: PageProps) {
                   </div>
                 </section>
               )}
+
+              {/* Founder E-E-A-T Author Byline */}
+              <div className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-6 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                <span>
+                  Maintained &amp; verified by{" "}
+                  <a
+                    href="https://hamzachaouki.com/"
+                    target="_blank"
+                    rel="noopener"
+                    className="font-semibold text-zinc-800 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-zinc-950 dark:text-zinc-200 dark:decoration-zinc-700 dark:hover:text-white"
+                  >
+                    Hamza Chaouki
+                  </a>{" "}
+                  &amp;{" "}
+                  <a
+                    href="https://mohamednejjar.com/"
+                    target="_blank"
+                    rel="noopener"
+                    className="font-semibold text-zinc-800 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-zinc-950 dark:text-zinc-200 dark:decoration-zinc-700 dark:hover:text-white"
+                  >
+                    Mohamed Nejjar
+                  </a>
+                </span>
+                <span className="tabular-nums">
+                  Last verified {fmtUpdated(guide.lastUpdated, locale)}
+                </span>
+              </div>
 
               {/* Bottom CTA - Editorial Minimal */}
               <div className="mt-20 flex flex-col items-center justify-center gap-6 text-center">

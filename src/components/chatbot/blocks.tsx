@@ -285,6 +285,7 @@ export function ChatBlocks({
   onDenyHandoff,
   onConfirmLocationRequest,
   onDenyLocationRequest,
+  onSelectSuggestion,
 }: {
   blocks: ChatBlock[];
   messageId: string;
@@ -299,6 +300,7 @@ export function ChatBlocks({
   onDenyHandoff: (messageId: string) => void;
   onConfirmLocationRequest: (messageId: string) => void;
   onDenyLocationRequest: (messageId: string) => void;
+  onSelectSuggestion?: (suggestion: string) => void;
 }) {
   if (streaming && blocks.length === 0) {
     return <ChatStatusText label={statusLabel ?? "Thinking…"} />;
@@ -338,6 +340,25 @@ export function ChatBlocks({
                 onConfirm={() => onConfirmLocationRequest(messageId)}
                 onDeny={() => onDenyLocationRequest(messageId)}
               />
+            );
+          case "follow-up-suggestions":
+            if (!onSelectSuggestion || streaming) return null;
+            return (
+              <div key={i} className="mt-2.5 flex flex-wrap gap-1.5">
+                {block.suggestions.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    onClick={() => onSelectSuggestion(suggestion)}
+                    className={cn(
+                      "cursor-pointer rounded-full border border-black/[0.08] bg-white/75 px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-white dark:border-border dark:bg-black/25 dark:text-zinc-200 dark:hover:bg-black/40",
+                      accent.focus
+                    )}
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
             );
           default:
             return null;

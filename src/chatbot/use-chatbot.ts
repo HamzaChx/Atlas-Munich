@@ -21,8 +21,10 @@ import {
   type UITools,
 } from "ai";
 import {
+  ChatAttachmentInput,
   ChatBlock,
   ChatMessage,
+  ChatMessageTrace,
   ChatbotType,
   getChatbotForPath,
   CHATBOT_CONFIG,
@@ -30,7 +32,12 @@ import {
 } from "./types";
 import { setPendingMessage } from "@/components/chatbot/chat-seed";
 import { getDeclinedHandoffs, addDeclinedHandoff } from "./declined-handoffs";
-import type { ProposeHandoffInput, CiteGuideInput, RequestLocationInput } from "./tools";
+import type {
+  ProposeHandoffInput,
+  CiteGuideInput,
+  RequestLocationInput,
+  SuggestFollowUpsInput,
+} from "./tools";
 import { assistants } from "@/data/assistants";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import type { Place } from "@/types";
@@ -48,7 +55,7 @@ interface UseChatbotReturn {
   notification: ChatbotNotification | null;
   isOpen: boolean;
   showSuccessNotification: boolean;
-  sendMessage: (content: string) => Promise<void>;
+  sendMessage: (content: string, attachments?: ChatAttachmentInput[]) => Promise<void>;
   switchChatbot: (chatbot: ChatbotType) => void;
   clearMessages: () => void;
   toggleOpen: () => void;
@@ -190,6 +197,17 @@ function partsToBlocks(parts: UIMessagePart<UIDataTypes, UITools>[]): ChatBlock[
       continue;
     }
 
+    if (toolName === "suggestFollowUps") {
+      const input = part.input as Partial<SuggestFollowUpsInput> | undefined;
+      const clean = (input?.suggestions ?? [])
+        .filter((s): s is string => typeof s === "string" && s.trim().length > 0)
+        .slice(0, 2);
+      if (clean.length > 0) {
+        blocks.push({ type: "follow-up-suggestions", suggestions: clean });
+      }
+      continue;
+    }
+
     // searchGuidesAndFaqs grounds the model's own text — it has no block of
     // its own, so it's intentionally not handled here.
   }
@@ -208,6 +226,7 @@ function statusLabelFromParts(parts: UIMessagePart<UIDataTypes, UITools>[]): str
     const toolName = getToolName(part);
     if (toolName === "searchGuidesAndFaqs") return "Looking through guides…";
     if (toolName === "searchPlaces") return "Checking the map with Jmila…";
+    if (toolName === "webSearch") return "Checking official Munich sources…";
   }
   return undefined;
 }
@@ -315,8 +334,10 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
   }, []);
 
   const sendMessage = useCallback(
-    async (content: string) => {
-      if (!content.trim() || isLoading) return;
+    async (content: string, attachments?: ChatAttachmentInput[]) => {
+      const trimmed = content.trim();
+      const hasFiles = Boolean(attachments && attachments.length > 0);
+      if ((!trimmed && !hasFiles) || isLoading) return;
 
       // Cancel any pending request
       if (abortControllerRef.current) {
@@ -324,13 +345,20 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
       }
       abortControllerRef.current = new AbortController();
 
-      // Add user message
+      const displayText =
+        trimmed ||
+        (attachments && attachments.length === 1
+          ? `Attached ${attachments[0].name || "document"}`
+          : `Attached ${attachments?.length ?? 0} files`);
+
+      // Add user message (keep only filenames in state/localStorage, never raw bytes)
       const userMessage: ChatMessage = {
         id: generateId(),
         role: "user",
-        blocks: [{ type: "text", text: content.trim() }],
+        blocks: [{ type: "text", text: displayText }],
         timestamp: new Date(),
         chatbot: currentChatbot,
+        ...(hasFiles ? { attachmentNames: attachments!.map((a) => a.name || a.mediaType) } : {}),
       };
 
       setMessages((prev) => [...prev, userMessage]);
@@ -358,6 +386,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
             currentPath: pathname,
             declinedHandoffs,
             userLocation: geolocation.coords ?? undefined,
+            ...(hasFiles ? { attachments } : {}),
           }),
           signal: abortControllerRef.current.signal,
         });
@@ -365,6 +394,22 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
         if (!response.ok || !response.body) {
           throw new Error("Failed to get response");
         }
+
+        const traceId = response.headers.get("x-atlas-trace-id");
+        const sourcesRaw = response.headers.get("x-atlas-sources");
+        const trace: ChatMessageTrace | undefined = traceId
+          ? {
+              traceId,
+              model: response.headers.get("x-atlas-model") ?? undefined,
+              tier: response.headers.get("x-atlas-tier") ?? undefined,
+              sources: sourcesRaw
+                ? sourcesRaw
+                    .split(",")
+                    .map((s) => s.trim())
+                    .filter(Boolean)
+                : undefined,
+            }
+          : undefined;
 
         // Add placeholder assistant message and fill it in as parts arrive
         assistantId = generateId();
@@ -376,6 +421,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
           timestamp: new Date(),
           chatbot: currentChatbot,
           isStreaming: true,
+          trace,
         };
         setMessages((prev) => [...prev, assistantMessage]);
 

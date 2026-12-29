@@ -12,17 +12,14 @@
 //     write a grounded answer. searchGuidesAndFaqs, searchPlaces.
 // ============================================
 
-import { tool, jsonSchema } from "ai";
-import { getTranslations } from "next-intl/server";
+import { tool, jsonSchema, type ToolSet } from "ai";
 import type { ChatbotType } from "./types";
 import type { PlaceCategory } from "@/types";
-import { guides } from "@/data/guides";
-import { localizeGuides } from "@/data/guides-i18n";
-import { searchGuides } from "@/data/guides-search";
-import { searchFaqs } from "@/data/faqs";
 import { places } from "@/data/places";
 import { filterPlaces } from "@/data/places-search";
 import { logAbstention } from "@/lib/abstention-log";
+import { retrieveGroundedContext } from "./retrieval";
+import { createOfficialWebSearchTool } from "./models";
 
 export interface ProposeHandoffInput {
   chatbot: ChatbotType;
@@ -110,6 +107,30 @@ export const showWhatsAppFallbackTool = tool({
   }),
 });
 
+export interface SuggestFollowUpsInput {
+  suggestions: string[];
+}
+
+/** Client-resolved: renders 2 clickable follow-up question chips below the answer. */
+export const suggestFollowUpsTool = tool({
+  description:
+    "Offer 2 short, concrete follow-up questions the user might naturally ask next, in the same language as your reply. Skip for simple greetings or when you already asked a clarifying question.",
+  inputSchema: jsonSchema<SuggestFollowUpsInput>({
+    type: "object",
+    properties: {
+      suggestions: {
+        type: "array",
+        items: { type: "string" },
+        minItems: 1,
+        maxItems: 2,
+        description: "Up to 2 concise follow-up questions (max 10 words each).",
+      },
+    },
+    required: ["suggestions"],
+    additionalProperties: false,
+  }),
+});
+
 export interface RequestLocationInput {
   reason: string;
 }
@@ -153,6 +174,7 @@ export function buildZellijaTools(locale: string, userLocation?: { lat: number; 
     citeGuide: citeGuideTool,
     showWhatsAppFallback: showWhatsAppFallbackTool,
     requestLocation: requestLocationTool,
+    suggestFollowUps: suggestFollowUpsTool,
 
     searchGuidesAndFaqs: tool({
       description:
@@ -166,22 +188,53 @@ export function buildZellijaTools(locale: string, userLocation?: { lat: number; 
         additionalProperties: false,
       }),
       execute: async ({ query }: { query: string }) => {
-        const localizedGuides = await localizeGuides(guides, locale);
-        const tCategory = await getTranslations({ locale, namespace: "categories" });
-        const labeled = localizedGuides.map((g) => ({
-          ...g,
-          topicLabel: tCategory(`${g.categoryKey}.title`),
-        }));
-        const guideHits = searchGuides(labeled, query).slice(0, 3);
-        const faqHits = searchFaqs(query).slice(0, 3);
+        const retrieval = await retrieveGroundedContext(query, locale, {
+          maxChunks: 4,
+          maxFaqs: 3,
+        });
 
-        if (guideHits.length === 0 && faqHits.length === 0) {
+        if (retrieval.chunks.length === 0 && retrieval.faqs.length === 0) {
           logAbstention({ persona: "zellija", matchedGuide: false });
         }
 
+        // Deduplicate guides while preserving concrete section excerpts & verification metadata.
+        const guidesMap = new Map<
+          string,
+          {
+            slug: string;
+            title: string;
+            summary: string;
+            lastUpdated: string;
+            contentHash: string;
+            sections: Array<{ sectionTitle: string; excerpt: string }>;
+            officialUrls: Array<{ title: string; url: string }>;
+          }
+        >();
+
+        for (const chunk of retrieval.chunks) {
+          const existing = guidesMap.get(chunk.slug);
+          if (existing) {
+            existing.sections.push({
+              sectionTitle: chunk.sectionTitle,
+              excerpt: chunk.text.slice(0, 750),
+            });
+          } else {
+            guidesMap.set(chunk.slug, {
+              slug: chunk.slug,
+              title: chunk.title,
+              summary: chunk.summary,
+              lastUpdated: chunk.lastUpdated,
+              contentHash: chunk.contentHash,
+              sections: [{ sectionTitle: chunk.sectionTitle, excerpt: chunk.text.slice(0, 750) }],
+              officialUrls: chunk.officialUrls,
+            });
+          }
+        }
+
         return {
-          guides: guideHits.map((g) => ({ slug: g.slug, title: g.title, summary: g.summary })),
-          faqs: faqHits.map((f) => ({ question: f.question, answer: f.answer })),
+          lowConfidence: retrieval.lowConfidence,
+          guides: Array.from(guidesMap.values()),
+          faqs: retrieval.faqs.map((f) => ({ question: f.question, answer: f.answer })),
         };
       },
     }),
@@ -285,7 +338,30 @@ export function buildZellijaTools(locale: string, userLocation?: { lat: number; 
 export function toolsForChatbot(
   chatbotType: ChatbotType,
   locale: string,
-  userLocation?: { lat: number; lng: number }
-) {
-  return chatbotType === "zellija" ? buildZellijaTools(locale, userLocation) : undefined;
+  userLocation?: { lat: number; lng: number },
+  options: { enableWebSearch?: boolean } = {}
+): ToolSet | undefined {
+  if (chatbotType === "zellija") {
+    const tools: ToolSet = {
+      ...buildZellijaTools(locale, userLocation),
+    };
+    if (options.enableWebSearch) {
+      tools.webSearch = createOfficialWebSearchTool();
+    }
+    return tools;
+  }
+
+  // Specialists (dalilah, loubna, riad, ilham) always get follow-up chips and
+  // can also verify live German rules on allowlisted official portals when enabled.
+  const specialistTools: ToolSet = {
+    citeGuide: citeGuideTool,
+    showWhatsAppFallback: showWhatsAppFallbackTool,
+    suggestFollowUps: suggestFollowUpsTool,
+  };
+
+  if (options.enableWebSearch) {
+    specialistTools.webSearch = createOfficialWebSearchTool();
+  }
+
+  return specialistTools;
 }

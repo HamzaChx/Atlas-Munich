@@ -13,13 +13,21 @@ import { GuideFreshness } from "@/components/shared/GuideFreshness";
 import { GuideDossier } from "@/components/shared/GuideDossier";
 import { GuideInlineMarkdown, GuideMarkdown } from "@/components/shared/GuideMarkdown";
 import { GuideUpdates } from "@/components/shared/GuideUpdates";
+import { GuideTasks } from "@/components/shared/GuideTasks";
+import { MovedSections } from "@/components/shared/MovedSections";
 import { GuideStepPrompt } from "@/components/shared/GuideStepPrompt";
 import Image from "next/image";
 import { GUIDE_ART } from "@/lib/category-accents";
 import { neededPapers } from "@/lib/guide-text";
 import { personaForCategory } from "@/lib/guide-personas";
 import { freshnessAt } from "@/lib/date";
-import { guides, getGuideBySlug, getRelatedGuides } from "@/data/guides";
+import {
+  guides,
+  getChildGuides,
+  getGuideBySlug,
+  getMovedSections,
+  getRelatedGuides,
+} from "@/data/guides";
 import { localizeGuide, localizeGuides } from "@/data/guides-i18n";
 import { getCategoryByKey } from "@/data/categories";
 import { categoryHref } from "@/data/hubs";
@@ -106,6 +114,7 @@ export default async function GuidePage({ params }: PageProps) {
      of them (~150 KB each) was pulled into this route's bundle to read a
      handful of nav and guidePage strings. */
   const t = await getTranslations("guidePage");
+  const tExplorer = await getTranslations("hubs.explorer");
   const tNav = await getTranslations("nav");
   const tCategories = await getTranslations("categories");
   const tStep = await getTranslations("guidePage.stepPrompt");
@@ -118,6 +127,11 @@ export default async function GuidePage({ params }: PageProps) {
   // The related-guide cards at the foot of the page need the overlay too.
   const relatedGuides = await localizeGuides(getRelatedGuides(guide), locale);
 
+  // An overview has no sections: it leads to the tasks under it.
+  const tasks = await localizeGuides(getChildGuides(guide.slug), locale);
+  const parent = guide.parent ? getGuideBySlug(guide.parent) : undefined;
+  const localizedParent = parent && (await localizeGuide(parent, locale));
+
   const localizedCategoryTitle = category
     ? tCategories(`${category.key}.title`)
     : guide.categoryKey;
@@ -125,6 +139,9 @@ export default async function GuidePage({ params }: PageProps) {
   const breadcrumbs = [
     { label: tNav("guides"), href: "/guides" },
     { label: localizedCategoryTitle, href: categoryHref(guide.categoryKey) },
+    ...(localizedParent
+      ? [{ label: localizedParent.title, href: `/guides/${localizedParent.slug}` }]
+      : []),
     { label: localizedGuide.title },
   ];
 
@@ -222,6 +239,7 @@ export default async function GuidePage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ReadingProgress guideSlug={guide.slug} />
+      {tasks.length > 0 && <MovedSections moved={getMovedSections(guide.slug)} />}
 
       <section className="page-shell pt-5 sm:pt-8">
         <div className="mb-6 flex items-center justify-between gap-8 sm:mb-10">
@@ -237,7 +255,9 @@ export default async function GuidePage({ params }: PageProps) {
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[0.9375rem] text-zinc-700">
               <span>
-                {localizedGuide.readingTime} {t("minRead")}
+                {tasks.length > 0
+                  ? tExplorer("guides", { count: tasks.length })
+                  : `${localizedGuide.readingTime} ${t("minRead")}`}
                 {author && ` ${t("by")} ${author}`}
               </span>
               {/* When the facts were last checked, and against what. */}
@@ -281,6 +301,8 @@ export default async function GuidePage({ params }: PageProps) {
             {localizedGuide.sections.length > 0 && (
               <TableOfContents className="mb-8 lg:hidden" sections={localizedGuide.sections} />
             )}
+
+            {tasks.length > 0 && <GuideTasks tasks={tasks} />}
 
             <div className="space-y-10 sm:space-y-14">
               {localizedGuide.sections.map((section, index) => (

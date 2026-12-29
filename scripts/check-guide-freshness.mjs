@@ -1,45 +1,42 @@
 #!/usr/bin/env node
 // ============================================
-// Atlas Munich – Guide freshness & content hash manifest check
+// Atlas Munich – what is due for a check
 //
 // Usage:
-//   node scripts/check-guide-freshness.mjs
+//   npm run guides:freshness
 //
-// Scans src/data/guides.ts for every guide slug + lastUpdated date and flags
-// any guide missing a valid YYYY-MM-DD date or older than 18 months.
+// Lists the guides nobody has compared with their official source for six
+// months, which is when the page starts to warn its readers, and the figures
+// in facts.ts whose `until` date has passed. Exits with 1 if anything is due.
 // ============================================
 
 import fs from "node:fs";
-import path from "node:path";
-import crypto from "node:crypto";
 
-const guidesPath = path.resolve(process.cwd(), "src/data/guides.ts");
-const source = fs.readFileSync(guidesPath, "utf8");
+const read = (file) => fs.readFileSync(new URL(`../src/data/${file}`, import.meta.url), "utf8");
+const today = new Date().toISOString().slice(0, 10);
+const limit = new Date();
+limit.setMonth(limit.getMonth() - 6);
+const sixMonthsAgo = limit.toISOString().slice(0, 10);
 
-const entryRe = /slug:\s*"([^"]+)"[\s\S]*?lastUpdated:\s*"([^"]+)"/g;
-const now = Date.now();
-const EIGHTEEN_MONTHS_MS = 18 * 30 * 24 * 60 * 60 * 1000;
+const guides = [
+  ...read("guides.ts").matchAll(/^ {4}slug: "([^"]+)"[\s\S]*?lastVerified: "([^"]+)"/gm),
+].map(([, name, verified]) => ({ name, date: verified, due: verified < sixMonthsAgo }));
 
-let match;
-let count = 0;
-let stale = 0;
+const figures = [
+  ...read("facts.ts").matchAll(
+    /^ {2}(\w+): \{\n {4}value:[\s\S]*?what: "([^"]+)"[\s\S]*?until: "([^"]+)"/gm
+  ),
+].map(([, name, what, until]) => ({ name, what, date: until, due: until <= today }));
 
-while ((match = entryRe.exec(source)) !== null) {
-  count += 1;
-  const [, slug, lastUpdated] = match;
-  const parsed = Date.parse(lastUpdated);
-  const hash = crypto.createHash("sha256").update(match[0]).digest("hex").slice(0, 10);
-
-  if (Number.isNaN(parsed)) {
-    console.error(`INVALID DATE: ${slug} (${lastUpdated})`);
-    stale += 1;
-    continue;
+const print = (title, rows) => {
+  console.log(`\n${title}`);
+  for (const { name, date, due, what } of rows) {
+    console.log(`${due ? "DUE " : "ok  "} ${date}  ${name}${due && what ? ` (${what})` : ""}`);
   }
+};
+print("Guides, by the date they were last verified", guides);
+print("Figures, by the date of the next check", figures);
 
-  const ageMs = now - parsed;
-  const flag = ageMs > EIGHTEEN_MONTHS_MS ? " [REVIEW]" : "";
-  if (flag) stale += 1;
-  console.log(`${slug.padEnd(36)} ${lastUpdated}  ${hash}${flag}`);
-}
-
-console.log(`\nChecked ${count} guides (${stale} flagged for freshness review).`);
+const due = [...guides, ...figures].filter((row) => row.due);
+console.log(`\n${guides.length} guides, ${figures.length} figures, ${due.length} due.`);
+process.exitCode = due.length > 0 ? 1 : 0;

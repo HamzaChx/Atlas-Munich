@@ -124,7 +124,7 @@ describe("grounding", () => {
     const found = await retrieveGroundedContext(darija, "en", {
       extraSearchQuery: "Anmeldung documents",
     });
-    expect(found.chunks.some((chunk) => chunk.slug === "anmeldung-city-registration")).toBe(true);
+    expect(found.chunks.some((chunk) => chunk.slug === "register-address")).toBe(true);
   });
 
   it("admits it when we have written nothing", async () => {
@@ -147,7 +147,7 @@ describe("system prompt", () => {
   });
 
   it("gives the specialists the guide they answer from", () => {
-    const section = getGuideBySlug("anmeldung-city-registration")!.sections[0];
+    const section = getGuideBySlug("register-address")!.sections[0];
     expect(buildSystemPrompt("dalilah", "en", "/", [], { now })).toContain(section.title);
   });
 

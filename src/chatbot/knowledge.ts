@@ -10,7 +10,7 @@
 // Put it in a guide, with a source, and it arrives here by itself.
 // ============================================
 
-import { guides } from "@/data/guides";
+import { guides, isOverview } from "@/data/guides";
 import { sectionBody } from "@/lib/guide-text";
 import type { CategoryKey, Guide } from "@/types";
 import type { ChatbotType } from "./types";
@@ -66,7 +66,8 @@ export function buildVerifiedKnowledge(chatbotType: ChatbotType): string {
   const owned = OWNED_CATEGORIES[chatbotType];
   if (!owned) return "";
   const text = guides
-    .filter((guide) => owned.includes(guide.categoryKey))
+    // An overview only lists its tasks, and those are all here in full.
+    .filter((guide) => owned.includes(guide.categoryKey) && !isOverview(guide))
     .map(guideAsText)
     .join("\n\n");
 

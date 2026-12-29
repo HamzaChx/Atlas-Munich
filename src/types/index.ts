@@ -114,6 +114,12 @@ export interface GuideUpdate {
 
 export interface Guide {
   slug: string;
+  /**
+   * The overview this guide sits under. An overview is a guide other guides
+   * name here: it has no sections of its own and lists its tasks in the order
+   * they stand in guides.ts. A guide has one parent at most, one level deep.
+   */
+  parent?: string;
   title: string;
   /** The title for search engines and shared links, where the page itself does
       not say which city it is about. Falls back to `title`. */

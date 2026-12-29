@@ -4,9 +4,11 @@
 // Atlas Munich – every guide as a card (the "List" view)
 //
 // No tree and nothing to open: all guides are on the page at once, in topic
-// order, each saying what it covers and the one fact that matters most. The
-// first 30 days lead, since everything else hangs on them. The whole card is the link. The pills narrow it to one topic for
-// anyone who wants less on screen, and share the URL hash with the tree.
+// order. A subject with several tasks is one card that lists them, so nobody
+// has to pick from thirty cards; a guide that stands alone says what it covers
+// and the one fact that matters most. The first 30 days lead, since everything
+// else hangs on them. The pills narrow it to one topic, where every task gets
+// its own card, and share the URL hash with the tree.
 // ============================================
 
 import { useActiveFilterRow } from "@/hooks/useActiveFilterRow";
@@ -14,9 +16,10 @@ import { useTranslations } from "next-intl";
 import { FilterPill } from "@/components/shared/FilterPill";
 import { GuideCard } from "@/components/shared/GuideCard";
 import { StaleBadge } from "@/components/shared/GuideFreshness";
-import type { ExplorerTopic } from "@/lib/guide-tree-server";
+import type { ExplorerGuide, ExplorerTopic } from "@/lib/guide-tree-server";
 import type { CategoryKey } from "@/types";
 import type { GuideTarget } from "./LifestyleGuides";
+import { OverviewCard } from "./OverviewCard";
 import { StartGuide } from "./StartGuide";
 
 const START_HERE = "first-30-days-munich";
@@ -35,11 +38,18 @@ export function GuideList({
   /* A link to one guide shows them all, with that one marked. */
   const only = target.guide ? null : target.topic;
   const shown = only ? topics.filter((topic) => topic.key === only) : topics;
-  const all = shown.flatMap((topic) => topic.guides.map((guide) => ({ topic: topic.key, guide })));
+  const tasksOf = (guide: ExplorerGuide) => (guide.children.length > 0 ? guide.children : [guide]);
+  const count = (topic: ExplorerTopic) => topic.guides.flatMap(tasksOf).length;
+  const all = shown.flatMap((topic) =>
+    (only ? topic.guides.flatMap(tasksOf) : topic.guides).map((guide) => ({
+      topic: topic.key,
+      guide,
+    }))
+  );
   const start = only ? undefined : all.find(({ guide }) => guide.slug === START_HERE);
   const cards = all.filter((card) => card !== start);
   const filters = useActiveFilterRow(only);
-  const total = topics.reduce((sum, topic) => sum + topic.guides.length, 0);
+  const total = topics.reduce((sum, topic) => sum + count(topic), 0);
 
   return (
     <nav aria-label={t("label")}>
@@ -60,7 +70,7 @@ export function GuideList({
           <FilterPill
             key={topic.key}
             label={topic.title}
-            count={topic.guides.length}
+            count={count(topic)}
             active={only === topic.key}
             onClick={() => onTopic(only === topic.key ? null : topic.key)}
           />
@@ -75,14 +85,18 @@ export function GuideList({
         )}
         {cards.map(({ topic, guide }) => (
           <li key={guide.slug} className="flex">
-            <GuideCard
-              guide={{ ...guide, categoryKey: topic }}
-              fact={guide.fact}
-              needed={guide.needed}
-              pointed={target.guide === guide.slug}
-            >
-              <StaleBadge verifiedAt={guide.lastVerified} initial={guide.freshness} />
-            </GuideCard>
+            {guide.children.length > 0 ? (
+              <OverviewCard guide={guide} topic={topic} pointed={target.guide === guide.slug} />
+            ) : (
+              <GuideCard
+                guide={{ ...guide, categoryKey: topic }}
+                fact={guide.fact}
+                needed={guide.needed}
+                pointed={target.guide === guide.slug}
+              >
+                <StaleBadge verifiedAt={guide.lastVerified} initial={guide.freshness} />
+              </GuideCard>
+            )}
           </li>
         ))}
       </ul>

@@ -1,6 +1,6 @@
 import { getMessages, getTranslations } from "next-intl/server";
 
-import { guides } from "@/data/guides";
+import { getChildGuides, guides } from "@/data/guides";
 import { localizeGuides } from "@/data/guides-i18n";
 import { getHub } from "@/data/hubs";
 import { freshnessAt, type Freshness } from "@/lib/date";
@@ -55,6 +55,8 @@ export interface ExplorerGuide {
   fact?: GuideDossier["facts"][number];
   needed: string[];
   sections: ExplorerSection[];
+  /** The task guides under an overview; empty for a guide that stands alone. */
+  children: ExplorerGuide[];
 }
 
 export interface ExplorerTopic {
@@ -66,9 +68,10 @@ export interface ExplorerTopic {
 
 /**
  * A hub's guides grouped into topics (one per category, in the hub's own
- * order), with what the tree, the list and the search need: labels,
- * summaries, each guide's freshness, and a plain-text excerpt per section. Excerpts are cut here so the full prose never reaches the
- * client. Topics with no guides yet are left out rather than shown empty.
+ * order), overviews with their tasks inside. Each carries what the tree, the
+ * list and the search need: labels, summaries, freshness and a plain-text
+ * excerpt per section, cut here so the full prose never reaches the client.
+ * Topics with no guides yet are left out rather than shown empty.
  */
 export async function getGuideExplorer(locale: string, hubKey: HubKey): Promise<ExplorerTopic[]> {
   const hub = getHub(hubKey);
@@ -78,6 +81,8 @@ export async function getGuideExplorer(locale: string, hubKey: HubKey): Promise<
     guides.filter((guide) => hub.categoryKeys.includes(guide.categoryKey)),
     locale
   );
+
+  const bySlug = new Map(localized.map((guide) => [guide.slug, guide]));
 
   const toGuide = (guide: Guide): ExplorerGuide => ({
     slug: guide.slug,
@@ -102,6 +107,7 @@ export async function getGuideExplorer(locale: string, hubKey: HubKey): Promise<
         href: `/guides/${guide.slug}#${sub.id}`,
       })),
     })),
+    children: getChildGuides(guide.slug).map((child) => toGuide(bySlug.get(child.slug)!)),
   });
 
   return hub.categoryKeys
@@ -109,7 +115,7 @@ export async function getGuideExplorer(locale: string, hubKey: HubKey): Promise<
       key,
       title: tCategories(`${key}.title`),
       description: tCategories(`${key}.description`),
-      guides: localized.filter((guide) => guide.categoryKey === key).map(toGuide),
+      guides: localized.filter((guide) => guide.categoryKey === key && !guide.parent).map(toGuide),
     }))
     .filter((topic) => topic.guides.length > 0);
 }

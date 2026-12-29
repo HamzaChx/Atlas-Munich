@@ -179,7 +179,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             <Link href="/guides/first-30-days-munich" className={ROW} onClick={onClose}>
               {home("firstMonth")}
             </Link>
-            <Link href="/guides/anmeldung-city-registration" className={ROW} onClick={onClose}>
+            <Link href="/guides/register-address" className={ROW} onClick={onClose}>
               Anmeldung
             </Link>
             <Link href="/guides/find-apartment-munich" className={ROW} onClick={onClose}>

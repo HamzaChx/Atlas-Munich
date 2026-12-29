@@ -1,4 +1,7 @@
 import { FAQ, HubKey } from "@/types";
+import { figuresIn } from "./facts";
+
+const f = figuresIn("en");
 
 // ============================================
 // Atlas Munich – general questions
@@ -6,16 +9,15 @@ import { FAQ, HubKey } from "@/types";
 // English source of truth. French and German live in faqs.fr.ts / faqs.de.ts,
 // keyed by id, and are laid over this list by faqs-i18n.ts.
 //
-// These answers must agree with the guides. Every figure here was checked on
-// 2026-12-23 against the official page or statute it rests on, or is quoted
-// from a guide that carries its own `lastVerified` date. Sources for figures
-// that appear only here:
-//   - Deutschlandticket price: bahn.de
-//   - Discounted student ticket: mvg.de, mvv-muenchen.de (Bayerisches Ermäßigungsticket)
+// These answers must agree with the guides. Amounts that a guide also quotes
+// come from facts.ts, with their source and the date they were checked. The
+// rest was checked on 2026-12-23 against the official page or statute it rests
+// on. Sources for what appears only here:
+//   - Monthly budget: LMU's page on living costs (undated, read 2026-12-29)
+//   - Emergency service of the immigration office: stadt.muenchen.de (2026-12-29)
 //   - Student insurance: tk.de, aok.de, §§ 5, 8, 175, 199a SGB V
 //   - Broadcasting fee: rundfunkbeitrag.de
 //   - Basic account: § 31 ZKG
-//   - Minimum wage and mini-job limit: bmas.de, magazin.minijob-zentrale.de
 // ============================================
 
 export const faqs: FAQ[] = [
@@ -32,8 +34,7 @@ export const faqs: FAQ[] = [
     id: "faq-general-2",
     hub: "community",
     question: "How much money do I need per month to live in Munich?",
-    answer:
-      "The immigration office uses 992 euros a month as the minimum for a student, and in Munich that is tight. Rent decides everything: a room in a student residence averages about 400 euros, while the city's rent index puts normal flats at 15.38 euros per square metre before utilities. On top of rent, plan for student health insurance (roughly 140 to 160 euros), a transport ticket (46.80 euros for students from January 2027), food, phone, and your share of the broadcasting fee (18.36 euros per flat).",
+    answer: `LMU estimates about 1,500 euros a month. Most of it is rent: 700 to 1,000 euros for a private room or flat, 400 to 600 euros for a student residence, running costs included. The immigration office only asks you to show ${f.monthlyFunds} euros a month, and in Munich that is tight. Student health insurance costs roughly 140 to 160 euros, the student ticket ${f.studentTicket} euros from January 2027, and the broadcasting fee ${f.broadcastingFee} euros per flat. For the first month, also set aside your deposit, which can be up to three months of cold rent.`,
     tags: ["newcomer", "budget-friendly"],
   },
   {
@@ -51,7 +52,7 @@ export const faqs: FAQ[] = [
     hub: "lifestyle",
     question: "How hard is it to find an apartment in Munich?",
     answer:
-      "Hard, but doable. Demand is far above supply, so in our experience you should start two to three months before you need to move, have your documents ready as one PDF, and answer new listings within hours. Put yourself on the Studierendenwerk waiting list as early as possible, and treat a sublet (Zwischenmiete) as a good first step, not a failure.",
+      "Hard, but doable. In our experience you should start two to three months before you need to move and answer new listings within hours. Keep your documents ready as one PDF, but send proof of income only once the landlord has chosen you. Apply for a student residence as early as possible, because the wait is one to seven semesters. A sublet (Zwischenmiete) is a good first step if you can register your address there.",
     categoryKey: "rent-housing",
     tags: ["newcomer", "urgent"],
   },
@@ -88,7 +89,7 @@ export const faqs: FAQ[] = [
     hub: "lifestyle",
     question: "What is the KVR?",
     answer:
-      "The KVR (Kreisverwaltungsreferat) is the city department behind most of your paperwork. Two parts of it matter to you. The Bürgerbüro registers your address, at six locations. The Servicestelle für Zuwanderung und Einbürgerung, which many people still call the Ausländerbehörde, handles residence permits at Ruppertstraße 19.",
+      "The KVR (Kreisverwaltungsreferat) is the city department behind most of your paperwork. Two parts of it matter to you. The Bürgerbüro registers your address, at six locations. The Servicestelle für Zuwanderung und Einbürgerung, which many people still call the Ausländerbehörde, handles residence permits at Ruppertstraße 19. If you live outside the city, for example in Garching, the KVR is not your office: your town registers your address, and the Landratsamt München handles your permit.",
     categoryKey: "kvr-residence",
     tags: ["newcomer", "official"],
   },
@@ -115,7 +116,7 @@ export const faqs: FAQ[] = [
     hub: "lifestyle",
     question: "What documents do I need for the Anmeldung?",
     answer:
-      "Two things: a valid passport or ID card for every person you register, and the Wohnungsgeberbestätigung signed by your landlord. The registration form (Meldeschein) is optional, but filling it in beforehand saves time. If the landlord's confirmation is missing, bring the city's declaration explaining why and hand the confirmation in later. A rental contract does not replace it.",
+      "Two things: a valid passport or ID card for every person you register, and the Wohnungsgeberbestätigung signed by your landlord. The registration form (Meldeschein) is optional, but filling it in beforehand saves time. If the landlord's confirmation is missing, bring the city's declaration explaining why, and hand in the signed confirmation within two weeks. A rental contract does not replace it.",
     categoryKey: "kvr-residence",
     tags: ["documents", "official"],
   },
@@ -124,7 +125,7 @@ export const faqs: FAQ[] = [
     hub: "lifestyle",
     question: "What is a Wohnungsgeberbestätigung?",
     answer:
-      "It is the written confirmation from whoever gives you the flat that you have moved in. The law requires them to give it to you within two weeks of your move. Ask for it when you sign the contract. If they refuse or delay, tell the registration office straight away: in Munich you can still register with the city's declaration on the missing confirmation.",
+      "It is the written confirmation that you have moved in. Whoever gives you the flat has to sign it within two weeks of your move: the owner, the property manager, or the main tenant you rent from. Ask for it when you sign the contract. If they refuse or delay, you can still register in Munich with the city's declaration on the missing confirmation. You then have two weeks to hand in the signed one, so tell the office if the landlord keeps refusing.",
     categoryKey: "kvr-residence",
     tags: ["documents", "official"],
   },
@@ -141,8 +142,7 @@ export const faqs: FAQ[] = [
     id: "faq-kvr-7",
     hub: "lifestyle",
     question: "What documents do I need for a residence permit?",
-    answer:
-      "The completed application form, your valid passport, a digital biometric photo, your admission letter or enrolment certificate, proof of health insurance valid for at least one year, and proof of financing. For a first application that is usually a blocked account with 11,904 euros. A scholarship, a sponsor's declaration (Verpflichtungserklärung) or a notarised declaration from your parents also works. Add your entry visa if you needed one.",
+    answer: `The completed application form, your valid passport, a digital biometric photo, your admission letter or enrolment certificate, proof of health insurance valid for at least one year, and proof of financing. For a first application that is usually a blocked account with ${f.blockedAccount} euros. A scholarship, a sponsor's declaration (Verpflichtungserklärung) or a notarised declaration from your parents also works. Add your entry visa if you needed one.`,
     categoryKey: "kvr-residence",
     tags: ["documents", "official"],
   },
@@ -150,8 +150,7 @@ export const faqs: FAQ[] = [
     id: "faq-kvr-8",
     hub: "lifestyle",
     question: "How long does a residence permit take and what does it cost?",
-    answer:
-      "Processing can take up to 10 months, and TUM tells its students to expect about a year, so apply as early as you can. A first permit costs 100 euros. An extension costs 93 euros, or 96 euros if it is for three months or less. There is no fee if your scholarship comes from German public funds, a German foundation or an EU-funded programme. In Munich a student permit is usually granted for three years, or for the length of your course if that is shorter.",
+    answer: `Processing can take up to 10 months, and TUM tells its students to expect about a year, so apply as early as you can. A first permit costs ${f.permitFirst} euros. An extension costs ${f.permitExtension} euros, or ${f.permitShortExtension} euros if it is for three months or less. There is no fee if your scholarship comes from German public funds, a German foundation or an EU-funded programme. In Munich a student permit is usually granted for three years, or for the length of your course if that is shorter.`,
     categoryKey: "kvr-residence",
     tags: ["documents", "official"],
   },
@@ -160,7 +159,7 @@ export const faqs: FAQ[] = [
     hub: "lifestyle",
     question: "What is a Fiktionsbescheinigung?",
     answer:
-      "It is a paper saying that your stay counts as legal while the office decides on your application. If you applied on time in Munich, the confirmation you save after submitting the online form already states that your old visa or permit stays valid and that you may keep working as before. Do not travel on that confirmation alone. If your visa or permit has expired, you need the Fiktionsbescheinigung itself to come back, and one kind of it (§ 81 (3), for people who entered without a visa) does not allow re-entry at all. Ask the Servicestelle well before you book.",
+      "It is a paper saying that your stay counts as legal while the office decides on your application. If you applied on time in Munich, the confirmation you save after submitting the online form already states that your old visa or permit stays valid and that you may keep working as before. Do not travel on that confirmation alone. If your visa or permit has expired, you need the Fiktionsbescheinigung itself to come back, and one kind of it (§ 81 (3), for people who entered without a visa) does not allow re-entry at all. Ask the office for it well before you book. By law it has to give you one.",
     categoryKey: "kvr-residence",
     tags: ["documents", "official"],
   },
@@ -178,7 +177,7 @@ export const faqs: FAQ[] = [
     hub: "lifestyle",
     question: "My permit case is urgent. What can I do?",
     answer:
-      "If your permit is about to expire, submit the online application now rather than waiting until the file is perfect. The confirmation protects your stay from that moment. If you have to travel or could lose a job, write to the Servicestelle für Zuwanderung und Einbürgerung through the contact form on its page or call +49 89 233-96010, and attach proof such as a letter from your employer. The office only sees people with an appointment.",
+      "If your permit is about to expire, submit the online application now rather than waiting until the file is perfect. The confirmation protects your stay from that moment. For proven emergencies, such as an urgent trip or a job you would lose, the city has an emergency service for students and graduates. You need an appointment, booking it is free, and you have to bring proof. Starting a new job does not count as an emergency. For anything else, write through the contact form of the Servicestelle or call +49 89 233-96010.",
     categoryKey: "kvr-residence",
     tags: ["urgent", "official"],
   },
@@ -196,7 +195,7 @@ export const faqs: FAQ[] = [
     hub: "lifestyle",
     question: "How do I contact the immigration office?",
     answer:
-      "It is called the Servicestelle für Zuwanderung und Einbürgerung and belongs to the KVR. You find it at Ruppertstraße 19, 80337 Munich, entrance C, by appointment only. The phone number is +49 89 233-96010, and its page on stadt.muenchen.de has a contact form. For your address registration you need a Bürgerbüro instead.",
+      "If you are registered in the city, it is the Servicestelle für Zuwanderung und Einbürgerung, which belongs to the KVR. You find it at Ruppertstraße 19, 80337 Munich, entrance C, by appointment only. The phone number is +49 89 233-96010, and its page on stadt.muenchen.de has a contact form. If you are registered in Garching or another town in the district of Munich, contact the Landratsamt München instead. For your address registration you need a Bürgerbüro.",
     categoryKey: "kvr-residence",
     tags: ["official"],
   },
@@ -235,8 +234,7 @@ export const faqs: FAQ[] = [
     id: "faq-uni-1",
     hub: "lifestyle",
     question: "Is there still a semester ticket?",
-    answer:
-      "No. It ended with the winter semester 2023/24, and your student card is not a ticket. Students in Bavaria can buy the discounted Deutschlandticket (Bayerisches Ermäßigungsticket) instead, for 46.80 euros a month from January 2027 (43 euros before). It is a monthly subscription valid on local and regional transport in all of Germany. You order it online, for example from MVG, with an enrolment certificate that is not older than two months. The regular Deutschlandticket costs 66.80 euros from January 2027.",
+    answer: `No. It ended with the winter semester 2023/24, and your student card is not a ticket. Students in Bavaria can buy the discounted Deutschlandticket (Bayerisches Ermäßigungsticket) instead, for ${f.studentTicket} euros a month from January 2027 (43 euros before). It is a monthly subscription valid on local and regional transport in all of Germany. You order it online, for example from MVG, with an enrolment certificate that is not older than two months, and you send a new one every six months. The regular Deutschlandticket costs ${f.deutschlandticket} euros from January 2027.`,
     categoryKey: "university-life",
     tags: ["tips", "official"],
   },
@@ -253,8 +251,7 @@ export const faqs: FAQ[] = [
     id: "faq-uni-4",
     hub: "lifestyle",
     question: "Is studying in Munich free for non-EU students?",
-    answer:
-      "At LMU, regular degree programmes charge no tuition. TUM does charge non-EU students who started in the winter semester 2024/25 or later: usually 2,000 or 3,000 euros a semester for a bachelor's and 4,000 or 6,000 euros for a master's. The rates for new students rise from the winter semester 2027/28. Hochschule München charges non-EU students who first enrolled in the winter semester 2026/27 or later 500 euros a semester for a bachelor's and 700 euros for a master's. There are waivers and scholarships with their own deadlines, so check the page of your programme. Everyone also pays the 97 euro semester fee, at all three.",
+    answer: `At LMU, regular degree programmes charge no tuition. TUM does charge non-EU students who started in the winter semester 2024/25 or later: usually 2,000 or 3,000 euros a semester for a bachelor's and 4,000 or 6,000 euros for a master's. The rates for new students rise from the winter semester 2027/28. Hochschule München charges non-EU students who first enrolled in the winter semester 2026/27 or later 500 euros a semester for a bachelor's and 700 euros for a master's. There are waivers and scholarships with their own deadlines, so check the page of your programme. Everyone also pays the ${f.semesterFee} euro semester fee, at all three.`,
     categoryKey: "university-life",
     tags: ["budget-friendly", "official"],
   },
@@ -301,8 +298,7 @@ export const faqs: FAQ[] = [
     id: "faq-career-1",
     hub: "lifestyle",
     question: "Can international students work in Germany?",
-    answer:
-      "Yes. EU students can work without restrictions. Non-EU students with a student residence permit can work 140 full days or 280 half days per calendar year (§ 16b (3) AufenthG), and work during semester breaks counts toward that limit. Student jobs at your own university (HiWi, tutor) and mandatory internships do not count. Working more needs permission from the immigration office first.",
+    answer: `Yes. EU students can work without restrictions. Non-EU students with a student residence permit can work ${f.workDays} full days or ${f.workHalfDays} half days per calendar year (§ 16b (3) AufenthG). A day of up to four hours is a half day. You can also count by week: a week with up to 20 hours during lectures, or any week in the semester break, then counts as 2.5 days. Student jobs at your own university (HiWi, tutor) and mandatory internships do not count. Working more needs permission from the immigration office first.`,
     categoryKey: "career",
     tags: ["official"],
   },
@@ -310,8 +306,7 @@ export const faqs: FAQ[] = [
     id: "faq-career-2",
     hub: "lifestyle",
     question: "What is a Werkstudent?",
-    answer:
-      "A working student, employed part-time: at most 20 hours a week during the lecture period, more during breaks. In return you pay no health, long-term care or unemployment contributions from your wage, only pension insurance. For non-EU students every working day, including in the breaks, still counts toward the 140-day annual limit on the residence permit.",
+    answer: `A working student, employed part-time: at most 20 hours a week during the lecture period, more during breaks. In return you pay no health, long-term care or unemployment contributions from your wage, only pension insurance. For non-EU students the job also counts toward the ${f.workDays}-day limit on the residence permit, in the breaks too. With 20 hours a week it uses at most 2.5 days a week, so you stay under the limit all year.`,
     categoryKey: "career",
     tags: ["tips"],
   },
@@ -319,8 +314,7 @@ export const faqs: FAQ[] = [
     id: "faq-career-5",
     hub: "lifestyle",
     question: "What is the minimum wage, and how much can I earn in a mini-job?",
-    answer:
-      "The minimum wage is 13.90 euros an hour in 2026 and rises to 14.60 euros on 1 January 2027. The mini-job limit rises with it, from 603 to 633 euros a month on average. Up to that limit you usually pay no tax or social contributions from your wage, except pension contributions unless you opt out.",
+    answer: `The minimum wage is 13.90 euros an hour in 2026 and rises to ${f.minimumWage} euros on 1 January 2027. The mini-job limit rises with it, from 603 to ${f.miniJob} euros a month on average. Up to that limit you usually pay no tax or social contributions from your wage, except pension contributions unless you opt out.`,
     categoryKey: "career",
     tags: ["official"],
   },
@@ -357,8 +351,7 @@ export const faqs: FAQ[] = [
     id: "faq-apps-2",
     hub: "lifestyle",
     question: "How do I buy public transport tickets?",
-    answer:
-      "In the MVV-App, MVGO or DB Navigator, or at the machines in every station. If you travel most days, a Deutschlandticket is usually the better deal: 63 euros a month until the end of 2026, then 66.80 euros, and less for students in Bavaria. Paper tickets from a machine often need to be stamped before you start.",
+    answer: `In the MVV-App, MVGO or DB Navigator, or at the machines in every station. If you travel most days, a Deutschlandticket is usually the better deal: 63 euros a month until the end of 2026, then ${f.deutschlandticket} euros, and less for students in Bavaria. Paper tickets from a machine often need to be stamped before you start.`,
     categoryKey: "useful-apps",
     tags: ["tips"],
   },
@@ -367,7 +360,7 @@ export const faqs: FAQ[] = [
     hub: "lifestyle",
     question: "Can I open a bank account without a permanent address?",
     answer:
-      "Yes. Anyone legally staying in the EU has the right to a basic account (Basiskonto), even without a fixed address, and the bank must offer it within ten business days of a complete application (§ 31 ZKG). Many banks still ask for your registration certificate for their standard accounts, so it is easier once your Anmeldung is done.",
+      "Yes. Anyone legally staying in the EU has the right to a basic account (Basiskonto), even without a fixed address, and the bank must offer it within ten business days of a complete application (§ 31 ZKG). Bring your passport, because a Fiktionsbescheinigung is not accepted as ID. Many banks still ask for your registration certificate for their standard accounts, so it is easier once your Anmeldung is done.",
     categoryKey: "useful-apps",
     tags: ["official", "newcomer"],
   },
@@ -375,8 +368,7 @@ export const faqs: FAQ[] = [
     id: "faq-apps-4",
     hub: "lifestyle",
     question: "I got a letter about the Rundfunkbeitrag. Do I have to pay?",
-    answer:
-      "Yes, it is real. The broadcasting fee is 18.36 euros a month per flat, not per person, whether or not you own a TV. In a shared flat one person pays and the others report that person's contribution number. In a student residence, a room that opens onto a shared public corridor counts as its own flat. If you receive BAföG, you can apply for an exemption.",
+    answer: `Yes, it is real. The broadcasting fee is ${f.broadcastingFee} euros a month per flat, not per person, whether or not you own a TV. In a shared flat one person pays and the others report that person's contribution number. In a student residence, a room that opens onto a shared public corridor counts as its own flat. If you receive BAföG, you can apply for an exemption.`,
     categoryKey: "useful-apps",
     tags: ["official", "newcomer"],
   },

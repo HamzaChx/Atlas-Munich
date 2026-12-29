@@ -69,14 +69,14 @@ afterEach(() => {
 it("grounds an answer, cites the guide, and stops once the follow-ups are out", async () => {
   const log = vi.spyOn(console, "log").mockImplementation(() => {});
   const model = play([
-    [call("citeGuide", { slug: "anmeldung-city-registration" })],
+    [call("citeGuide", { slug: "register-address" })],
     [...text("Bring your passport."), call("suggestFollowUps", { suggestions: ["And after?"] })],
     text("Said twice."),
   ]);
   const response = await ask("What documents do I need for the Anmeldung?");
   const body = await response.text();
 
-  expect(response.headers.get("x-atlas-sources")).toContain("anmeldung-city-registration@20");
+  expect(response.headers.get("x-atlas-sources")).toContain("register-address@20");
   expect(body).toContain("Bring your passport.");
   expect(body).not.toContain("Said twice.");
   expect(JSON.stringify(model.doStreamCalls[0].prompt)).toContain("retrieved-grounding");
@@ -88,7 +88,7 @@ it("grounds an answer, cites the guide, and stops once the follow-ups are out", 
 
 it("keeps the last step for the answer when the cards came first", async () => {
   vi.spyOn(console, "log").mockImplementation(() => {});
-  const cite = [call("citeGuide", { slug: "anmeldung-city-registration" })];
+  const cite = [call("citeGuide", { slug: "register-address" })];
   const model = play([cite, cite, cite, text("Bring your passport.")]);
   expect(await (await ask("Anmeldung?")).text()).toContain("Bring your passport.");
   expect(model.doStreamCalls.map((step) => step.toolChoice?.type)).toEqual([

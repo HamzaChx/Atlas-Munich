@@ -39,8 +39,13 @@
             <div id="canvas-host" class="canvas-host" aria-hidden="true"></div>
             <div id="pins" class="pins" aria-label="Map destinations"></div>
             <div class="stage-top">
-              <div class="stage-place">
-                <span data-icon="map-pin"></span><span id="place-name">MUNICH, DE</span>
+              <div class="stage-location">
+                <button id="back-to-town" class="stage-back" type="button" hidden>
+                  <span data-icon="chevron-left"></span>Back to town
+                </button>
+                <div class="stage-place">
+                  <span data-icon="map-pin"></span><span id="place-name">MUNICH, DE</span>
+                </div>
               </div>
               <div class="scene-tools" aria-label="Map camera controls">
                 <button

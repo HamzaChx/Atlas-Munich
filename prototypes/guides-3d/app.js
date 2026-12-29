@@ -152,6 +152,7 @@ const guideIndex = districts.flatMap((district, districtIndex) =>
 
 const host = document.querySelector("#canvas-host");
 const stage = host.closest(".stage");
+const backToTown = document.querySelector("#back-to-town");
 const panel = document.querySelector("#panel");
 const cabinet = document.querySelector(".guide-panel");
 const sign = document.querySelector("#directory-sign");
@@ -263,6 +264,7 @@ function openGuide(districtIndex, index, focus = true) {
 
 function updateScene() {
   const district = districts[selected];
+  backToTown.hidden = !district;
   if (district) {
     place.textContent = district.building.toUpperCase();
     hint.innerHTML = `${icon(district.icon)} ${escapeHTML(district.hint)}`;
@@ -429,6 +431,10 @@ document.querySelector("#rotate").addEventListener("click", () => camera?.rotate
 document.querySelector("#zoom-in").addEventListener("click", () => camera?.zoom(1));
 document.querySelector("#zoom-out").addEventListener("click", () => camera?.zoom(-1));
 document.querySelector("#reset").addEventListener("click", () => camera?.reset());
+backToTown.addEventListener("click", () => {
+  setMode("map");
+  stage.focus({ preventScroll: true });
+});
 mapMode.addEventListener("click", () => setMode("map"));
 listMode.addEventListener("click", () => setMode("list"));
 query.addEventListener("input", () => renderPanel());

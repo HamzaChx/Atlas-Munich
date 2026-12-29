@@ -51,14 +51,14 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
       )}
 
       {hubKey === "lifestyle" ? (
-        <header className="page-shell flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pb-5 pt-6 sm:pt-9">
-          <h1 className="font-display text-[clamp(2.4rem,5.9vw,5rem)] font-bold leading-[0.98] tracking-[-0.06em] text-foreground">
-            {tMap("lead")} <span className="text-zellige">{tMap("accent")}</span>
-          </h1>
-          <p className="max-w-[19rem] text-pretty leading-snug text-zinc-600 sm:pb-1">
-            {tMap("intro")}
-          </p>
-        </header>
+        <PageHead
+          title={
+            <>
+              {tMap("lead")} <span className="text-zellige">{tMap("accent")}</span>
+            </>
+          }
+          subtitle={tMap("intro")}
+        />
       ) : (
         <PageHead title={t(`${hubKey}.title`)} subtitle={t(`${hubKey}.subtitle`)} />
       )}

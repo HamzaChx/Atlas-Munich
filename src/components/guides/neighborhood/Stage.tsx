@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useEffectEvent, useLayoutEffect, useRef } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   ChevronLeft,
   FileText,
@@ -14,6 +14,7 @@ import {
   Scan,
 } from "lucide-react";
 
+import type { ChecklistProgress } from "@/lib/checklist";
 import type { SceneControls, SceneDistrict, ScenePoint } from "./scene";
 import styles from "./neighborhood.module.css";
 
@@ -91,6 +92,8 @@ export interface NeighborhoodPin {
   number?: string;
   planned?: boolean;
   inactive?: boolean;
+  progress?: ChecklistProgress;
+  progressLabel?: string;
 }
 
 export function Stage({
@@ -121,6 +124,8 @@ export function Stage({
   onUnavailable(): void;
 }) {
   const t = useTranslations("neighborhood");
+  const format = useFormatter();
+  const id = useId();
   const section = useRef<HTMLElement>(null);
   const meshHost = useRef<HTMLDivElement>(null);
   const pinHost = useRef<HTMLDivElement>(null);
@@ -196,13 +201,26 @@ export function Stage({
       >
         {pins.map(
           (
-            { key, label, accessibleLabel, Icon, color, tint, number, planned, inactive },
+            {
+              key,
+              label,
+              accessibleLabel,
+              Icon,
+              color,
+              tint,
+              number,
+              planned,
+              inactive,
+              progress,
+              progressLabel,
+            },
             index
           ) => (
             <button
               key={key}
               type="button"
               aria-label={accessibleLabel}
+              aria-describedby={progressLabel ? `${id}-${index}-progress` : undefined}
               aria-pressed={active === null ? undefined : index === selected}
               data-linked={active !== null && focus === index ? "" : undefined}
               data-planned={planned ? "" : undefined}
@@ -226,9 +244,20 @@ export function Stage({
               onBlur={() => onHover()}
             >
               <span className={styles.marker} aria-hidden="true">
-                {number ?? (Icon && <Icon />)}
+                {progress ? (
+                  <span className={styles.pinProgress}>
+                    {format.number(progress.done)}/{format.number(progress.total)}
+                  </span>
+                ) : (
+                  (number ?? (Icon && <Icon />))
+                )}
               </span>
               {label}
+              {progressLabel && (
+                <span className="sr-only" id={`${id}-${index}-progress`}>
+                  {progressLabel}
+                </span>
+              )}
             </button>
           )
         )}

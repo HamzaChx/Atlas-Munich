@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   FileText,
   List,
   Route,
@@ -16,7 +17,8 @@ import { GuideAskPrompt } from "@/components/shared/GuideAskPrompt";
 import { GuideFreshness } from "@/components/shared/GuideFreshness";
 import { Link } from "@/i18n/navigation";
 import type { GuideTarget } from "@/components/hubs/LifestyleGuides";
-import { useGuideChecklist } from "@/lib/checklist";
+import { useChecklistOverview, useGuideChecklist } from "@/lib/checklist";
+import { neededPapers } from "@/lib/guide-text";
 import type { ExplorerGuide, ExplorerTopic } from "@/lib/guide-tree-server";
 import type { GuideDocument } from "@/types";
 
@@ -91,19 +93,19 @@ function Papers({
 }) {
   const t = useTranslations("neighborhood");
   const ask = useTranslations("guideAsk");
+  const headingId = useId();
   const { ticks, toggle } = useGuideChecklist(
     guide.slug,
     guide.documents.map(({ id }) => id)
   );
   if (!items.length) return null;
-  const required = items.filter(({ optional }) => !optional);
-  const counted = required.length ? required : items;
-  const done = counted.filter(({ id }) => ticks.has(id)).length;
+  const counted = neededPapers({ dossier: { documents: items } });
+  const done = counted.filter((id) => ticks.has(id)).length;
 
   return (
-    <section className={styles.papers}>
+    <section className={styles.papers} data-preparation tabIndex={-1} aria-labelledby={headingId}>
       <div className={styles.paperHeading}>
-        <h3>{t("prepare")}</h3>
+        <h3 id={headingId}>{t("prepare")}</h3>
         <span aria-live="polite">{ask("progress", { done, total: counted.length })}</span>
       </div>
       <ul>
@@ -151,7 +153,7 @@ export function Neighborhood({
   const [hoverIndex, setHoverIndex] = useState<number>();
   const drawer = useRef<HTMLDivElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
-  const focusDrawer = useRef(false);
+  const focusDrawer = useRef<"drawer" | "checklist" | false>(false);
   const districts = useMemo(
     () =>
       buildings.map((building) => ({
@@ -160,6 +162,15 @@ export function Neighborhood({
       })),
     [topics]
   );
+
+  const allGuides = useMemo(() => districts.flatMap(({ guides }) => guides), [districts]);
+  const { progress, resume } = useChecklistOverview(allGuides);
+  const nextGuide = allGuides.find(({ slug }) => slug === resume);
+  const nextBuilding = nextGuide && districts.find((entry) => entry.guides.includes(nextGuide));
+  const progressLabel = (slug: string) => {
+    const value = progress[slug];
+    return value ? ask("progress", { done: value.done, total: value.total }) : null;
+  };
 
   const districtIndex = districts.findIndex(({ key }) => key === target.topic);
   const district = districts[districtIndex];
@@ -189,9 +200,12 @@ export function Neighborhood({
   const linked = district
     ? (hoverIndex ?? (guideIndex >= 0 ? guideIndex : plannedIndex))
     : hoverIndex;
-  const choose = (next: GuideTarget, focus: "drawer" | "scene" | "stay" = "drawer") => {
+  const choose = (
+    next: GuideTarget,
+    focus: "drawer" | "checklist" | "scene" | "stay" = "drawer"
+  ) => {
     setHoverIndex(undefined);
-    focusDrawer.current = focus === "drawer";
+    focusDrawer.current = focus === "drawer" || focus === "checklist" ? focus : false;
     onTarget(next);
     if (focus === "scene") {
       const stage = workspace.current?.querySelector<HTMLElement>("section[tabindex]");
@@ -234,9 +248,18 @@ export function Neighborhood({
   }
 
   useEffect(() => {
-    if (!focusDrawer.current) return;
+    const requested = focusDrawer.current;
+    if (!requested) return;
     focusDrawer.current = false;
     drawer.current?.scrollTo({ top: 0 });
+    if (requested === "checklist") {
+      const checklist = drawer.current?.querySelector<HTMLElement>("[data-preparation]");
+      if (checklist) {
+        checklist.focus({ preventScroll: true });
+        checklist.scrollIntoView({ block: "nearest", behavior: "instant" });
+        return;
+      }
+    }
     const heading = drawer.current?.querySelector("h2");
     heading?.focus({ preventScroll: true });
     if (window.matchMedia("(max-width: 860px)").matches)
@@ -254,6 +277,8 @@ export function Neighborhood({
           color: district.color,
           tint: district.tint,
           planned: index === plannedIndex,
+          progress: progress[article.slug],
+          progressLabel: progressLabel(article.slug) ?? undefined,
         };
       })
     : districts.map((building) => {
@@ -288,11 +313,13 @@ export function Neighborhood({
     <DrawerRow
       key={article.slug}
       title={article.title}
-      detail={
-        showMinutes
-          ? `${objectName(article.slug)} · ${guidesCopy("minutes", { count: article.readingTime })}`
-          : objectName(article.slug)
-      }
+      detail={[
+        objectName(article.slug),
+        progressLabel(article.slug) ??
+          (showMinutes ? guidesCopy("minutes", { count: article.readingTime }) : null),
+      ]
+        .filter(Boolean)
+        .join(" · ")}
       Icon={objectIcons.get(article.slug) ?? FileText}
       theme={district}
       linked={linked === index}
@@ -470,6 +497,24 @@ export function Neighborhood({
             <>
               <h2 tabIndex={-1}>{t("where")}</h2>
               <p>{t("choose")}</p>
+              {nextGuide && nextBuilding && (
+                <button
+                  type="button"
+                  className={styles.resumeGuide}
+                  onClick={() =>
+                    choose({ topic: nextBuilding.key, guide: nextGuide.slug }, "checklist")
+                  }
+                >
+                  <ClipboardList aria-hidden="true" />
+                  <span>
+                    <strong>{t("resume")}</strong>
+                    <small>
+                      {nextGuide.title} · {progressLabel(nextGuide.slug)}
+                    </small>
+                  </span>
+                  <ChevronRight aria-hidden="true" />
+                </button>
+              )}
               <button
                 type="button"
                 className={styles.startRoute}

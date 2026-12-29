@@ -79,6 +79,10 @@
   font-size: 0.875rem;
   font-weight: 760;
 }
+.pinProgress {
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
 .pin[hidden],
 .loading[hidden] {
   display: none;
@@ -573,7 +577,8 @@
   }
 }
 
-.startRoute {
+.startRoute,
+.resumeGuide {
   width: 100%;
   display: flex;
   align-items: center;
@@ -589,10 +594,32 @@
   font-weight: 780;
   text-align: start;
 }
-.startRoute span {
+.startRoute span,
+.resumeGuide span {
   flex: 1;
 }
 .startRoute:hover {
   border-color: #365a4d;
   background: #dce7da;
+}
+
+.resumeGuide {
+  background: var(--paper);
+}
+.resumeGuide span {
+  min-width: 0;
+}
+.resumeGuide strong,
+.resumeGuide small {
+  display: block;
+}
+.resumeGuide small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 560;
+}
+.resumeGuide:hover {
+  border-color: #365a4d;
+  background: #e5ebe0;
 }

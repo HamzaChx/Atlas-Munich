@@ -34,6 +34,7 @@ import { resolveModel, REASONING_EFFORT, type ModelTier, type ResolvedModel } fr
 import {
   retrieveGroundedContext,
   formatRetrievedContextForPrompt,
+  formatOpenGuideContext,
   type RetrievalResult,
 } from "./retrieval";
 import { generateTraceId, logAskTrace, extractDomains, type GroundingMode } from "./trace-log";
@@ -243,11 +244,14 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
   const classification = await classifyTurn(latestUserMessage, locale, abortSignal);
 
   // Step 2: Deterministic hybrid retrieval over localized guides + FAQs.
-  const retrieval = await retrieveGroundedContext(latestUserMessage, locale, {
-    maxChunks: 5,
-    maxFaqs: 3,
-    extraSearchQuery: classification.searchQuery,
-  });
+  const [retrieval, guideContext] = await Promise.all([
+    retrieveGroundedContext(latestUserMessage, locale, {
+      maxChunks: 5,
+      maxFaqs: 3,
+      extraSearchQuery: classification.searchQuery,
+    }),
+    formatOpenGuideContext(currentPath, latestUserMessage, locale),
+  ]);
 
   // Skip web search for pure site-about queries or place-map queries.
   const isPlaceOrAbout =
@@ -261,7 +265,9 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
   let resolved: ResolvedModel = resolveModel(targetTier);
   let fallbackUsed = false;
 
-  const retrievedContext = formatRetrievedContextForPrompt(retrieval);
+  const retrievedContext = [formatRetrievedContextForPrompt(retrieval), guideContext]
+    .filter(Boolean)
+    .join("\n\n");
   const systemPrompt = buildSystemPrompt(chatbotType, locale, currentPath, declinedHandoffs, {
     retrievedContext,
     detectedLanguage: classification.language,

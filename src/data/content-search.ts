@@ -154,6 +154,14 @@ function getCorpora(): Promise<Record<Locale, Corpus>> {
   return corpora;
 }
 
+export async function getGuideOverviewPassage(
+  slug: string,
+  locale: Locale
+): Promise<Passage | undefined> {
+  const passage = (await getCorpora())[locale].passages.get(slug);
+  return passage?.kind === "guide" && passage.slug === slug ? passage : undefined;
+}
+
 export async function searchContent(
   query: string,
   locale: Locale,

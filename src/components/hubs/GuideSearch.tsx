@@ -8,6 +8,8 @@
 // ============================================
 
 import * as React from "react";
+import { track } from "@vercel/analytics";
+import { setGuideSearchDraft } from "@/components/chatbot/chat-seed";
 import { useTranslations } from "next-intl";
 import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 
@@ -107,6 +109,7 @@ export function GuideSearch({
 }) {
   const t = useTranslations("hubs.explorer");
   const nav = useTranslations("nav");
+  const ask = useTranslations("guideAsk");
   const router = useRouter();
   const [open, setOpen] = React.useState(Boolean(query));
   const [active, setActive] = React.useState(0);
@@ -201,12 +204,17 @@ export function GuideSearch({
               <p className="font-semibold text-zinc-900">{t("noMatches", { query: trimmed })}</p>
               <p className="mt-1 text-zinc-500">
                 {t("noMatchesHint")}{" "}
-                <Link
-                  href="/chat"
-                  className="font-semibold text-acc-blue underline-offset-4 hover:underline"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGuideSearchDraft(trimmed);
+                    track("guide_ask_open", { placement: "search" });
+                    router.push("/chat?from=search");
+                  }}
+                  className="inline-flex min-h-11 items-center font-semibold text-acc-blue underline-offset-4 hover:underline"
                 >
-                  {t("askZellija")}
-                </Link>
+                  {ask("search")}
+                </button>
               </p>
             </div>
           )}

@@ -31,6 +31,40 @@ export function writeTicks(slug: string, ticks: Set<string>) {
   }
 }
 
+/** Shares the same saved checks on map cards and full guides. */
+export function useGuideChecklist(slug: string, documentIds: readonly string[]) {
+  const identity = JSON.stringify([slug, documentIds]);
+  const [snapshot, setSnapshot] = React.useState<{ identity: string; ticks: Set<string> }>();
+  const ticks = snapshot?.identity === identity ? snapshot.ticks : new Set<string>();
+
+  React.useEffect(() => {
+    const [guide, ids] = JSON.parse(identity) as [string, string[]];
+    const restore = () => setSnapshot({ identity, ticks: readTicks(guide, ids) });
+    restore();
+    function onStorage(event: StorageEvent) {
+      if (event.key === storageKey(guide) || event.key === null) restore();
+    }
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [identity]);
+
+  function save(next: Set<string>) {
+    setSnapshot({ identity, ticks: next });
+    writeTicks(slug, next);
+  }
+
+  return {
+    ticks,
+    toggle(id: string) {
+      const next = new Set(ticks);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      save(next);
+    },
+    clear: () => save(new Set<string>()),
+  };
+}
+
 /** How many of a guide's needed papers are ticked. Zero until mounted. */
 export function useChecklistDone(slug: string, needed: string[]): number {
   const [done, setDone] = React.useState(0);

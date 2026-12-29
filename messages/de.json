@@ -233,6 +233,29 @@
     },
     "headline": "Wir waren hier auch mal neu"
   },
+  "guideAsk": {
+    "label": "Atlas fragen",
+    "context": "Zu diesem Ratgeber",
+    "backGuide": "Zurück zum Ratgeber",
+    "backMap": "Zurück zur Karte",
+    "search": "Atlas dazu fragen",
+    "related": "Weitere Ratgeber",
+    "progress": "{done} von {total} bereit",
+    "prompts": {
+      "find-apartment-munich": "Hilf mir, eine kurze Nachricht für eine Zimmeranfrage zu schreiben.",
+      "first-30-days-munich": "Ich ziehe fürs Studium nach München. Was sollte ich zuerst erledigen?",
+      "anmeldung-city-registration": "Was muss ich zur Anmeldung mitbringen?",
+      "residence-permit-students": "Wie bereite ich meinen Antrag auf einen Aufenthaltstitel fürs Studium vor?",
+      "change-or-leave-studies": "Was sollte ich vor einem Studiengangwechsel prüfen?",
+      "student-health-insurance": "Wie kläre ich meine studentische Krankenversicherung vor der Immatrikulation?",
+      "student-life-munich": "Was sollte ich vor meiner ersten Woche an der Uni erledigen?",
+      "find-werkstudent-job": "Hilf mir, eine Bewerbung für einen Werkstudentenjob vorzubereiten.",
+      "stay-after-graduation": "Was sollte ich planen, wenn ich nach dem Abschluss in Deutschland arbeiten will?",
+      "first-tax-return": "Was brauche ich für meine erste Steuererklärung in Deutschland?",
+      "letters-contracts-scams": "Woran erkenne ich, ob ein Brief mit einer Zahlungsaufforderung echt ist?",
+      "essential-apps-munich": "Womit fange ich bei Nahverkehr, Bankkonto und Mobilfunk an?"
+    }
+  },
   "neighborhood": {
     "lead": "Studierendenleben",
     "accent": "auf der Karte",

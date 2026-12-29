@@ -56,7 +56,11 @@ interface UseChatbotReturn {
   currentChatbot: ChatbotType;
   chatbotConfig: (typeof CHATBOT_CONFIG)[ChatbotType];
   isOpen: boolean;
-  sendMessage: (content: string, attachments?: ChatAttachmentInput[]) => Promise<void>;
+  sendMessage: (
+    content: string,
+    attachments?: ChatAttachmentInput[],
+    contextPath?: string
+  ) => Promise<void>;
   clearMessages: () => void;
   toggleOpen: () => void;
   setIsOpen: (open: boolean) => void;
@@ -342,7 +346,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
   // could resolve. React ignores state updates after a real unmount.
 
   const sendMessage = useCallback(
-    async (content: string, attachments?: ChatAttachmentInput[]) => {
+    async (content: string, attachments?: ChatAttachmentInput[], contextPath?: string) => {
       const trimmed = content.trim();
       const hasFiles = Boolean(attachments && attachments.length > 0);
       if ((!trimmed && !hasFiles) || isLoading) return;
@@ -388,7 +392,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
             messages: apiMessages,
             chatbotType: currentChatbot,
             locale,
-            currentPath: pathname,
+            currentPath: contextPath ?? pathname,
             declinedHandoffs,
             userLocation: geolocation.coords ?? undefined,
             ...(hasFiles ? { attachments } : {}),

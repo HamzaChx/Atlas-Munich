@@ -12,10 +12,12 @@ import {
   Signpost,
 } from "lucide-react";
 
+import { GuideAskPrompt } from "@/components/shared/GuideAskPrompt";
 import { GuideFreshness } from "@/components/shared/GuideFreshness";
 import { Link } from "@/i18n/navigation";
 import type { GuideTarget } from "@/components/hubs/LifestyleGuides";
-import type { ExplorerTopic } from "@/lib/guide-tree-server";
+import { useGuideChecklist } from "@/lib/checklist";
+import type { ExplorerGuide, ExplorerTopic } from "@/lib/guide-tree-server";
 import type { GuideDocument } from "@/types";
 
 import { arrivalStops, buildings, objectIcons } from "./catalog";
@@ -80,20 +82,45 @@ function BackButton({ label, onClick }: { label: string; onClick: () => void }) 
   );
 }
 
-function Papers({ items }: { items: GuideDocument[] }) {
+function Papers({
+  guide,
+  items = guide.documents,
+}: {
+  guide: ExplorerGuide;
+  items?: GuideDocument[];
+}) {
   const t = useTranslations("neighborhood");
+  const ask = useTranslations("guideAsk");
+  const { ticks, toggle } = useGuideChecklist(
+    guide.slug,
+    guide.documents.map(({ id }) => id)
+  );
   if (!items.length) return null;
+  const required = items.filter(({ optional }) => !optional);
+  const counted = required.length ? required : items;
+  const done = counted.filter(({ id }) => ticks.has(id)).length;
+
   return (
     <section className={styles.papers}>
-      <h3>{t("prepare")}</h3>
+      <div className={styles.paperHeading}>
+        <h3>{t("prepare")}</h3>
+        <span aria-live="polite">{ask("progress", { done, total: counted.length })}</span>
+      </div>
       <ul>
         {items.map((item) => (
           <li key={item.id}>
-            <FileText aria-hidden="true" />
-            <span>
-              {item.label}
-              {item.optional && <small> · {t("optional")}</small>}
-            </span>
+            <label>
+              <input
+                type="checkbox"
+                checked={ticks.has(item.id)}
+                onChange={() => toggle(item.id)}
+              />
+              <span>
+                {item.label}
+                {item.optional && <small> · {t("optional")}</small>}
+                {item.note && <small className={styles.paperNote}>{item.note}</small>}
+              </span>
+            </label>
           </li>
         ))}
       </ul>
@@ -116,6 +143,7 @@ export function Neighborhood({
 }) {
   const t = useTranslations("neighborhood");
   const category = useTranslations("categories");
+  const ask = useTranslations("guideAsk");
   const fmt = useFormatter();
   const guidesCopy = useTranslations("hubs.explorer");
   const [route, setRoute] = useState(false);
@@ -137,6 +165,14 @@ export function Neighborhood({
   const district = districts[districtIndex];
   const guideIndex = district?.guides.findIndex(({ slug }) => slug === target.guide) ?? -1;
   const guide = district?.guides[guideIndex];
+  const related =
+    guide?.relatedSlugs.flatMap((slug) => {
+      const building = districts.find((entry) =>
+        entry.guides.some((article) => article.slug === slug)
+      );
+      const article = building?.guides.find((entry) => entry.slug === slug);
+      return building && article ? [{ building, article }] : [];
+    }) ?? [];
   const plan = arrivalStops.flatMap((stop) => {
     const building = districts.find((entry) => entry.guides.some(({ slug }) => slug === stop.slug));
     const article = building?.guides.find(({ slug }) => slug === stop.slug);
@@ -315,7 +351,8 @@ export function Neighborhood({
                   {t("open")} <ArrowUpRight aria-hidden="true" />
                 </Link>
               </header>
-              <Papers items={guide.documents} />
+              <GuideAskPrompt slug={guide.slug} placement="map" className="mt-3" />
+              <Papers guide={guide} />
               <h3 className={styles.collection}>{t("sections")}</h3>
               <ul className={styles.sections}>
                 {guide.sections.map((entry) => (
@@ -330,6 +367,23 @@ export function Neighborhood({
                 source={guide.primarySource}
                 initial={guide.freshness}
               />
+              {related.length > 0 && (
+                <section>
+                  <h3 className={styles.collection}>{ask("related")}</h3>
+                  <div className={styles.rows}>
+                    {related.map(({ building, article }) => (
+                      <DrawerRow
+                        key={article.slug}
+                        title={article.title}
+                        detail={buildingName(building)}
+                        Icon={objectIcons.get(article.slug) ?? FileText}
+                        theme={building}
+                        pick={() => choose({ topic: building.key, guide: article.slug })}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
             </>
           ) : stop && district && stopIndex !== null ? (
             <>
@@ -345,7 +399,9 @@ export function Neighborhood({
                 <h2 tabIndex={-1}>{t(`stops.${stop.id}.title`)}</h2>
                 <p>{t(`stops.${stop.id}.action`)}</p>
               </header>
+              <GuideAskPrompt slug={stop.article.slug} placement="route" className="mt-3" />
               <Papers
+                guide={stop.article}
                 items={stop.article.documents.filter(({ id }) =>
                   stop.documents.some((item) => item === id)
                 )}

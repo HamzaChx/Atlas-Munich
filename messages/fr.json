@@ -233,6 +233,29 @@
     },
     "headline": "Nous aussi, on a débarqué ici"
   },
+  "guideAsk": {
+    "label": "Demander à Atlas",
+    "context": "À propos de ce guide",
+    "backGuide": "Retour au guide",
+    "backMap": "Retour à la carte",
+    "search": "Poser la question à Atlas",
+    "related": "Guides associés",
+    "progress": "{done} sur {total} prêts",
+    "prompts": {
+      "find-apartment-munich": "Aidez-moi à écrire un court message en allemand à un propriétaire pour une chambre.",
+      "first-30-days-munich": "Je viens étudier à Munich. Par quoi dois-je commencer ?",
+      "anmeldung-city-registration": "Que dois-je apporter pour mon Anmeldung ?",
+      "residence-permit-students": "Comment préparer mon dossier de titre de séjour étudiant ?",
+      "change-or-leave-studies": "Que dois-je vérifier avant de changer de cursus ?",
+      "student-health-insurance": "Comment souscrire une assurance maladie étudiante avant l’inscription ?",
+      "student-life-munich": "Que dois-je faire avant ma première semaine à l’université ?",
+      "find-werkstudent-job": "Aidez-moi à préparer ma candidature à un poste de Werkstudent.",
+      "stay-after-graduation": "Que dois-je prévoir pour travailler en Allemagne après mon diplôme ?",
+      "first-tax-return": "Que dois-je rassembler pour ma première déclaration de revenus en Allemagne ?",
+      "letters-contracts-scams": "Comment vérifier qu’un courrier qui me réclame de l’argent est authentique ?",
+      "essential-apps-munich": "Par quoi commencer pour les transports, la banque et le forfait mobile ?"
+    }
+  },
   "neighborhood": {
     "lead": "La vie étudiante",
     "accent": "sur la carte",

@@ -11,7 +11,12 @@
 // ============================================
 
 import { createHash } from "node:crypto";
-import { relevantExcerpt, searchContent, type SearchHit } from "@/data/content-search";
+import {
+  getGuideOverviewPassage,
+  relevantExcerpt,
+  searchContent,
+  type SearchHit,
+} from "@/data/content-search";
 import { getGuideBySlug } from "@/data/guides";
 import type { Locale } from "@/i18n/routing";
 
@@ -118,6 +123,26 @@ export async function retrieveGroundedContext(
     // searchContent already drops passages that only share a word by accident.
     lowConfidence: chunks.length + faqs.length === 0,
   };
+}
+
+/** Trusted guide context can help with short follow-ups without asserting a retrieval match. */
+export async function formatOpenGuideContext(
+  path: string,
+  query: string,
+  locale: Locale
+): Promise<string> {
+  const slug = /^\/(?:en\/|fr\/|de\/)?guides\/([a-z0-9-]+)$/.exec(path)?.[1];
+  if (!slug) return "";
+  const guide = getGuideBySlug(slug);
+  if (!guide) return "";
+  const passage = await getGuideOverviewPassage(slug, locale);
+  if (!passage) return "";
+  return `<open-guide-reference>
+The reader opened ${passage.href}. Only use these details if they answer the question.
+Checked: ${guide.lastVerified}
+Official source: ${guide.primarySource.url}
+${relevantExcerpt(passage.body, query)}
+</open-guide-reference>`;
 }
 
 /** Formats retrieved passages into a compact XML block for prompt injection. */

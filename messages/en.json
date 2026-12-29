@@ -233,6 +233,29 @@
     },
     "headline": "We were new here too"
   },
+  "guideAsk": {
+    "label": "Ask Atlas",
+    "context": "About this guide",
+    "backGuide": "Back to the guide",
+    "backMap": "Back to the map",
+    "search": "Ask Atlas about this",
+    "related": "Related guides",
+    "progress": "{done} of {total} ready",
+    "prompts": {
+      "find-apartment-munich": "Help me write a short German message to a landlord about a room.",
+      "first-30-days-munich": "I’m moving to Munich to study. What should I sort out first?",
+      "anmeldung-city-registration": "What should I bring to my Anmeldung?",
+      "residence-permit-students": "How can I get my student residence permit application ready?",
+      "change-or-leave-studies": "What should I check before changing degree programmes?",
+      "student-health-insurance": "How do I arrange student health insurance before enrolment?",
+      "student-life-munich": "What should I do before my first week at university?",
+      "find-werkstudent-job": "Help me get ready to apply for a Werkstudent job.",
+      "stay-after-graduation": "What should I plan if I want to work in Germany after graduation?",
+      "first-tax-return": "What should I gather for my first German tax return?",
+      "letters-contracts-scams": "How do I tell if a letter asking for money is genuine?",
+      "essential-apps-munich": "What should I set up first for transport, banking and mobile data?"
+    }
+  },
   "neighborhood": {
     "lead": "Student life,",
     "accent": "mapped.",

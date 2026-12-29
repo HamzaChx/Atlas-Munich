@@ -86,6 +86,24 @@ it("grounds an answer, cites the guide, and stops once the follow-ups are out", 
   expect(trace).not.toMatch(/What documents|Bring your passport/);
 });
 
+it("gives a contextual guide question the exact localized checklist and official source", async () => {
+  vi.spyOn(console, "log").mockImplementation(() => {});
+  const model = play([text("Voici les documents.")]);
+  const response = await orchestrateChatResponse({
+    conversation: [{ role: "user", content: "Quels documents dois-je apporter ?" }],
+    chatbotType: "zellija",
+    locale: "fr",
+    currentPath: "/guides/anmeldung-city-registration",
+  });
+  await response.text();
+
+  const prompt = JSON.stringify(model.doStreamCalls[0].prompt);
+  expect(prompt).toContain("<open-guide-reference>");
+  expect(prompt).toContain("/guides/anmeldung-city-registration");
+  expect(prompt).toContain("Wohnungsgeberbestätigung");
+  expect(prompt).toContain("https://stadt.muenchen.de/");
+});
+
 it("keeps the last step for the answer when the cards came first", async () => {
   vi.spyOn(console, "log").mockImplementation(() => {});
   const cite = [call("citeGuide", { slug: "anmeldung-city-registration" })];

@@ -11,9 +11,6 @@
   color: var(--ink);
   --workspace-height: clamp(590px, 71svh, 760px);
 }
-.workspace[data-no-map] {
-  grid-template-columns: minmax(0, 600px);
-}
 .stage,
 .cabinet {
   min-width: 0;
@@ -547,4 +544,28 @@
   .workspace {
     display: none;
   }
+}
+
+.startRoute {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 5px 9px;
+  border: 1px solid #91a996;
+  border-radius: 8px;
+  background: #e5ebe0;
+  color: #294d42;
+  font-size: 0.9375rem;
+  font-weight: 780;
+  text-align: start;
+}
+.startRoute span {
+  flex: 1;
+}
+.startRoute:hover {
+  border-color: #365a4d;
+  background: #dce7da;
 }

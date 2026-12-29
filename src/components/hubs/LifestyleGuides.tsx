@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { Box, List, Route, TreeDeciduous } from "lucide-react";
+import { Box, TreeDeciduous } from "lucide-react";
 
 import { Neighborhood } from "@/components/guides/neighborhood/Neighborhood";
 import { Link } from "@/i18n/navigation";
@@ -11,15 +11,13 @@ import { cn } from "@/lib/utils";
 import type { ExplorerTopic } from "@/lib/guide-tree-server";
 import type { CategoryKey } from "@/types";
 import { GuideCanvas } from "./GuideCanvas";
-import { GuideList } from "./GuideList";
 import { GuideSearch } from "./GuideSearch";
 
-type View = "map" | "route" | "list" | "tree";
-const icons = { map: Box, route: Route, list: List, tree: TreeDeciduous };
+type View = "map" | "tree";
+const icons = { map: Box, tree: TreeDeciduous };
 const STORAGE_KEY = "atlas:lifestyle-view";
 
-/** What the URL hash points at (`#<topic>` or `#<guide-slug>`): both views
-    mark it, and the list narrows itself to a topic. */
+/** A guide or topic targeted by a URL hash in either view. */
 export interface GuideTarget {
   topic: CategoryKey | null;
   guide: string | null;
@@ -51,13 +49,15 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
   const [query, setQuery] = React.useState("");
   const [target, setTarget] = React.useState<GuideTarget>(NOWHERE);
   const viewRef = React.useRef<HTMLDivElement>(null);
-  const shown = view === "map" && !mapAvailable ? "list" : view;
-  const isNeighborhood = shown === "map" || shown === "route";
+  const switchRef = React.useRef<HTMLDivElement>(null);
+  const focusSwitch = React.useRef(false);
+  const shown = mapAvailable ? view : "tree";
+  const isNeighborhood = shown === "map";
 
   React.useEffect(() => {
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === "tree" || stored === "list") setView(stored);
+      if (stored === "tree") setView(stored);
     } catch {
       /* Browsing works with storage disabled. */
     }
@@ -87,6 +87,14 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
     return () => cancelAnimationFrame(frame);
   }, [isNeighborhood, shown, target]);
 
+  React.useLayoutEffect(() => {
+    if (!focusSwitch.current) return;
+    focusSwitch.current = false;
+    switchRef.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus({
+      preventScroll: true,
+    });
+  }, [shown]);
+
   function chooseTarget(next: GuideTarget) {
     setTarget(next);
     const { pathname, search } = window.location;
@@ -95,12 +103,9 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
   }
 
   function choose(next: View) {
-    if (next === view) return;
+    if (next === shown) return;
+    focusSwitch.current = true;
     setView(next);
-    if (next === "route") {
-      chooseTarget(NOWHERE);
-      return;
-    }
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -110,13 +115,9 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
 
   const labels = {
     map: mapCopy("map"),
-    route: mapCopy("route"),
-    list: mapCopy("list"),
     tree: t("viewTree"),
   };
-  const views: View[] = isNeighborhood
-    ? ["map", "route", "list"]
-    : ["map", "route", "list", "tree"];
+  const views: View[] = ["map", "tree"];
   const toolbar = (
     <div
       className={cn(
@@ -125,6 +126,7 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
       )}
     >
       <div
+        ref={switchRef}
         role="group"
         aria-label={mapCopy("viewLabel")}
         className="flex flex-wrap gap-1 self-start rounded-xl bg-ground/70 p-1"
@@ -159,8 +161,6 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
         <Neighborhood
           topics={topics}
           target={target}
-          route={shown === "route"}
-          mapAvailable={mapAvailable}
           onTarget={chooseTarget}
           onUnavailable={() => setMapAvailable(false)}
           toolbar={toolbar}
@@ -169,15 +169,7 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
         <>
           <div className="mb-4">{toolbar}</div>
           <div ref={viewRef}>
-            {shown === "tree" ? (
-              <GuideCanvas topics={topics} target={target} />
-            ) : (
-              <GuideList
-                topics={topics}
-                target={target}
-                onTopic={(topic) => chooseTarget({ topic, guide: null })}
-              />
-            )}
+            <GuideCanvas topics={topics} target={target} />
           </div>
         </>
       )}

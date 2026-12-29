@@ -2,7 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { ArrowUpRight, ChevronLeft, ChevronRight, FileText, List, Signpost } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  FileText,
+  List,
+  Route,
+  Signpost,
+} from "lucide-react";
 
 import { GuideFreshness } from "@/components/shared/GuideFreshness";
 import { Link } from "@/i18n/navigation";
@@ -96,16 +104,12 @@ function Papers({ items }: { items: GuideDocument[] }) {
 export function Neighborhood({
   topics,
   target,
-  route,
-  mapAvailable,
   onTarget,
   onUnavailable,
   toolbar,
 }: {
   topics: ExplorerTopic[];
   target: GuideTarget;
-  route: boolean;
-  mapAvailable: boolean;
   onTarget(target: GuideTarget): void;
   onUnavailable(): void;
   toolbar: React.ReactNode;
@@ -114,6 +118,7 @@ export function Neighborhood({
   const category = useTranslations("categories");
   const fmt = useFormatter();
   const guidesCopy = useTranslations("hubs.explorer");
+  const [route, setRoute] = useState(false);
   const [stopIndex, setStopIndex] = useState<number | null>(null);
   const [hoverIndex, setHoverIndex] = useState<number>();
   const drawer = useRef<HTMLDivElement>(null);
@@ -261,23 +266,21 @@ export function Neighborhood({
   );
 
   return (
-    <div ref={workspace} className={styles.workspace} data-no-map={!mapAvailable ? "" : undefined}>
-      {mapAvailable && (
-        <Stage
-          districts={districts}
-          active={districtIndex < 0 ? null : districtIndex}
-          selected={guideIndex}
-          focus={district ? linked : undefined}
-          title={district ? buildingName(district) : t("town")}
-          hint={district ? t(`buildings.${district.theme}.hint`) : ""}
-          pins={pins}
-          route={route}
-          onSelect={(index) => (district ? openGuide(index) : openBuilding(index, true))}
-          onHover={setHoverIndex}
-          onTown={() => showTown("stay")}
-          onUnavailable={onUnavailable}
-        />
-      )}
+    <div ref={workspace} className={styles.workspace}>
+      <Stage
+        districts={districts}
+        active={districtIndex < 0 ? null : districtIndex}
+        selected={guideIndex}
+        focus={district ? linked : undefined}
+        title={district ? buildingName(district) : t("town")}
+        hint={district ? t(`buildings.${district.theme}.hint`) : ""}
+        pins={pins}
+        route={route}
+        onSelect={(index) => (district ? openGuide(index) : openBuilding(index, true))}
+        onHover={setHoverIndex}
+        onTown={() => showTown("stay")}
+        onUnavailable={onUnavailable}
+      />
       <aside
         className={styles.cabinet}
         style={palette(district)}
@@ -381,6 +384,13 @@ export function Neighborhood({
             </>
           ) : route ? (
             <>
+              <BackButton
+                label={t("directory")}
+                onClick={() => {
+                  setRoute(false);
+                  showTown();
+                }}
+              />
               <h2 tabIndex={-1}>{t("route")}</h2>
               <p>{t("startAnywhere")}</p>
               <ol className={styles.rows}>
@@ -404,6 +414,18 @@ export function Neighborhood({
             <>
               <h2 tabIndex={-1}>{t("where")}</h2>
               <p>{t("choose")}</p>
+              <button
+                type="button"
+                className={styles.startRoute}
+                onClick={() => {
+                  setRoute(true);
+                  showTown();
+                }}
+              >
+                <Route aria-hidden="true" />
+                <span>{t("route")}</span>
+                <ChevronRight aria-hidden="true" />
+              </button>
               <div className={styles.rows}>
                 {districts.map(
                   (entry, index) =>

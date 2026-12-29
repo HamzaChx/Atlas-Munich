@@ -13,6 +13,7 @@ import remarkGfm from "remark-gfm";
 import { Link } from "@/i18n/navigation";
 import { rehypeTermLists } from "@/lib/rehype-term-lists";
 import { cn } from "@/lib/utils";
+import { FromMoroccoNote } from "./FromMoroccoNote";
 
 const components: Components = {
   a: ({ href = "", children }) =>
@@ -26,6 +27,7 @@ const components: Components = {
         {children}
       </a>
     ),
+  blockquote: ({ children }) => <FromMoroccoNote>{children}</FromMoroccoNote>,
   table: ({ children }) => (
     <div className="guide-table" tabIndex={0}>
       <table>{children}</table>

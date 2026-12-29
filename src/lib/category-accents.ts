@@ -32,11 +32,21 @@ const accent = (hue: string): CategoryAccent => ({
    bg-tint-saffron text-acc-saffron bg-acc-saffron
    bg-tint-teal text-acc-teal bg-acc-teal */
 export const CATEGORY_ACCENTS: Record<CategoryKey, CategoryAccent> = {
-  "rent-housing": accent("terra"),
+  "rent-housing": accent("saffron"),
   "kvr-residence": accent("blue"),
-  "university-life": accent("green"),
-  career: accent("plum"),
-  "useful-apps": accent("saffron"),
-  "health-insurance": accent("teal"),
+  "university-life": accent("plum"),
+  career: accent("terra"),
+  "useful-apps": accent("teal"),
+  "health-insurance": accent("green"),
   "halal-food": accent("teal"),
+};
+
+export const GUIDE_ART: Record<CategoryKey, string> = {
+  "rent-housing": "/illustrations/housing.webp",
+  "kvr-residence": "/illustrations/paperwork.webp",
+  "university-life": "/illustrations/study.webp",
+  career: "/illustrations/work.webp",
+  "useful-apps": "/illustrations/map.webp",
+  "health-insurance": "/illustrations/health.webp",
+  "halal-food": "/illustrations/map.webp",
 };

@@ -39,7 +39,7 @@ Made by Moroccans who already live in Munich and went through the same steps, wr
 
 ## Brand Commitments
 
-- Name: Atlas Munich. Bilingual greeting "Servus · مرحبا" is a brand element.
+- Name: Atlas Munich. Home page headline: "New in Munich? So were we."
 - Voice: warm, direct, from people who did this themselves. Darija is welcome where it fits (the /chat landing, "Chno darrek?").
 - No em dashes in any user-facing copy.
 - No emoji.
@@ -48,7 +48,7 @@ Made by Moroccans who already live in Munich and went through the same steps, wr
 ## Evidence on Hand
 
 - Twelve guides with official primary sources (`src/data/guides.ts`), all re-verified on 2026-12-23. `lastVerified` in each guide is the record. Figures that change every January (minimum wage, mini-job limit, insurance rates, blocked account) are the first to go stale.
-- Persona portraits and clay figures (`public/riad.webp`, `public/dalilah.webp`, `public/ilham.webp`, `public/loubna.webp`, `public/characters/`), the homepage hero film (`public/hero/`), the logo.
+- Munich skyline and topic illustrations in `public/illustrations/`, assistant portraits and the logo.
 - Team portraits on /about.
 - Absent, never to be fabricated: testimonials, member counts, partner logos, usage statistics. Real photography beyond the hero film will be supplied by the owner.
 
@@ -63,4 +63,4 @@ Made by Moroccans who already live in Munich and went through the same steps, wr
 ## Accessibility & Inclusion
 
 - Many readers are non-native in every language the site offers: plain sentences, German terms explained the first time they appear.
-- Body and label text meet WCAG AA contrast in both themes; full keyboard paths; reduced-motion respected.
+- Use a single light palette, meet WCAG AA contrast for body and label text, support keyboard navigation and respect reduced motion.

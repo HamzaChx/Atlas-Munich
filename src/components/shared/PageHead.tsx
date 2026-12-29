@@ -1,39 +1,45 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/**
- * The opening of every page that is not the film or the map: the title in the
- * same wide, heavy setting as "Chno darrek?" on /chat, one colour, and the
- * subtitle beside it on wide screens so the title keeps the full measure.
- */
 export function PageHead({
   title,
   subtitle,
   children,
+  artwork,
+  lang,
   className,
 }: {
   title: React.ReactNode;
   subtitle?: React.ReactNode;
-  /** Actions under the subtitle. */
   children?: React.ReactNode;
+  artwork?: string;
+  lang?: string;
   className?: string;
 }) {
   return (
     <header
-      className={cn(
-        "page-shell grid gap-x-16 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:pt-20",
-        className
-      )}
+      className={cn("page-shell flex items-center justify-between gap-6 py-6 sm:py-10", className)}
     >
-      <h1 className="rise rise-1 display-title text-zinc-900 dark:text-zinc-50">{title}</h1>
-      {(subtitle || children) && (
-        <div className="rise rise-2 lg:pb-2">
-          {subtitle && (
-            <p className="max-w-[34rem] text-pretty text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
-              {subtitle}
-            </p>
-          )}
-          {children && <div className="mt-6 flex flex-wrap items-center gap-3">{children}</div>}
-        </div>
+      <div className="min-w-0 flex-1">
+        <h1 lang={lang} className="display-title [overflow-wrap:anywhere]">
+          {title}
+        </h1>
+        {subtitle && (
+          <p className="mt-4 max-w-[42rem] text-pretty text-base leading-snug text-zinc-600 sm:text-lg">
+            {subtitle}
+          </p>
+        )}
+        {children && <div className="mt-6">{children}</div>}
+      </div>
+      {artwork && (
+        <Image
+          src={artwork}
+          alt=""
+          width={256}
+          height={256}
+          sizes="224px"
+          className="hidden size-44 object-contain md:block lg:mr-16 lg:size-56"
+        />
       )}
     </header>
   );

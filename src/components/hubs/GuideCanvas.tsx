@@ -237,8 +237,8 @@ function TopicCard({
       data-clump={topic.key}
       data-topic={topic.key}
       className={cn(
-        "gc-card absolute left-0 top-0 rounded-[1.25rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.05),0_10px_26px_-12px_rgb(0_0_0/0.28)] ring-1 ring-zinc-900/[0.06] dark:shadow-none dark:ring-border",
-        pointed && "ring-2 ring-(--hue) dark:ring-(--hue)"
+        "gc-card absolute left-0 top-0 rounded-[1.25rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.05),0_10px_26px_-12px_rgb(0_0_0/0.28)] ring-1 ring-zinc-900/[0.06]",
+        pointed && "ring-2 ring-(--hue)"
       )}
       style={
         {
@@ -255,7 +255,7 @@ function TopicCard({
         id={`tree-${topic.key}`}
         style={{ height: CARD.head }}
         className={cn(
-          "flex items-center px-2.5 font-display text-[15px] font-bold tracking-tight",
+          "flex items-center px-2.5 font-display text-[15px] font-semibold tracking-tight",
           accent.acc
         )}
       >
@@ -270,7 +270,7 @@ function TopicCard({
               data-guide={guide.slug}
               style={{ height: row }}
               className={cn(
-                "group flex items-center gap-2 rounded-2xl px-2.5 text-sm font-semibold text-zinc-800 outline-none transition-colors duration-200 hover:bg-(--pale) focus-visible:ring-2 focus-visible:ring-zellige/50 dark:text-zinc-100",
+                "group flex items-center gap-2 rounded-2xl px-2.5 text-sm font-semibold text-zinc-800 outline-none transition-colors duration-200 hover:bg-(--pale) focus-visible:ring-2 focus-visible:ring-zellige/50",
                 target.guide === guide.slug && "bg-(--pale)"
               )}
             >

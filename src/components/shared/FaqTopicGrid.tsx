@@ -37,8 +37,7 @@ export function FaqTopicGrid({ faqs, className }: FaqTopicGridProps) {
   /* Separate from `sheetOpen` on purpose: this stays pointed at the last
      opened topic through the close animation instead of clearing to null,
      so BottomSheetContent's subtree stays mounted across opens/closes (only
-     `open` toggles) rather than being torn down mid-animation — the same
-     shape PlacesBrowser's `selected`/`sheetOpen` pair already uses. */
+     `open` toggles) rather than being torn down mid-animation. */
   const [displayedKey, setDisplayedKey] = React.useState<FaqTopicKey | null>(null);
   const [deepLinkFaqId, setDeepLinkFaqId] = React.useState<string | undefined>(undefined);
 
@@ -62,7 +61,7 @@ export function FaqTopicGrid({ faqs, className }: FaqTopicGridProps) {
 
   return (
     <div className={className}>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid gap-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {groups.map(({ topic, faqs: topicFaqs }) => {
           const accent = TOPIC_ACCENTS[topic.key];
           return (
@@ -75,17 +74,16 @@ export function FaqTopicGrid({ faqs, className }: FaqTopicGridProps) {
                 setSheetOpen(true);
               }}
               className={cn(
-                "flex min-h-28 flex-col justify-between transition-opacity hover:opacity-85 rounded-3xl p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-zellige sm:min-h-32 sm:p-5",
-                accent.tint,
+                "flex min-h-14 items-center justify-between gap-2 atlas-panel p-4 text-left outline-none transition-colors hover:border-zellige focus-visible:ring-2 focus-visible:ring-zellige sm:min-h-24 sm:flex-col sm:items-start sm:p-5",
                 /* The catch-all closes the grid: it takes whatever is left
                    of the last row at each width. */
-                topic.key === "general" && "col-span-2 sm:col-span-3 lg:col-span-2"
+                topic.key === "general" && "sm:col-span-3 lg:col-span-2"
               )}
             >
-              <span className="display-wide block text-balance font-display text-lg font-extrabold leading-tight tracking-[-0.025em] text-zinc-900 sm:text-xl dark:text-zinc-50">
+              <span className="display-wide block min-w-0 [overflow-wrap:anywhere] font-display text-base font-semibold leading-tight tracking-[-0.025em] text-zinc-900 sm:text-xl">
                 {topicLabel(topic.key)}
               </span>
-              <span className={cn("mt-4 block text-sm font-semibold", accent.acc)}>
+              <span className={cn("block shrink-0 text-sm font-semibold sm:mt-4", accent.acc)}>
                 {tHubs("faqTopicCount", { count: topicFaqs.length })}
               </span>
             </button>

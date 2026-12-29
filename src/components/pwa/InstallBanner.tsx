@@ -8,9 +8,10 @@
 // covers the tabs.
 // ============================================
 
+import { buttonVariants } from "@/components/ui/button";
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { Download, X } from "lucide-react";
+import { DownloadSimpleIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { usePathname } from "@/i18n/navigation";
 import { dismissInstall, shouldOfferInstall, useInstallPrompt } from "./use-install-prompt";
@@ -30,7 +31,7 @@ export function InstallBanner() {
 
   return (
     <div
-      className="pwa-banner-enter fixed inset-x-3 bottom-[4.75rem] z-[59] rounded-2xl bg-card p-4 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.3)] ring-1 ring-border md:hidden"
+      className="pwa-banner-enter fixed inset-x-3 bottom-[5.5rem] z-[59] rounded-2xl bg-card p-4 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.3)] ring-1 ring-border md:hidden"
       style={{ marginBottom: "env(safe-area-inset-bottom, 0)" }}
       role="complementary"
     >
@@ -41,17 +42,13 @@ export function InstallBanner() {
           setEligible(false);
         }}
         aria-label={t("notNow")}
-        className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 active:bg-zinc-100 dark:active:bg-foreground/[0.075]"
+        className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 active:bg-zinc-100"
       >
-        <X className="h-4 w-4" />
+        <XIcon className="h-4 w-4" />
       </button>
 
-      <p className="pr-8 text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-        {t("installApp")}
-      </p>
-      <p className="mt-1 pr-8 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-        {t("installDesc")}
-      </p>
+      <p className="pr-8 text-sm font-semibold text-zinc-900">{t("installApp")}</p>
+      <p className="mt-1 pr-8 text-[13px] leading-relaxed text-zinc-500">{t("installDesc")}</p>
       <button
         type="button"
         onClick={async () => {
@@ -59,9 +56,9 @@ export function InstallBanner() {
           dismissInstall();
           setEligible(false);
         }}
-        className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 text-sm font-semibold text-white active:scale-[0.98] dark:bg-zinc-50 dark:text-zinc-900"
+        className={buttonVariants({ className: "mt-3 w-full text-sm" })}
       >
-        <Download className="h-4 w-4" aria-hidden="true" />
+        <DownloadSimpleIcon className="h-4 w-4" aria-hidden="true" />
         {t("install")}
       </button>
     </div>

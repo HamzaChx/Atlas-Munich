@@ -6,24 +6,25 @@
 // carry no entry here, which is how DedicatedChat knows to skip the button.
 // ============================================
 
-import type { LucideIcon } from "lucide-react";
+import type { Icon as AppIcon } from "@phosphor-icons/react";
+
 import {
-  HomeIcon,
-  Building2,
-  Users,
-  Tag,
-  Landmark,
-  FileText,
-  Radio,
-  Library,
-  BookOpen,
-  Search,
-  BookMarked,
-  Shield,
-  ShieldCheck,
-  Hospital,
-  Stethoscope,
-} from "lucide-react";
+  HouseIcon,
+  BuildingsIcon,
+  UsersThreeIcon,
+  TagIcon,
+  BankIcon,
+  FileTextIcon,
+  RadioIcon,
+  BooksIcon,
+  BookOpenIcon,
+  MagnifyingGlassIcon,
+  BookmarkSimpleIcon,
+  ShieldIcon,
+  ShieldCheckIcon,
+  HospitalIcon,
+  StethoscopeIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import type { ChatbotType } from "@/chatbot/types";
 
 export interface AssistantResourceLink {
@@ -31,7 +32,7 @@ export interface AssistantResourceLink {
   /** Key under the `resourceLinks` message namespace. */
   labelKey: string;
   url: string;
-  icon: LucideIcon;
+  icon: AppIcon;
 }
 
 export interface AssistantResources {
@@ -54,25 +55,25 @@ export const ASSISTANT_RESOURCES: Record<ResourcefulChatbot, AssistantResources>
         name: "ImmobilienScout24",
         labelKey: "scout24",
         url: "https://www.immobilienscout24.de",
-        icon: Building2,
+        icon: BuildingsIcon,
       },
       {
         name: "WG-Gesucht",
         labelKey: "wgGesucht",
         url: "https://www.wg-gesucht.de",
-        icon: Users,
+        icon: UsersThreeIcon,
       },
       {
         name: "Immowelt",
         labelKey: "immowelt",
         url: "https://www.immowelt.de",
-        icon: HomeIcon,
+        icon: HouseIcon,
       },
       {
         name: "Kleinanzeigen",
         labelKey: "kleinanzeigen",
         url: "https://www.kleinanzeigen.de",
-        icon: Tag,
+        icon: TagIcon,
       },
     ],
   },
@@ -84,25 +85,25 @@ export const ASSISTANT_RESOURCES: Record<ResourcefulChatbot, AssistantResources>
         name: "Bürgerbüro (KVR)",
         labelKey: "buergerbuero",
         url: "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0/",
-        icon: Building2,
+        icon: BuildingsIcon,
       },
       {
         name: "Servicestelle für Zuwanderung",
         labelKey: "immigration",
         url: "https://stadt.muenchen.de/service/en-GB/info/servicestelle-fur-zuwanderung-und-einburgerung/10424886/",
-        icon: FileText,
+        icon: FileTextIcon,
       },
       {
         name: "BAMF",
         labelKey: "bamf",
         url: "https://www.bamf.de",
-        icon: Landmark,
+        icon: BankIcon,
       },
       {
         name: "Rundfunkbeitrag",
         labelKey: "rundfunk",
         url: "https://www.rundfunkbeitrag.de",
-        icon: Radio,
+        icon: RadioIcon,
       },
     ],
   },
@@ -114,25 +115,25 @@ export const ASSISTANT_RESOURCES: Record<ResourcefulChatbot, AssistantResources>
         name: "TUM Library",
         labelKey: "library",
         url: "https://www.ub.tum.de",
-        icon: Library,
+        icon: BooksIcon,
       },
       {
         name: "LMU Library",
         labelKey: "library",
         url: "https://www.ub.lmu.de/de/",
-        icon: BookOpen,
+        icon: BookOpenIcon,
       },
       {
         name: "Google Scholar",
         labelKey: "scholar",
         url: "https://scholar.google.com",
-        icon: Search,
+        icon: MagnifyingGlassIcon,
       },
       {
         name: "Zotero",
         labelKey: "zotero",
         url: "https://www.zotero.org",
-        icon: BookMarked,
+        icon: BookmarkSimpleIcon,
       },
     ],
   },
@@ -144,25 +145,25 @@ export const ASSISTANT_RESOURCES: Record<ResourcefulChatbot, AssistantResources>
         name: "Techniker Krankenkasse",
         labelKey: "tk",
         url: "https://www.tk.de/en",
-        icon: Shield,
+        icon: ShieldIcon,
       },
       {
         name: "AOK Bayern",
         labelKey: "aok",
         url: "https://www.aok.de/pk/bayern/",
-        icon: ShieldCheck,
+        icon: ShieldCheckIcon,
       },
       {
         name: "Klinikum rechts der Isar",
         labelKey: "tumHospital",
         url: "https://www.mri.tum.de",
-        icon: Hospital,
+        icon: HospitalIcon,
       },
       {
         name: "LMU Klinikum",
         labelKey: "lmuHospital",
         url: "https://www.lmu-klinikum.de",
-        icon: Stethoscope,
+        icon: StethoscopeIcon,
       },
     ],
   },

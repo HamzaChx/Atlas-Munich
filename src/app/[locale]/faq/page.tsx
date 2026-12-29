@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return pageMetadata({
     locale,
     path: "/faq",
-    title: `${t("title")} ${t("titleHighlight")}`,
+    title: t("title"),
     description: t("subtitle"),
   });
 }
@@ -63,7 +63,7 @@ export default async function FaqPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-ground">
-      <PageHead title={`${t("title")} ${t("titleHighlight")}`} />
+      <PageHead title={t("headline")} />
       <div className="page-shell pb-24 sm:pb-32">
         <FaqDirectory topics={topics} />
       </div>

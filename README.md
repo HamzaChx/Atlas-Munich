@@ -57,7 +57,7 @@ Atlas Munich is a comprehensive web platform designed to help members of the Mor
 ## 🛠️ Tech Stack
 
 - [Next.js 16](https://nextjs.org/) (App Router, Turbopack), [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS 4](https://tailwindcss.com/), [Radix UI](https://www.radix-ui.com/), [Lucide](https://lucide.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/), [Radix UI](https://www.radix-ui.com/), [Phosphor](https://phosphoricons.com/)
 - [next-intl](https://next-intl.dev/) for translations
 - [AI SDK](https://ai-sdk.dev/) with OpenAI for the assistants
 - [Leaflet](https://leafletjs.com/) for the map

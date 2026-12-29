@@ -12,7 +12,8 @@ export const guides: Guide[] = [
   // ─── RENT & HOUSING ──────────────────────────────────────────────────────────
   {
     slug: "find-apartment-munich",
-    title: "How to Find an Apartment in Munich",
+    title: "How to find an apartment",
+    metaTitle: "How to find an apartment in Munich",
     summary:
       "Munich has more people looking than flats to rent. Here is where to search, what to send, what a landlord may ask, and how to avoid losing money to a scam.",
     categoryKey: "rent-housing",
@@ -62,10 +63,12 @@ If the landlord relies on an exception, they must tell you before you sign.`,
         content: `- **WG-Gesucht:** the first place to look for a room in a shared flat (WG).
 - **ImmobilienScout24:** the largest portal, for whole flats and furnished lets.
 - **Immowelt and Kleinanzeigen:** more private landlords. On Kleinanzeigen be extra careful.
-- **Notice boards and groups:** university boards and Moroccan student groups often have rooms and sublets first.
+- **Notice boards:** university boards often have rooms and sublets first.
 - **Student residences:** the Studierendenwerk has more than 9,000 places at about 400.60 euros a month on average. In your first year you can apply from 15 May for the winter semester and from 15 November for the summer semester.
 
-**Brokers (Makler):** you only pay if you hired the broker yourself and they took on the flat because of your order. Otherwise the landlord pays. A broker may never ask for money in advance.`,
+**Brokers (Makler):** you only pay if you hired the broker yourself and they took on the flat because of your order. Otherwise the landlord pays. A broker may never ask for money in advance.
+
+> Moroccan student groups often have rooms and sublets first. Ask in [our community](/community).`,
         subsections: [
           {
             id: "wg-vs-private",
@@ -257,7 +260,8 @@ Ask for the landlord's move-in confirmation (Wohnungsgeberbestätigung) on the s
   // ─── KVR & RESIDENCE ─────────────────────────────────────────────────────────
   {
     slug: "first-30-days-munich",
-    title: "Your First 30 Days in Munich",
+    title: "Your first 30 days",
+    metaTitle: "Your first 30 days in Munich",
     summary:
       "Each paper you get in the first weeks unlocks the next one. Follow these steps in order and you will not miss a deadline.",
     categoryKey: "kvr-residence",
@@ -453,7 +457,8 @@ Call or write before you go, and ask which languages they offer.`,
 
   {
     slug: "anmeldung-city-registration",
-    title: "How to Complete Your Anmeldung in Munich",
+    title: "How to complete your Anmeldung",
+    metaTitle: "How to complete your Anmeldung in Munich",
     summary:
       "The Anmeldung registers your home address with the city. It is free, it is the law, and your tax ID, bank account and residence permit wait for it.",
     categoryKey: "kvr-residence",
@@ -636,7 +641,8 @@ When you move again, register the new address within 14 days. You only deregiste
 
   {
     slug: "residence-permit-students",
-    title: "Getting Your Residence Permit as a Student in Munich",
+    title: "Getting your residence permit as a student",
+    metaTitle: "Getting your residence permit as a student in Munich",
     summary:
       "If you are not an EU citizen, you need a residence permit to study here. You apply online, without an appointment. What matters most is applying before your visa expires.",
     categoryKey: "kvr-residence",
@@ -880,7 +886,7 @@ If you want to switch subjects or your exams are going badly, read [this guide](
 
   {
     slug: "change-or-leave-studies",
-    title: "Change or Leave Your Studies Without Losing Your Permit",
+    title: "Change or leave your studies without losing your permit",
     summary:
       "Your residence permit depends on your studies. If you want to switch, or your exams are going badly, talk to the immigration office before anything becomes final.",
     categoryKey: "kvr-residence",
@@ -1063,7 +1069,7 @@ In a mental health crisis call Krisendienste Bayern on 0800 655 3000, free, day 
   // ─── HEALTH & INSURANCE ──────────────────────────────────────────────────────
   {
     slug: "student-health-insurance",
-    title: "Health Insurance and Seeing a Doctor as a Student",
+    title: "Health insurance and seeing a doctor as a student",
     summary:
       "You cannot enrol at a German university without health insurance, and one choice at the start cannot be undone. Here is what you need, what it costs, and what to do when you are ill.",
     categoryKey: "health-insurance",
@@ -1103,7 +1109,9 @@ In a mental health crisis call Krisendienste Bayern on 0800 655 3000, free, day 
             title: "If you are insured in another country",
             content: `Students from the EU can usually stay insured at home and use their European Health Insurance Card (EHIC). A few other countries have an agreement that covers students, for example Turkey and Tunisia.
 
-If you are insured in Morocco or anywhere else outside the EU, ask a German insurer **in writing** if your cover counts before you rely on it. Travel insurance does not count, neither for the university nor for the residence permit.`,
+If you are insured anywhere else outside the EU, ask a German insurer **in writing** if your cover counts before you rely on it. Travel insurance does not count, neither for the university nor for the residence permit.
+
+> This includes insurance from Morocco. Ask a German insurer in writing before you rely on it.`,
           },
         ],
       },
@@ -1306,7 +1314,8 @@ Asking for help is confidential. Your doctor and the helplines may not tell your
   // ─── UNIVERSITY LIFE ─────────────────────────────────────────────────────────
   {
     slug: "student-life-munich",
-    title: "Your First Semester in Munich",
+    title: "Your first semester",
+    metaTitle: "Your first semester in Munich",
     summary:
       "What to sort out before lectures start at TUM, LMU or Hochschule München: enrolment, fees, your ticket, your portals, and where to get help.",
     categoryKey: "university-life",
@@ -1525,7 +1534,8 @@ If it goes wrong, act early. This guide shows [how to change or leave your studi
   // ─── CAREER ──────────────────────────────────────────────────────────────────
   {
     slug: "find-werkstudent-job",
-    title: "How to Find a Werkstudent Job in Munich",
+    title: "How to find a Werkstudent job",
+    metaTitle: "How to find a Werkstudent job in Munich",
     summary:
       "A Werkstudent job pays your bills and gets you known by an employer before you graduate. Here is where to look, how to apply, and which limits you must respect.",
     categoryKey: "career",
@@ -1748,7 +1758,7 @@ No serious employer asks you for money, for your online banking login, or to pas
 
   {
     slug: "stay-after-graduation",
-    title: "Stay in Germany After You Graduate",
+    title: "Stay in Germany after you graduate",
     summary:
       "With a German degree you have good options to stay. Which permit you need depends on one thing: whether you already have a job offer.",
     categoryKey: "career",
@@ -1949,7 +1959,7 @@ Sign the new contract first and keep the old job until the change is cleared. Af
 
   {
     slug: "first-tax-return",
-    title: "Your First Tax Return",
+    title: "Your first tax return",
     summary:
       "If tax was taken from your wage and you earned little over the year, you can usually get money back. It is free, and you can go back four years.",
     categoryKey: "career",
@@ -2039,7 +2049,7 @@ Make a list of the days you went to the office and the days you worked from home
 - **First degree:** up to 6,000 euros a year as special expenses. This only helps in a year in which you owe tax.
 - **A master's, or any degree after your first:** as work costs. If they are higher than your income, you can carry the loss into later years and pay less tax once you work.
 
-**If you are a Moroccan citizen,** the tax treaty with Germany has its own rule for students. Ask the tax office or a tax association if it helps you.`,
+> If you are a Moroccan citizen, the tax treaty with Germany has its own rule for students. Ask the tax office or a tax association if it helps you.`,
       },
       {
         id: "file-with-elster",
@@ -2137,7 +2147,7 @@ Make a list of the days you went to the office and the days you worked from home
   // ─── EVERYDAY LIFE & APPS ────────────────────────────────────────────────────
   {
     slug: "letters-contracts-scams",
-    title: "Letters, Contracts and Scams",
+    title: "Letters, contracts and scams",
     summary:
       "Germany runs on letters, and a deadline can start the day one arrives. Learn which letters to answer, how to get out of a contract, and how to spot a fraud.",
     categoryKey: "useful-apps",
@@ -2313,7 +2323,8 @@ If you only move within Germany, you do not deregister. You register at the new 
 
   {
     slug: "essential-apps-munich",
-    title: "Essential Apps for Daily Life in Munich",
+    title: "Essential apps for daily life",
+    metaTitle: "Essential apps for daily life in Munich",
     summary:
       "The few apps that make the first months easier, from tickets and banking to doctors and German letters, with what they cost and what to watch out for.",
     categoryKey: "useful-apps",
@@ -2383,9 +2394,11 @@ The networks are Telekom, Vodafone, O2 and 1&1. Cheaper brands use the same netw
 - **Too Good To Go:** leftover food from bakeries and cafes for a small price. You cannot choose, so read the description if you avoid pork or alcohol.
 - **Lidl Plus, REWE, Edeka, Penny, Kaufland:** weekly offers and coupons.
 
-On Sundays you still find shops in the big train stations, petrol stations and some bakeries. For halal butchers and Moroccan restaurants, look at [our map](/map).
+On Sundays you still find shops in the big train stations, petrol stations and some bakeries.
 
-Carry some cash. Small cafes, bakeries and some offices do not take cards.`,
+Carry some cash. Small cafes, bakeries and some offices do not take cards.
+
+> For halal butchers and Moroccan restaurants, look at [our map](/map).`,
       },
       {
         id: "admin-and-study",

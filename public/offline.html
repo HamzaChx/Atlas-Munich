@@ -19,20 +19,12 @@
     <link rel="icon" href="/icon-192.png" />
     <style>
       :root {
-        --bg: #ffffff;
-        --card: #f4f4f5;
-        --ink: #18181b;
-        --muted: #71717a;
-        --zellige: #1f7a52;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #09090b;
-          --card: #18181b;
-          --ink: #fafafa;
-          --muted: #a1a1aa;
-          --zellige: #34d399;
-        }
+        color-scheme: only light;
+        --bg: #fffdf7;
+        --card: #e8f1ff;
+        --ink: #112445;
+        --muted: #45536a;
+        --zellige: #174fc5;
       }
       * {
         box-sizing: border-box;
@@ -69,10 +61,9 @@
         justify-content: center;
       }
       .eyebrow {
-        font-size: 0.7rem;
+        font-size: 1rem;
         font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+        letter-spacing: normal;
         color: var(--muted);
       }
       h1 {
@@ -98,7 +89,7 @@
         justify-content: center;
         min-height: 2.75rem;
         padding: 0 1.5rem;
-        border-radius: 999px;
+        border-radius: 12px;
         background: var(--card);
         color: var(--ink);
         font-size: 0.875rem;
@@ -108,11 +99,6 @@
       a.btn.primary {
         background: var(--zellige);
         color: #ffffff;
-      }
-      @media (prefers-color-scheme: dark) {
-        a.btn.primary {
-          color: #09090b;
-        }
       }
       [data-lang] {
         display: none;

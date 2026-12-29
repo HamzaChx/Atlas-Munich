@@ -2,7 +2,8 @@ import { GuideTranslation } from "@/types";
 
 export const guideTranslations: Record<string, GuideTranslation> = {
   "find-apartment-munich": {
-    title: "Comment trouver un logement à Munich",
+    title: "Comment trouver un logement",
+    metaTitle: "Comment trouver un logement à Munich",
     summary:
       "À Munich, il y a plus de personnes qui cherchent que de logements à louer. Voici où chercher, quoi envoyer, ce qu'un propriétaire peut demander et comment éviter les arnaques.",
     updates: [
@@ -41,10 +42,12 @@ Si le propriétaire invoque une exception, il doit vous le dire avant la signatu
         content: `- **WG-Gesucht :** le premier endroit pour une chambre en colocation (WG).
 - **ImmobilienScout24 :** le plus grand portail, pour les logements entiers et les meublés.
 - **Immowelt et Kleinanzeigen :** plus de propriétaires privés. Soyez très prudent sur Kleinanzeigen.
-- **Panneaux et groupes :** les panneaux des universités et les groupes d'étudiants marocains ont souvent les chambres et sous-locations en premier.
+- **Panneaux d'affichage :** les panneaux des universités ont souvent les chambres et sous-locations en premier.
 - **Résidences étudiantes :** le Studierendenwerk a plus de 9 000 places, à environ 400,60 euros par mois en moyenne. En première année, vous pouvez postuler dès le 15 mai pour le semestre d'hiver et dès le 15 novembre pour le semestre d'été.
 
-**Agents immobiliers (Makler) :** vous ne payez que si vous avez mandaté l'agent vous-même et qu'il a pris le logement à cause de votre demande. Sinon, c'est le propriétaire qui paie. Un agent ne peut jamais demander d'avance.`,
+**Agents immobiliers (Makler) :** vous ne payez que si vous avez mandaté l'agent vous-même et qu'il a pris le logement à cause de votre demande. Sinon, c'est le propriétaire qui paie. Un agent ne peut jamais demander d'avance.
+
+> Les groupes d'étudiants marocains ont souvent les chambres et sous-locations en premier. Demandez dans [notre communauté](/community).`,
         subsections: [
           {
             id: "wg-vs-private",
@@ -209,7 +212,8 @@ Demandez le même jour l'attestation d'emménagement du propriétaire (Wohnungsg
   },
 
   "first-30-days-munich": {
-    title: "Vos 30 premiers jours à Munich",
+    title: "Vos 30 premiers jours",
+    metaTitle: "Vos 30 premiers jours à Munich",
     summary:
       "Chaque document obtenu les premières semaines ouvre la porte au suivant. Suivez ces étapes dans l'ordre et vous ne manquerez aucun délai.",
     sections: [
@@ -371,7 +375,8 @@ Appelez ou écrivez avant d'y aller, et demandez quelles langues y sont parlées
   },
 
   "anmeldung-city-registration": {
-    title: "Comment faire votre Anmeldung à Munich",
+    title: "Comment faire votre Anmeldung",
+    metaTitle: "Comment faire votre Anmeldung à Munich",
     summary:
       "L'Anmeldung déclare votre adresse à la ville. Elle est gratuite et obligatoire, et votre numéro fiscal, votre compte bancaire et votre titre de séjour en dépendent.",
     sections: [
@@ -514,7 +519,8 @@ Au prochain déménagement, déclarez la nouvelle adresse dans les 14 jours. Vou
   },
 
   "residence-permit-students": {
-    title: "Obtenir votre titre de séjour étudiant à Munich",
+    title: "Obtenir votre titre de séjour étudiant",
+    metaTitle: "Obtenir votre titre de séjour étudiant à Munich",
     summary:
       "Sans nationalité de l'UE, il vous faut un titre de séjour pour étudier ici. La demande se fait en ligne, sans rendez-vous. Le plus important est de la faire avant l'expiration de votre visa.",
     sections: [
@@ -888,7 +894,9 @@ En cas de crise psychique, appelez Krisendienste Bayern au 0800 655 3000, gratui
             title: "Si vous êtes assuré dans un autre pays",
             content: `Les étudiants de l'UE peuvent en général rester assurés chez eux et utiliser leur carte européenne d'assurance maladie (EHIC). Quelques autres pays ont un accord qui couvre les étudiants, par exemple la Turquie et la Tunisie.
 
-Si vous êtes assuré au Maroc ou ailleurs hors de l'UE, demandez **par écrit** à une caisse allemande si votre couverture compte avant de vous y fier. Une assurance voyage ne compte pas, ni pour l'université ni pour le titre de séjour.`,
+Si vous êtes assuré ailleurs hors de l'UE, demandez **par écrit** à une caisse allemande si votre couverture compte avant de vous y fier. Une assurance voyage ne compte pas, ni pour l'université ni pour le titre de séjour.
+
+> Cela vaut aussi pour une assurance marocaine. Demandez une réponse écrite à une caisse allemande avant de vous y fier.`,
           },
         ],
       },
@@ -1065,7 +1073,8 @@ Demander de l'aide est confidentiel. Votre médecin et les lignes d'écoute ne p
   },
 
   "student-life-munich": {
-    title: "Votre premier semestre à Munich",
+    title: "Votre premier semestre",
+    metaTitle: "Votre premier semestre à Munich",
     summary:
       "Ce qu'il faut régler avant les cours à la TUM, à la LMU ou à la Hochschule München : inscription, frais, abonnement, portails et où trouver de l'aide.",
     updates: [
@@ -1248,7 +1257,8 @@ Si cela tourne mal, agissez tôt. Ce guide montre [comment changer ou arrêter v
   },
 
   "find-werkstudent-job": {
-    title: "Comment trouver un emploi de Werkstudent à Munich",
+    title: "Comment trouver un emploi de Werkstudent",
+    metaTitle: "Comment trouver un emploi de Werkstudent à Munich",
     summary:
       "Un emploi de Werkstudent paie vos factures et vous fait connaître d'un employeur avant le diplôme. Voici où chercher, comment postuler et quelles limites respecter.",
     updates: [
@@ -1682,7 +1692,7 @@ Listez les jours au bureau et les jours de travail à la maison. Les employeurs 
 - **Premier diplôme :** jusqu'à 6 000 euros par an en dépenses spéciales. Cela n'aide que dans une année où vous devez de l'impôt.
 - **Un master, ou toute formation après le premier diplôme :** en frais professionnels. S'ils dépassent vos revenus, vous pouvez reporter la perte sur les années suivantes et payer moins d'impôt une fois au travail.
 
-**Si vous êtes citoyen marocain,** la convention fiscale avec l'Allemagne a sa propre règle pour les étudiants. Demandez au service des impôts ou à une association fiscale si elle vous aide.`,
+> Si vous êtes citoyen marocain, la convention fiscale avec l'Allemagne a sa propre règle pour les étudiants. Demandez au service des impôts ou à une association fiscale si elle vous aide.`,
       },
       {
         id: "file-with-elster",
@@ -1907,7 +1917,8 @@ Si vous déménagez à l'intérieur de l'Allemagne, vous ne vous désinscrivez p
   },
 
   "essential-apps-munich": {
-    title: "Les applis essentielles au quotidien à Munich",
+    title: "Les applis essentielles au quotidien",
+    metaTitle: "Les applis essentielles au quotidien à Munich",
     summary:
       "Les quelques applis qui facilitent les premiers mois, des tickets et de la banque aux médecins et aux lettres en allemand, avec leur coût et leurs pièges.",
     updates: [
@@ -1965,9 +1976,11 @@ Les réseaux sont Telekom, Vodafone, O2 et 1&1. Des marques moins chères utilis
 - **Too Good To Go :** les restes de boulangeries et de cafés à petit prix. Vous ne choisissez pas, lisez donc la description si vous évitez le porc ou l'alcool.
 - **Lidl Plus, REWE, Edeka, Penny, Kaufland :** offres et bons de la semaine.
 
-Le dimanche, il reste les magasins des grandes gares, les stations-service et quelques boulangeries. Pour les bouchers halal et les restaurants marocains, regardez [notre carte](/map).
+Le dimanche, il reste les magasins des grandes gares, les stations-service et quelques boulangeries.
 
-Gardez un peu d'espèces. Petits cafés, boulangeries et certaines administrations ne prennent pas la carte.`,
+Gardez un peu d'espèces. Petits cafés, boulangeries et certaines administrations ne prennent pas la carte.
+
+> Pour les bouchers halal et les restaurants marocains, regardez [notre carte](/map).`,
       },
       {
         id: "admin-and-study",

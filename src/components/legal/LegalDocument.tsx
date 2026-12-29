@@ -1,9 +1,10 @@
 "use client";
 
+import { buttonVariants } from "@/components/ui/button";
 import { useMemo } from "react";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Printer } from "lucide-react";
+import { PrinterIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { PageHead } from "@/components/shared/PageHead";
 import { cn } from "@/lib/utils";
@@ -28,27 +29,17 @@ export type LegalSection = {
   blocks: LegalBlock[];
 };
 
-export type LegalAccent = { tint: string; text: string; dot: string };
-
-/* The six brand hues, cycled when a section has no explicit accent. */
-const FALLBACK_ACCENTS: LegalAccent[] = [
-  { tint: "bg-zellige-soft", text: "text-zellige", dot: "bg-zellige" },
-  { tint: "bg-tint-blue", text: "text-acc-blue", dot: "bg-acc-blue" },
-  { tint: "bg-tint-terra", text: "text-acc-terra", dot: "bg-acc-terra" },
-  { tint: "bg-tint-green", text: "text-acc-green", dot: "bg-acc-green" },
-  { tint: "bg-tint-plum", text: "text-acc-plum", dot: "bg-acc-plum" },
-  { tint: "bg-tint-saffron", text: "text-acc-saffron", dot: "bg-acc-saffron" },
-];
+const accent = { tint: "bg-zellige-soft", text: "text-zellige", dot: "bg-zellige" };
 
 /* ------------------------------------------------------------ small parts */
 
 /** Provider identification card, driven by legal-config rather than i18n. */
 function ControllerCard() {
   return (
-    <div className="mt-4 rounded-2xl bg-muted p-5">
+    <div className="mt-4 atlas-panel p-5">
       <div className="min-w-0 text-base leading-relaxed">
-        <p className="font-semibold text-zinc-900 dark:text-zinc-50">{LEGAL.entity}</p>
-        <p className="text-zinc-600 dark:text-zinc-400">{LEGAL.operator}</p>
+        <p className="font-semibold text-zinc-900">{LEGAL.entity}</p>
+        <p className="text-zinc-600">{LEGAL.operator}</p>
         <a
           href={`mailto:${LEGAL.email}`}
           className="mt-2 inline-flex items-center gap-1.5 font-semibold text-zellige transition-opacity hover:opacity-80"
@@ -65,11 +56,11 @@ function AuthorityCard({ labels }: { labels: Record<string, string> }) {
   const authority = LEGAL.supervisoryAuthority;
 
   return (
-    <div className="mt-4 rounded-2xl bg-muted p-5">
+    <div className="mt-4 atlas-panel p-5">
       <div className="min-w-0 text-base leading-relaxed">
-        <p className="text-zinc-600 dark:text-zinc-400">{labels.authority}</p>
-        <p className="mt-1 font-semibold text-zinc-900 dark:text-zinc-50">{authority.name}</p>
-        <div className="mt-1 text-zinc-600 dark:text-zinc-400">
+        <p className="text-zinc-600">{labels.authority}</p>
+        <p className="mt-1 font-semibold text-zinc-900">{authority.name}</p>
+        <div className="mt-1 text-zinc-600">
           {authority.lines.map((line) => (
             <p key={line}>{line}</p>
           ))}
@@ -90,27 +81,27 @@ function AuthorityCard({ labels }: { labels: Record<string, string> }) {
 
 function Blocks({
   blocks,
-  accent,
+
   labels,
 }: {
   blocks: LegalBlock[];
-  accent: LegalAccent;
+
   labels: Record<string, string>;
 }) {
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4 [overflow-wrap:anywhere]">
       {blocks.map((block, i) => {
         switch (block.t) {
           case "h":
             return (
-              <h3 key={i} className="pt-2 text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+              <h3 key={i} className="pt-2 text-lg font-semibold text-zinc-900">
                 {fillLegalTokens(block.x)}
               </h3>
             );
 
           case "p":
             return (
-              <p key={i} className="text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+              <p key={i} className="text-base leading-relaxed text-zinc-700">
                 {fillLegalTokens(block.x)}
               </p>
             );
@@ -124,9 +115,7 @@ function Blocks({
                       className={cn("mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full", accent.dot)}
                       aria-hidden="true"
                     />
-                    <span className="text-zinc-700 dark:text-zinc-300">
-                      {fillLegalTokens(item)}
-                    </span>
+                    <span className="text-zinc-700">{fillLegalTokens(item)}</span>
                   </li>
                 ))}
               </ul>
@@ -136,11 +125,11 @@ function Blocks({
             return (
               <dl key={i} className="space-y-2.5">
                 {block.x.map((row, j) => (
-                  <div key={j} className="rounded-2xl bg-muted p-4">
+                  <div key={j} className="atlas-panel p-4">
                     <dt className={cn("text-base font-semibold", accent.text)}>
                       {fillLegalTokens(row.k)}
                     </dt>
-                    <dd className="mt-1 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    <dd className="mt-1 text-base leading-relaxed text-zinc-700">
                       {fillLegalTokens(row.v)}
                     </dd>
                   </div>
@@ -178,18 +167,13 @@ function Blocks({
                   </thead>
                   <tbody>
                     {block.rows.map((row, j) => (
-                      <tr
-                        key={j}
-                        className="border-b border-zinc-100 last:border-0 dark:border-border"
-                      >
+                      <tr key={j} className="border-b border-zinc-100 last:border-0">
                         {row.map((cell, k) => (
                           <td
                             key={k}
                             className={cn(
                               "px-3.5 py-3 align-top leading-relaxed",
-                              k === 0
-                                ? "font-semibold text-zinc-900 dark:text-zinc-50"
-                                : "text-zinc-600 dark:text-zinc-400"
+                              k === 0 ? "font-semibold text-zinc-900" : "text-zinc-600"
                             )}
                           >
                             {fillLegalTokens(cell)}
@@ -228,21 +212,19 @@ function Blocks({
 /* ----------------------------------------------------------------- shell */
 
 const siblingLink =
-  "inline-flex min-h-12 items-center rounded-md font-semibold text-zinc-900 underline decoration-current/30 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-zellige dark:text-zinc-50";
+  "inline-flex min-h-12 items-center rounded-md font-semibold text-zellige underline decoration-current/30 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-zellige";
 
 export function LegalDocument({
   namespace,
   version,
   effective,
-  accents,
+
   sibling,
 }: {
   /** i18n namespace holding title, subtitle, ui.* and sections[]. */
   namespace: string;
   version: string;
   effective: string;
-  /** Optional per-section hue, keyed by section id. */
-  accents?: Record<string, LegalAccent>;
   sibling: { href: string; label: string };
 }) {
   const t = useTranslations(namespace);
@@ -268,10 +250,6 @@ export function LegalDocument({
     [t]
   );
 
-  const accentFor = (id: string, index: number): LegalAccent => {
-    return accents?.[id] ?? FALLBACK_ACCENTS[index % FALLBACK_ACCENTS.length];
-  };
-
   const effectiveDate = new Intl.DateTimeFormat(useLocale(), {
     year: "numeric",
     month: "long",
@@ -280,13 +258,13 @@ export function LegalDocument({
 
   return (
     <div className="min-h-screen bg-ground">
-      <PageHead title={`${t("title")} ${t("titleHighlight")}`} subtitle={t("subtitle")}>
+      <PageHead title={t("headline")} subtitle={t("subtitle")}>
         <button
           type="button"
           onClick={() => window.print()}
-          className="no-print inline-flex min-h-12 items-center gap-2 rounded-full bg-tint-blue px-6 font-semibold text-acc-blue outline-none focus-visible:ring-2 focus-visible:ring-zellige"
+          className={buttonVariants({ variant: "outline", className: "no-print mr-4" })}
         >
-          <Printer className="h-4 w-4" aria-hidden="true" />
+          <PrinterIcon className="h-4 w-4" aria-hidden="true" />
           {labels.print}
         </button>
         <Link href={sibling.href} className={cn("no-print", siblingLink)}>
@@ -296,7 +274,7 @@ export function LegalDocument({
 
       {/* ========== DOCUMENT ========== */}
       <section id="legal-body" className="page-shell scroll-mt-24 pb-20 sm:pb-28">
-        <p className="mb-12 flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem] text-zinc-600 dark:text-zinc-400">
+        <p className="mb-8 flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem] text-zinc-600">
           <span>
             {labels.version} {version}
           </span>
@@ -308,28 +286,26 @@ export function LegalDocument({
           {/* The document itself */}
           <div>
             {sections.map((section, index) => {
-              const accent = accentFor(section.id, index);
-
               return (
                 <article
                   key={section.id}
                   id={section.id}
                   className={cn(
-                    "grid scroll-mt-24 gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] print:mb-8 print:block",
-                    index > 0 && "mt-12 border-t border-border pt-12"
+                    "grid grid-cols-1 scroll-mt-24 gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] print:mb-8 print:block",
+                    index > 0 && "mt-8 border-t border-border pt-8"
                   )}
                 >
                   <header>
-                    <h2 className="display-wide text-balance font-display text-2xl font-extrabold leading-tight tracking-[-0.03em] text-zinc-900 sm:text-[1.75rem] dark:text-zinc-50">
+                    <h2 className="display-section">
                       <span className={cn("mr-2 tabular-nums", accent.text)}>{index + 1}.</span>
                       {section.title}
                     </h2>
-                    <p className="mt-2 max-w-[26rem] text-pretty leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    <p className="mt-2 max-w-[26rem] text-pretty leading-relaxed text-zinc-600">
                       {section.summary}
                     </p>
                   </header>
 
-                  <Blocks blocks={section.blocks} accent={accent} labels={labels} />
+                  <Blocks blocks={section.blocks} labels={labels} />
                 </article>
               );
             })}
@@ -337,18 +313,13 @@ export function LegalDocument({
         </div>
 
         {/* ========== CONTACT ========== */}
-        <div className="no-print mt-20 rounded-[2rem] bg-tint-saffron p-6 sm:mt-28 sm:p-12">
-          <h2 className="display-section max-w-[18ch] text-zinc-900 dark:text-zinc-50">
-            {labels.questionsTitle}
-          </h2>
-          <p className="mt-4 max-w-[38rem] text-pretty text-lg leading-relaxed text-zinc-700 dark:text-zinc-200">
+        <div className="no-print atlas-panel mt-12 p-5 sm:mt-16 sm:p-8">
+          <h2 className="display-section max-w-[18ch] text-zinc-900">{labels.questionsTitle}</h2>
+          <p className="mt-4 max-w-[38rem] text-pretty text-lg leading-relaxed text-zinc-700">
             {labels.questionsBody}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a
-              href={`mailto:${LEGAL.email}`}
-              className="inline-flex min-h-12 items-center rounded-full bg-acc-saffron px-6 font-semibold text-card outline-none focus-visible:ring-2 focus-visible:ring-acc-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-tint-saffron"
-            >
+            <a href={`mailto:${LEGAL.email}`} className={buttonVariants()}>
               {labels.writeUs}
             </a>
             <Link href={sibling.href} className={siblingLink}>

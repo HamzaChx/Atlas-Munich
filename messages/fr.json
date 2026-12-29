@@ -8,18 +8,16 @@
     "about": "À propos",
     "search": "Rechercher",
     "searchOrAsk": "Rechercher ou demander",
-    "searchPlaceholder": "Rechercher des guides, lieux, FAQ",
+    "searchPlaceholder": "Guides, lieux, FAQ",
     "noResultsFor": "Aucun résultat pour « {query} »",
     "askAtlasAi": "Demander à Atlas",
     "askAtlasAiDesc": "Obtenez une réponse personnelle",
     "closeSearch": "Fermer la recherche",
-    "toggleTheme": "Changer de thème",
     "tools": "Outils",
     "ask": "Demander",
     "moreTitle": "Menu",
     "closeMenu": "Fermer le menu",
     "language": "Langue",
-    "appearance": "Apparence",
     "installApp": "Installer Atlas Munich",
     "installDesc": "Ajoutez-le à votre écran d'accueil et utilisez-le hors ligne.",
     "install": "Installer",
@@ -32,60 +30,35 @@
     "lifestyle": "Vie quotidienne"
   },
   "home": {
-    "heroTitle": "Servez le thé.",
-    "heroTitleHighlight": "On vous guide dans Munich.",
-    "heroSubtitle": "Des guides, une carte, et des gens qui sont passés exactement par là. Fait par des Marocains de Munich.",
-    "quick": {
-      "badge": "Par où voulez-vous commencer ?",
-      "map": "Trouver des lieux",
-      "ask": "Poser des questions",
-      "career": "Trouver un travail"
-    },
-    "heroVideo": {
-      "pause": "Mettre le film en pause",
-      "play": "Lire le film"
+    "heroTitle": "Vous arrivez à Munich ?",
+    "heroTitleReply": "On est passés par là.",
+    "heroSubtitle": "Des guides, des adresses halal et une communauté, par des Marocains qui vivent ici.",
+    "heroCta": "Vos 30 premiers jours",
+    "firstMonth": "Vos 30 premiers jours",
+    "popular": "À voir",
+    "doorsTitle": "Par thème",
+    "allGuides": "Tous les guides",
+    "topics": {
+      "housing": "Logement",
+      "paperwork": "Démarches",
+      "health": "Santé",
+      "study": "Études",
+      "work": "Travail",
+      "map": "Plan de ville"
     },
     "showcase": {
-      "map": {
-        "label": "La carte",
-        "title": "Halal, mosquées, lieux d'étude"
-      },
-      "bureaucracy": {
-        "label": "Démarches",
-        "title": "KVR et titres de séjour"
-      },
-      "guides": {
-        "label": "Guides",
-        "title": "Tous les guides dans un arbre"
-      },
-      "healthcare": {
-        "label": "Santé",
-        "title": "Assurance et médecins"
-      },
       "community": {
         "label": "Communauté",
         "title": "Le groupe WhatsApp"
-      },
-      "academic": {
-        "label": "Université",
-        "title": "Travaux et mémoires à la TUM et la LMU"
-      },
-      "chat": {
-        "label": "Demander à Zellija",
-        "title": "Toutes vos questions sur Munich"
-      },
-      "career": {
-        "label": "Travail",
-        "title": "Jobs étudiants et contrats"
       }
     },
-    "doorsTitle": "De quoi avez-vous besoin ?",
-    "firstWeeksCta": "Lire le guide complet"
+    "featured": {
+      "minRead": "min de lecture"
+    }
   },
   "places": {
-    "searchPlaceholder": "Rechercher des lieux par nom, tag ou emplacement...",
+    "searchPlaceholder": "Un lieu, un plat ou une rue",
     "filters": {
-      "all": "Tous",
       "restaurants": "Restaurants",
       "cafes": "Cafés",
       "butchers": "Boucheries",
@@ -97,27 +70,17 @@
       "leisure": "Loisirs",
       "parks": "Parcs"
     },
-    "advancedFilters": {
-      "district": "Quartier",
-      "allDistricts": "Tous les quartiers",
-      "cuisine": "Cuisine",
-      "allCuisines": "Toutes les cuisines"
-    },
     "location": {
       "button": "Près de moi",
       "locating": "Localisation…",
       "consentDescription": "Utilisée dans votre navigateur pour trier et filtrer les lieux par distance, ce qui ne quitte jamais votre appareil. Si vous demandez un itinéraire, les points de départ et d'arrivée transitent par notre serveur vers un service de calcul d'itinéraire pour tracer la route. Ils ne sont jamais conservés ni associés à vous, et vous pouvez désactiver cette option à tout moment.",
       "allow": "Autoriser la localisation",
-      "notNow": "Pas maintenant",
-      "turnOff": "Désactiver",
-      "radiusLabel": "Dans un rayon de",
-      "radiusAny": "Distance quelconque",
-      "radiusUpTo": "Jusqu'à {km} km",
       "away": "à {distance}",
       "errorDenied": "L'accès à la position a été refusé. Activez-le dans les paramètres du site de votre navigateur pour utiliser cette fonctionnalité.",
       "errorUnavailable": "La position n'est pas disponible sur cet appareil ou ce navigateur.",
       "errorTimeout": "La recherche de votre position a pris trop de temps. Réessayez.",
-      "errorGeneric": "Une erreur s'est produite lors de la recherche de votre position. Réessayez."
+      "errorGeneric": "Une erreur s'est produite lors de la recherche de votre position. Réessayez.",
+      "nearest": "{count, plural, one {Le plus proche} other {Les # plus proches}}"
     },
     "cuisines": {
       "turkish": "Turque",
@@ -140,14 +103,7 @@
     },
     "results": {
       "place": "lieu",
-      "places": "lieux",
-      "in": "dans",
-      "matching": "correspondant à",
-      "clearFilters": "Effacer les filtres"
-    },
-    "viewMode": {
-      "map": "Carte",
-      "browse": "Parcourir"
+      "places": "lieux"
     },
     "map": {
       "legend": "Sur la carte",
@@ -161,16 +117,11 @@
     "noResults": "Aucun lieu trouvé",
     "noResultsDescription": "Essayez d'ajuster votre recherche ou vos filtres.",
     "cta": {
-      "title": "Vous connaissez un bon endroit ?",
-      "description": "Aidez-nous à compléter la carte : restaurants halal, épiceries ou lieux de la communauté.",
+      "title": "Il manque une adresse ?",
       "button": "Suggérer un lieu"
     },
     "card": {
-      "website": "Site web",
-      "directions": "Itinéraire",
-      "verified": "Vérifié",
-      "instagram": "Instagram",
-      "call": "Appeler"
+      "directions": "Itinéraire"
     },
     "directions": {
       "locationNeeded": "Activez la localisation pour tracer l'itinéraire ici.",
@@ -186,7 +137,6 @@
     "trip": {
       "title": "Planifier un parcours",
       "hint": "Choisissez jusqu'à {max} lieux et nous les mettrons dans un ordre logique.",
-      "add": "Ajouter au parcours",
       "remove": "Retirer du parcours",
       "inTrip": "Dans votre parcours",
       "clear": "Effacer le parcours",
@@ -198,9 +148,14 @@
       "estimate": "Les distances sont des estimations à vol d'oiseau, pas un calcul d'itinéraire en direct.",
       "leg": "{distance}"
     },
-    "directory": {
-      "title": "Tous les lieux de la carte",
-      "subtitle": "Les {count} lieux, classés par type. Choisissez un nom pour le retrouver sur la carte."
+    "clearSearch": "Effacer la recherche",
+    "topicsLabel": "Choisir ce que montre la carte",
+    "topics": {
+      "food": "Restaurants halal",
+      "groceries": "Boucheries et épiceries",
+      "mosques": "Mosquées",
+      "study": "Cafés et étude",
+      "leisure": "Loisirs"
     }
   },
   "guides": {
@@ -234,8 +189,8 @@
     "noResultsDescription": "Essayez une autre recherche ou parcourez tous les sujets."
   },
   "faq": {
-    "title": "Questions",
-    "titleHighlight": "fréquentes",
+    "headline": "Tout le monde demande ça",
+    "title": "Questions fréquentes",
     "subtitle": "Réponses rapides aux questions courantes sur la vie à Munich en tant qu'étudiant ou professionnel marocain.",
     "general": "Premiers pas",
     "searchPlaceholder": "Rechercher une question",
@@ -254,9 +209,8 @@
     "topics": "Thèmes"
   },
   "about": {
-    "title": "À propos d'",
-    "titleHighlight": "Atlas Munich",
-    "subtitle": "Un guide gratuit pour s'installer à Munich, écrit par des bénévoles qui sont passés par là",
+    "title": "À propos",
+    "subtitle": "Un guide gratuit pour s'installer à Munich, écrit par des bénévoles qui sont passés par là.",
     "howToContribute": "Comment contribuer",
     "getInTouch": "Nous contacter",
     "story": {
@@ -355,7 +309,8 @@
       "title": "Ce qui change",
       "planned": "Prévu"
     },
-    "maintainedBy": "Tenu à jour par <hamza>Hamza Chaouki</hamza> et <mohamed>Mohamed Nejjar</mohamed>"
+    "maintainedBy": "Tenu à jour par <hamza>Hamza Chaouki</hamza> et <mohamed>Mohamed Nejjar</mohamed>",
+    "fromMorocco": "Depuis le Maroc"
   },
   "footer": {
     "guides": "Guides",
@@ -399,9 +354,8 @@
     "loading": "Chargement de la recherche..."
   },
   "community": {
-    "title": "Rejoignez notre",
-    "titleHighlight": "communauté WhatsApp",
-    "subtitle": "Des étudiants et des professionnels marocains de Munich, dans un même groupe. Posez une question, partagez ce que vous avez appris, ou trouvez avec qui boire un thé.",
+    "title": "Rejoignez notre communauté WhatsApp",
+    "subtitle": "Des étudiants et des professionnels marocains dans un même groupe. Posez une question, trouvez la prochaine rencontre, ou quelqu'un avec qui boire un thé.",
     "qrInstructions": "Scannez avec votre téléphone pour rejoindre le groupe",
     "whatsappOption": "Ouvrir WhatsApp",
     "qrOption": "Scanner le code",
@@ -428,9 +382,6 @@
     "skipToContent": "Aller au contenu",
     "breadcrumb": "Fil d'Ariane",
     "home": "Accueil",
-    "toggleTheme": "Changer de thème",
-    "lightMode": "Passer en mode clair",
-    "darkMode": "Passer en mode sombre",
     "clearSearch": "Effacer la recherche"
   },
   "placesData": {
@@ -1684,8 +1635,6 @@
       "back": "Retour",
       "about": "À propos de {name}",
       "enterHint": "<kbd>Entrée</kbd> pour envoyer, <kbd>Maj + Entrée</kbd> pour aller à la ligne",
-      "nudgeTitle": "Tu arrives à Munich ?",
-      "nudgeBody": "{name} peut t'aider à t'installer.",
       "readGuide": "Lire le guide complet",
       "askCommunity": "Demande à la communauté WhatsApp. Quelqu'un y est déjà passé.",
       "qrAlt": "QR code de la communauté WhatsApp",
@@ -1722,8 +1671,8 @@
   },
   "legal": {
     "privacy": {
-      "title": "Politique de",
-      "titleHighlight": "confidentialité",
+      "headline": "Vos données, en clair",
+      "title": "Politique de confidentialité",
       "subtitle": "Ce qu'Atlas Munich fait des données, d'abord en langage clair puis dans le détail contraignant. Rédigée conformément au RGPD, à la loi fédérale allemande sur la protection des données et au TDDDG.",
       "ui": {
         "contents": "Sommaire",
@@ -1890,7 +1839,7 @@
                 ],
                 [
                   "Stockage local sur votre appareil",
-                  "Mémoriser l'apparence choisie, le fait que l'assistant a déjà été ouvert, vos conversations avec les assistants, et les mises en relation que vous avez refusées",
+                  "Mémoriser vos conversations avec les assistants et les mises en relation que vous avez refusées",
                   "§ 25 al. 2 n° 2 TDDDG, strictement nécessaire, et art. 6, § 1, f) RGPD",
                   "Jusqu'à ce que vous effaciez le stockage de votre navigateur"
                 ],
@@ -1961,18 +1910,6 @@
               "t": "table",
               "head": ["Nom", "Type", "Finalité", "Durée"],
               "rows": [
-                [
-                  "theme",
-                  "Stockage local",
-                  "Retient si vous avez choisi l'apparence claire, sombre ou système",
-                  "Jusqu'à effacement par vos soins"
-                ],
-                [
-                  "atlas-chatbot-interacted",
-                  "Stockage local",
-                  "Évite que l'assistant répète son introduction une fois que vous l'avez utilisé",
-                  "Jusqu'à effacement par vos soins"
-                ],
                 [
                   "atlas-chat:*",
                   "Stockage local",
@@ -2302,8 +2239,8 @@
       ]
     },
     "terms": {
-      "title": "Conditions",
-      "titleHighlight": "générales",
+      "headline": "Les règles de la maison",
+      "title": "Conditions générales",
       "subtitle": "Les règles d'utilisation d'Atlas Munich, les limites de ce qu'un projet communautaire gratuit peut promettre, et les droits que vous conservez en tant que consommateur en droit allemand et européen.",
       "ui": {
         "contents": "Sommaire",
@@ -2656,31 +2593,28 @@
     }
   },
   "academic": {
-    "title": "Compagnon de recherche",
-    "titleHighlight": "académique",
-    "subtitle": "Ilham vous aide à rechercher, rédiger et structurer vos travaux à la TUM ou à la LMU",
+    "title": "Fini la page blanche",
+    "subtitle": "Ilham vous aide à rechercher, rédiger et structurer vos travaux à la TUM ou à la LMU.",
     "resources": {
       "title": "Ressources académiques",
       "subtitle": "Outils essentiels que tout étudiant à Munich devrait mettre en favoris"
     },
-    "launchPlaceholder": "Posez une question sur votre thèse, vos recherches ou la rédaction académique…",
+    "launchPlaceholder": "Question sur votre mémoire",
     "intro": "Marhba ! Je suis Ilham. Partagez votre défi de recherche et je vous aide à structurer et améliorer votre travail."
   },
   "bureaucracy": {
-    "title": "Navigateur",
-    "titleHighlight": "bureaucratie allemande",
-    "subtitle": "Dalilah vous aide pour l'Anmeldung, les titres de séjour et les courriers du KVR",
+    "title": "Adieu la paperasse",
+    "subtitle": "Dalilah vous aide pour l'Anmeldung, les titres de séjour et les courriers du KVR.",
     "authorities": {
       "title": "Autorités officielles de Munich",
       "subtitle": "Liens directs vers les organismes les plus importants"
     },
-    "launchPlaceholder": "Anmeldung, visa, paperasse allemande : posez votre question…",
+    "launchPlaceholder": "Question sur un document",
     "intro": "Salam ! Je suis Dalilah. Décrivez-moi votre situation administrative et je vous guide pas à pas."
   },
   "housing": {
     "badge": "Logement Munich",
-    "title": "Assistant Candidature",
-    "titleHighlight": "Logement Munich",
+    "title": "Décrochez l'appart",
     "subtitle": "Collez une annonce de WG ou d'appartement et Riad vous écrit une candidature en allemand, prête à envoyer.",
     "intro": "Salam ! Je suis Riad. Collez une annonce et je vous rédige une candidature qui sort du lot.",
     "platforms": {
@@ -2690,23 +2624,22 @@
     "launchPlaceholder": "Collez une annonce de colocation ou d'appartement…"
   },
   "healthcare": {
-    "title": "Santé en Allemagne",
-    "titleHighlight": "simplifiée",
-    "subtitle": "Loubna vous aide pour l'assurance maladie, la recherche d'un médecin et les rendez-vous médicaux, dans votre langue",
+    "title": "Bien assuré, bien soigné",
+    "subtitle": "Loubna vous aide pour l'assurance maladie, la recherche d'un médecin et les rendez-vous médicaux, dans votre langue.",
     "resources": {
       "title": "Ressources santé",
       "subtitle": "Services de santé officiels et assureurs pour les étudiants à Munich"
     },
-    "launchPlaceholder": "Assurance, recherche de médecin, symptômes : posez votre question…",
+    "launchPlaceholder": "Question sur la santé",
     "intro": "Salam! Je suis Loubna. Posez-moi votre question santé et je vous guide pas à pas dans le système médical allemand."
   },
   "errors": {
-    "notFoundTitle": "Cette page n'existe pas",
+    "notFoundTitle": "Mauvais arrêt",
     "notFoundDescription": "Elle a peut-être été déplacée. Cherchez-la, ou commencez par un guide ci-dessous.",
     "notFoundSearchPlaceholder": "Rechercher un guide",
     "notFoundPopularGuides": "Guides populaires",
     "backHome": "Retour à l'accueil",
-    "errorTitle": "Cette page ne s'est pas chargée",
+    "errorTitle": "Panne de signal",
     "errorDescription": "Réessayez, ou retournez à la page d'accueil.",
     "tryAgain": "Réessayer",
     "globalErrorTitle": "Atlas Munich a rencontré un problème.",
@@ -2721,8 +2654,7 @@
     "faqSearchPlaceholder": "Rechercher dans ce sujet",
     "faqNoResults": "Aucune question ne correspond à votre recherche.",
     "map": {
-      "title": "Repérez-vous dans",
-      "titleHighlight": "Munich",
+      "title": "Trouvez votre coin",
       "subtitle": "Où vivre, où manger, où travailler. Une seule carte, triée selon la distance qui vous en sépare."
     },
     "essentials": {
@@ -2736,13 +2668,11 @@
       "subtitle": "Des guides, des réponses et les spécialistes qui peuvent vous aider. Un seul endroit où demander, plutôt que six pages à parcourir."
     },
     "lifestyle": {
-      "title": "S'installer,",
-      "titleHighlight": "une étape à la fois",
-      "subtitle": "Logement, démarches, études, travail et applis du quotidien"
+      "title": "Comment ça marche ici",
+      "subtitle": "Retrouvez les étapes, les documents et les sources officielles pour chaque démarche."
     },
     "community": {
-      "title": "Vous n'êtes pas",
-      "titleHighlight": "seul",
+      "title": "Venez prendre le thé",
       "subtitle": "Des étudiants et professionnels marocains déjà à Munich, à un message près."
     },
     "explorer": {
@@ -2920,6 +2850,18 @@
     "terms": {
       "title": "Conditions d'utilisation",
       "description": "Les règles d'utilisation d'Atlas Munich, de ses guides, de sa carte et de ses assistants IA."
+    },
+    "guides": {
+      "title": "Guides pour Munich",
+      "description": "Retrouvez les étapes, les documents et les sources officielles pour chaque démarche."
+    },
+    "community": {
+      "title": "Communauté à Munich",
+      "description": "Des étudiants et professionnels marocains déjà à Munich, à un message près."
+    },
+    "about": {
+      "title": "Le projet Atlas Munich",
+      "description": "Un guide gratuit pour s'installer à Munich, écrit par des bénévoles qui sont passés par là."
     }
   },
   "resourceLinks": {

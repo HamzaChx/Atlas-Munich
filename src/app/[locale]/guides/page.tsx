@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 
 import { HubPage } from "@/components/hubs/HubPage";
-import { pageMetadata } from "@/lib/metadata";
+import { translatedMetadata } from "@/lib/metadata";
 
 /**
  * The one home for every guide: search on top, then the tree (or the list).
@@ -20,14 +20,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "hubs" });
-
-  return pageMetadata({
-    locale,
-    path: "/guides",
-    title: `${t("lifestyle.title")} ${t("lifestyle.titleHighlight")}`,
-    description: t("lifestyle.subtitle"),
-  });
+  return translatedMetadata(locale, "guides", "/guides");
 }
 
 export default async function GuidesPage({ params }: PageProps) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonVariants } from "@/components/ui/button";
 import { useEffect } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
@@ -22,11 +23,7 @@ export default function ErrorPage({
     <div className="min-h-[70vh] bg-ground pb-20 sm:pb-28">
       <TroubleField title={t("errorTitle")} description={t("errorDescription")}>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <button
-            type="button"
-            onClick={reset}
-            className="inline-flex min-h-12 items-center rounded-full bg-acc-terra px-6 font-semibold text-card outline-none focus-visible:ring-2 focus-visible:ring-acc-terra focus-visible:ring-offset-2 focus-visible:ring-offset-tint-terra"
-          >
+          <button type="button" onClick={reset} className={buttonVariants()}>
             {t("tryAgain")}
           </button>
           <Link href="/" className={troubleLink}>

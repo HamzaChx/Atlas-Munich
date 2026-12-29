@@ -1,37 +1,48 @@
-"use client";
-
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { CATEGORY_ACCENTS } from "@/lib/category-accents";
 import { cn } from "@/lib/utils";
 import type { Guide } from "@/types";
 
-/** A guide on its topic's tint, the same plate it has in the guides list. */
-export function GuideCard({ guide, className }: { guide: Guide; className?: string }) {
-  const t = useTranslations("guidePage");
-  const tCategories = useTranslations("categories");
-  const accent = CATEGORY_ACCENTS[guide.categoryKey];
-
+export function GuideCard({
+  guide,
+  className,
+  children,
+  pointed,
+  href,
+}: {
+  guide: Pick<Guide, "slug" | "title" | "categoryKey" | "readingTime"> & { summary?: string };
+  className?: string;
+  children?: React.ReactNode;
+  pointed?: boolean;
+  href?: string;
+}) {
+  const t = useTranslations("hubs.explorer");
+  const category = useTranslations("categories");
   return (
     <Link
-      href={`/guides/${guide.slug}`}
-      style={{ "--hue": accent.line } as React.CSSProperties}
+      href={href ?? `/guides/${guide.slug}`}
+      data-guide={guide.slug}
       className={cn(
-        "group flex h-full flex-col rounded-3xl p-5 outline-none focus-visible:ring-2 focus-visible:ring-(--hue) sm:p-6",
-        accent.tint,
+        "atlas-panel group flex h-full w-full flex-col gap-2 p-4 transition-colors hover:border-zellige sm:gap-3 sm:p-5",
+        pointed && "ring-2 ring-zellige",
         className
       )}
     >
-      <span className="display-wide text-pretty font-display text-lg font-extrabold leading-tight tracking-[-0.025em] text-zinc-900 decoration-2 underline-offset-4 group-hover:underline sm:text-xl dark:text-zinc-50">
+      <span className="flex items-center justify-between gap-2 text-sm font-semibold text-zellige">
+        {category(`${guide.categoryKey}.title`)} <ArrowRightIcon size={18} aria-hidden="true" />
+      </span>
+      <span className="text-pretty text-lg font-semibold leading-tight tracking-tight group-hover:text-zellige sm:text-xl">
         {guide.title}
       </span>
-      <span className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-8 text-sm">
-        <span className={cn("font-semibold", accent.acc)}>
-          {tCategories(`${guide.categoryKey}.title`)}
+      {guide.summary && (
+        <span className="line-clamp-3 text-[0.9375rem] leading-normal text-zinc-600 max-sm:hidden">
+          {guide.summary}
         </span>
-        <span className="text-zinc-700 dark:text-zinc-300">
-          {guide.readingTime} {t("minRead")}
-        </span>
+      )}
+      <span className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-600 sm:pt-2">
+        <span>{t("minutes", { count: guide.readingTime })}</span>
+        {children}
       </span>
     </Link>
   );

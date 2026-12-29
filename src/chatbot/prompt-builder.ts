@@ -303,7 +303,7 @@ Atlas Munich helps newcomers settle in Munich, and above all the Moroccan commun
 - Three languages: English, French, German. The assistants also understand Darija
 - One search over guides, places and questions
 - A map of places, built with Leaflet
-- Works on phones, offline for pages already visited, in light and dark
+- Works on phones, offline for pages already visited
 
 ## Contributing
 Atlas Munich is open source and community-driven. Anyone can contribute:

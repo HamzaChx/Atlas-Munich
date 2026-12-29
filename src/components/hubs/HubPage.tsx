@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { getHub } from "@/data/hubs";
 import { getAssistantsForHub, isLive } from "@/data/assistants";
@@ -49,29 +49,24 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
         />
       )}
 
-      <PageHead
-        title={`${t(`${hubKey}.title`)} ${t(`${hubKey}.titleHighlight`)}`}
-        subtitle={t(`${hubKey}.subtitle`)}
-      />
+      <PageHead title={t(`${hubKey}.title`)} subtitle={t(`${hubKey}.subtitle`)} />
 
       <div className="page-shell pb-20 sm:pb-28">
         {hubGuides.length > 0 && (
-          /* Straight on the page, no tinted panel: each topic brings its own
-             colour to its branch, and a coloured ground would fight them all. */
           <section aria-label={t("guidesTitle")}>
             <LifestyleGuides topics={explorerTopics} />
           </section>
         )}
 
         {helpers.length > 0 && (
-          <section className="mt-20 sm:mt-28">
-            <h2 className="display-section text-zinc-900 dark:text-zinc-50">{t("helpersTitle")}</h2>
+          <section className="mt-12 sm:mt-16">
+            <h2 className="display-section text-zinc-900">{t("helpersTitle")}</h2>
             <div className="mt-5 flex flex-col gap-2.5">
               {helpers.map((helper) => (
                 <Link
                   key={helper.key}
                   href={helper.chatPath!}
-                  className="group flex items-center gap-4 rounded-2xl bg-muted px-4 py-3.5 transition-colors hover:bg-tint-blue"
+                  className="group flex items-center gap-4 atlas-panel px-4 py-3.5 transition-colors hover:border-zellige"
                 >
                   {helper.avatar && (
                     <span className="flex h-10 w-10 shrink-0 overflow-hidden rounded-lg">
@@ -86,14 +81,14 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
                   )}
                   <span className="min-w-0 flex-1">
                     {/* Task first, name second. */}
-                    <span className="block truncate text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+                    <span className="block truncate text-sm font-semibold text-zinc-900">
                       {tTools(`tools.${helper.key}.title`)}
                     </span>
-                    <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">
+                    <span className="block truncate text-xs text-zinc-500">
                       {tTools(`tools.${helper.key}.description`)}
                     </span>
                   </span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-zinc-300 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-zinc-500 dark:text-zinc-600 dark:group-hover:text-zinc-300" />
+                  <ArrowRightIcon className="h-4 w-4 shrink-0 text-zellige transition-colors duration-200 group-hover:translate-x-0.5 group-hover:text-zinc-500" />
                 </Link>
               ))}
             </div>
@@ -101,11 +96,9 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
         )}
 
         {hubFaqs.length > 0 && (
-          <section id="questions" className="mt-20 scroll-mt-24 sm:mt-28">
-            <h2 className="display-section text-zinc-900 dark:text-zinc-50">
-              {t("questionsTitle")}
-            </h2>
-            <div className="mt-8">
+          <section id="questions" className="mt-12 scroll-mt-24 sm:mt-16">
+            <h2 className="display-section text-zinc-900">{t("questionsTitle")}</h2>
+            <div className="mt-5">
               <FaqTopicGrid faqs={hubFaqs} />
             </div>
           </section>

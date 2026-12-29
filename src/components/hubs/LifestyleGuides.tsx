@@ -2,9 +2,8 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { LayoutGrid, TreeDeciduous } from "lucide-react";
+import { SquaresFourIcon, TreeIcon } from "@phosphor-icons/react/dist/ssr";
 
-import { cn } from "@/lib/utils";
 import type { ExplorerTopic } from "@/lib/guide-tree-server";
 import type { CategoryKey } from "@/types";
 import { GuideCanvas } from "./GuideCanvas";
@@ -39,7 +38,7 @@ function readHash(topics: ExplorerTopic[]): GuideTarget {
 
 /**
  * Every guide in two views over the same data, each with all of them on show
- * and one click from any: the tree (default), and a plain list of cards with
+ * and one click from any: the tree and a scannable list of cards with
  * summaries. The choice is remembered on this device only.
  *
  * The search is shared. `?q=` from the header's search pill or the sitelinks
@@ -48,18 +47,17 @@ function readHash(topics: ExplorerTopic[]): GuideTarget {
  */
 export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
   const t = useTranslations("hubs.explorer");
-  const [view, setView] = React.useState<View>("tree");
+  const [view, setView] = React.useState<View>("list");
   const [initialQuery, setInitialQuery] = React.useState("");
   const [target, setTarget] = React.useState<GuideTarget>(NOWHERE);
   const viewRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     try {
-      /* "outline" is what the list replaced. */
       const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === "list" || stored === "outline") setView("list");
+      if (stored === "tree") setView("tree");
     } catch {
-      /* Storage blocked: stay on the tree. */
+      /* Storage blocked: stay on the list. */
     }
     const q = new URLSearchParams(window.location.search).get("q")?.trim();
     if (q) setInitialQuery(q);
@@ -78,7 +76,12 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
             root?.querySelector(
               next.guide ? `[data-guide="${next.guide}"]` : `[data-topic="${next.topic}"]`
             ) ?? root;
-          mark?.scrollIntoView({ block: "center", behavior: "auto" });
+          if (mark === root) {
+            // A filtered list opens with its controls and first result in view.
+            window.scrollTo({ top: 0, behavior: "instant" });
+          } else {
+            mark?.scrollIntoView({ block: "center", inline: "center" });
+          }
         })
       );
     };
@@ -108,30 +111,22 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-center gap-3">
+      <div className="mb-3 flex items-center gap-2 sm:mb-5">
         <GuideSearch key={initialQuery} topics={topics} initialQuery={initialQuery} />
-        <div
-          role="group"
-          aria-label={t("viewLabel")}
-          className="flex h-12 shrink-0 items-center rounded-full bg-muted p-1 text-sm font-semibold"
-        >
-          {(["tree", "list"] as const).map((option) => {
-            const Icon = option === "tree" ? TreeDeciduous : LayoutGrid;
+        <div role="group" aria-label={t("viewLabel")} className="atlas-switch">
+          {(["list", "tree"] as const).map((option) => {
+            const Icon = option === "tree" ? TreeIcon : SquaresFourIcon;
             return (
               <button
                 key={option}
                 type="button"
                 aria-pressed={view === option}
                 onClick={() => choose(option)}
-                className={cn(
-                  "flex h-full items-center gap-2 rounded-full px-4 outline-none transition-[background-color,color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-zellige/50",
-                  view === option
-                    ? "bg-tint-green text-acc-green"
-                    : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
-                )}
               >
                 <Icon aria-hidden="true" className="h-4 w-4" />
-                {option === "tree" ? t("viewTree") : t("viewList")}
+                <span className="max-sm:sr-only">
+                  {option === "tree" ? t("viewTree") : t("viewList")}
+                </span>
               </button>
             );
           })}

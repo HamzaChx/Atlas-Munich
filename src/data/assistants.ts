@@ -24,8 +24,7 @@ export interface Assistant {
   avatar?: string;
   /** Cut-out character on a transparent ground, for tinted surfaces. */
   character?: string;
-  /** Stick-figure line art as an ink mask (scripts/prepare-lineart.mjs).
-      Replaces `character` on the /chat pain cards when set. */
+  /** Single-colour line art; replaces `character` on the /chat cards when set. */
   lineArt?: string;
   /** The explainer landing page. */
   href?: string;
@@ -47,7 +46,7 @@ export const assistants: Assistant[] = [
     hub: "map",
     chatbot: "riad",
     avatar: "/riad.webp",
-    character: "/characters/carrying_house_no_bg.png",
+    character: "/illustrations/housing.webp",
     href: "/chat/housing",
     chatPath: "/chat/housing",
     ...accentOf("riad"),
@@ -58,7 +57,7 @@ export const assistants: Assistant[] = [
     hub: "guide",
     chatbot: "dalilah",
     avatar: "/dalilah.webp",
-    character: "/characters/paperwork_stamp_no_bg.png",
+    character: "/illustrations/paperwork.webp",
     href: "/bureaucracy",
     chatPath: "/bureaucracy/chat",
     ...accentOf("dalilah"),
@@ -69,7 +68,7 @@ export const assistants: Assistant[] = [
     hub: "guide",
     chatbot: "ilham",
     avatar: "/ilham.webp",
-    character: "/characters/desk_worker_no_bg.png",
+    character: "/illustrations/study.webp",
     href: "/academic",
     chatPath: "/academic/chat",
     ...accentOf("ilham"),
@@ -80,7 +79,7 @@ export const assistants: Assistant[] = [
     hub: "guide",
     chatbot: "loubna",
     avatar: "/loubna.webp",
-    character: "/characters/stressed_figure_no_bg.png",
+    character: "/illustrations/health.webp",
     href: "/healthcare",
     chatPath: "/healthcare/chat",
     ...accentOf("loubna"),
@@ -91,7 +90,7 @@ export const assistants: Assistant[] = [
     hub: "community",
     // Still in the workshop, so it stays neutral: no hue is earned yet.
     tint: "bg-muted",
-    acc: "text-zinc-500 dark:text-zinc-400",
+    acc: "text-zinc-500",
     ring: "ring-border",
   },
 ];

@@ -16,9 +16,10 @@
 // globals.css); an ordinary Ctrl+P still prints the whole guide.
 // ============================================
 
+import { buttonVariants } from "@/components/ui/button";
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRight, Check, Printer } from "lucide-react";
+import { ArrowUpRightIcon, CheckIcon, PrinterIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { cn } from "@/lib/utils";
 import { fmtLongDate } from "@/lib/date";
@@ -129,17 +130,17 @@ export function GuideDossier({
     <section
       ref={sheetRef}
       aria-labelledby={headingId}
-      className={cn("dossier-sheet rounded-3xl bg-ground px-5 py-6 sm:p-8 lg:p-10", className)}
+      className={cn("dossier-sheet atlas-panel px-4 py-5 sm:p-8", className)}
     >
       {/* Print only: the sheet has to say what it is once it leaves the screen. */}
-      <p className="dossier-print-only mb-1 font-display text-lg font-bold text-foreground">
+      <p className="dossier-print-only mb-1 font-display text-lg font-semibold text-foreground">
         {guideTitle}
       </p>
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <h2
           id={headingId}
-          className="display-wide font-display text-2xl font-extrabold tracking-[-0.03em] text-zinc-900 dark:text-zinc-50 sm:text-3xl"
+          className="display-wide font-display text-2xl font-semibold tracking-[-0.03em] text-zinc-900 sm:text-3xl"
         >
           {t("title")}
         </h2>
@@ -147,13 +148,13 @@ export function GuideDossier({
 
       <div
         className={cn(
-          "mt-6 grid gap-8 lg:gap-16",
+          "mt-6 grid grid-cols-1 gap-8 [overflow-wrap:anywhere] lg:gap-16",
           dossier.facts.length > 0 && total > 0 && "lg:grid-cols-2"
         )}
       >
         {/* Facts */}
         {dossier.facts.length > 0 && (
-          <dl className="grid content-start gap-y-4 sm:grid-cols-[6.5rem_1fr] sm:gap-x-6">
+          <dl className="grid grid-cols-1 content-start gap-y-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-6">
             {dossier.facts.map((fact) => (
               <div key={fact.id} className="contents">
                 <dt className={cn("text-[0.9375rem] font-semibold sm:pt-0.5", acc)}>
@@ -161,8 +162,8 @@ export function GuideDossier({
                 </dt>
                 <dd
                   className={cn(
-                    "-mt-3.5 text-[1.0625rem] leading-relaxed text-zinc-800 text-pretty dark:text-zinc-100 sm:mt-0",
-                    fact.kind === "deadline" && "font-semibold text-zinc-900 dark:text-zinc-50"
+                    "-mt-3.5 text-[1.0625rem] leading-relaxed text-zinc-800 text-pretty sm:mt-0",
+                    fact.kind === "deadline" && "font-semibold text-zinc-900"
                   )}
                 >
                   {fact.value}
@@ -176,7 +177,7 @@ export function GuideDossier({
         {total > 0 && (
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="display-wide font-display text-xl font-extrabold tracking-[-0.025em] text-zinc-900 dark:text-zinc-50">
+              <h3 className="display-wide font-display text-xl font-semibold tracking-[-0.025em] text-zinc-900">
                 {documentsMode === "bring" ? t("documentsBring") : t("documentsPrepare")}
               </h3>
               <p
@@ -207,18 +208,18 @@ export function GuideDossier({
                           checked ? cn(accBg, "border-transparent") : cn(acc, "border-current/45")
                         )}
                       >
-                        <Check
-                          strokeWidth={3}
+                        <CheckIcon
+                          weight="bold"
                           className={cn(
                             "h-3.5 w-3.5 text-background transition-opacity duration-150 ease-out",
                             checked ? "opacity-100" : "opacity-0"
                           )}
                         />
                       </span>
-                      <span className="min-w-0">
+                      <span className="min-w-0 [overflow-wrap:anywhere]">
                         <span
                           className={cn(
-                            "font-semibold text-zinc-900 transition-opacity duration-150 dark:text-zinc-50",
+                            "font-semibold text-zinc-900 transition-opacity duration-150",
                             checked && "opacity-60"
                           )}
                         >
@@ -232,7 +233,7 @@ export function GuideDossier({
                         {doc.note && (
                           <span
                             className={cn(
-                              "mt-0.5 block text-[0.9375rem] leading-relaxed text-zinc-700 text-pretty transition-opacity duration-150 dark:text-zinc-300",
+                              "mt-0.5 block text-[0.9375rem] leading-relaxed text-zinc-700 text-pretty transition-opacity duration-150",
                               checked && "opacity-60"
                             )}
                           >
@@ -249,7 +250,7 @@ export function GuideDossier({
             <div className="dossier-screen-only mt-2 flex min-h-6 flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
               {allDone && (
                 <p className={cn("inline-flex items-center gap-1.5 font-semibold", acc)}>
-                  <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                  <CheckIcon className="h-4 w-4" weight="bold" aria-hidden="true" />
                   {documentsMode === "bring" ? t("readyBring") : t("readyPrepare")}
                 </p>
               )}
@@ -257,7 +258,7 @@ export function GuideDossier({
                 <button
                   type="button"
                   onClick={clear}
-                  className="font-semibold text-zinc-700 underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current dark:text-zinc-300"
+                  className="font-semibold text-zinc-700 underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current"
                 >
                   {t("reset")}
                 </button>
@@ -274,13 +275,10 @@ export function GuideDossier({
             href={dossier.action.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(
-              "inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-[0.9375rem] font-semibold text-background transition-opacity hover:opacity-90",
-              accBg
-            )}
+            className={buttonVariants()}
           >
             {dossier.action.title}
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
           </a>
         )}
         {total > 0 && (
@@ -292,7 +290,7 @@ export function GuideDossier({
               acc
             )}
           >
-            <Printer className="h-4 w-4" aria-hidden="true" />
+            <PrinterIcon className="h-4 w-4" aria-hidden="true" />
             {t("print")}
           </button>
         )}

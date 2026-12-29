@@ -33,17 +33,17 @@ function BottomSheetContent({
 }) {
   return (
     <Drawer.Portal>
-      <Drawer.Overlay className="fixed inset-0 z-[70] bg-zinc-900/40 dark:bg-zinc-950/60" />
+      <Drawer.Overlay className="fixed inset-0 z-[70] bg-zinc-900/40" />
       <Drawer.Content
         data-slot="bottom-sheet-content"
         className={cn(
           "fixed inset-x-0 bottom-0 z-[71] mt-24 flex max-h-[92dvh] flex-col rounded-t-[1.75rem] bg-card outline-none",
-          "shadow-[0_-8px_40px_-12px_rgb(0_0_0/0.25)] ring-1 ring-border dark:shadow-none",
+          "shadow-[0_-8px_40px_-12px_rgb(0_0_0/0.25)] ring-1 ring-border",
           className
         )}
         {...props}
       >
-        <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-zinc-200 dark:bg-zinc-700" />
+        <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-zinc-200" />
 
         {/* Collapses to nothing when the header is hidden, so a sheet whose
             content carries its own heading doesn't open with a dead band. */}
@@ -51,12 +51,12 @@ function BottomSheetContent({
           {hideTitle ? (
             <Drawer.Title className="sr-only">{title}</Drawer.Title>
           ) : (
-            <Drawer.Title className="font-display text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            <Drawer.Title className="font-display text-lg font-semibold tracking-tight text-zinc-900">
               {title}
             </Drawer.Title>
           )}
           {description ? (
-            <Drawer.Description className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            <Drawer.Description className="mt-1 text-sm text-zinc-500">
               {description}
             </Drawer.Description>
           ) : (

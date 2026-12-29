@@ -13,6 +13,9 @@ export const OG_LOCALE: Record<Locale, string> = {
 /** Pages whose title and description live in the `meta` message namespace. */
 export type MetaKey =
   | "home"
+  | "guides"
+  | "community"
+  | "about"
   | "map"
   | "chat"
   | "housing"

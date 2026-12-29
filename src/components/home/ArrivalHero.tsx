@@ -1,86 +1,38 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
-import { HeroStage } from "./HeroStage";
 
 export async function ArrivalHero() {
   const t = await getTranslations("home");
 
-  const quickAccess = [
-    {
-      label: t("quick.ask"),
-      href: "/chat",
-      primary: true,
-    },
-    {
-      label: t("quick.map"),
-      href: "/map",
-      primary: false,
-    },
-    {
-      label: t("quick.career"),
-      // Straight to the work guide inside Lifestyle; the explorer reads the hash.
-      href: "/guides#find-werkstudent-job",
-      primary: false,
-    },
-  ];
-
   return (
-    /* -mt cancels the global `main` padding so the film reaches up behind the
-       transparent header and fills the viewport edge to edge. */
-    <section className="relative -mt-(--header-h)">
-      <HeroStage
-        caption={
-          <>
-            <span lang="de">Servus</span>
-            <span className="mx-2 opacity-50" aria-hidden="true">
-              ·
-            </span>
-            <span lang="ar" dir="rtl">
-              مرحبا
-            </span>
-          </>
-        }
-        playLabel={t("heroVideo.play")}
-        pauseLabel={t("heroVideo.pause")}
-      >
-        {/* The title is the greeting, set as large as the room allows; the
-            promise sits under it at reading size. One colour: the size does
-            the work. */}
-        <h1 className="rise rise-1 font-display text-hero-cream">
-          <span className="display-wide block text-balance text-[clamp(3.25rem,7.6vw,8.5rem)] font-extrabold leading-[0.92] tracking-[-0.04em]">
-            {t("heroTitle")}
-          </span>{" "}
-          <span className="mt-4 block text-balance text-[clamp(1.5rem,2.8vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em] sm:mt-5">
-            {t("heroTitleHighlight")}
-          </span>
+    <section className="page-shell grid items-center gap-y-6 pb-8 pt-6 sm:py-10 md:grid-cols-[46%_54%] lg:py-12">
+      <div className="md:pr-6 lg:pr-10">
+        <h1 className="text-balance text-[clamp(2.5rem,11vw,4rem)] font-semibold leading-[1.02] tracking-[-0.045em] md:text-[clamp(2.5rem,5vw,4.5rem)]">
+          <span className="block">{t("heroTitle")}</span>{" "}
+          <span className="block">{t("heroTitleReply")}</span>
         </h1>
-
-        <p className="rise rise-2 mt-5 max-w-[34rem] text-pretty text-base leading-relaxed text-hero-cream sm:text-lg sm:leading-relaxed">
+        <p className="mt-4 max-w-[27rem] text-pretty text-lg leading-snug text-zinc-600 lg:mt-6 lg:text-xl">
           {t("heroSubtitle")}
         </p>
-
-        <nav
-          aria-label={t("quick.badge")}
-          className="rise rise-3 mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center"
+        <Link
+          href="/guides/first-30-days-munich"
+          className={buttonVariants({ size: "lg", className: "mt-6 lg:mt-8" })}
         >
-          {quickAccess.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "inline-flex min-h-13 items-center justify-center rounded-full px-7 py-3 text-center font-semibold outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-hero-gold focus-visible:ring-offset-2 focus-visible:ring-offset-hero-ink",
-                item.primary
-                  ? "col-span-2 bg-hero-cream text-hero-ink hover:bg-hero-gold"
-                  : "bg-hero-cream/12 px-4 text-hero-cream ring-1 ring-inset ring-hero-cream/35 hover:bg-hero-cream/22 sm:px-7"
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </HeroStage>
+          {t("heroCta")} <ArrowRightIcon size={18} aria-hidden="true" />
+        </Link>
+      </div>
+      <Image
+        src="/illustrations/balcony.webp"
+        alt=""
+        width={1536}
+        height={1024}
+        preload
+        sizes="(min-width: 1280px) 656px, (min-width: 768px) 52vw, (min-width: 480px) 440px, 94vw"
+        className="mx-auto h-auto w-full max-w-[27.5rem] md:max-w-none"
+      />
     </section>
   );
 }

@@ -34,7 +34,7 @@ export function GuideStepPrompt({
         className
       )}
     >
-      <span className="text-zinc-600 dark:text-zinc-400">{stuckLabel}</span>
+      <span className="text-zinc-600">{stuckLabel}</span>
       <Link
         href={`${persona.chatPath}?q=${encodeURIComponent(question)}`}
         className={cn(

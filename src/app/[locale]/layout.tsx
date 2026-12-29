@@ -6,7 +6,6 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header, ConditionalFooter, MobileNav } from "@/components/layout";
-import { ThemeProvider } from "@/components/shared";
 import { ChatbotWrapper } from "@/components/chatbot";
 import { InstallBanner } from "@/components/pwa/InstallBanner";
 import { DevServiceWorkerCleanup } from "@/components/pwa/DevServiceWorkerCleanup";
@@ -76,10 +75,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   // Not capped: pinch-zoom is how a lot of people read on a phone, and
   // blocking it fails WCAG 1.4.4.
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-  ],
+  themeColor: "#fffdf7",
+  colorScheme: "light",
 };
 
 /** Prerender all three locales at build time instead of rendering on demand. */
@@ -115,16 +112,6 @@ export default async function RootLayout({
   delete clientMessages.legal;
   // Read by generateMetadata only.
   delete clientMessages.meta;
-
-  // The four destinations and About, handed to the header as props so it does not have
-  // to pull the whole nav namespace client-side.
-  const navTranslations = messages.nav as {
-    map: string;
-    ask: string;
-    guides: string;
-    community: string;
-    about: string;
-  };
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -191,7 +178,6 @@ export default async function RootLayout({
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
       className={[archivo.variable, hanken.variable, "antialiased"].join(" ")}
     >
       <head>
@@ -200,37 +186,26 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-background transition-colors" suppressHydrationWarning>
+      <body className="min-h-screen bg-ground">
         {/* The worker is emitted by `serwist build`, which only runs on a
             production build, so there is nothing to register in dev. */}
         <SerwistProvider swUrl="/sw.js" disable={process.env.NODE_ENV !== "production"}>
           <NextIntlClientProvider messages={clientMessages}>
-            {/* Light is the product default: dark exists only for a visitor
-                who explicitly flips ThemeToggle, not because their OS says
-                so. Once they do, next-themes persists that choice in
-                localStorage and it wins on every later visit. */}
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="light"
-              enableSystem={false}
-              disableTransitionOnChange
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-zinc-900 focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-zellige focus:ring-offset-2"
             >
-              <a
-                href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-zinc-900 focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-zellige focus:ring-offset-2 dark:focus:bg-zinc-50 dark:focus:text-zinc-900"
-              >
-                {(messages.common as { skipToContent: string }).skipToContent}
-              </a>
-              <Header locale={locale} translations={navTranslations} />
-              <main id="main-content" className="pt-(--header-h)">
-                {children}
-              </main>
-              <ConditionalFooter />
-              <MobileNav locale={locale} />
-              <InstallBanner />
-              <ChatbotWrapper />
-              <DevServiceWorkerCleanup />
-            </ThemeProvider>
+              {(messages.common as { skipToContent: string }).skipToContent}
+            </a>
+            <Header locale={locale} />
+            <main id="main-content" className="pt-(--header-h)">
+              {children}
+            </main>
+            <ConditionalFooter />
+            <MobileNav locale={locale} />
+            <InstallBanner />
+            <ChatbotWrapper />
+            <DevServiceWorkerCleanup />
           </NextIntlClientProvider>
         </SerwistProvider>
         {process.env.NODE_ENV === "production" && (

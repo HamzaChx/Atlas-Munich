@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { ArrivalHero, Doors, FirstWeeks } from "@/components/home";
+import { JoinPanel } from "@/components/community/JoinPanel";
+import { ArrivalHero, Doors } from "@/components/home";
 import { alternatesFor } from "@/lib/urls";
 
 export async function generateMetadata({
@@ -23,8 +24,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <div className="min-h-screen bg-ground">
       <ArrivalHero />
-      <FirstWeeks />
       <Doors />
+      <div className="py-12 sm:py-16">
+        <JoinPanel />
+      </div>
     </div>
   );
 }

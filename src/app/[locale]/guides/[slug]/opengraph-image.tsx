@@ -31,7 +31,7 @@ export default async function Image({
   const t = await getTranslations({ locale });
   const readingTime = guide && `${computeReadingTime(guide)} ${t("home.featured.minRead")}`;
   const palette = PALETTE[guide?.categoryKey ?? ""] ?? PALETTE["rent-housing"];
-  const title = guide?.title ?? "Atlas Munich";
+  const title = guide?.metaTitle ?? guide?.title ?? "Atlas Munich";
 
   return new ImageResponse(
     <div

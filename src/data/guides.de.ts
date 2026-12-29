@@ -2,7 +2,8 @@ import { GuideTranslation } from "@/types";
 
 export const guideTranslations: Record<string, GuideTranslation> = {
   "find-apartment-munich": {
-    title: "So findest du eine Wohnung in München",
+    title: "So findest du eine Wohnung",
+    metaTitle: "So findest du eine Wohnung in München",
     summary:
       "In München suchen mehr Menschen eine Wohnung, als es Wohnungen gibt. Hier steht, wo du suchst, was du schickst, was ein Vermieter fragen darf und wie du nicht auf Betrug hereinfällst.",
     updates: [
@@ -41,10 +42,12 @@ Beruft sich der Vermieter auf eine Ausnahme, muss er dir das vor der Unterschrif
         content: `- **WG-Gesucht:** die erste Adresse für ein Zimmer in einer Wohngemeinschaft (WG).
 - **ImmobilienScout24:** das größte Portal, für ganze Wohnungen und möblierte Angebote.
 - **Immowelt und Kleinanzeigen:** mehr private Vermieter. Sei bei Kleinanzeigen besonders vorsichtig.
-- **Schwarze Bretter und Gruppen:** Aushänge der Unis und marokkanische Studierendengruppen haben Zimmer und Untermieten oft zuerst.
+- **Schwarze Bretter:** Aushänge der Unis haben Zimmer und Untermieten oft zuerst.
 - **Wohnheime:** das Studierendenwerk hat mehr als 9.000 Plätze, im Schnitt für etwa 400,60 Euro im Monat. Im ersten Studienjahr kannst du dich ab 15. Mai für das Wintersemester und ab 15. November für das Sommersemester bewerben.
 
-**Makler:** du zahlst nur, wenn du den Makler selbst beauftragt hast und er die Wohnung wegen deines Auftrags aufgenommen hat. Sonst zahlt der Vermieter. Einen Vorschuss darf ein Makler nie verlangen.`,
+**Makler:** du zahlst nur, wenn du den Makler selbst beauftragt hast und er die Wohnung wegen deines Auftrags aufgenommen hat. Sonst zahlt der Vermieter. Einen Vorschuss darf ein Makler nie verlangen.
+
+> Marokkanische Studierendengruppen haben Zimmer und Untermieten oft zuerst. Frag in [unserer Community](/community).`,
         subsections: [
           {
             id: "wg-vs-private",
@@ -209,7 +212,8 @@ Bitte am selben Tag um die Wohnungsgeberbestätigung. Du brauchst sie, um dich i
   },
 
   "first-30-days-munich": {
-    title: "Deine ersten 30 Tage in München",
+    title: "Deine ersten 30 Tage",
+    metaTitle: "Deine ersten 30 Tage in München",
     summary:
       "Jedes Papier, das du in den ersten Wochen bekommst, öffnet dir das nächste. Geh diese Schritte der Reihe nach, dann verpasst du keine Frist.",
     sections: [
@@ -369,7 +373,8 @@ Ruf vorher an oder schreib, und frag, welche Sprachen dort gesprochen werden.`,
   },
 
   "anmeldung-city-registration": {
-    title: "So meldest du deinen Wohnsitz in München an",
+    title: "So meldest du deinen Wohnsitz an",
+    metaTitle: "So meldest du deinen Wohnsitz in München an",
     summary:
       "Mit der Anmeldung meldest du der Stadt deine Adresse. Sie ist kostenlos und gesetzlich vorgeschrieben, und deine Steuer-ID, dein Bankkonto und dein Aufenthaltstitel warten darauf.",
     sections: [
@@ -509,7 +514,8 @@ Beim nächsten Umzug meldest du die neue Adresse innerhalb von 14 Tagen an. Abme
   },
 
   "residence-permit-students": {
-    title: "Dein Aufenthaltstitel fürs Studium in München",
+    title: "Dein Aufenthaltstitel fürs Studium",
+    metaTitle: "Dein Aufenthaltstitel fürs Studium in München",
     summary:
       "Ohne EU-Staatsangehörigkeit brauchst du zum Studieren einen Aufenthaltstitel. Du beantragst ihn online und ohne Termin. Am wichtigsten ist, dass du ihn beantragst, bevor dein Visum abläuft.",
     sections: [
@@ -878,7 +884,9 @@ In einer seelischen Krise erreichst du die Krisendienste Bayern unter 0800 655 3
             title: "Wenn du in einem anderen Land versichert bist",
             content: `Studierende aus der EU können meist zu Hause versichert bleiben und nutzen ihre Europäische Krankenversicherungskarte (EHIC). Mit einigen anderen Ländern gibt es Abkommen, die Studierende einschließen, zum Beispiel mit der Türkei und Tunesien.
 
-Bist du in Marokko oder einem anderen Land außerhalb der EU versichert, frag eine deutsche Krankenkasse **schriftlich**, ob dein Schutz zählt, bevor du dich darauf verlässt. Eine Reiseversicherung zählt nicht, weder für die Hochschule noch für den Aufenthaltstitel.`,
+Bist du in einem anderen Land außerhalb der EU versichert, frag eine deutsche Krankenkasse **schriftlich**, ob dein Schutz zählt, bevor du dich darauf verlässt. Eine Reiseversicherung zählt nicht, weder für die Hochschule noch für den Aufenthaltstitel.
+
+> Das gilt auch für eine marokkanische Versicherung. Frag eine deutsche Krankenkasse schriftlich, bevor du dich darauf verlässt.`,
           },
         ],
       },
@@ -1053,7 +1061,8 @@ Hilfe zu holen ist vertraulich. Ärzte und Hilfetelefone dürfen weder deiner Ho
   },
 
   "student-life-munich": {
-    title: "Dein erstes Semester in München",
+    title: "Dein erstes Semester",
+    metaTitle: "Dein erstes Semester in München",
     summary:
       "Was du vor Vorlesungsbeginn an TUM, LMU oder Hochschule München klärst: Einschreibung, Gebühren, Ticket, Portale und wer dir hilft.",
     updates: [
@@ -1236,7 +1245,8 @@ Läuft es schlecht, handle früh. Dieser Guide zeigt, [wie du dein Studium wechs
   },
 
   "find-werkstudent-job": {
-    title: "So findest du einen Werkstudentenjob in München",
+    title: "So findest du einen Werkstudentenjob",
+    metaTitle: "So findest du einen Werkstudentenjob in München",
     summary:
       "Ein Werkstudentenjob zahlt deine Rechnungen und macht dich vor dem Abschluss bei einem Arbeitgeber bekannt. Hier steht, wo du suchst, wie du dich bewirbst und welche Grenzen gelten.",
     updates: [
@@ -1665,7 +1675,7 @@ Führ eine Liste der Tage im Büro und der Tage zu Hause. Arbeitgeber schicken d
 - **Erstes Studium:** bis zu 6.000 Euro im Jahr als Sonderausgaben. Das hilft nur in einem Jahr, in dem du Steuern zahlst.
 - **Ein Master oder jedes Studium nach dem ersten:** als Werbungskosten. Sind sie höher als dein Einkommen, kannst du den Verlust in spätere Jahre mitnehmen und zahlst dann weniger Steuern.
 
-**Bist du marokkanischer Staatsangehöriger,** hat das Steuerabkommen mit Deutschland eine eigene Regel für Studierende. Frag das Finanzamt oder einen Lohnsteuerhilfeverein, ob sie dir hilft.`,
+> Bist du marokkanischer Staatsangehöriger, hat das Steuerabkommen mit Deutschland eine eigene Regel für Studierende. Frag das Finanzamt oder einen Lohnsteuerhilfeverein, ob sie dir hilft.`,
       },
       {
         id: "file-with-elster",
@@ -1884,7 +1894,8 @@ Ziehst du nur innerhalb Deutschlands um, meldest du dich nicht ab. Du meldest di
   },
 
   "essential-apps-munich": {
-    title: "Wichtige Apps für den Alltag in München",
+    title: "Wichtige Apps für den Alltag",
+    metaTitle: "Wichtige Apps für den Alltag in München",
     summary:
       "Die wenigen Apps, die dir die ersten Monate erleichtern, von Tickets und Bankkonto bis zu Ärzten und deutschen Briefen, mit Kosten und Fallstricken.",
     updates: [
@@ -1942,9 +1953,11 @@ Die Netze sind Telekom, Vodafone, O2 und 1&1. Günstigere Marken nutzen dieselbe
 - **Too Good To Go:** übriges Essen aus Bäckereien und Cafés für wenig Geld. Aussuchen kannst du nicht, lies also die Beschreibung, wenn du Schwein oder Alkohol meidest.
 - **Lidl Plus, REWE, Edeka, Penny, Kaufland:** wöchentliche Angebote und Coupons.
 
-Sonntags findest du trotzdem Läden in großen Bahnhöfen, Tankstellen und manche Bäckereien. Halal-Metzger und marokkanische Restaurants zeigt [unsere Karte](/map).
+Sonntags findest du trotzdem Läden in großen Bahnhöfen, Tankstellen und manche Bäckereien.
 
-Nimm etwas Bargeld mit. Kleine Cafés, Bäckereien und manche Ämter nehmen keine Karten.`,
+Nimm etwas Bargeld mit. Kleine Cafés, Bäckereien und manche Ämter nehmen keine Karten.
+
+> Halal-Metzger und marokkanische Restaurants zeigt [unsere Karte](/map).`,
       },
       {
         id: "admin-and-study",

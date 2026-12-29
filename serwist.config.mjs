@@ -28,6 +28,7 @@ export default await serwist({
     "public/*.webp",
     "public/logo.png",
     "public/masonry/**",
+    "public/illustrations/**",
     "public/characters/**",
     // Only ever requested by whoever builds a link preview.
     "public/og/**",

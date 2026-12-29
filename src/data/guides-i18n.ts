@@ -72,6 +72,7 @@ function applyOverlay(guide: Guide, translation?: GuideTranslation): Guide {
   return {
     ...guide,
     title: translation.title ?? guide.title,
+    metaTitle: translation.metaTitle ?? translation.title ?? guide.metaTitle,
     summary: translation.summary ?? guide.summary,
     updates: guide.updates?.map((update) => ({
       ...update,

@@ -14,6 +14,8 @@ import { GuideDossier } from "@/components/shared/GuideDossier";
 import { GuideMarkdown } from "@/components/shared/GuideMarkdown";
 import { GuideUpdates } from "@/components/shared/GuideUpdates";
 import { GuideStepPrompt } from "@/components/shared/GuideStepPrompt";
+import Image from "next/image";
+import { GUIDE_ART } from "@/lib/category-accents";
 import { CATEGORY_ACCENTS } from "@/lib/category-accents";
 import { personaForCategory } from "@/lib/guide-personas";
 import { freshnessAt } from "@/lib/date";
@@ -21,7 +23,7 @@ import { guides, getGuideBySlug, getRelatedGuides } from "@/data/guides";
 import { localizeGuide, localizeGuides } from "@/data/guides-i18n";
 import { getCategoryByKey } from "@/data/categories";
 import { categoryHref } from "@/data/hubs";
-import { ArrowUpRight, TriangleAlert } from "lucide-react";
+import { ArrowUpRightIcon, WarningIcon } from "@phosphor-icons/react/dist/ssr";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { cn } from "@/lib/utils";
 import { BASE_URL, localizedUrl, alternatesFor } from "@/lib/urls";
@@ -52,9 +54,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const localized = await localizeGuide(guide, locale);
   const category = getCategoryByKey(guide.categoryKey);
   const path = `/guides/${guide.slug}`;
+  const title = localized.metaTitle ?? localized.title;
 
   return {
-    title: localized.title,
+    title,
     description: localized.summary,
     alternates: alternatesFor(locale, path),
     keywords: [
@@ -65,7 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ...(category ? [category.title] : []),
     ],
     openGraph: {
-      title: `${localized.title} | Atlas Munich`,
+      title: `${title} | Atlas Munich`,
       description: localized.summary,
       type: "article",
       siteName: "Atlas Munich",
@@ -77,17 +80,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: `${localized.title} | Atlas Munich`,
+      title: `${title} | Atlas Munich`,
       description: localized.summary,
     },
   };
 }
 
 const founderLink =
-  "font-semibold text-zinc-900 underline decoration-current/30 underline-offset-4 dark:text-zinc-50";
+  "font-semibold text-zinc-900 underline decoration-current/30 underline-offset-4";
 
-const sideHeading =
-  "mb-4 font-display text-lg font-bold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50";
+const sideHeading = "mb-4 font-display text-lg font-semibold tracking-[-0.02em] text-zinc-900";
 
 export default async function GuidePage({ params }: PageProps) {
   const { locale, slug } = await params;
@@ -137,7 +139,7 @@ export default async function GuidePage({ params }: PageProps) {
       {
         "@type": "Article",
         "@id": `${guideUrl}#article`,
-        headline: localizedGuide.title,
+        headline: localizedGuide.metaTitle ?? localizedGuide.title,
         description: localizedGuide.summary,
         datePublished: guide.lastUpdated,
         dateModified: guide.lastUpdated,
@@ -197,15 +199,15 @@ export default async function GuidePage({ params }: PageProps) {
             rel="noopener noreferrer"
             className="group block rounded-md outline-none focus-visible:ring-2 focus-visible:ring-(--guide-accent) focus-visible:ring-offset-4 focus-visible:ring-offset-ground"
           >
-            <span className="flex items-start justify-between gap-3 text-[0.9375rem] font-semibold leading-snug text-zinc-900 decoration-current/40 underline-offset-4 group-hover:underline dark:text-zinc-50">
+            <span className="flex items-start justify-between gap-3 text-[0.9375rem] font-semibold leading-snug text-zinc-900 decoration-current/40 underline-offset-4 group-hover:underline">
               {resource.title}
-              <ArrowUpRight
+              <ArrowUpRightIcon
                 className={cn("mt-0.5 h-4 w-4 shrink-0", accent.acc)}
                 aria-hidden="true"
               />
             </span>
             {resource.description && (
-              <span className="mt-1 block text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <span className="mt-1 block text-sm leading-relaxed text-zinc-600">
                 {resource.description}
               </span>
             )}
@@ -227,24 +229,19 @@ export default async function GuidePage({ params }: PageProps) {
       />
       <ReadingProgress fill={accent.dot} guideSlug={guide.slug} />
 
-      {/* ========== HEAD ==========
-          The topic's colour field, with the "before you go" sheet lying on it:
-          the panic question first, the explanation below. */}
-      <section className="page-shell pt-4 sm:pt-6">
-        <div
-          className={cn("rounded-[2rem] p-3 sm:p-5 print:bg-transparent print:p-0", accent.tint)}
-        >
-          <div className="px-3 pb-8 pt-4 sm:px-5 sm:pb-12 sm:pt-6 lg:px-9 lg:pb-14 lg:pt-9">
+      <section className="page-shell pt-5 sm:pt-8">
+        <div className="mb-6 flex items-center justify-between gap-8 sm:mb-10">
+          <div className="min-w-0">
             {/* The title is the next thing on the page, so the trail stops
                 one short of repeating it. */}
-            <Breadcrumbs items={breadcrumbs.slice(0, -1)} className="mb-8 sm:mb-12" />
-            <h1 className="rise rise-1 display-title max-w-[20ch] text-zinc-900 [--title-size:clamp(2rem,5.4vw,4.75rem)] dark:text-zinc-50">
+            <Breadcrumbs items={breadcrumbs.slice(0, -1)} className="mb-4 sm:mb-6" />
+            <h1 className="display-title max-w-[26ch] [overflow-wrap:anywhere]">
               {localizedGuide.title}
             </h1>
-            <p className="rise rise-2 mt-6 max-w-[40rem] text-pretty text-lg leading-relaxed text-zinc-800 sm:text-xl sm:leading-relaxed dark:text-zinc-100">
+            <p className="mt-4 max-w-[40rem] text-pretty text-base leading-normal text-zinc-600 sm:text-lg">
               {localizedGuide.summary}
             </p>
-            <div className="rise rise-3 mt-6 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[0.9375rem] text-zinc-700 dark:text-zinc-300">
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[0.9375rem] text-zinc-700">
               <span>
                 {localizedGuide.readingTime} {t("minRead")}
                 {author && ` ${t("by")} ${author}`}
@@ -258,42 +255,50 @@ export default async function GuidePage({ params }: PageProps) {
             </div>
           </div>
 
-          {localizedGuide.dossier && (
-            <GuideDossier
-              slug={guide.slug}
-              guideTitle={localizedGuide.title}
-              dossier={localizedGuide.dossier}
-              accent={accent}
-              verifiedAt={guide.lastVerified}
-              source={guide.primarySource}
-            />
-          )}
+          <Image
+            src={GUIDE_ART[guide.categoryKey]}
+            alt=""
+            width={256}
+            height={256}
+            sizes="208px"
+            className="hidden size-44 object-contain md:block lg:mr-16 lg:size-52 print:hidden"
+          />
         </div>
+        {localizedGuide.dossier && (
+          <GuideDossier
+            slug={guide.slug}
+            guideTitle={localizedGuide.title}
+            dossier={localizedGuide.dossier}
+            accent={accent}
+            verifiedAt={guide.lastVerified}
+            source={guide.primarySource}
+          />
+        )}
       </section>
 
       {/* ========== CONTENT ========== */}
-      <section className="page-shell py-14 sm:py-20 lg:py-24">
+      <section className="page-shell py-8 sm:py-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
           <article className="min-w-0">
             {/* Dated changes, before the prose that states today's figures */}
             {localizedGuide.updates && localizedGuide.updates.length > 0 && (
-              <GuideUpdates className="mb-16 lg:mb-20" updates={localizedGuide.updates} />
+              <GuideUpdates className="mb-8 lg:mb-12" updates={localizedGuide.updates} />
             )}
 
             {localizedGuide.sections.length > 0 && (
               <TableOfContents
-                className="mb-14 lg:hidden"
+                className="mb-8 lg:hidden"
                 sections={localizedGuide.sections}
                 activeClass={cn(accent.tint, accent.acc)}
               />
             )}
 
-            <div className="space-y-16 sm:space-y-20">
+            <div className="space-y-10 sm:space-y-14">
               {localizedGuide.sections.map((section, index) => (
                 <section key={section.id} id={section.id} className="scroll-mt-28">
                   {/* The number is only shown when the order matters, so it
                       always means "do this next". */}
-                  <h2 className="display-wide max-w-[26ch] text-balance font-display text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-zinc-900 sm:text-4xl dark:text-zinc-50">
+                  <h2 className="display-section max-w-[32ch]">
                     {localizedGuide.ordered && (
                       <span className={cn("mr-3 tabular-nums", accent.acc)}>{index + 1}</span>
                     )}
@@ -301,7 +306,7 @@ export default async function GuidePage({ params }: PageProps) {
                   </h2>
                   {/* The answer first: enough on its own for a reader who
                         is standing in a queue. */}
-                  <p className="mb-6 mt-4 max-w-[56ch] text-lg font-medium leading-relaxed text-pretty text-zinc-900 dark:text-zinc-50 sm:text-xl sm:leading-relaxed">
+                  <p className="mb-6 mt-4 max-w-[56ch] text-lg font-medium leading-relaxed text-pretty text-zinc-900 sm:text-xl sm:leading-relaxed">
                     {section.answer}
                   </p>
 
@@ -309,11 +314,11 @@ export default async function GuidePage({ params }: PageProps) {
 
                   {section.warning && (
                     <div className="mt-6 flex max-w-[42.5rem] items-start gap-3.5 rounded-2xl bg-tint-saffron px-5 py-4">
-                      <TriangleAlert
+                      <WarningIcon
                         className="mt-1 h-5 w-5 shrink-0 text-acc-saffron"
                         aria-hidden="true"
                       />
-                      <p className="text-base leading-relaxed text-pretty text-zinc-900 dark:text-zinc-50">
+                      <p className="min-w-0 [overflow-wrap:anywhere] text-base leading-relaxed text-pretty text-zinc-900">
                         <strong className="font-semibold">{t("warning")}: </strong>
                         {section.warning}
                       </p>
@@ -323,7 +328,7 @@ export default async function GuidePage({ params }: PageProps) {
                   {/* Subsections */}
                   {section.subsections?.map((sub) => (
                     <div key={sub.id} id={sub.id} className="mt-9 scroll-mt-28">
-                      <h3 className="mb-3 max-w-[68ch] display-wide font-display text-xl font-extrabold tracking-[-0.025em] text-balance text-zinc-900 dark:text-zinc-50 sm:text-2xl">
+                      <h3 className="mb-3 max-w-[68ch] display-wide font-display text-xl font-semibold tracking-[-0.025em] text-balance text-zinc-900 sm:text-2xl">
                         {sub.title}
                       </h3>
                       <GuideMarkdown>{sub.content}</GuideMarkdown>
@@ -353,7 +358,7 @@ export default async function GuidePage({ params }: PageProps) {
               </section>
             )}
 
-            <p className="mt-16 text-[0.9375rem] text-zinc-600 dark:text-zinc-400">
+            <p className="mt-16 text-[0.9375rem] text-zinc-600">
               {t.rich("maintainedBy", {
                 hamza: (chunks) => (
                   <a
@@ -396,27 +401,23 @@ export default async function GuidePage({ params }: PageProps) {
               )}
               <ShareButton
                 text={t("shareThisGuide")}
-                className="min-h-11 w-full rounded-full border-transparent bg-muted text-[0.9375rem] font-semibold text-zinc-900 shadow-none dark:text-zinc-50"
+                className="min-h-11 w-full rounded-full border-transparent bg-muted text-[0.9375rem] font-semibold text-zinc-900 shadow-none"
               />
             </div>
           </aside>
         </div>
 
         {faqs.length > 0 && (
-          <div className="mt-20 grid gap-x-16 gap-y-8 sm:mt-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <h2 className="display-section text-zinc-900 dark:text-zinc-50">
-              {t("frequentlyAsked")}
-            </h2>
+          <div className="mt-12 grid gap-x-16 gap-y-8 sm:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <h2 className="display-section text-zinc-900">{t("frequentlyAsked")}</h2>
             <GuideFaqEntry faqs={faqs} topic={guide.categoryKey} />
           </div>
         )}
 
         {/* ========== WHERE NEXT ========== */}
-        <div className="no-print mt-20 sm:mt-28">
+        <div className="no-print mt-12 sm:mt-16">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-            <h2 className="display-section text-zinc-900 dark:text-zinc-50">
-              {t("continueLearning")}
-            </h2>
+            <h2 className="display-section text-zinc-900">{t("continueLearning")}</h2>
             <Link
               href="/guides"
               className={cn(

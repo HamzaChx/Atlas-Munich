@@ -1,104 +1,65 @@
-/**
- * Every part of the site as a door: a photograph, and under it a plate in
- * that part's own colour. The plate is solid, so the words never depend on
- * what the photograph happens to be doing behind them.
- */
 import Image from "next/image";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useTranslations } from "next-intl";
-
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-/* In reading order. The two wide ones are the two things people come back
-   for: the map and the guides. `dense` closes the gaps they leave. */
-const DOORS = [
-  { key: "map", href: "/map", plate: "bg-tint-terra", acc: "text-acc-terra", big: true },
-  { key: "bureaucracy", href: "/bureaucracy", plate: "bg-tint-blue", acc: "text-acc-blue" },
-  { key: "healthcare", href: "/healthcare", plate: "bg-tint-teal", acc: "text-acc-teal" },
-  {
-    key: "career",
-    href: "/guides/find-werkstudent-job",
-    plate: "bg-tint-plum",
-    acc: "text-acc-plum",
-  },
-  { key: "academic", href: "/academic", plate: "bg-tint-green", acc: "text-acc-green" },
-  {
-    key: "community",
-    href: "/community",
-    plate: "bg-tint-saffron",
-    acc: "text-acc-saffron",
-  },
-  { key: "guides", href: "/guides", plate: "bg-tint-green", acc: "text-acc-green", wide: true },
-  { key: "chat", href: "/chat", plate: "bg-tint-blue", acc: "text-acc-blue" },
+const topics = [
+  ["housing", "/guides/find-apartment-munich", "bg-tint-saffron"],
+  ["paperwork", "/guides#kvr-residence", "bg-tint-blue"],
+  ["health", "/guides/student-health-insurance", "bg-tint-green"],
+  ["study", "/guides#university-life", "bg-tint-plum"],
+  ["work", "/guides#career", "bg-tint-terra"],
+  ["map", "/map", "bg-tint-teal"],
 ] as const;
 
 export function Doors() {
   const t = useTranslations("home");
 
   return (
-    <section aria-labelledby="doors" className="page-shell py-16 sm:py-24">
-      <h2 id="doors" className="display-section text-zinc-900 dark:text-zinc-50">
-        {t("doorsTitle")}
-      </h2>
-
-      <ul className="mt-8 grid grid-flow-row-dense grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:auto-rows-[19rem] lg:grid-cols-4">
-        {DOORS.map((door) => {
-          const big = "big" in door;
-          const wide = "wide" in door;
-          return (
-            <li
-              key={door.key}
-              className={cn(big && "col-span-2 lg:row-span-2", wide && "col-span-2")}
+    <section aria-labelledby="topics" className="page-shell">
+      <div className="mb-2 flex items-center justify-between gap-3 sm:mb-5">
+        <h2
+          id="topics"
+          className="text-[1.375rem] max-[359px]:text-xl font-semibold leading-tight tracking-[-0.04em] sm:text-[2rem]"
+        >
+          {t("doorsTitle")}
+        </h2>
+        <Link
+          href="/guides"
+          className="flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-zellige underline-offset-4 hover:underline sm:text-base"
+        >
+          {t("allGuides")} <ArrowRightIcon size={18} aria-hidden="true" />
+        </Link>
+      </div>
+      <ul className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6 lg:gap-4">
+        {topics.map(([key, href, tint]) => (
+          <li key={key}>
+            <Link
+              href={href}
+              className={cn(
+                "flex h-full flex-col items-center justify-between gap-1 rounded-2xl px-1 py-3 sm:rounded-[1.25rem] motion-safe:transition-transform motion-safe:hover:-translate-y-1 sm:gap-3 sm:p-4 lg:pt-5",
+                tint
+              )}
             >
-              <Link
-                href={door.href}
-                className={cn(
-                  "group flex h-full flex-col overflow-hidden rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-zellige focus-visible:ring-offset-2 focus-visible:ring-offset-ground",
-                  door.plate
-                )}
-              >
-                <span
-                  className={cn(
-                    "relative block min-h-0 flex-1 overflow-hidden",
-                    big || wide ? "aspect-[16/10]" : "aspect-[5/4]",
-                    "lg:aspect-auto"
-                  )}
-                >
-                  <Image
-                    src={`/masonry/${door.key}.webp`}
-                    alt=""
-                    fill
-                    sizes={
-                      big || wide
-                        ? "(min-width: 1024px) 640px, 100vw"
-                        : "(min-width: 1024px) 320px, 50vw"
-                    }
-                    className="object-cover"
-                  />
-                </span>
-                <span className={cn("block", big ? "p-5 sm:p-7" : "p-4 sm:p-5")}>
-                  <span
-                    className={cn(
-                      "display-wide block font-display font-extrabold leading-tight tracking-[-0.025em]",
-                      big ? "text-2xl sm:text-4xl" : "text-lg sm:text-xl",
-                      door.acc
-                    )}
-                  >
-                    {t(`showcase.${door.key}.label`)}
-                  </span>
-                  <span
-                    className={cn(
-                      "mt-1 block leading-snug text-zinc-700 underline-offset-4 group-hover:underline dark:text-zinc-200",
-                      big ? "text-base sm:text-lg" : "text-sm"
-                    )}
-                  >
-                    {t(`showcase.${door.key}.title`)}
-                  </span>
-                </span>
-              </Link>
-            </li>
-          );
-        })}
+              <Image
+                src={`/illustrations/${key}.webp`}
+                alt=""
+                width={256}
+                height={256}
+                sizes="(min-width: 1024px) 100px, 72px"
+                className="size-14 sm:size-[4.5rem] object-contain lg:size-[6.25rem]"
+              />
+              <span className="flex w-full items-center justify-center gap-1 text-[0.875rem] max-[359px]:text-[0.8125rem] sm:justify-between font-semibold lg:text-base xl:text-lg leading-tight tracking-tight sm:text-lg">
+                {t(`topics.${key}`)}
+                <ArrowUpRightIcon
+                  aria-hidden="true"
+                  className="hidden size-[18px] shrink-0 sm:block"
+                />
+              </span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   );

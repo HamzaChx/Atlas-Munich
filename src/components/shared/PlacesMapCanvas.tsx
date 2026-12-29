@@ -5,10 +5,10 @@
  * `PlacesMap`, so Leaflet can be imported at module level here.
  *
  * Design notes:
- * - Basemap is deliberately quiet (CARTO positron / dark matter) so the only
+ * - Basemap is deliberately quiet (CARTO Positron) so the only
  *   colour on screen belongs to the brand.
  * - Markers carry the same `--acc-*` hue as the category pills and cards, with
- *   a lucide glyph instead of an emoji.
+ *   a category symbol instead of an emoji.
  * - Overlapping places collapse into counted clusters, tinted with the family
  *   colour when the group is uniform and with ink when it is mixed.
  */
@@ -29,20 +29,19 @@ import {
   useMap,
   useMapEvents,
 } from "react-leaflet";
-import { useTheme } from "next-themes";
 import { useTranslations, useLocale } from "next-intl";
 import {
-  Check,
-  Loader2,
-  Maximize,
-  Maximize2,
-  Minimize2,
-  MapPin,
-  Minus,
-  Plus,
-  Star,
-  LocateFixed,
-} from "lucide-react";
+  CheckIcon,
+  CircleNotchIcon,
+  CornersOutIcon,
+  ArrowsOutSimpleIcon,
+  ArrowsInSimpleIcon,
+  MapPinIcon,
+  MinusIcon,
+  PlusIcon,
+  StarIcon,
+  CrosshairSimpleIcon,
+} from "@phosphor-icons/react/dist/ssr";
 
 import type { Place } from "@/types";
 import { placeAccents } from "./place-accents";
@@ -64,28 +63,20 @@ const CLUSTER_RADIUS = 66;
    what make the map readable without clicking every pin. */
 const LABEL_MIN_ZOOM = 14;
 
-/* Category glyphs, lucide path data drawn in a 24x24 box */
+/* Compact line drawings for the 15px centre of each Leaflet pin. */
 const CATEGORY_GLYPHS: Record<string, string> = {
-  restaurant:
-    '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
-  cafe: '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
-  grocery:
-    '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
-  bakery:
-    '<path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487"/><path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132"/><path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42"/><path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14"/><path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676"/>',
-  butcher:
-    '<path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3"/><path d="m18.5 6 2.19 4.5a6.48 6.48 0 0 1-2.29 7.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5"/><circle cx="12.5" cy="8.5" r="2.5"/>',
-  mosque:
-    '<path d="M18 5h4"/><path d="M20 3v4"/><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
-  "study-spot":
-    '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
-  sport:
-    '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
+  restaurant: '<path d="M3 3v6q4 4 8 0V3M7 3v18M20 21V3q-5 3-5 11h5"/>',
+  cafe: '<path d="M3 8h14v6a7 6 0 0 1-14 0ZM17 9h2a3 3 0 0 1 0 6h-2M7 3v2m6-2v2"/>',
+  grocery: '<path d="M3 10h18l-3 10H6ZM7 10l3-7m7 7-3-7M10 14v2m4-2v2"/>',
+  bakery: '<path d="M4 20V11C-2 2 14 2 12 5c8-4 12 3 8 6v9ZM9 10h.1m5 4h.1"/>',
+  butcher: '<path d="M5 6l12 12M4 5q6-5 17 7l-4 5ZM17 18l3 3"/>',
+  mosque: '<path d="M4 20h16M6 17c-5-7 3-9 6-14 3 5 11 7 6 14Z"/>',
+  "study-spot": '<path d="M12 7Q7 4 2 5v13q5-1 10 2 5-3 10-2V5q-5-1-10 2v13"/>',
+  sport: '<path d="M2 12h20M6 5v14M3 8v8M18 5v14M21 8v8"/>',
   leisure:
-    '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
-  park: '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
+    '<path d="M9 17V6l11-3v12"/><ellipse cx="6" cy="17" rx="3" ry="3"/><circle cx="17" cy="15" r="3"/>',
+  park: '<path d="M12 21v-6M4 16l5-6H6l6-8 6 8h-3l5 6Z"/>',
 };
-
 const FALLBACK_GLYPH = '<circle cx="12" cy="12" r="3.5"/>';
 
 /** The `--acc-*` token behind a category, so markers match the page pills. */
@@ -487,27 +478,25 @@ function PlacePopupCard({
   return (
     <div className="p-4">
       <span
-        className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em]"
+        className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]"
         style={{ color }}
       >
         <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} aria-hidden />
         {label}
       </span>
 
-      <h3 className="font-display mt-1.5 pr-7 text-[15px] font-bold leading-snug tracking-tight text-zinc-900 dark:text-zinc-50">
+      <h3 className="font-display mt-1.5 pr-7 text-[15px] font-semibold leading-snug tracking-tight text-zinc-900">
         {place.name}
       </h3>
 
       {(place.rating || place.price) && (
         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
           {place.rating && (
-            <span className="flex items-center gap-1 font-medium text-zinc-700 dark:text-zinc-200">
-              <Star className="h-3.5 w-3.5 fill-acc-saffron text-acc-saffron" />
+            <span className="flex items-center gap-1 font-medium text-zinc-700">
+              <StarIcon className="h-3.5 w-3.5 fill-acc-saffron text-acc-saffron" />
               {place.rating}
               {place.reviewCount && (
-                <span className="font-normal text-zinc-400 dark:text-zinc-500">
-                  ({place.reviewCount})
-                </span>
+                <span className="font-normal text-zinc-400">({place.reviewCount})</span>
               )}
             </span>
           )}
@@ -515,8 +504,8 @@ function PlacePopupCard({
         </div>
       )}
 
-      <p className="mt-2 flex items-start gap-1.5 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-        <MapPin className="mt-[3px] h-3.5 w-3.5 shrink-0" />
+      <p className="mt-2 flex items-start gap-1.5 text-[13px] leading-relaxed text-zinc-500">
+        <MapPinIcon className="mt-[3px] h-3.5 w-3.5 shrink-0" />
         <span>
           {place.address}
           {(() => {
@@ -530,7 +519,7 @@ function PlacePopupCard({
       </p>
 
       {place.description && (
-        <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-zinc-500">
           {place.description}
         </p>
       )}
@@ -546,9 +535,9 @@ function PlacePopupCard({
           className="atlas-popup__cta disabled:cursor-wait disabled:opacity-70"
         >
           {isPending && directionsStatus === "loading" ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
           ) : (
-            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+            <MapPinIcon className="h-3.5 w-3.5" aria-hidden="true" />
           )}
           {t("card.directions")}
         </button>
@@ -557,11 +546,9 @@ function PlacePopupCard({
           (locationErrorKey ? (
             <p className="text-[12px] leading-relaxed text-acc-terra">{t(locationErrorKey)}</p>
           ) : locationStatus === "locating" ? (
-            <p className="text-[12px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-              {t("location.locating")}
-            </p>
+            <p className="text-[12px] leading-relaxed text-zinc-500">{t("location.locating")}</p>
           ) : (
-            <p className="flex items-center justify-between gap-2 text-[12px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+            <p className="flex items-center justify-between gap-2 text-[12px] leading-relaxed text-zinc-500">
               <span>{t("directions.locationNeeded")}</span>
               <button
                 type="button"
@@ -602,7 +589,7 @@ function PlacePopupCard({
           <p className="flex items-center justify-between gap-2 text-[12px] leading-relaxed">
             {inTrip ? (
               <span className="flex items-center gap-1 font-semibold text-zellige">
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <CheckIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 {tTrip("inTrip")}
               </span>
             ) : (
@@ -655,8 +642,8 @@ function Legend({
               style={{ background: row.color }}
               aria-hidden
             />
-            <span className="text-zinc-600 dark:text-zinc-300">{row.label}</span>
-            <span className="tabular-nums text-zinc-400 dark:text-zinc-500">{row.count}</span>
+            <span className="text-zinc-600">{row.label}</span>
+            <span className="tabular-nums text-zinc-400">{row.count}</span>
           </li>
         ))}
       </ul>
@@ -664,13 +651,13 @@ function Legend({
   }
 
   return (
-    <div className="w-[13rem] rounded-2xl bg-card p-4 shadow-[0_8px_30px_rgb(0_0_0/0.10)] dark:shadow-none dark:ring-1 dark:ring-border">
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-400 dark:text-zinc-500">
+    <div className="w-[13rem] rounded-2xl bg-card p-4 shadow-[0_8px_30px_rgb(0_0_0/0.10)]">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
         {t("map.legend")}
       </p>
-      <p className="font-display mt-1 text-2xl font-bold leading-none tracking-tight text-zinc-900 dark:text-zinc-50">
+      <p className="font-display mt-1 text-2xl font-semibold leading-none tracking-tight text-zinc-900">
         {total}{" "}
-        <span className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+        <span className="text-sm font-medium text-zinc-500">
           {total === 1 ? t("results.place") : t("results.places")}
         </span>
       </p>
@@ -682,10 +669,8 @@ function Legend({
               style={{ background: row.color }}
               aria-hidden
             />
-            <span className="truncate text-zinc-600 dark:text-zinc-300">{row.label}</span>
-            <span className="ml-auto tabular-nums text-zinc-400 dark:text-zinc-500">
-              {row.count}
-            </span>
+            <span className="truncate text-zinc-600">{row.label}</span>
+            <span className="ml-auto tabular-nums text-zinc-400">{row.count}</span>
           </li>
         ))}
       </ul>
@@ -785,8 +770,6 @@ export default function PlacesMapCanvas({
 }: PlacesMapCanvasProps) {
   const t = useTranslations("places");
   const locale = useLocale();
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
 
   const [map, setMap] = useState<L.Map | null>(null);
   const [selected, setSelected] = useState<Place | null>(null);
@@ -975,8 +958,8 @@ export default function PlacesMapCanvas({
   const mapNode = (
     <div
       className={cn(
-        "atlas-map flex flex-col overflow-hidden bg-card shadow-[0_2px_24px_rgb(0_0_0/0.08)] dark:shadow-none dark:ring-1 dark:ring-border",
-        isFullscreen ? "fixed inset-0 z-[100] rounded-none" : "rounded-[2rem]"
+        "atlas-map flex flex-col overflow-hidden bg-card",
+        isFullscreen ? "fixed inset-0 z-[100] rounded-none" : "atlas-panel"
       )}
     >
       <div
@@ -997,12 +980,7 @@ export default function PlacesMapCanvas({
         >
           <AttributionControl position="bottomright" prefix={false} />
           <TileLayer
-            key={isDark ? "dark" : "light"}
-            url={
-              isDark
-                ? `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${process.env.NEXT_PUBLIC_CARTO_API_KEY}`
-                : `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${process.env.NEXT_PUBLIC_CARTO_API_KEY}`
-            }
+            url={`https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${process.env.NEXT_PUBLIC_CARTO_API_KEY}`}
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
           />
 
@@ -1161,7 +1139,7 @@ export default function PlacesMapCanvas({
         {/* Zoom, framing and fullscreen controls, kept clear of the legend and the attribution */}
         <div
           className={cn(
-            "absolute right-4 z-10 flex flex-col gap-1 rounded-2xl bg-card p-1 shadow-[0_8px_30px_rgb(0_0_0/0.10)] dark:shadow-none dark:ring-1 dark:ring-border",
+            "absolute right-4 z-10 flex flex-col gap-1 rounded-2xl bg-card p-1 shadow-[0_8px_30px_rgb(0_0_0/0.10)]",
             isFullscreen ? "top-[max(1rem,env(safe-area-inset-top))]" : "top-4"
           )}
         >
@@ -1170,33 +1148,37 @@ export default function PlacesMapCanvas({
             onClick={() => setIsFullscreen((current) => !current)}
             aria-label={isFullscreen ? t("map.fullscreenExit") : t("map.fullscreenEnter")}
             aria-pressed={isFullscreen}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-foreground/10 dark:hover:text-zinc-50 sm:h-9 sm:w-9"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 sm:h-9 sm:w-9"
           >
-            {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+            {isFullscreen ? (
+              <ArrowsInSimpleIcon className="h-4 w-4" />
+            ) : (
+              <ArrowsOutSimpleIcon className="h-4 w-4" />
+            )}
           </button>
           <button
             type="button"
             onClick={() => map?.zoomIn()}
             aria-label={t("map.zoomIn")}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-foreground/10 dark:hover:text-zinc-50 sm:h-9 sm:w-9"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 sm:h-9 sm:w-9"
           >
-            <Plus className="h-4 w-4" />
+            <PlusIcon className="h-4 w-4" />
           </button>
           <button
             type="button"
             onClick={() => map?.zoomOut()}
             aria-label={t("map.zoomOut")}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-foreground/10 dark:hover:text-zinc-50 sm:h-9 sm:w-9"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 sm:h-9 sm:w-9"
           >
-            <Minus className="h-4 w-4" />
+            <MinusIcon className="h-4 w-4" />
           </button>
           <button
             type="button"
             onClick={() => fitToPlaces(true)}
             aria-label={t("map.fit")}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-foreground/10 dark:hover:text-zinc-50 sm:h-9 sm:w-9"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 sm:h-9 sm:w-9"
           >
-            <Maximize className="h-4 w-4" />
+            <CornersOutIcon className="h-4 w-4" />
           </button>
           {userLocation && (
             <button
@@ -1205,9 +1187,9 @@ export default function PlacesMapCanvas({
                 map?.setView([userLocation.lat, userLocation.lng], 15, { animate: true })
               }
               aria-label={t("location.button")}
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-foreground/10 dark:hover:text-zinc-50 sm:h-9 sm:w-9"
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 sm:h-9 sm:w-9"
             >
-              <LocateFixed className="h-4 w-4" />
+              <CrosshairSimpleIcon className="h-4 w-4" />
             </button>
           )}
         </div>
@@ -1215,20 +1197,16 @@ export default function PlacesMapCanvas({
         {/* Cursor hint for scroll-zoom, desktop mouse only: touch devices
             already zoom by pinch and have no wheel to explain. */}
         {!scrollZoomActive && (
-          <div className="atlas-map__scroll-hint pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-card/95 px-3 py-1.5 text-[12px] font-medium text-zinc-500 shadow-[0_8px_30px_rgb(0_0_0/0.10)] backdrop-blur dark:text-zinc-400 dark:shadow-none dark:ring-1 dark:ring-border">
+          <div className="atlas-map__scroll-hint pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-card/95 px-3 py-1.5 text-[12px] font-medium text-zinc-500 shadow-[0_8px_30px_rgb(0_0_0/0.10)]">
             {t("map.scrollHint")}
           </div>
         )}
 
         {mapped.length === 0 && (
           <div className="absolute inset-0 z-10 flex items-center justify-center p-6">
-            <div className="rounded-2xl bg-card px-6 py-5 text-center shadow-[0_8px_30px_rgb(0_0_0/0.10)] dark:shadow-none dark:ring-1 dark:ring-border">
-              <p className="font-display text-base font-bold text-zinc-900 dark:text-zinc-50">
-                {t("noResults")}
-              </p>
-              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                {t("noResultsDescription")}
-              </p>
+            <div className="rounded-2xl bg-card px-6 py-5 text-center shadow-[0_8px_30px_rgb(0_0_0/0.10)]">
+              <p className="font-display text-base font-semibold text-zinc-900">{t("noResults")}</p>
+              <p className="mt-1 text-sm text-zinc-500">{t("noResultsDescription")}</p>
             </div>
           </div>
         )}

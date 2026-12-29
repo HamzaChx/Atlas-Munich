@@ -9,16 +9,16 @@
 // all and still need somewhere to land.
 // ============================================
 
+import type { Icon as AppIcon } from "@phosphor-icons/react";
 import {
-  Home,
-  FileText,
-  GraduationCap,
-  Briefcase,
-  Smartphone,
-  HeartPulse,
-  HelpCircle,
-  type LucideIcon,
-} from "lucide-react";
+  HouseIcon,
+  FileTextIcon,
+  GraduationCapIcon,
+  BriefcaseIcon,
+  DeviceMobileIcon,
+  HeartbeatIcon,
+  QuestionIcon,
+} from "@phosphor-icons/react/dist/ssr";
 
 import type { CategoryKey, FAQ } from "@/types";
 
@@ -26,7 +26,7 @@ export type FaqTopicKey = CategoryKey | "general";
 
 export interface FaqTopic {
   key: FaqTopicKey;
-  icon: LucideIcon;
+  icon: AppIcon;
 }
 
 export interface FaqTopicGroup {
@@ -34,14 +34,14 @@ export interface FaqTopicGroup {
   faqs: FAQ[];
 }
 
-export const CATEGORY_ICONS: Record<CategoryKey, LucideIcon> = {
-  "rent-housing": Home,
-  "kvr-residence": FileText,
-  "university-life": GraduationCap,
-  career: Briefcase,
-  "useful-apps": Smartphone,
-  "health-insurance": HeartPulse,
-  "halal-food": HelpCircle,
+export const CATEGORY_ICONS: Record<CategoryKey, AppIcon> = {
+  "rent-housing": HouseIcon,
+  "kvr-residence": FileTextIcon,
+  "university-life": GraduationCapIcon,
+  career: BriefcaseIcon,
+  "useful-apps": DeviceMobileIcon,
+  "health-insurance": HeartbeatIcon,
+  "halal-food": QuestionIcon,
 };
 
 /**
@@ -67,7 +67,7 @@ export function groupFaqsByTopic(faqs: FAQ[]): FaqTopicGroup[] {
   if (buckets.has("general")) sortedKeys.push("general");
 
   return sortedKeys.map((key) => ({
-    topic: { key, icon: key === "general" ? HelpCircle : CATEGORY_ICONS[key] },
+    topic: { key, icon: key === "general" ? QuestionIcon : CATEGORY_ICONS[key] },
     faqs: buckets.get(key)!,
   }));
 }

@@ -9,7 +9,7 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { Search, X } from "lucide-react";
+import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -98,6 +98,7 @@ export function GuideSearch({
   initialQuery: string;
 }) {
   const t = useTranslations("hubs.explorer");
+  const nav = useTranslations("nav");
   const router = useRouter();
   const [query, setQuery] = React.useState(initialQuery);
   const [open, setOpen] = React.useState(Boolean(initialQuery));
@@ -108,14 +109,14 @@ export function GuideSearch({
 
   return (
     <div
-      className="relative w-full sm:w-96"
+      className="relative min-w-0 flex-1 sm:max-w-lg"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
     >
-      <Search
+      <MagnifyingGlassIcon
         aria-hidden="true"
-        className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500 dark:text-zinc-400"
+        className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
       />
       <input
         type="search"
@@ -124,7 +125,7 @@ export function GuideSearch({
         aria-controls="guide-search-results"
         aria-activedescendant={expanded && hits[active] ? `guide-hit-${active}` : undefined}
         aria-label={t("search")}
-        placeholder={t("search")}
+        placeholder={nav("search")}
         value={query}
         onFocus={() => setOpen(true)}
         onChange={(event) => {
@@ -148,21 +149,21 @@ export function GuideSearch({
             setQuery("");
           }
         }}
-        className="h-12 w-full rounded-full bg-muted pl-11 pr-10 text-base text-zinc-900 outline-none placeholder:text-zinc-600 focus-visible:ring-2 focus-visible:ring-zellige/50 dark:text-zinc-50 dark:placeholder:text-zinc-400 [&::-webkit-search-cancel-button]:hidden"
+        className="atlas-search pl-11 pr-10 [&::-webkit-search-cancel-button]:hidden"
       />
       {query && (
         <button
           type="button"
           onClick={() => setQuery("")}
           aria-label={t("clear")}
-          className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-muted hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+          className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-muted hover:text-zinc-700"
         >
-          <X className="h-3.5 w-3.5" aria-hidden="true" />
+          <XIcon className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       )}
 
       {expanded && (
-        <div className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl bg-card p-1.5 shadow-[0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.22)] ring-1 ring-zinc-900/[0.06] animate-in fade-in slide-in-from-top-1 dark:ring-border">
+        <div className="absolute left-0 right-[-6.5rem] sm:right-0 top-full z-30 mt-2 overflow-hidden rounded-2xl bg-card p-1.5 shadow-[0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.22)] ring-1 ring-zinc-900/[0.06] animate-in fade-in slide-in-from-top-1">
           {hits.length > 0 ? (
             <div id="guide-search-results" role="listbox" aria-label={t("search")}>
               {hits.map((hit, i) => (
@@ -184,22 +185,18 @@ export function GuideSearch({
                     className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", hit.dot)}
                   />
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+                    <span className="block truncate text-sm font-semibold text-zinc-900">
                       <Highlight text={hit.label} query={trimmed} />
                     </span>
-                    <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">
-                      {hit.context}
-                    </span>
+                    <span className="block truncate text-xs text-zinc-500">{hit.context}</span>
                   </span>
                 </Link>
               ))}
             </div>
           ) : (
             <div id="guide-search-results" className="px-3 py-2.5 text-sm">
-              <p className="font-semibold text-zinc-900 dark:text-zinc-50">
-                {t("noMatches", { query: trimmed })}
-              </p>
-              <p className="mt-1 text-zinc-500 dark:text-zinc-400">
+              <p className="font-semibold text-zinc-900">{t("noMatches", { query: trimmed })}</p>
+              <p className="mt-1 text-zinc-500">
                 {t("noMatchesHint")}{" "}
                 <Link
                   href="/chat"

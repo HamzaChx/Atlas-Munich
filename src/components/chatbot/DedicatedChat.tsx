@@ -659,10 +659,10 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
   return (
     <>
       {/* Full-height edge-to-edge agentic canvas */}
-      <div className={cn("relative overflow-hidden", CANVAS)}>
+      <div className={cn("ask-classic relative overflow-hidden", CANVAS)}>
         {showLanding ? (
           <LandingContext.Provider value={landingBridge}>
-            <div className="min-h-0 flex-1 overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="ask-landing min-h-0 flex-1 overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {landing}
             </div>
           </LandingContext.Provider>

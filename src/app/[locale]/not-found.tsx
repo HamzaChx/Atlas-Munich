@@ -16,7 +16,7 @@ export default async function NotFound() {
         <SearchBar
           className="w-full max-w-lg"
           placeholder={t("notFoundSearchPlaceholder")}
-          autoFocus
+          showButton={false}
         />
         <Link href="/" className={`mt-4 ${troubleLink}`}>
           {t("backHome")}
@@ -24,10 +24,8 @@ export default async function NotFound() {
       </TroubleField>
 
       {guides.length > 0 && (
-        <section className="page-shell py-20 sm:py-28">
-          <h2 className="display-section text-zinc-900 dark:text-zinc-50">
-            {t("notFoundPopularGuides")}
-          </h2>
+        <section className="page-shell pb-16 pt-6 sm:pt-10">
+          <h2 className="display-section text-zinc-900">{t("notFoundPopularGuides")}</h2>
           <div className="mt-8 grid gap-3 sm:gap-4 md:grid-cols-3">
             {guides.map((guide) => (
               <GuideCard key={guide.slug} guide={guide} />

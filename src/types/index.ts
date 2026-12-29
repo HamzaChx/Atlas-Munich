@@ -31,7 +31,7 @@ export interface Category {
   key: CategoryKey;
   title: string;
   description: string;
-  icon: string; // lucide icon name
+  icon: string; // icon name
   color: string; // tailwind gradient classes
   image?: string;
 }
@@ -115,6 +115,9 @@ export interface GuideUpdate {
 export interface Guide {
   slug: string;
   title: string;
+  /** The title for search engines and shared links, where the page itself does
+      not say which city it is about. Falls back to `title`. */
+  metaTitle?: string;
   summary: string;
   categoryKey: CategoryKey;
   tags: ContentTag[];
@@ -286,6 +289,7 @@ export interface GuideSectionTranslation {
 
 export interface GuideTranslation {
   title: string;
+  metaTitle?: string;
   summary: string;
   updates?: { id: string; text: string }[];
   sections: GuideSectionTranslation[];

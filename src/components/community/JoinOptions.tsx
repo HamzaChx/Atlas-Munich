@@ -7,10 +7,9 @@
 // to be scanned off this screen. From lg up the page shows the code itself.
 // ============================================
 
+import { buttonVariants } from "@/components/ui/button";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { MessageCircle, QrCode } from "lucide-react";
-
 import {
   Dialog,
   DialogTrigger,
@@ -30,14 +29,8 @@ export function JoinOptions({ whatsappUrl }: JoinOptionsProps) {
   const tChat = useTranslations("chatbot.ui");
 
   return (
-    <div className="mt-8 flex flex-wrap gap-3">
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex min-h-13 items-center gap-2.5 rounded-full bg-acc-green px-7 font-semibold text-card outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-acc-green focus-visible:ring-offset-2 focus-visible:ring-offset-tint-green"
-      >
-        <MessageCircle className="h-5 w-5" aria-hidden="true" />
+    <div className="mt-5 flex flex-wrap gap-3">
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants()}>
         {c("whatsappOption")}
       </a>
 
@@ -45,9 +38,8 @@ export function JoinOptions({ whatsappUrl }: JoinOptionsProps) {
         <DialogTrigger asChild>
           <button
             type="button"
-            className="inline-flex min-h-13 items-center gap-2.5 rounded-full px-7 font-semibold text-acc-green outline-none ring-1 ring-inset ring-current/40 transition-colors hover:bg-card/50 focus-visible:ring-2 lg:hidden"
+            className={buttonVariants({ variant: "outline", className: "lg:hidden" })}
           >
-            <QrCode className="h-5 w-5" aria-hidden="true" />
             {c("qrOption")}
           </button>
         </DialogTrigger>

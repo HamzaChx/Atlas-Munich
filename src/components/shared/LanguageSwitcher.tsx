@@ -5,7 +5,7 @@ import { useTransition } from "react";
 import { cn } from "@/lib/utils";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { type Locale } from "@/i18n";
-import { Check, Languages } from "lucide-react";
+import { CheckIcon, CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
 import { useTranslations } from "next-intl";
 import { track } from "@vercel/analytics";
 
@@ -18,18 +18,13 @@ const languages: { code: Locale; label: string }[] = [
 interface LanguageSwitcherProps {
   currentLocale: Locale;
   className?: string;
-  /** "inline" lays the locales out as tappable pills, for the mobile menu;
-      "segmented" is the compact EN FR DE control in the desktop header. */
-  variant?: "dropdown" | "inline" | "segmented";
-  /** "hero" reads as cream-on-film, over the homepage video. */
-  tone?: "default" | "hero";
+  variant?: "dropdown" | "inline";
 }
 
 export function LanguageSwitcher({
   currentLocale,
   className,
   variant = "dropdown",
-  tone = "default",
 }: LanguageSwitcherProps) {
   const router = useRouter();
   /* The locale-aware pathname: locale prefix stripped, so it can be re-added
@@ -54,7 +49,7 @@ export function LanguageSwitcher({
     track("language_switch", { from: currentLocale, to: locale });
     setIsOpen(false);
     startTransition(() => {
-      router.replace(pathname, { locale });
+      router.replace(pathname + window.location.search + window.location.hash, { locale });
     });
   };
 
@@ -82,60 +77,6 @@ export function LanguageSwitcher({
     return () => document.removeEventListener("keydown", handleEscape);
   }, []);
 
-  /* Always visible, three letters each: a reader who reads French better than
-     English sees FR without having to guess which icon hides it. The selected
-     code wears the brand tint and accent, never a black fill. */
-  if (variant === "segmented") {
-    return (
-      <div
-        role="group"
-        aria-label={common("language")}
-        className={cn(
-          "flex h-9 items-center rounded-full border p-0.5",
-          tone === "hero"
-            ? "border-hero-cream/25 bg-hero-cream/10"
-            : "border-border/60 bg-card shadow-sm",
-          isPending && "opacity-60",
-          className
-        )}
-      >
-        {languages.map((language) => {
-          const isSelected = language.code === currentLocale;
-          return (
-            <button
-              key={language.code}
-              type="button"
-              lang={language.code}
-              title={language.label}
-              aria-label={language.label}
-              aria-pressed={isSelected}
-              disabled={isPending}
-              onClick={() => handleLanguageChange(language.code)}
-              className={cn(
-                "flex h-full min-w-9 items-center justify-center rounded-full px-2.5 text-xs font-semibold uppercase tracking-wide transition-colors duration-200 outline-none focus-visible:ring-2",
-                tone === "hero"
-                  ? cn(
-                      "focus-visible:ring-hero-gold",
-                      isSelected
-                        ? "bg-hero-cream/20 text-hero-cream"
-                        : "text-hero-cream/75 hover:text-hero-cream"
-                    )
-                  : cn(
-                      "focus-visible:ring-zellige/50",
-                      isSelected
-                        ? "bg-zellige-soft text-zellige"
-                        : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
-                    )
-              )}
-            >
-              {language.code}
-            </button>
-          );
-        })}
-      </div>
-    );
-  }
-
   if (variant === "inline") {
     return (
       <div
@@ -155,7 +96,7 @@ export function LanguageSwitcher({
                 "min-h-11 flex-1 rounded-xl px-3 text-sm font-semibold transition-colors duration-200",
                 isSelected
                   ? "bg-zellige-soft text-zellige"
-                  : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-foreground/[0.075] dark:text-zinc-400 dark:hover:bg-foreground/10",
+                  : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200",
                 isPending && "opacity-50"
               )}
             >
@@ -174,9 +115,8 @@ export function LanguageSwitcher({
         onClick={() => setIsOpen(!isOpen)}
         disabled={isPending}
         className={cn(
-          "flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold uppercase tracking-wide transition-all duration-300",
-          "border border-border/50 bg-card/80 backdrop-blur-md text-zinc-600 dark:text-zinc-300 shadow-sm hover:bg-muted hover:text-zinc-900 dark:hover:text-zinc-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-zellige/50",
-          isOpen && "border-zellige/50 bg-zellige-soft text-zellige",
+          "flex h-11 items-center gap-1.5 rounded-full px-2 text-sm font-semibold uppercase hover:bg-muted",
+          isOpen && "bg-zellige-soft text-zellige",
           isPending && "opacity-50 cursor-not-allowed"
         )}
         aria-label={common("language")}
@@ -187,8 +127,8 @@ export function LanguageSwitcher({
           <div className="h-4 w-4 animate-spin rounded-full border-2 border-zinc-400 border-t-transparent" />
         ) : (
           <>
-            <Languages className="h-4 w-4" />
             {currentLanguage.code}
+            <CaretDownIcon size={14} aria-hidden="true" />
           </>
         )}
       </button>
@@ -198,11 +138,11 @@ export function LanguageSwitcher({
         className={cn(
           // Mobile: fixed panel near top with horizontal padding
           // Desktop (sm and up): absolute dropdown positioned to the right
-          "fixed left-3 right-3 top-(--header-h) z-50 overflow-hidden rounded-xl border border-zinc-200 dark:border-border bg-white dark:bg-zinc-900 shadow-lg shadow-zinc-200/50 dark:shadow-none transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "fixed left-3 right-3 top-(--header-h) z-50 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg shadow-zinc-200/50 transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
           "sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:min-w-[160px] sm:fixed-none sm:absolute",
           isOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-2 pointer-events-none"
+            : "invisible opacity-0 -translate-y-2 pointer-events-none"
         )}
         role="listbox"
         aria-label={common("language")}
@@ -218,17 +158,17 @@ export function LanguageSwitcher({
                 role="option"
                 aria-selected={isSelected}
                 className={cn(
-                  "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-150",
+                  "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150",
                   isSelected
                     ? "bg-zellige-soft text-zellige"
-                    : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-foreground/[0.075] hover:text-zinc-900 dark:hover:text-zinc-50"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
                 )}
               >
-                <span className="w-7 text-xs font-semibold uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
+                <span className="w-7 text-xs font-semibold uppercase tracking-wide text-zinc-400">
                   {language.code}
                 </span>
                 <span className="flex-1 text-left">{language.label}</span>
-                {isSelected && <Check className="h-4 w-4 text-zellige" />}
+                {isSelected && <CheckIcon className="h-4 w-4 text-zellige" />}
               </button>
             );
           })}

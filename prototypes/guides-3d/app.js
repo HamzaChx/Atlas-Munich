@@ -495,6 +495,7 @@ function layoutPins(points) {
       halfWidth: pin.offsetWidth / 2,
       pinHeight: pin.offsetHeight,
     }));
+  if (compact.matches) visible.sort((a, b) => b.halfWidth - a.halfWidth);
   for (const { pin, point, halfWidth, pinHeight } of visible) {
     let x = point.x;
     let y = point.y;

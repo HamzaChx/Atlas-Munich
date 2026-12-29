@@ -951,3 +951,106 @@ footer {
     border-left: 1px solid var(--soft-line);
   }
 }
+
+.view-switch button {
+  flex: 1 1 auto;
+  gap: 5px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.view-switch button svg {
+  width: 15px;
+  height: 15px;
+}
+.file-pin[data-route-target],
+.file-pin[data-linked] {
+  border-color: var(--topic);
+  background: var(--tint);
+  color: var(--topic);
+  box-shadow:
+    0 0 0 2px var(--tint),
+    0 4px 12px #2c38263a;
+}
+.room-shelf .directory-button[data-linked] {
+  background: var(--tint);
+  border-color: var(--topic);
+}
+.pin-route-number,
+.stop-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 100px;
+  background: var(--tint);
+  color: var(--topic);
+  width: 31px;
+  height: 31px;
+  font-size: 13px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.pin-off-route:not(:hover, :focus-visible) {
+  opacity: 0.67;
+}
+.route-stops {
+  list-style: none;
+  margin: 11px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.route-option {
+  min-height: 47px;
+  background: #fffdf6;
+  border: 1px solid #d5dacd;
+}
+.route-option .stop-number {
+  width: 29px;
+  height: 29px;
+}
+.route-checklist .document-list {
+  margin-bottom: 10px;
+}
+.route-guide {
+  margin-top: 12px;
+}
+.route-paging {
+  display: flex;
+  gap: 7px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+.route-paging button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 5px 9px;
+  background: var(--tint);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--topic) 39%, var(--insert));
+  border-radius: 7px;
+  font-weight: 750;
+}
+.route-paging button:hover {
+  border-color: var(--topic);
+}
+.route-paging svg {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 380px) {
+  .view-switch button {
+    font-size: 13px;
+  }
+  .view-switch button svg {
+    width: 13px;
+    height: 13px;
+  }
+  .pin-route-number {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+}

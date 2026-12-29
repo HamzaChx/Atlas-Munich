@@ -175,25 +175,25 @@ function terrace(g, w, d, tint) {
   }
 }
 
-function townhouse(g, x, w, h, facade, roof, shutters) {
+function townhouse(g, cover, x, w, h, facade, roof, shutters) {
   const d = 2.45;
   box(g, facade, x, h / 2 + 0.085, 0, w, h, d);
   box(g, stone, x, 0.19, 0, w + 0.08, 0.2, d + 0.09);
-  gable(g, x, h + 0.085, 0, w, d, w * 0.47, roof, facade);
+  gable(cover, x, h + 0.085, 0, w, d, w * 0.47, roof, facade);
   const f = d / 2 + 0.02;
   door(g, x, 0.08, f, shutters, 0.53, 0.93);
   windowAt(g, x - w * 0.25, 1.71, f, 0.43, 0.49, 0, shutters);
   windowAt(g, x + w * 0.25, 1.71, f, 0.43, 0.49, 0, shutters);
-  windowAt(g, x, h + 0.35, f, 0.34, 0.39);
+  windowAt(cover, x, h + 0.35, f, 0.34, 0.39);
   windowAt(g, x + w / 2, 1.68, -0.3, 0.46, 0.65, Math.PI / 2);
-  box(g, "#9f6650", x + w * 0.27, h + 0.65, -0.63, 0.28, 0.76, 0.28);
-  box(g, cream, x + w * 0.27, h + 1.04, -0.63, 0.35, 0.1, 0.35);
+  box(cover, "#9f6650", x + w * 0.27, h + 0.65, -0.63, 0.28, 0.76, 0.28);
+  box(cover, cream, x + w * 0.27, h + 1.04, -0.63, 0.35, 0.1, 0.35);
 }
 
-function housing(g) {
+function housing(g, cover) {
   terrace(g, 6.15, 4.65, "#e9cda6");
-  townhouse(g, -1.6, 2.44, 2.03, "#e29378", "#a85843", "#526b54");
-  townhouse(g, 1.05, 2.72, 2.61, "#f0d7aa", "#bc614d", "#526b67");
+  townhouse(g, cover, -1.6, 2.44, 2.03, "#e29378", "#a85843", "#526b54");
+  townhouse(g, cover, 1.05, 2.72, 2.61, "#f0d7aa", "#bc614d", "#526b67");
   for (const x of [-2.18, 0.38, 1.72]) {
     box(g, "#ac7356", x, 1.38, 1.32, 0.49, 0.13, 0.24);
     for (let i = 0; i < 4; i++) {
@@ -284,14 +284,14 @@ function pinnacle(g, x, y, z, width, color) {
   piece(g, spire, "#5f6b66", x, y + width * 1.73, z, 1, 1, 1, Math.PI / 4);
 }
 
-function paperwork(g) {
+function paperwork(g, cover) {
   const ash = "#ddd0ba";
   const brick = "#a36b61";
   terrace(g, 6.55, 4.68, "#c8bcaa");
   box(g, brick, 0, 1.47, -0.28, 5.78, 2.8, 2.36);
   box(g, "#c7bca9", 0, 0.44, 0.94, 5.81, 0.74, 0.22);
   box(g, ash, 0, 2.55, -0.28, 5.9, 0.18, 2.54);
-  hipRoof(g, 0, 2.88, -0.28, 5.92, 2.6, 0.55, "#746968");
+  hipRoof(cover, 0, 2.88, -0.28, 5.92, 2.6, 0.55, "#746968");
   for (const x of [-2.32, -1.55, -0.77, 0, 0.77, 1.55, 2.32]) {
     box(g, "#685450", x, 0.56, 1.069, 0.53, 0.91, 0.055);
     arch(g, ash, x, 0.1, 1.09, 0.49, 0.61, 0.13, true);
@@ -316,22 +316,22 @@ function paperwork(g) {
   rod(g, dark, [0, 3.49, 1.126], [0.105, 3.57, 1.126], 0.015);
   rod(g, dark, [0, 3.49, 1.126], [-0.061, 3.66, 1.126], 0.015);
   box(g, ash, 0, 4.74, 0.34, 1.32, 0.2, 1.43);
-  piece(g, new T.ConeGeometry(0.82, 1.39, 4), "#596763", 0, 5.5, 0.34, 1, 1, 1, Math.PI / 4);
-  rod(g, ash, [0, 6.13, 0.34], [0, 6.45, 0.34], 0.034);
+  piece(cover, new T.ConeGeometry(0.82, 1.39, 4), "#596763", 0, 5.5, 0.34, 1, 1, 1, Math.PI / 4);
+  rod(cover, ash, [0, 6.13, 0.34], [0, 6.45, 0.34], 0.034);
   for (const x of [-1.89, 1.89]) {
     box(g, "#7b514d", x, 0.085, 1.84, 0.82, 0.035, 0.52);
     for (let i = 0; i < 3; i++) shrub(g, x - 0.27 + i * 0.27, 1.84, 0.17);
   }
 }
 
-function study(g) {
+function study(g, cover) {
   const ivory = "#e9c790";
   const sand = "#c9a678";
   terrace(g, 6.2, 4.65, "#dfd2b4");
   box(g, sand, 0, 1.16, -0.32, 5.64, 2.2, 2.6);
   box(g, ivory, 0, 1.65, 0.12, 3.14, 3.2, 2.39);
-  hipRoof(g, 0, 2.24, -0.31, 5.81, 2.62, 0.39, "#8c745d");
-  hipRoof(g, 0, 3.18, 0.1, 3.4, 2.68, 0.43, "#8c745d");
+  hipRoof(cover, 0, 2.24, -0.31, 5.81, 2.62, 0.39, "#8c745d");
+  hipRoof(cover, 0, 3.18, 0.1, 3.4, 2.68, 0.43, "#8c745d");
   box(g, "#f2d9a8", 0, 2.28, 0.12, 3.22, 0.12, 2.46);
   box(g, "#f2d9a8", 0, 3.09, 0.12, 3.27, 0.15, 2.5);
   for (const x of [-2.3, -1.82, 1.82, 2.3]) windowAt(g, x, 1.47, 1.0, 0.28, 0.58);
@@ -348,13 +348,13 @@ function study(g) {
   }
 }
 
-function health(g) {
+function health(g, cover) {
   const ochre = "#dca87f";
   const mint = "#688d77";
   terrace(g, 5.75, 4.69, "#cbd8c3");
   for (const x of [-1.3, 1.3]) {
     box(g, ochre, x, 1.36, -0.24, 2.37, 2.58, 2.25);
-    hipRoof(g, x, 2.6, -0.24, 2.47, 2.4, 0.88, "#a36955");
+    hipRoof(cover, x, 2.6, -0.24, 2.47, 2.4, 0.88, "#a36955");
     box(g, "#e5c4a0", x, 0.47, 0.91, 2.4, 0.19, 0.19);
     for (const dx of [-0.54, 0.52]) {
       windowAt(g, x + dx, 1.81, 0.94, 0.52, 0.83, 0, mint);
@@ -362,7 +362,7 @@ function health(g) {
     }
   }
   box(g, mint, 0, 0.87, 1.25, 1.62, 1.59, 0.91);
-  hipRoof(g, 0, 1.65, 1.25, 1.82, 1.19, 0.48, "#628577");
+  hipRoof(cover, 0, 1.65, 1.25, 1.82, 1.19, 0.48, "#628577");
   door(g, 0, 0.09, 1.72, "#436e60", 0.72, 1.13);
   for (const x of [-1.68, 1.68]) {
     box(g, "#b0b592", x, 0.17, 1.55, 0.99, 0.22, 0.48);
@@ -396,11 +396,11 @@ function sawRoof(g, x, y, z, w, depth, rise) {
   for (const side of [-1, 1]) piece(g, front, "#b28676", x, y, z + (side * depth) / 2);
 }
 
-function work(g) {
+function work(g, cover) {
   const brick = "#a57368";
   terrace(g, 5.65, 4.7, "#bac3ba");
   box(g, brick, 0, 1.29, -0.24, 4.72, 2.43, 2.73);
-  for (let i = -1; i <= 1; i++) sawRoof(g, i * 1.57, 2.5, -0.24, 1.51, 2.85, 0.72);
+  for (let i = -1; i <= 1; i++) sawRoof(cover, i * 1.57, 2.5, -0.24, 1.51, 2.85, 0.72);
   for (const x of [-1.5, 0, 1.5]) {
     box(g, "#ba8973", x, 1.11, 1.16, 1.3, 1.83, 0.14);
     windowAt(g, x, 1.53, 1.25, 0.89, 0.78);
@@ -414,21 +414,22 @@ function work(g) {
   for (const x of [0.62, 1.45]) box(g, "#d4ad61", x, 0.22, 1.63, 0.076, 0.31, 0.09);
 }
 
-function canopy(g, x, y, z, width, depth, color) {
+function canopy(g, awnings, x, y, z, width, depth, color) {
   for (const dx of [-width * 0.45, width * 0.45]) {
     for (const dz of [-depth * 0.44, depth * 0.44])
       box(g, "#5e6f5c", x + dx, y / 2, z + dz, 0.095, y, 0.095);
   }
+  const fabric = groupAt(awnings, x, y, z);
   const count = 11;
   for (let i = 0; i < count; i++) {
-    const px = x + ((i + 0.5) / count - 0.5) * width;
+    const px = ((i + 0.5) / count - 0.5) * width;
     const stripe = i % 2 ? "#f2e5bf" : color;
-    box(g, stripe, px, y + 0.045, z, width / count + 0.005, 0.083, depth).rotation.x = 0.1;
-    box(g, stripe, px, y - 0.095, z + depth / 2, width / count + 0.005, 0.14, 0.049);
+    box(fabric, stripe, px, 0.045, 0, width / count + 0.005, 0.083, depth).rotation.x = 0.1;
+    box(fabric, stripe, px, -0.095, depth / 2, width / count + 0.005, 0.14, 0.049);
   }
 }
 
-function daily(g) {
+function daily(g, cover) {
   terrace(g, 5.15, 3.76, "#d9d0ad");
   for (const [x, z, color] of [
     [-1.28, -0.1, "#527d61"],
@@ -438,7 +439,7 @@ function daily(g) {
     for (let i = 0; i < 7; i++)
       box(g, "#bec28f", x - 0.89 + i * 0.3, 0.46, z + 0.788, 0.024, 0.69, 0.025);
     box(g, "#cca174", x, 0.91, z, 2.25, 0.13, 1.62);
-    canopy(g, x, 1.84, z, 2.37, 1.93, color);
+    canopy(g, cover, x, 1.84, z, 2.37, 1.93, color);
     for (const dx of [-0.67, -0.15, 0.39]) {
       box(g, "#bb996a", x + dx, 1.02, z + 0.34, 0.42, 0.16, 0.42);
       for (let i = 0; i < 5; i++)
@@ -1087,13 +1088,13 @@ function loftRoom(g, targets) {
   }
 }
 
-function marketRoom(g, targets) {
+function marketRoom(g, targets, awnings) {
   floor(g, 0, 0, 9.86, 6.68, "#a29e83", "#c7bda0");
   tileFloor(g, 0, 0, 9.86, 6.68, 0.34, ["#cfc2a7", "#d8cbb1", "#cbbd9e", "#bcb39c"]);
   box(g, "#e2d3b5", 0, 0.095, 3.18, 9.87, 0.18, 0.31);
   for (let i = 0; i < 12; i++) box(g, "#b7ad93", -4.61 + i * 0.83, 0.193, 3.18, 0.019, 0.011, 0.29);
-  canopy(g, -2.62, 2.29, -1.61, 3.45, 2.47, "#5b8569");
-  canopy(g, 2.51, 2.43, -1.87, 3.35, 2.39, "#a05f5c");
+  canopy(g, awnings, -2.62, 2.29, -1.61, 3.45, 2.47, "#5b8569");
+  canopy(g, awnings, 2.51, 2.43, -1.87, 3.35, 2.39, "#a05f5c");
   for (let i = 0; i < 5; i++) {
     const x = -3.93 + i * 0.62;
     box(g, "#a78360", x, 0.48, -1.82, 0.57, 0.75, 0.77);
@@ -1127,7 +1128,12 @@ function marketRoom(g, targets) {
   box(mail, red, 0, 1.094, 0, 1.02, 0.81, 0.54);
   box(mail, "#ba7861", 0, 1.532, 0.005, 1.1, 0.12, 0.61);
   box(mail, "#714f47", 0, 1.284, 0.276, 0.72, 0.111, 0.047);
-  box(mail, cream, -0.08, 1.286, 0.366, 0.47, 0.029, 0.27).rotation.x = -0.13;
+  const envelope = groupAt(mail, -0.08, 1.286, 0.366);
+  box(envelope, cream, 0, 0, 0, 0.47, 0.029, 0.27).rotation.x = -0.13;
+  for (const x of [-0.21, 0.21]) {
+    rod(envelope, "#c7a983", [x, 0.022, -0.11], [0, 0.026, 0.074], 0.008);
+  }
+  mail.userData.reveal = envelope;
   box(mail, "#eed7b2", -0.03, 1.014, 0.283, 0.33, 0.18, 0.02);
   rod(mail, red, [-0.18, 1.085, 0.301], [-0.03, 0.984, 0.301], 0.013);
   rod(mail, red, [0.12, 1.085, 0.301], [-0.03, 0.984, 0.301], 0.013);
@@ -1158,22 +1164,34 @@ function interior(scene, district, index) {
   const position = groupAt(room);
   const targets = groupAt(room);
   targets.userData.guides = new Map();
-  roomBuilders[index](position, targets);
+  const awnings = groupAt(room);
+  roomBuilders[index](position, targets, awnings);
   bake(position);
+  awnings.children.forEach((fabric) => bake(fabric));
 
   const objects = [];
-  const anchors = district.guides.map((guide, guideIndex) => {
+  const stations = district.guides.map((guide, guideIndex) => {
     const target = targets.userData.guides.get(guide.slug);
     if (!target) return null;
+    const reveal = target.object.userData.reveal;
+    reveal?.removeFromParent();
     bake(target.object);
-    for (const mesh of target.object.children) {
-      mesh.userData.index = guideIndex;
-      objects.push(mesh);
+    if (reveal) {
+      target.object.add(reveal);
+      bake(reveal);
     }
-    return target.anchor;
+    const surfaces = [];
+    target.object.traverse((mesh) => {
+      if (!mesh.isMesh) return;
+      mesh.userData.index = guideIndex;
+      mesh.userData.originalMaterial = mesh.material;
+      surfaces.push(mesh);
+      objects.push(mesh);
+    });
+    return { ...target, surfaces, reveal };
   });
   room.visible = false;
-  return { room, anchors, objects };
+  return { room, stations, objects, awnings: awnings.children };
 }
 
 export function startScene(host, districts, events) {
@@ -1225,29 +1243,59 @@ export function startScene(host, districts, events) {
   const ground = groupAt(board);
   plotGround(ground);
   bake(ground);
-  const outdoorTargets = districts
-    .map((district, index) => {
-      const [x, z] = district.position;
-      const building = groupAt(board, x, 0.02, z);
-      modelBuilders[index](building);
-      bake(building);
-      for (const mesh of building.children) mesh.userData.index = index;
-      building.updateMatrixWorld(true);
-      return building.children;
-    })
-    .flat();
+  const openings = districts.map((district, index) => {
+    const [x, z] = district.position;
+    const building = groupAt(board, x, 0.02, z);
+    const roof = groupAt(board, x, 0.02, z);
+    modelBuilders[index](building, roof);
+    bake(building);
+    if (district.key === "useful-apps") roof.children.forEach((fabric) => bake(fabric));
+    else bake(roof);
+    return { building, roof };
+  });
+  const outdoorTargets = openings.flatMap(({ building, roof }, index) => {
+    const meshes = [];
+    for (const group of [building, roof]) {
+      group.traverse((mesh) => {
+        if (!mesh.isMesh) return;
+        mesh.userData.index = index;
+        meshes.push(mesh);
+      });
+    }
+    return meshes;
+  });
   const tram = groupAt(board, -6.9, 0.044, -0.98);
   buildTram(tram);
-  bake(tram);
+  bake(tram, false);
   const overviewAnchors = districts.map(
     ({ position: [x, z], marker }) => new T.Vector3(x, marker, z)
   );
   const rooms = districts.map((district, index) => interior(scene, district, index));
+  const marketIndex = districts.findIndex(({ key }) => key === "useful-apps");
+  const townAwnings = openings[marketIndex].roof.children;
+  const roomAngles = [
+    [6.2, 10.2, 15.4],
+    [6.8, 11.6, 15.0],
+    [8, 12.1, 14.8],
+    [7, 11.7, 15.4],
+    [8.9, 10.6, 16.0],
+    [6.7, 12.7, 14.4],
+  ];
+
   let active = null;
+  let destination = null;
+  let overviewPose;
+  let journey;
+  let reaction;
+  let breeze;
+  let nextBreeze;
+  let highlighted = null;
   let width = 0;
   let height = 0;
   let frame = 0;
   let zoomFrame = 0;
+  let pinsDirty = true;
+  const breezeDuration = 4800;
 
   function project(positions) {
     return positions.map((point) => {
@@ -1261,14 +1309,26 @@ export function startScene(host, districts, events) {
     });
   }
 
-  function draw() {
+  function draw(time) {
     frame = 0;
     if (!width || !height) return;
+    if (journey) sampleJourney(time);
+    if (breeze) sampleBreeze(time);
+    if (reaction) sampleReaction(time);
     renderer.render(scene, camera);
-    events.project(project(active === null ? overviewAnchors : rooms[active].anchors));
+    if (pinsDirty) {
+      pinsDirty = false;
+      const points =
+        active === null
+          ? overviewAnchors
+          : rooms[active].stations.map((station) => station?.anchor);
+      events.project(journey ? [] : project(points));
+    }
+    if (journey || breeze || reaction) invalidate(false);
   }
 
-  function invalidate() {
+  function invalidate(projectPins = true) {
+    pinsDirty ||= Boolean(projectPins);
     if (!frame) frame = requestAnimationFrame(draw);
   }
 
@@ -1291,26 +1351,82 @@ export function startScene(host, districts, events) {
     invalidate();
   }
 
-  function reset() {
-    cancelAnimationFrame(zoomFrame);
-    const inRoom = active !== null;
-    const roomAngles = [
-      [6.2, 10.2, 15.4],
-      [6.8, 11.6, 15.0],
-      [8, 12.1, 14.8],
-      [7, 11.7, 15.4],
-      [8.9, 10.6, 16.0],
-      [6.7, 12.7, 14.4],
-    ];
-    camera.position.set(...(inRoom ? roomAngles[active] : [14.1, 24.9, 29]));
-    controls.target.set(0, inRoom ? 1.1 : 0.04, inRoom ? -0.04 : -0.42);
-    camera.zoom = 1;
+  function poseFor(index) {
+    return {
+      position: new T.Vector3(...(index === null ? [14.1, 24.9, 29] : roomAngles[index])),
+      target: new T.Vector3(0, index === null ? 0.04 : 1.1, index === null ? -0.42 : -0.04),
+      zoom: 1,
+    };
+  }
+
+  function currentPose() {
+    return {
+      position: camera.position.clone(),
+      target: controls.target.clone(),
+      zoom: camera.zoom,
+    };
+  }
+
+  function blendPose(from, to, progress) {
+    camera.position.lerpVectors(from.position, to.position, progress);
+    controls.target.lerpVectors(from.target, to.target, progress);
+    camera.zoom = T.MathUtils.lerp(from.zoom, to.zoom, progress);
     camera.updateProjectionMatrix();
     controls.update();
+  }
+
+  function showScene(index) {
+    active = index;
+    board.visible = index === null;
+    rooms.forEach(({ room }, i) => {
+      room.visible = i === index;
+    });
+    renderer.shadowMap.needsUpdate = true;
+    fit();
+  }
+
+  const ease = (value) => value * value * (3 - 2 * value);
+
+  function liftRoof(index, amount) {
+    if (index === null) return;
+    openings[index].roof.position.y = 0.02 + amount * 1.75;
+    openings[index].roof.position.z = districts[index].position[1] - amount * 0.44;
+    renderer.shadowMap.needsUpdate = true;
+  }
+
+  function finishJourney() {
+    if (!journey) return;
+    const { end, roofIndex } = journey;
+    journey = undefined;
+    controls.enabled = true;
+    liftRoof(roofIndex, 0);
+    if (active !== destination) showScene(destination);
+    blendPose(end, end, 1);
+    canvas.style.opacity = "";
     invalidate();
   }
 
+  function sampleJourney(time) {
+    const motion = journey;
+    const elapsed = Math.max(0, time - motion.start);
+    const t = Math.min(1, elapsed / motion.duration);
+    const closing = t < motion.cut;
+    const fraction = closing ? t / motion.cut : (t - motion.cut) / (1 - motion.cut);
+    if (closing) {
+      blendPose(motion.from, motion.exit, ease(fraction));
+      if (motion.fromTown) liftRoof(motion.roofIndex, ease(Math.max(0, (fraction - 0.32) / 0.68)));
+    } else {
+      if (active !== destination) showScene(destination);
+      blendPose(motion.enter, motion.end, ease(fraction));
+      if (destination === null) liftRoof(motion.roofIndex, 1 - ease(fraction));
+    }
+    const fade = closing ? Math.max(0, (fraction - 0.72) / 0.28) : Math.max(0, 1 - fraction / 0.4);
+    canvas.style.opacity = String(1 - ease(fade));
+    if (t >= 1) finishJourney();
+  }
+
   function zoomTo(zoom) {
+    finishJourney();
     cancelAnimationFrame(zoomFrame);
     const from = camera.zoom;
     const to = T.MathUtils.clamp(zoom, controls.minZoom, controls.maxZoom);
@@ -1325,30 +1441,177 @@ export function startScene(host, districts, events) {
     zoomFrame = requestAnimationFrame(step);
   }
 
+  function reset() {
+    finishJourney();
+    cancelAnimationFrame(zoomFrame);
+    const pose = poseFor(active);
+    blendPose(pose, pose, 1);
+    invalidate();
+  }
+
   function setDistrict(index) {
-    if (active === index) {
+    if (destination === index) {
       invalidate();
       return;
     }
-    active = index;
-    board.visible = index === null;
-    rooms.forEach(({ room }, i) => {
-      room.visible = i === index;
-    });
-    renderer.shadowMap.needsUpdate = true;
-    fit();
-    reset();
-    if (index !== null && !reduced.matches) {
-      camera.zoom = 0.87;
-      camera.updateProjectionMatrix();
-      zoomTo(1);
+    finishJourney();
+    cancelAnimationFrame(zoomFrame);
+    clearHighlight();
+    stopReaction();
+    const from = currentPose();
+    const fromTown = active === null;
+    if (fromTown) overviewPose = from;
+    const previous = active;
+    destination = index;
+    const end = index === null ? (overviewPose ?? poseFor(null)) : poseFor(index);
+    if (reduced.matches || document.hidden) {
+      showScene(index);
+      blendPose(end, end, 1);
+      invalidate();
+      return;
     }
+
+    const roofIndex = fromTown ? index : index === null ? previous : null;
+    const cut = fromTown ? 0.64 : index === null ? 0.37 : 0.45;
+    let closeUp;
+    if (roofIndex !== null) {
+      const [x, z] = districts[roofIndex].position;
+      const target = new T.Vector3(x, 1.65, z);
+      const town = overviewPose ?? poseFor(null);
+      closeUp = {
+        target,
+        position: town.position.clone().sub(town.target).add(target),
+        zoom: 2.14,
+      };
+    }
+    journey = {
+      start: performance.now(),
+      duration: 640,
+      cut,
+      roofIndex,
+      fromTown,
+      from,
+      end,
+      exit: fromTown ? closeUp : { ...from, zoom: from.zoom * 0.83 },
+      enter: index === null ? closeUp : { ...end, zoom: 0.82 },
+    };
+    controls.enabled = false;
+    invalidate();
+  }
+
+  const litMaterials = new Map();
+  function litMaterial(original) {
+    if (!litMaterials.has(original)) {
+      const lit = original.clone();
+      lit.emissive.set("#eccd89");
+      lit.emissiveIntensity = 0.24;
+      litMaterials.set(original, lit);
+    }
+    return litMaterials.get(original);
+  }
+
+  function clearHighlight() {
+    if (!highlighted) return;
+    for (const mesh of highlighted.surfaces) mesh.material = mesh.userData.originalMaterial;
+    highlighted = null;
+  }
+
+  function highlight(index) {
+    const target = active === null || journey ? null : rooms[active].stations[index];
+    if (highlighted === (target ?? null)) return;
+    clearHighlight();
+    if (target) {
+      highlighted = target;
+      for (const mesh of target.surfaces)
+        mesh.material = litMaterial(mesh.userData.originalMaterial);
+    }
+    invalidate(false);
+  }
+
+  function stopReaction() {
+    if (!reaction) return;
+    if (reaction.target.reveal) reaction.target.reveal.position.z = reaction.startZ;
+    for (const mat of reaction.materials) mat.emissiveIntensity = 0.24;
+    reaction = undefined;
+  }
+
+  function sampleReaction(time) {
+    const t = Math.min(1, Math.max(0, (time - reaction.start) / 490));
+    const pulse = Math.sin(Math.PI * t);
+    if (reaction.target.reveal) reaction.target.reveal.position.z = reaction.startZ + pulse * 0.24;
+    for (const mat of reaction.materials) mat.emissiveIntensity = 0.24 + pulse * 0.19;
+    if (t === 1) stopReaction();
+  }
+
+  function respond(index) {
+    if (active === null || journey) return;
+    const target = rooms[active].stations[index];
+    highlight(index);
+    if (reduced.matches || !target) return;
+    stopReaction();
+    reaction = {
+      target,
+      start: performance.now(),
+      startZ: target.reveal?.position.z,
+      materials: new Set(target.surfaces.map((mesh) => mesh.material)),
+    };
+    invalidate(false);
+  }
+
+  function sway(awnings, progress) {
+    awnings.forEach((fabric, i) => {
+      fabric.rotation.x =
+        Math.sin(progress * Math.PI) * Math.sin(progress * Math.PI * 4 + i * 0.9) * 0.045;
+    });
+  }
+
+  function sampleBreeze(time) {
+    const t = Math.min(1, (time - breeze.start) / breezeDuration);
+    const east = 14.45;
+    if (breeze.movesTram) {
+      tram.position.x = T.MathUtils.lerp(breeze.tramStart, east + 0.01, t);
+      tram.visible = tram.position.x >= -east && tram.position.x < east;
+    }
+    sway(townAwnings, t);
+    sway(rooms[marketIndex].awnings, t);
+    if (t === 1) breeze = undefined;
+  }
+
+  function scheduleBreeze(delay = 18800) {
+    clearTimeout(nextBreeze);
+    if (reduced.matches || document.hidden) return;
+    nextBreeze = setTimeout(() => {
+      if (!journey && (active === null || active === marketIndex)) {
+        breeze = {
+          start: performance.now(),
+          movesTram: active === null,
+          tramStart: tram.visible ? tram.position.x : -14.46,
+        };
+        invalidate(false);
+      }
+      scheduleBreeze();
+    }, delay);
+  }
+
+  function motionPreferenceChanged() {
+    if (reduced.matches || document.hidden) {
+      finishJourney();
+      stopReaction();
+      if (breeze) sampleBreeze(breeze.start + breezeDuration);
+      if (reduced.matches) {
+        tram.position.x = -6.9;
+        tram.visible = true;
+      }
+      invalidate(false);
+    }
+    scheduleBreeze(7200);
   }
 
   const ray = new T.Raycaster();
   const mouse = new T.Vector2();
   let pointerDown;
   function hitAt(event) {
+    if (journey) return undefined;
     const rect = canvas.getBoundingClientRect();
     mouse.set(
       ((event.clientX - rect.left) / rect.width) * 2 - 1,
@@ -1361,6 +1624,7 @@ export function startScene(host, districts, events) {
 
   canvas.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || event.button !== 0) return;
+    if (journey) return;
     pointerDown = [event.clientX, event.clientY];
     canvas.classList.add("dragging");
     cancelAnimationFrame(zoomFrame);
@@ -1378,11 +1642,21 @@ export function startScene(host, districts, events) {
     canvas.classList.remove("dragging");
     pointerDown = undefined;
   });
-  canvas.addEventListener("mousemove", (event) => {
-    if (!pointerDown) canvas.style.cursor = hitAt(event) === undefined ? "grab" : "pointer";
+  canvas.addEventListener("pointermove", (event) => {
+    if (pointerDown || event.pointerType !== "mouse") return;
+    const index = hitAt(event);
+    canvas.style.cursor = index === undefined ? "grab" : "pointer";
+    events.hover(index);
   });
+  canvas.addEventListener("pointerleave", () => events.hover(undefined));
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
+    cancelAnimationFrame(frame);
+    cancelAnimationFrame(zoomFrame);
+    clearTimeout(nextBreeze);
+    observer.disconnect();
+    reduced.removeEventListener("change", motionPreferenceChanged);
+    document.removeEventListener("visibilitychange", motionPreferenceChanged);
     events.unavailable();
   });
   controls.addEventListener("change", invalidate);
@@ -1391,12 +1665,21 @@ export function startScene(host, districts, events) {
   renderer.shadowMap.needsUpdate = true;
   resize();
   reset();
+  reduced.addEventListener("change", motionPreferenceChanged);
+  document.addEventListener("visibilitychange", motionPreferenceChanged);
+  scheduleBreeze(7200);
 
   return {
     setDistrict,
+    highlight,
+    respond,
     reset,
-    zoom: (direction) => zoomTo(camera.zoom * (direction > 0 ? 1.2 : 1 / 1.2)),
+    zoom(direction) {
+      finishJourney();
+      zoomTo(camera.zoom * (direction > 0 ? 1.2 : 1 / 1.2));
+    },
     rotate() {
+      finishJourney();
       const offset = camera.position.clone().sub(controls.target);
       offset.applyAxisAngle(new T.Vector3(0, 1, 0), Math.PI / 6);
       camera.position.copy(controls.target).add(offset);

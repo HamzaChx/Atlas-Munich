@@ -13,6 +13,8 @@ Open `dist/index.html` in a browser. The HTML embeds the model, styles, fonts an
 
 Run `npm run --prefix prototypes/guides-3d preview` to serve the same artifact at `http://127.0.0.1:4317/`. The guide directory works with keyboard controls and without WebGL. The neighborhood is an illustration of the topics.
 
+Choose **First 30 days** for seven optional stops drawn from the existing arrival and topic guides. Each stop links to its full guide and shows the papers to prepare. The camera restores the town view when you leave a room. Object feedback, camera transitions, and periodic tram and awning motion respect the browser’s reduced-motion preference.
+
 ## Architectural references
 
 The scene is an imaginary neighborhood. The models and floor plans are original interpretations built from geometry.

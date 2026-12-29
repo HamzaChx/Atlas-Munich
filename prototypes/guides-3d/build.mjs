@@ -31,6 +31,7 @@ const iconNames = [
   "move",
   "plus",
   "rotate-cw",
+  "route",
   "scan",
   "search",
   "signpost",

@@ -1,10 +1,11 @@
 # Atlas Munich 3D Guides preview
 
-This standalone design prototype uses Three.js to turn the six existing Guides categories into buildings. Each building opens a cutaway room, with guides attached to objects such as a rental notice, a chalkboard planner, or a market letterbox. The guide panel reads titles, summaries, sections and document lists directly from the site's English content.
+This standalone design prototype uses Three.js to turn the six existing Guides categories into buildings. Each building opens a cutaway room, with guides attached to objects such as a rental notice, a chalkboard planner, or a market letterbox. The guide panel reads titles, summaries, sections and document lists directly from the site's English content. The standalone preview shares its Three.js scene with the localized Guides page.
 
 From the repository root, install the prototype's dependencies and build the artifact.
 
 ```sh
+npm ci
 npm ci --prefix prototypes/guides-3d
 npm run --prefix prototypes/guides-3d build
 ```

@@ -71,8 +71,18 @@ function findHits(topics: ExplorerTopic[], query: string): Hit[] {
   for (const topic of topics) {
     for (const guide of topic.guides) {
       const names = [guide.title, guide.label];
-      if (matches(query, [guide.title, guide.label, guide.summary, topic.title, topic.description]))
+      if (
+        matches(query, [
+          guide.title,
+          guide.label,
+          guide.summary,
+          topic.title,
+          topic.description,
+          ...guide.documents.map(({ label }) => label),
+        ])
+      ) {
         guides.push({ href: guide.href, label: guide.title, context: topic.title });
+      }
       for (const section of guide.sections) {
         const context = `${topic.title} · ${guide.label}`;
         if (matches(query, [section.label, section.title, section.excerpt], names))
@@ -88,17 +98,17 @@ function findHits(topics: ExplorerTopic[], query: string): Hit[] {
 
 export function GuideSearch({
   topics,
-  initialQuery,
+  query,
+  onQueryChange,
 }: {
   topics: ExplorerTopic[];
-  /** Seeds the search, e.g. from /guides?q= (the header search pill). */
-  initialQuery: string;
+  query: string;
+  onQueryChange: (value: string) => void;
 }) {
   const t = useTranslations("hubs.explorer");
   const nav = useTranslations("nav");
   const router = useRouter();
-  const [query, setQuery] = React.useState(initialQuery);
-  const [open, setOpen] = React.useState(Boolean(initialQuery));
+  const [open, setOpen] = React.useState(Boolean(query));
   const [active, setActive] = React.useState(0);
   const trimmed = query.trim();
   const expanded = open && trimmed.length > 0;
@@ -126,7 +136,7 @@ export function GuideSearch({
         value={query}
         onFocus={() => setOpen(true)}
         onChange={(event) => {
-          setQuery(event.target.value);
+          onQueryChange(event.target.value);
           setOpen(true);
           setActive(0);
         }}
@@ -143,7 +153,7 @@ export function GuideSearch({
             if (expanded && hits[active]) router.push(hits[active].href);
           } else if (event.key === "Escape" && query) {
             event.preventDefault();
-            setQuery("");
+            onQueryChange("");
           }
         }}
         className="atlas-search pl-11 pr-10 [&::-webkit-search-cancel-button]:hidden"
@@ -151,7 +161,7 @@ export function GuideSearch({
       {query && (
         <button
           type="button"
-          onClick={() => setQuery("")}
+          onClick={() => onQueryChange("")}
           aria-label={t("clear")}
           className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-muted hover:text-zinc-700"
         >
@@ -160,7 +170,7 @@ export function GuideSearch({
       )}
 
       {expanded && (
-        <div className="absolute left-0 right-[-6.5rem] sm:right-0 top-full z-30 mt-2 overflow-hidden rounded-2xl bg-card p-1.5 shadow-[0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.22)] ring-1 ring-zinc-900/[0.06] animate-in fade-in slide-in-from-top-1">
+        <div className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-2xl bg-card p-1.5 shadow-[0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.22)] ring-1 ring-zinc-900/[0.06] animate-in fade-in slide-in-from-top-1">
           {hits.length > 0 ? (
             <div id="guide-search-results" role="listbox" aria-label={t("search")}>
               {hits.map((hit, i) => (

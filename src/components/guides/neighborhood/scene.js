@@ -1195,6 +1195,7 @@ function interior(scene, district, index) {
 }
 
 export function startScene(host, districts, events) {
+  seed = 814398;
   const scene = new T.Scene();
   scene.background = new T.Color("#e9eee2");
   const camera = new T.OrthographicCamera(-16, 16, 10, -10, 0.1, 150);
@@ -1649,16 +1650,12 @@ export function startScene(host, districts, events) {
     events.hover(index);
   });
   canvas.addEventListener("pointerleave", () => events.hover(undefined));
-  canvas.addEventListener("webglcontextlost", (event) => {
+  function contextLost(event) {
     event.preventDefault();
-    cancelAnimationFrame(frame);
-    cancelAnimationFrame(zoomFrame);
-    clearTimeout(nextBreeze);
-    observer.disconnect();
-    reduced.removeEventListener("change", motionPreferenceChanged);
-    document.removeEventListener("visibilitychange", motionPreferenceChanged);
+    dispose();
     events.unavailable();
-  });
+  }
+  canvas.addEventListener("webglcontextlost", contextLost);
   controls.addEventListener("change", invalidate);
   const observer = new ResizeObserver(resize);
   observer.observe(host);
@@ -1668,8 +1665,35 @@ export function startScene(host, districts, events) {
   reduced.addEventListener("change", motionPreferenceChanged);
   document.addEventListener("visibilitychange", motionPreferenceChanged);
   scheduleBreeze(7200);
+  let disposed = false;
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    cancelAnimationFrame(frame);
+    cancelAnimationFrame(zoomFrame);
+    clearTimeout(nextBreeze);
+    observer.disconnect();
+    reduced.removeEventListener("change", motionPreferenceChanged);
+    document.removeEventListener("visibilitychange", motionPreferenceChanged);
+    canvas.removeEventListener("webglcontextlost", contextLost);
+    controls.dispose();
+    const sceneMaterials = new Set(litMaterials.values());
+    scene.traverse((object) => {
+      if (!object.isMesh) return;
+      object.geometry.dispose();
+      sceneMaterials.add(object.material);
+      if (object.userData.originalMaterial) sceneMaterials.add(object.userData.originalMaterial);
+    });
+    for (const mat of sceneMaterials) mat.dispose();
+    sun.shadow.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    canvas.remove();
+  }
 
   return {
+    dispose,
     setDistrict,
     highlight,
     respond,

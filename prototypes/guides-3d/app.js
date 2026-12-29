@@ -1,6 +1,6 @@
 import { guides } from "../../src/data/guides.ts";
 import { categories } from "../../messages/en.json";
-import { startScene } from "./scene.js";
+import { startScene } from "../../src/components/guides/neighborhood/scene.js";
 
 const icons = __ATLAS_ICONS__;
 const site = "https://atlasmunich.de/guides";

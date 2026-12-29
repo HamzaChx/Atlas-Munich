@@ -6,7 +6,7 @@ import { getHub } from "@/data/hubs";
 import { freshnessAt, type Freshness } from "@/lib/date";
 import { neededPapers } from "@/lib/guide-text";
 import { plainExcerpt } from "@/lib/text";
-import type { CategoryKey, Guide, GuideDossier, HubKey } from "@/types";
+import type { CategoryKey, Guide, GuideDocument, GuideDossier, HubKey } from "@/types";
 
 type TreeMessages = Record<string, Record<string, string> | string>;
 
@@ -54,6 +54,8 @@ export interface ExplorerGuide {
   /** The first thing its checklist says, usually the deadline. */
   fact?: GuideDossier["facts"][number];
   needed: string[];
+  documents: GuideDocument[];
+  primarySource: Guide["primarySource"];
   sections: ExplorerSection[];
 }
 
@@ -90,6 +92,8 @@ export async function getGuideExplorer(locale: string, hubKey: HubKey): Promise<
     freshness: freshnessAt(guide.lastVerified),
     fact: guide.dossier?.facts[0],
     needed: neededPapers(guide),
+    documents: guide.dossier?.documents ?? [],
+    primarySource: guide.primarySource,
     sections: guide.sections.map((section) => ({
       id: section.id,
       label: shortLabel(`${guide.slug}.${section.id}`) ?? section.title,

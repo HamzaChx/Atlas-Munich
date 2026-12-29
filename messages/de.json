@@ -233,6 +233,164 @@
     },
     "headline": "Wir waren hier auch mal neu"
   },
+  "neighborhood": {
+    "lead": "Studierendenleben",
+    "accent": "auf der Karte",
+    "intro": "Finde dich in München zurecht. Wähle ein Gebäude für Ratgeber, praktische Schritte und wichtige Unterlagen.",
+    "map": "3D-Karte",
+    "route": "Erste 30 Tage",
+    "list": "Alle Ratgeber",
+    "mapLabel": "Interaktives Viertel mit Ratgebern",
+    "destinations": "Orte auf der Karte",
+    "town": "München, DE",
+    "backTown": "Zurück ins Viertel",
+    "orbit": "Ziehen zum Drehen",
+    "pick": "Wähle ein Gebäude",
+    "illustrated": "Illustrierte Karte",
+    "camera": "Kartensteuerung",
+    "rotate": "Karte drehen",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "reset": "Ansicht zurücksetzen",
+    "loading": "Das 3D-Viertel wird geladen …",
+    "directory": "Verzeichnis des Viertels",
+    "where": "Wohin?",
+    "choose": "Wähle ein Gebäude auf der Karte oder im Verzeichnis.",
+    "arrival": "Route zum Ankommen",
+    "startAnywhere": "Wähle die Schritte, die zu dir passen. Du kannst überall anfangen.",
+    "numbered": "Wähle einen nummerierten Stopp",
+    "stop": "Stopp {current} von {total} · {building}",
+    "previous": "Vorheriger Stopp",
+    "next": "Nächster Stopp",
+    "allStops": "Alle Stopps",
+    "overviewLink": "Ratgeber zum Ankommen lesen",
+    "prepare": "Das brauchst du",
+    "optional": "Falls zutreffend",
+    "open": "Ganzen Ratgeber lesen",
+    "sections": "In diesem Ratgeber",
+    "viewLabel": "Ratgeberansicht wählen",
+    "buildingLabel": "{topic} · {building}",
+    "routeBuildingLabel": "{topic} · {building} · Stopps {stops}",
+    "guideItems": "Objekte der Ratgeber",
+    "buildings": {
+      "flat": {
+        "name": "Die WG",
+        "station": "Schwarzes Brett im Flur",
+        "hint": "Schau dir den Aushang bei den Schlüsseln an",
+        "collection": "Notizen aus der WG"
+      },
+      "civic": {
+        "name": "Das Rathaus",
+        "station": "Aktenwand",
+        "hint": "Wähle ein Aktenfach",
+        "collection": "Unterlagen"
+      },
+      "clinic": {
+        "name": "Das Gesundheitszentrum",
+        "station": "Broschüren im Wartezimmer",
+        "hint": "Wähle eine Broschüre aus dem Ständer",
+        "collection": "Patienteninformationen"
+      },
+      "lecture": {
+        "name": "Die Universität",
+        "station": "Semesterplanung",
+        "hint": "Öffne den Plan an der Tafel",
+        "collection": "Studienhandbuch"
+      },
+      "loft": {
+        "name": "Die Karrierewerkstatt",
+        "station": "Verzeichnis der Werkstatt",
+        "hint": "Wähle einen Gegenstand in der Werkstatt",
+        "collection": "Infos zu Arbeit und Karriere"
+      },
+      "market": {
+        "name": "Der Markt",
+        "station": "Wegweiser am Markt",
+        "hint": "Probiere den Briefkasten oder den Automaten",
+        "collection": "Ratgeber für unterwegs"
+      }
+    },
+    "objects": {
+      "find-apartment-munich": {
+        "label": "Wohnung finden",
+        "name": "Wohnungsaushang"
+      },
+      "first-30-days-munich": {
+        "label": "Erste 30 Tage",
+        "name": "Willkommensbrief"
+      },
+      "anmeldung-city-registration": {
+        "label": "Anmeldung",
+        "name": "Anmeldeformulare"
+      },
+      "residence-permit-students": {
+        "label": "Aufenthaltstitel",
+        "name": "Merkheft zum Aufenthalt"
+      },
+      "change-or-leave-studies": {
+        "label": "Studium wechseln",
+        "name": "Aktenordner"
+      },
+      "student-health-insurance": {
+        "label": "Krankenversicherung",
+        "name": "Patientenbroschüre"
+      },
+      "student-life-munich": {
+        "label": "Studierendenleben",
+        "name": "Semesterplan an der Tafel"
+      },
+      "find-werkstudent-job": {
+        "label": "Studierendenjobs",
+        "name": "Stellenwand"
+      },
+      "stay-after-graduation": {
+        "label": "Nach dem Abschluss",
+        "name": "Bewerbungsmappe"
+      },
+      "first-tax-return": {
+        "label": "Steuererklärung",
+        "name": "Aktenschrank"
+      },
+      "letters-contracts-scams": {
+        "label": "Briefe und Verträge",
+        "name": "Briefkasten"
+      },
+      "essential-apps-munich": {
+        "label": "Nützliche Apps",
+        "name": "Fahrkartenautomat"
+      }
+    },
+    "stops": {
+      "housing": {
+        "title": "Eine Unterkunft finden",
+        "action": "Frag vor der Zusage, ob du dich an der Adresse anmelden kannst."
+      },
+      "insurance": {
+        "title": "Krankenversicherung organisieren",
+        "action": "Wähle deine Versicherung und bitte sie, die Meldung an deine Universität zu schicken."
+      },
+      "registration": {
+        "title": "Deine Adresse anmelden",
+        "action": "Buche einen Termin beim Bürgerbüro. Bitte bei der Schlüsselübergabe um die Wohnungsgeberbestätigung."
+      },
+      "banking": {
+        "title": "Konto und SIM einrichten",
+        "action": "Kümmere dich um eine Telefonnummer und ein Bankkonto für Formulare, Miete und Rechnungen."
+      },
+      "university": {
+        "title": "Die Immatrikulation abschließen",
+        "action": "Prüfe deinen Zulassungsbescheid und die Versicherungsmeldung und zahle den Semesterbeitrag."
+      },
+      "permit": {
+        "title": "Den Aufenthaltstitel vorbereiten",
+        "action": "Falls du einen Aufenthaltstitel brauchst, erfährst du im Ratgeber, wann du ihn beantragst und was du einreichen musst."
+      },
+      "post": {
+        "title": "Deine Post prüfen",
+        "action": "Bewahre amtliche Briefe mit ihrem Umschlag auf, damit du Fristen prüfen und antworten kannst."
+      }
+    }
+  },
   "categories": {
     "rent-housing": {
       "title": "Wohnen",

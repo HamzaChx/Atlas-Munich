@@ -28,6 +28,7 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
   const hub = getHub(hubKey);
   const t = await getTranslations("hubs");
   const tTools = await getTranslations("tools");
+  const tMap = await getTranslations("neighborhood");
 
   const hubGuides = await localizeGuides(
     guides.filter((guide) => hub.categoryKeys.includes(guide.categoryKey)),
@@ -49,7 +50,18 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
         />
       )}
 
-      <PageHead title={t(`${hubKey}.title`)} subtitle={t(`${hubKey}.subtitle`)} />
+      {hubKey === "lifestyle" ? (
+        <header className="page-shell flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pb-5 pt-6 sm:pt-9">
+          <h1 className="font-display text-[clamp(2.4rem,5.9vw,5rem)] font-bold leading-[0.98] tracking-[-0.06em] text-foreground">
+            {tMap("lead")} <span className="text-zellige">{tMap("accent")}</span>
+          </h1>
+          <p className="max-w-[19rem] text-pretty leading-snug text-zinc-600 sm:pb-1">
+            {tMap("intro")}
+          </p>
+        </header>
+      ) : (
+        <PageHead title={t(`${hubKey}.title`)} subtitle={t(`${hubKey}.subtitle`)} />
+      )}
 
       <div className="page-shell pb-20 sm:pb-28">
         {hubGuides.length > 0 && (

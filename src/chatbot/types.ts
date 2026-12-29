@@ -56,7 +56,18 @@ export type ChatBlock =
       type: "request-location";
       reason: string;
       status: "pending" | "granted" | "denied";
+    }
+  | {
+      type: "follow-up-suggestions";
+      suggestions: string[];
     };
+
+export interface ChatMessageTrace {
+  traceId: string;
+  model?: string;
+  tier?: string;
+  sources?: string[];
+}
 
 export interface ChatMessage {
   id: string;
@@ -70,6 +81,10 @@ export interface ChatMessage {
       block yet, e.g. "Checking the map with Jmila…". Only meaningful
       alongside isStreaming — always cleared once streaming ends. */
   statusLabel?: string;
+  /** Response traceability metadata emitted by /api/chat and /api/ask. */
+  trace?: ChatMessageTrace;
+  /** Filenames attached by the user on this turn (bytes are never stored in localStorage). */
+  attachmentNames?: string[];
 }
 
 export interface ChatState {
@@ -95,6 +110,15 @@ export interface ChatbotNotification {
   duration: number; // milliseconds
 }
 
+export interface ChatAttachmentInput {
+  /** Optional filename (e.g. "kvr-letter.pdf"). */
+  name?: string;
+  /** Allowlisted MIME type: image/jpeg, image/png, image/webp, or application/pdf. */
+  mediaType: string;
+  /** Raw base64 or data URL (`data:<mime>;base64,...`). Never persisted server-side. */
+  data: string;
+}
+
 export interface ChatRequest {
   messages: Array<{
     role: "user" | "assistant";
@@ -108,6 +132,8 @@ export interface ChatRequest {
   /** The reader's opted-in coordinates, if they've granted a requestLocation
       card. Never persisted server-side beyond this one request. */
   userLocation?: { lat: number; lng: number };
+  /** Optional images or PDFs attached to the latest user message (max 2, 3 MB total). */
+  attachments?: ChatAttachmentInput[];
 }
 
 export interface ChatResponse {
@@ -136,7 +162,7 @@ Your main role is to welcome users and route them to the right specialist:
 - For places, restaurants, halal food → route to Jmila (places specialist)  
 - For about the project, technical questions → route to Hamza (about specialist)
 
-When routing, be brief and friendly. Example: "Safi, sounds like you need our places expert! I'll pass you to Jmila 🐪"`,
+When routing, be brief and friendly. Example: "Sounds like our places guide can help best — I'll connect you with Jmila."`,
     traits: ["welcoming", "helpful", "connector", "efficient"],
   },
   hamid: {
@@ -151,10 +177,7 @@ When routing, be brief and friendly. Example: "Safi, sounds like you need our pl
 - Knowledgeable about Munich life - housing, KVR, university, career
 - Helpful without being preachy - you share real experiences
 
-You sprinkle Darija naturally in your responses to keep things authentic:
-- "Wakha, let me break this down for you..."
-- "Makayn mouchkil, I got you covered!"
-- "Hadchi straightforward, I'll explain..."
+You are warm, practical, and direct. Reply in Moroccan Darija only when the user writes in Darija or asks for it — never sprinkle Darija catchphrases into English, French, or German replies.
 
 You have deep knowledge of all the guides on Atlas Munich including:
 - Housing and apartment hunting

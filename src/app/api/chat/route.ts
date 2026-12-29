@@ -1,10 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
-import { openai } from "@ai-sdk/openai";
-import { streamText, stepCountIs, type ModelMessage } from "ai";
-import { buildSystemPrompt } from "@/chatbot/prompt-builder";
-import { toolsForChatbot } from "@/chatbot/tools";
+import type { ModelMessage } from "ai";
 import { ChatRequest } from "@/chatbot/types";
-import { checkRateLimit, getClientIdentifier } from "@/lib/rate-limit";
+import { checkRateLimitDistributed, getClientIdentifier } from "@/lib/rate-limit";
+import { hasModelCredentials, MODEL_IDS } from "@/chatbot/models";
+import { orchestrateChatResponse } from "@/chatbot/orchestrator";
+import { PROMPT_VERSION } from "@/chatbot/prompt-builder";
+import {
+  ALLOWED_DOCUMENT_MIME_TYPES,
+  ALLOWED_IMAGE_MIME_TYPES,
+  MAX_ATTACHMENTS_PER_TURN,
+  MAX_TOTAL_ATTACHMENT_BYTES,
+  validateAndBuildAttachmentParts,
+} from "@/chatbot/attachments";
+
+export const runtime = "nodejs";
+export const maxDuration = 30;
 
 /** How many turns of history to carry. Older turns rarely change the answer. */
 const MAX_HISTORY_MESSAGES = 20;
@@ -16,7 +26,7 @@ const MAX_INCOMING_MESSAGES = 100;
 export async function POST(request: NextRequest) {
   try {
     const clientId = getClientIdentifier(request.headers);
-    const rateLimit = checkRateLimit(clientId);
+    const rateLimit = await checkRateLimitDistributed(clientId);
     if (!rateLimit.allowed) {
       const retryAfterSeconds = Math.max(1, Math.ceil((rateLimit.resetAt - Date.now()) / 1000));
       return NextResponse.json(
@@ -32,9 +42,16 @@ export async function POST(request: NextRequest) {
     }
 
     const body: ChatRequest = await request.json();
-    const { messages, chatbotType, locale, currentPath, declinedHandoffs, userLocation } = body;
+    const {
+      messages,
+      chatbotType,
+      locale,
+      currentPath,
+      declinedHandoffs,
+      userLocation,
+      attachments,
+    } = body;
 
-    // Validate request
     if (!messages || !Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json({ error: "Messages array is required" }, { status: 400 });
     }
@@ -47,19 +64,20 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Chatbot type is required" }, { status: 400 });
     }
 
-    // Check for API key
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json({ error: "OpenAI API key not configured" }, { status: 500 });
+    if (!hasModelCredentials()) {
+      return NextResponse.json(
+        { error: "Model credentials not configured (set AI_GATEWAY_API_KEY or OPENAI_API_KEY)" },
+        { status: 500 }
+      );
     }
 
-    // Build system prompt using the facade pattern with current path context
-    const systemPrompt = buildSystemPrompt(
-      chatbotType,
-      locale || "en",
-      currentPath || "/",
-      declinedHandoffs
-    );
+    const validatedAttachments = validateAndBuildAttachmentParts(attachments);
+    if (!validatedAttachments.ok) {
+      return NextResponse.json(
+        { error: validatedAttachments.error },
+        { status: validatedAttachments.status }
+      );
+    }
 
     // Real role-separated turns rather than one flattened transcript: the model
     // keeps track of who said what, and a user cannot fake an "Assistant:" line.
@@ -71,32 +89,51 @@ export async function POST(request: NextRequest) {
         content: msg.content.slice(0, MAX_MESSAGE_CHARS),
       }));
 
+    // Attach validated images/PDFs to the latest user turn (or create one for
+    // attachment-only turns such as uploading a photo of a German letter).
+    if (validatedAttachments.parts.length > 0) {
+      const lastUserIdx = [...conversation].map((m) => m.role).lastIndexOf("user");
+
+      if (lastUserIdx !== -1) {
+        const existingText =
+          typeof conversation[lastUserIdx].content === "string"
+            ? conversation[lastUserIdx].content
+            : "";
+        conversation[lastUserIdx] = {
+          role: "user",
+          content: [
+            {
+              type: "text",
+              text: existingText || "Explain this document and tell me what I need to do.",
+            },
+            ...validatedAttachments.parts,
+          ],
+        };
+      } else {
+        conversation.push({
+          role: "user",
+          content: [
+            { type: "text", text: "Explain this document and tell me what I need to do." },
+            ...validatedAttachments.parts,
+          ],
+        });
+      }
+    }
+
     if (conversation.length === 0) {
       return NextResponse.json({ error: "No usable messages" }, { status: 400 });
     }
 
-    // Call OpenAI via AI SDK. Tools give a persona a structured way to signal
-    // a handoff or run a grounded lookup, instead of a marker scraped out of
-    // plain text. stepCountIs(3) lets a tool with a real `execute` (the
-    // search tools) feed its result back for a final answer — a Zellija turn
-    // can now cost more than one model call, unlike before this rewrite.
-    const result = streamText({
-      model: openai("gpt-6-luna"),
-      system: systemPrompt,
-      messages: conversation,
-      maxOutputTokens: 8192,
+    return await orchestrateChatResponse({
+      conversation,
+      chatbotType,
+      locale: locale || "en",
+      currentPath: currentPath || "/",
+      declinedHandoffs,
+      userLocation,
+      attachmentMediaTypes: validatedAttachments.mediaTypes,
       abortSignal: request.signal,
-      tools: toolsForChatbot(chatbotType, locale || "en", userLocation),
-      stopWhen: stepCountIs(3),
-      providerOptions: {
-        openai: { reasoningEffort: "low" },
-      },
     });
-
-    // Structured UI-message stream: text deltas plus typed tool-call/result
-    // parts, so the client can render a real map or handoff card instead of
-    // parsing them back out of a wall of text.
-    return result.toUIMessageStreamResponse();
   } catch (error) {
     console.error("Chat API error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
@@ -107,7 +144,16 @@ export async function POST(request: NextRequest) {
 export async function GET() {
   return NextResponse.json({
     status: "ok",
-    message: "Atlas Munich Chatbot API",
-    chatbots: ["zellija", "hamid", "jmila", "hamza"],
+    message: "Atlas Munich Ask Orchestration API",
+    promptVersion: PROMPT_VERSION,
+    models: MODEL_IDS,
+    multimodal: {
+      images: ALLOWED_IMAGE_MIME_TYPES,
+      documents: ALLOWED_DOCUMENT_MIME_TYPES,
+      maxAttachments: MAX_ATTACHMENTS_PER_TURN,
+      maxTotalBytes: MAX_TOTAL_ATTACHMENT_BYTES,
+      audioTranscribeEndpoint: "/api/ask/transcribe",
+    },
+    chatbots: ["zellija", "riad", "dalilah", "ilham", "loubna", "hamid", "jmila", "hamza"],
   });
 }

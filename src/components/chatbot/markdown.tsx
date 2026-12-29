@@ -8,7 +8,7 @@
 // which is the only place the two surfaces differ.
 //
 // Blocks: headings, bullet and numbered lists (nested), fenced code, tables,
-// quotes, rules, and a TL;DR card pinned to the end of an answer.
+// quotes, horizontal rules, and interactive inline widgets.
 // Inline: bold, italic, code, markdown links, bare URLs, emails, phone and
 // mail schemes, and internal Atlas paths like /guides/anmeldung-guide.
 // ============================================
@@ -17,6 +17,7 @@ import { useCallback, useState, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ChatWidget, isWidgetLang } from "./widgets";
 
 /* ------------------------------------------------------------------ */
 /*  Inline                                                             */
@@ -339,7 +340,12 @@ function renderBlocks(text: string, linkClass: string): ReactNode[] {
         i += 1;
       }
       i += 1; // consume the closing fence
-      out.push(<CodeBlock key={key++} code={buffer.join("\n")} lang={lang} />);
+      const codeBody = buffer.join("\n");
+      if (isWidgetLang(lang)) {
+        out.push(<ChatWidget key={key++} lang={lang} body={codeBody} linkClass={linkClass} />);
+      } else {
+        out.push(<CodeBlock key={key++} code={codeBody} lang={lang} />);
+      }
       continue;
     }
 
@@ -461,27 +467,22 @@ function renderBlocks(text: string, linkClass: string): ReactNode[] {
 }
 
 /* ------------------------------------------------------------------ */
-/*  TL;DR                                                              */
+/*  Legacy TL;DR stripping                                             */
 /* ------------------------------------------------------------------ */
 
-// Matches every shape a model reaches for: "**TL;DR:**", "**TL;DR**:",
-// "### TL;DR", "TLDR -", with or without the colon inside the bold markers.
-const TLDR_RE = /^\s*(?:#{1,6}\s*)?(?:\*\*|__)?\s*TL;?\s*DR\s*:?\s*(?:\*\*|__)?\s*[:\-–]?\s*(.*)$/i;
+// Strips any trailing TL;DR block from older cached conversations in localStorage
+// so dropped TL;DR tags never linger in the UI.
+const LEGACY_TLDR_RE =
+  /^\s*(?:#{1,6}\s*)?(?:\*\*|__)?\s*TL;?\s*DR\s*:?\s*(?:\*\*|__)?\s*[:\-–]?\s*(.*)$/i;
 
-/** Splits the closing TL;DR off the body so it can be rendered as a card. */
-function splitTldr(text: string): { body: string; tldr: string | null } {
+function stripLegacyTldr(text: string): string {
   const lines = text.split("\n");
   for (let i = lines.length - 1; i >= 0; i -= 1) {
-    const match = lines[i].match(TLDR_RE);
-    if (!match) continue;
-    // Guard against a mid-answer mention: the card only makes sense when the
-    // marker introduces the tail of the message.
-    const rest = [match[1], ...lines.slice(i + 1)].join("\n").trim();
+    if (!LEGACY_TLDR_RE.test(lines[i])) continue;
     const body = lines.slice(0, i).join("\n").trimEnd();
-    if (rest === "" || body === "") return { body: text, tldr: null };
-    return { body, tldr: rest };
+    return body || text;
   }
-  return { body: text, tldr: null };
+  return text;
 }
 
 /* ------------------------------------------------------------------ */
@@ -525,22 +526,7 @@ export function ChatMarkdown({
   /** True while the message is still being written, softens partial syntax */
   streaming?: boolean;
 }) {
-  const source = streaming ? stabilizeStream(text) : text;
-  const { body, tldr } = splitTldr(source);
+  const source = stripLegacyTldr(streaming ? stabilizeStream(text) : text);
 
-  return (
-    <div className="space-y-0.5">
-      {renderBlocks(body, linkClass)}
-      {tldr && (
-        <div className="mt-3 rounded-xl border border-black/[0.06] bg-white/60 px-3 py-2 dark:border-border dark:bg-foreground/[0.08]">
-          <p
-            className={cn("mb-0.5 text-[0.72em] font-bold tracking-[0.12em] uppercase", linkClass)}
-          >
-            TL;DR
-          </p>
-          <div className="leading-relaxed">{renderBlocks(tldr, linkClass)}</div>
-        </div>
-      )}
-    </div>
-  );
+  return <div className="space-y-0.5">{renderBlocks(source, linkClass)}</div>;
 }

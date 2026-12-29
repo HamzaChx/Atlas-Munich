@@ -1,12 +1,10 @@
 /**
- * In-memory, per-instance rate limiter for the chat endpoint.
+ * Rate limiter for the chat / ask API endpoints.
  *
- * Fluid Compute reuses warm instances across requests, so this catches the
- * common case (a script or a single abusive client hammering the endpoint)
- * without provisioning external infra. It does not coordinate across
- * concurrent instances under heavy scale-out — if traffic grows enough for
- * that to matter, replace this with Upstash Ratelimit or a Vercel Firewall
- * rate-limit rule, both of which share state across instances.
+ * Uses distributed Upstash Redis REST when `UPSTASH_REDIS_REST_URL` and
+ * `UPSTASH_REDIS_REST_TOKEN` are configured (shared state across all Vercel
+ * serverless instances), and falls back automatically to an in-memory
+ * per-instance limiter for local dev or Fluid Compute without Redis.
  */
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -57,6 +55,60 @@ export function checkRateLimit(identifier: string): RateLimitResult {
     remaining: MAX_REQUESTS_PER_WINDOW - existing.count,
     resetAt: existing.resetAt,
   };
+}
+
+/**
+ * Distributed fixed-window rate limiter backed by Upstash Redis REST API.
+ * Falls back cleanly to in-memory `checkRateLimit` when Upstash env vars are
+ * absent or if Redis encounters a transient network error.
+ */
+export async function checkRateLimitDistributed(identifier: string): Promise<RateLimitResult> {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  if (!url || !token) {
+    return checkRateLimit(identifier);
+  }
+
+  const key = `atlas:rl:ask:${identifier}`;
+  const now = Date.now();
+
+  try {
+    const res = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([
+        ["INCR", key],
+        ["PEXPIRE", key, WINDOW_MS, "NX"],
+        ["PTTL", key],
+      ]),
+      signal: AbortSignal.timeout(1500),
+    });
+
+    if (!res.ok) {
+      return checkRateLimit(identifier);
+    }
+
+    const data = (await res.json()) as Array<{ result?: number }>;
+    const count = Number(data?.[0]?.result ?? 1);
+    const ttlMs = Number(data?.[2]?.result ?? WINDOW_MS);
+    const resetAt = now + (ttlMs > 0 ? ttlMs : WINDOW_MS);
+
+    if (count > MAX_REQUESTS_PER_WINDOW) {
+      return { allowed: false, remaining: 0, resetAt };
+    }
+
+    return {
+      allowed: true,
+      remaining: Math.max(0, MAX_REQUESTS_PER_WINDOW - count),
+      resetAt,
+    };
+  } catch {
+    return checkRateLimit(identifier);
+  }
 }
 
 /** Best-effort client identifier from proxy headers (Vercel sets x-forwarded-for). */

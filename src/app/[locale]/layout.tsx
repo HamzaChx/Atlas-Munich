@@ -220,6 +220,28 @@ export default async function RootLayout({
           contactType: "customer support",
         },
         sameAs: ["https://github.com/HamzaChx/Atlas-Munich"],
+        founder: [
+          { "@id": `${BASE_URL}/#hamza-chaouki` },
+          { "@id": `${BASE_URL}/#mohamed-nejjar` },
+        ],
+      },
+      {
+        "@type": "Person",
+        "@id": `${BASE_URL}/#hamza-chaouki`,
+        name: "Hamza Chaouki",
+        jobTitle: "Founder & Developer",
+        url: "https://hamzachaouki.com/",
+        sameAs: ["https://hamzachaouki.com/"],
+        worksFor: { "@id": `${BASE_URL}/#organization` },
+      },
+      {
+        "@type": "Person",
+        "@id": `${BASE_URL}/#mohamed-nejjar`,
+        name: "Mohamed Nejjar",
+        jobTitle: "Founder & AI Specialist",
+        url: "https://mohamednejjar.com/",
+        sameAs: ["https://mohamednejjar.com/"],
+        worksFor: { "@id": `${BASE_URL}/#organization` },
       },
     ],
   };

@@ -354,7 +354,8 @@
     "updates": {
       "title": "Was sich ändert",
       "planned": "Geplant"
-    }
+    },
+    "maintainedBy": "Gepflegt von <hamza>Hamza Chaouki</hamza> und <mohamed>Mohamed Nejjar</mohamed>"
   },
   "footer": {
     "guides": "Ratgeber",
@@ -1693,7 +1694,26 @@
       "locationConfirm": "Standort teilen",
       "locationDeny": "Nicht jetzt",
       "locationDeclined": "Wir machen ohne deinen Standort weiter.",
-      "locationShared": "Standort geteilt."
+      "locationShared": "Standort geteilt.",
+      "searchingOfficial": "Ich prüfe offizielle Quellen…",
+      "attachedFiles": "{count, plural, one {Eine Datei angehängt} other {# Dateien angehängt}}",
+      "attach": "Foto oder PDF anhängen",
+      "attachHint": "Foto oder PDF anhängen (höchstens 2 Dateien, 3 MB)",
+      "removeAttachment": "Datei entfernen",
+      "tooManyFiles": "Du kannst höchstens 2 Dateien pro Nachricht anhängen.",
+      "fileUnreadable": "Diese Datei lässt sich nicht lesen. Versuch es mit einer anderen.",
+      "fileTooLarge": "Dieses PDF ist zu groß. Die Grenze liegt bei 2,8 MB.",
+      "fileUnsupported": "Häng ein JPEG-, PNG- oder WebP-Bild oder ein PDF an.",
+      "record": "Sprachnachricht aufnehmen",
+      "recordHint": "Sprachnachricht auf Darija, Deutsch, Englisch oder Französisch",
+      "stopRecording": "Aufnahme beenden",
+      "transcribing": "Ich schreibe deine Sprachnachricht auf…",
+      "recordingUnsupported": "Dieser Browser kann keinen Ton aufnehmen.",
+      "transcriptionFailed": "Deine Sprachnachricht konnte nicht aufgeschrieben werden. Versuch es noch einmal oder tippe sie.",
+      "microphoneDenied": "Das Mikrofon ist blockiert. Erlaube es in den Einstellungen deines Browsers.",
+      "report": "Melden",
+      "reported": "Gemeldet",
+      "reportLabel": "Falsche Antwort melden"
     }
   },
   "legal": {

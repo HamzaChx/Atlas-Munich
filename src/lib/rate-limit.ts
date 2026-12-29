@@ -1,12 +1,11 @@
 /**
- * In-memory, per-instance rate limiter for our API routes.
+ * Rate limiter for our API routes.
  *
- * Fluid Compute reuses warm instances across requests, so this catches the
- * common case (a script or a single abusive client hammering an endpoint)
- * without provisioning external infra. It does not coordinate across
- * concurrent instances under heavy scale-out: if traffic grows enough for
- * that to matter, replace this with Upstash Ratelimit or a Vercel Firewall
- * rate-limit rule, both of which share state across instances.
+ * The routes that cost money at the model provider use the distributed
+ * version: Upstash Redis REST when `UPSTASH_REDIS_REST_URL` and
+ * `UPSTASH_REDIS_REST_TOKEN` are set (shared state across all Vercel
+ * instances), and otherwise the in-memory, per-instance limiter below, which
+ * catches the common case of a single client hammering an endpoint.
  */
 
 /**
@@ -18,6 +17,8 @@ const LIMITS = {
   chat: { windowMs: 10 * 60 * 1000, max: 20 },
   directions: { windowMs: 60 * 1000, max: 30 },
   search: { windowMs: 60 * 1000, max: 120 },
+  transcribe: { windowMs: 10 * 60 * 1000, max: 20 },
+  feedback: { windowMs: 10 * 60 * 1000, max: 20 },
 } as const;
 
 export type RateLimitedRoute = keyof typeof LIMITS;
@@ -65,6 +66,58 @@ export function checkRateLimit(route: RateLimitedRoute, identifier: string): Rat
     remaining: max - bucket.count,
     retryAfterSeconds: Math.max(1, Math.ceil((bucket.resetAt - now) / 1000)),
   };
+}
+
+/**
+ * Distributed fixed-window rate limiter backed by Upstash Redis REST API.
+ * Falls back cleanly to in-memory `checkRateLimit` when Upstash env vars are
+ * absent or if Redis encounters a transient network error.
+ */
+export async function checkRateLimitDistributed(
+  route: RateLimitedRoute,
+  identifier: string
+): Promise<RateLimitResult> {
+  const { windowMs, max } = LIMITS[route];
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  if (!url || !token) {
+    return checkRateLimit(route, identifier);
+  }
+
+  const key = `atlas:rl:${route}:${identifier}`;
+
+  try {
+    const res = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([
+        ["INCR", key],
+        ["PEXPIRE", key, windowMs, "NX"],
+        ["PTTL", key],
+      ]),
+      signal: AbortSignal.timeout(1500),
+    });
+
+    if (!res.ok) {
+      return checkRateLimit(route, identifier);
+    }
+
+    const data = (await res.json()) as Array<{ result?: number }>;
+    const count = Number(data?.[0]?.result ?? 1);
+    const ttlMs = Number(data?.[2]?.result ?? windowMs);
+
+    return {
+      allowed: count <= max,
+      remaining: Math.max(0, max - count),
+      retryAfterSeconds: Math.max(1, Math.ceil((ttlMs > 0 ? ttlMs : windowMs) / 1000)),
+    };
+  } catch {
+    return checkRateLimit(route, identifier);
+  }
 }
 
 /** Best-effort client identifier from proxy headers (Vercel sets x-forwarded-for). */

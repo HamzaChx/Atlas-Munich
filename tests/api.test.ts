@@ -46,13 +46,20 @@ describe("POST /api/chat", () => {
     expect((await post("{}")).status).toBe(400);
   });
 
+  it("refuses a file that is not what it claims to be", async () => {
+    const attachments = [{ mediaType: "application/pdf", data: btoa("not a pdf at all") }];
+    expect((await post(JSON.stringify({ ...JSON.parse(valid), attachments }))).status).toBe(400);
+  });
+
   it("says so when no key is configured", async () => {
     vi.stubEnv("OPENAI_API_KEY", "");
+    vi.stubEnv("AI_GATEWAY_API_KEY", "");
     expect((await post(valid)).status).toBe(503);
   });
 
   it("slows a single visitor down, and says for how long", async () => {
     vi.stubEnv("OPENAI_API_KEY", "");
+    vi.stubEnv("AI_GATEWAY_API_KEY", "");
     for (let i = 0; i < 20; i++) await post(valid);
     const response = await post(valid);
     expect(response.status).toBe(429);

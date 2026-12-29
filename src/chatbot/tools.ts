@@ -21,6 +21,7 @@ import type { Locale } from "@/i18n/routing";
 import { places } from "@/data/places";
 import { filterPlaces } from "@/data/places-search";
 import { logAbstention } from "@/lib/abstention-log";
+import { createOfficialWebSearchTool } from "./models";
 
 export interface ProposeHandoffInput {
   chatbot: ChatbotType;
@@ -149,6 +150,32 @@ function buildSearchContentTool(locale: Locale, persona: ChatbotType) {
   });
 }
 
+export interface SuggestFollowUpsInput {
+  suggestions: string[];
+}
+
+/** Renders up to 2 follow-up questions as chips below the answer. The
+    orchestrator ends the turn after it, once there is an answer to follow. */
+export const suggestFollowUpsTool = tool({
+  description:
+    "Offer 2 short, concrete follow-up questions the user might naturally ask next, in the same language as your reply. Call it last, after the answer is written. Skip for simple greetings or when you already asked a clarifying question.",
+  inputSchema: jsonSchema<SuggestFollowUpsInput>({
+    type: "object",
+    properties: {
+      suggestions: {
+        type: "array",
+        items: { type: "string" },
+        minItems: 1,
+        maxItems: 2,
+        description: "Up to 2 concise follow-up questions (max 10 words each).",
+      },
+    },
+    required: ["suggestions"],
+    additionalProperties: false,
+  }),
+  execute: async () => ({ cardShown: true }),
+});
+
 export interface RequestLocationInput {
   reason: string;
 }
@@ -187,7 +214,7 @@ const RADIUS_OPTIONS_KM = [1, 3, 5, 10] as const;
  */
 export function buildZellijaTools(locale: Locale, userLocation?: { lat: number; lng: number }) {
   return {
-    ...buildSpecialistTools(locale, "zellija"),
+    ...buildSharedTools(locale, "zellija"),
     proposeHandoff: proposeHandoffTool,
     requestLocation: requestLocationTool,
 
@@ -288,24 +315,26 @@ export function buildZellijaTools(locale: Locale, userLocation?: { lat: number; 
 }
 
 /** What every persona needs to answer from our pages rather than from memory. */
-function buildSpecialistTools(locale: Locale, persona: ChatbotType) {
+function buildSharedTools(locale: Locale, persona: ChatbotType) {
   return {
     searchGuidesAndFaqs: buildSearchContentTool(locale, persona),
     citeGuide: buildCiteGuideTool(locale),
     showWhatsAppFallback: showWhatsAppFallbackTool,
+    suggestFollowUps: suggestFollowUpsTool,
   };
 }
-
-/** Personas whose answers depend on our guides. The rest carry what they need
-    in their prompt: Jmila the places, Hamza the project. */
-const GROUNDED: readonly ChatbotType[] = ["riad", "dalilah", "ilham", "loubna"];
 
 export function toolsForChatbot(
   chatbotType: ChatbotType,
   locale: Locale,
-  userLocation?: { lat: number; lng: number }
-): ToolSet | undefined {
-  if (chatbotType === "zellija") return buildZellijaTools(locale, userLocation);
-  if (GROUNDED.includes(chatbotType)) return buildSpecialistTools(locale, chatbotType);
-  return undefined;
+  userLocation?: { lat: number; lng: number },
+  options: { enableWebSearch?: boolean } = {}
+): ToolSet {
+  return {
+    ...(chatbotType === "zellija"
+      ? buildZellijaTools(locale, userLocation)
+      : buildSharedTools(locale, chatbotType)),
+    // Live German rules, on allowlisted official portals only.
+    ...(options.enableWebSearch ? { webSearch: createOfficialWebSearchTool() } : {}),
+  };
 }

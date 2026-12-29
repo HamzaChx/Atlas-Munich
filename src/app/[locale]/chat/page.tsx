@@ -1,15 +1,20 @@
-import { type Metadata } from "next";
+import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { DedicatedChat } from "@/components/chatbot/DedicatedChat";
 import { AskLanding, type LandingSpecialist } from "@/components/chatbot/AskLanding";
 import { CHAT_THEMES } from "@/components/chatbot/chat-themes";
 import { assistants, isLive } from "@/data/assistants";
+import { faqs } from "@/data/faqs";
+import type { FAQ } from "@/types";
+import { localizeFaqs } from "@/data/faqs-i18n";
 import { translatedMetadata } from "@/lib/metadata";
+import { BASE_URL, localizedUrl } from "@/lib/urls";
 
-export async function generateMetadata({
-  params,
-}: {
+interface PageProps {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   return translatedMetadata(locale, "chat", "/chat");
 }
@@ -24,12 +29,48 @@ const specialists: LandingSpecialist[] = assistants.filter(isLive).map((assistan
   lineArt: assistant.lineArt,
 }));
 
-export default function ChatPage() {
+const chatJsonLd = (locale: string, questions: FAQ[]) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: "Ask Zellija, Atlas Munich",
+      url: localizedUrl(locale, "/chat"),
+      applicationCategory: "ReferenceApplication",
+      inLanguage: ["en", "fr", "de", "ary"],
+      creator: [{ "@id": `${BASE_URL}/#hamza-chaouki` }, { "@id": `${BASE_URL}/#mohamed-nejjar` }],
+    },
+    {
+      "@type": "FAQPage",
+      inLanguage: locale,
+      mainEntity: questions.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+});
+
+export default async function ChatPage({ params }: PageProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const questions = await localizeFaqs(faqs.slice(0, 12), locale);
+
   return (
-    <DedicatedChat
-      theme={CHAT_THEMES.zellija}
-      backPath="/"
-      landing={<AskLanding specialists={specialists} />}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(chatJsonLd(locale, questions)) }}
+      />
+      <DedicatedChat
+        theme={CHAT_THEMES.zellija}
+        backPath="/"
+        landing={<AskLanding specialists={specialists} />}
+      />
+    </>
   );
 }

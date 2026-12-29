@@ -17,6 +17,7 @@ import {
   useEffect,
   useCallback,
   useMemo,
+  type ChangeEvent,
   type FormEvent,
   type KeyboardEvent,
   type ReactNode,
@@ -26,7 +27,8 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useChatbot, blocksToText } from "@/chatbot/use-chatbot";
-import type { ChatBlock } from "@/chatbot/types";
+import type { ChatAttachmentInput, ChatBlock, ChatMessageTrace } from "@/chatbot/types";
+import { attachmentErrorKey, prepareChatAttachment } from "@/chatbot/client-attachments";
 import { cn } from "@/lib/utils";
 import { takePendingMessage } from "./chat-seed";
 import { LandingContext, type LandingBridge } from "./landing-context";
@@ -42,6 +44,12 @@ import {
   Trash2,
   HelpCircle,
   BookOpen,
+  Flag,
+  Paperclip,
+  Mic,
+  Square,
+  X,
+  FileText,
 } from "lucide-react";
 import { ChatBlocks } from "./blocks";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
@@ -76,10 +84,13 @@ function ChatBubble({
   showAvatar,
   streaming = false,
   statusLabel,
+  trace,
+  attachmentNames,
   onConfirmHandoff,
   onDenyHandoff,
   onConfirmLocationRequest,
   onDenyLocationRequest,
+  onSelectSuggestion,
 }: {
   blocks: ChatBlock[];
   messageId: string;
@@ -92,20 +103,38 @@ function ChatBubble({
   /** True while the answer is still arriving */
   streaming?: boolean;
   statusLabel?: string;
+  trace?: ChatMessageTrace;
+  attachmentNames?: string[];
   onConfirmHandoff: (messageId: string) => void;
   onDenyHandoff: (messageId: string) => void;
   onConfirmLocationRequest: (messageId: string) => void;
   onDenyLocationRequest: (messageId: string) => void;
+  onSelectSuggestion: (suggestion: string) => void;
 }) {
   const t = useTranslations("chatbot.ui");
   const locale = useLocale();
   const [copied, setCopied] = useState(false);
+  const [reported, setReported] = useState(false);
 
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(blocksToText(blocks));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }, [blocks]);
+
+  const handleReport = useCallback(async () => {
+    if (!trace?.traceId || reported) return;
+    setReported(true);
+    try {
+      await fetch("/api/ask/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ traceId: trace.traceId, rating: "down", reason: "user-reported" }),
+      });
+    } catch {
+      // Best-effort privacy-safe feedback.
+    }
+  }, [trace, reported]);
 
   return (
     <div className={cn("group flex gap-3", isUser ? "flex-row-reverse" : "flex-row")}>
@@ -133,6 +162,19 @@ function ChatBubble({
               : cn("rounded-bl-md text-foreground", accent.tint)
           )}
         >
+          {isUser && attachmentNames && attachmentNames.length > 0 && (
+            <div className="mb-1.5 flex flex-wrap gap-1.5">
+              {attachmentNames.map((name, idx) => (
+                <span
+                  key={`${name}-${idx}`}
+                  className="inline-flex items-center gap-1 rounded-full bg-background/15 px-2.5 py-0.5 text-[11px] font-medium"
+                >
+                  <FileText className="h-3 w-3" />
+                  {name}
+                </span>
+              ))}
+            </div>
+          )}
           <ChatBlocks
             blocks={blocks}
             messageId={messageId}
@@ -144,6 +186,7 @@ function ChatBubble({
             onDenyHandoff={onDenyHandoff}
             onConfirmLocationRequest={onConfirmLocationRequest}
             onDenyLocationRequest={onDenyLocationRequest}
+            onSelectSuggestion={onSelectSuggestion}
           />
         </div>
 
@@ -157,16 +200,34 @@ function ChatBubble({
             {formatTimestamp(timestamp, locale)}
           </span>
           {!isUser && !streaming && (
-            <button
-              onClick={handleCopy}
-              className={cn(
-                "flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-zinc-400",
-                "transition-colors hover:bg-muted hover:text-zinc-600 dark:hover:text-zinc-300"
+            <>
+              <button
+                onClick={handleCopy}
+                className={cn(
+                  "flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-zinc-400",
+                  "transition-colors hover:bg-muted hover:text-zinc-600 dark:hover:text-zinc-300"
+                )}
+                aria-label={t("copy")}
+              >
+                {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                {copied ? t("copied") : t("copy")}
+              </button>
+              {trace?.traceId && (
+                <button
+                  onClick={handleReport}
+                  disabled={reported}
+                  title={t("reportLabel")}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-zinc-400",
+                    "transition-colors hover:bg-muted hover:text-zinc-600 disabled:cursor-default disabled:opacity-70 dark:hover:text-zinc-300"
+                  )}
+                  aria-label={t("reportLabel")}
+                >
+                  <Flag className="h-3 w-3" />
+                  {reported ? t("reported") : t("report")}
+                </button>
               )}
-            >
-              {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              {copied ? t("copied") : t("copy")}
-            </button>
+            </>
           )}
         </div>
       </div>
@@ -349,11 +410,18 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
   const tLinks = useTranslations("resourceLinks");
 
   const [input, setInput] = useState("");
+  const [attachments, setAttachments] = useState<ChatAttachmentInput[]>([]);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const [isTranscribing, setIsTranscribing] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
   const [showScrollFab, setShowScrollFab] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
 
   // A handoff can move the conversation to another assistant, so the hue
   // follows whoever is currently answering.
@@ -445,11 +513,93 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
     sendMessage(seed);
   }, [restored, messages.length, searchParams, pathname, router, sendMessage, theme.chatbotType]);
 
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    if (files.length === 0) return;
+
+    setUploadError(null);
+    const remainingSlots = Math.max(0, 2 - attachments.length);
+    if (remainingSlots === 0) {
+      setUploadError(t("ui.tooManyFiles"));
+      return;
+    }
+
+    const next: ChatAttachmentInput[] = [];
+    for (const file of files.slice(0, remainingSlots)) {
+      try {
+        next.push(await prepareChatAttachment(file));
+      } catch (err) {
+        setUploadError(t(`ui.${attachmentErrorKey(err)}`));
+      }
+    }
+
+    if (next.length > 0) {
+      setAttachments((prev) => [...prev, ...next].slice(0, 2));
+    }
+  };
+
+  const toggleRecording = async () => {
+    setUploadError(null);
+
+    if (isRecording && mediaRecorderRef.current) {
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
+      return;
+    }
+
+    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setUploadError(t("ui.recordingUnsupported"));
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      audioChunksRef.current = [];
+      mediaRecorderRef.current = recorder;
+
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) audioChunksRef.current.push(event.data);
+      };
+
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((track) => track.stop());
+        const blob = new Blob(audioChunksRef.current, { type: recorder.mimeType || "audio/webm" });
+        if (blob.size === 0) return;
+
+        setIsTranscribing(true);
+        try {
+          const form = new FormData();
+          form.append("audio", new File([blob], "voice-note.webm", { type: blob.type }));
+          const res = await fetch("/api/ask/transcribe", { method: "POST", body: form });
+          if (!res.ok) throw new Error(`Transcription failed with ${res.status}`);
+          const data = (await res.json()) as { text?: string };
+          if (data.text) {
+            setInput((prev) => (prev.trim() ? `${prev.trim()} ${data.text}` : data.text!));
+            inputRef.current?.focus();
+          }
+        } catch {
+          setUploadError(t("ui.transcriptionFailed"));
+        } finally {
+          setIsTranscribing(false);
+        }
+      };
+
+      recorder.start();
+      setIsRecording(true);
+    } catch {
+      setUploadError(t("ui.microphoneDenied"));
+    }
+  };
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (input.trim() && !isLoading) {
-      sendMessage(input.trim());
+    if ((input.trim() || attachments.length > 0) && !isLoading) {
+      sendMessage(input.trim(), attachments.length > 0 ? attachments : undefined);
       setInput("");
+      setAttachments([]);
+      setUploadError(null);
       if (inputRef.current) inputRef.current.style.height = "auto";
     }
   };
@@ -470,7 +620,8 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
   const typingLabel = `${chatbotConfig.name} ${t("typing")}`;
 
   const hasMessages = messages.length > 0;
-  const canSend = input.trim().length > 0 && !isLoading;
+  const canSend =
+    (input.trim().length > 0 || attachments.length > 0) && !isLoading && !isTranscribing;
   // Once the streaming placeholder message exists, its own bubble shows a
   // status ("Thinking…" or a named tool status) — this indicator is only for
   // the brief window before that placeholder appears, so the two never show
@@ -664,7 +815,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
               <div
                 className={cn(
                   "mx-auto w-full max-w-3xl px-4 sm:px-6 pt-24 pb-40",
-                  hasMessages ? "space-y-5" : "flex min-h-[calc(100%-8rem)] flex-col"
+                  hasMessages ? "space-y-5" : "flex min-h-full flex-col"
                 )}
               >
                 {!hasMessages && (
@@ -693,10 +844,13 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                     showAvatar={i === 0 || messages[i - 1].role !== msg.role}
                     streaming={msg.isStreaming}
                     statusLabel={msg.statusLabel}
+                    trace={msg.trace}
+                    attachmentNames={msg.attachmentNames}
                     onConfirmHandoff={confirmHandoff}
                     onDenyHandoff={denyHandoff}
                     onConfirmLocationRequest={confirmLocationRequest}
                     onDenyLocationRequest={denyLocationRequest}
+                    onSelectSuggestion={sendMessage}
                   />
                 ))}
 
@@ -740,45 +894,123 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
               style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
             >
               <ViewTransition name="chat-composer">
-                <div className="mx-auto flex max-w-3xl items-end gap-2.5 pointer-events-auto">
-                  <textarea
-                    ref={inputRef}
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    placeholder={t("typeMessage")}
-                    rows={1}
-                    aria-label={t("ui.messageInput")}
-                    style={{ maxHeight: "min(30dvh, 300px)" }}
-                    className={cn(
-                      "w-full flex-1 resize-none overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-3xl border border-border/50 bg-card/80 backdrop-blur-md px-5 py-3 shadow-sm",
-                      // 16px on phones: iOS zooms the whole page in on focus for
-                      // anything smaller, and never zooms back out.
-                      "text-base text-zinc-900 placeholder:text-zinc-400 sm:text-[14px] dark:text-zinc-50 dark:placeholder:text-zinc-500",
-                      "outline-none transition-all duration-200 hover:bg-card/90",
-                      accent.focus
-                    )}
-                  />
-                  <button
-                    type="submit"
-                    disabled={!canSend}
-                    aria-label={t("send")}
-                    className={cn(
-                      "flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full transition-all duration-200",
-                      canSend
-                        ? cn(
-                            "cursor-pointer text-card hover:scale-105 active:scale-95",
-                            accent.accBg
-                          )
-                        : "cursor-not-allowed bg-muted text-zinc-400 dark:text-zinc-500"
-                    )}
-                  >
-                    {isLoading ? (
-                      <Loader2 className="h-[18px] w-[18px] animate-spin" />
-                    ) : (
-                      <Send className="h-[18px] w-[18px]" />
-                    )}
-                  </button>
+                <div className="mx-auto max-w-3xl pointer-events-auto">
+                  {attachments.length > 0 && (
+                    <div className="mb-2 flex flex-wrap gap-1.5 px-1">
+                      {attachments.map((att, idx) => (
+                        <span
+                          key={`${att.name ?? att.mediaType}-${idx}`}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-zinc-700 dark:text-zinc-200"
+                        >
+                          <FileText className="h-3.5 w-3.5 text-zinc-400" />
+                          <span className="max-w-[12rem] truncate">
+                            {att.name || att.mediaType}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setAttachments((prev) => prev.filter((_, i) => i !== idx))
+                            }
+                            aria-label={t("ui.removeAttachment")}
+                            className="cursor-pointer rounded-full p-0.5 text-zinc-400 hover:bg-muted hover:text-zinc-700 dark:hover:text-zinc-200"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {uploadError && (
+                    <p className="mb-2 px-2 text-xs font-medium text-acc-terra">{uploadError}</p>
+                  )}
+
+                  <div className="flex items-end gap-2">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,application/pdf"
+                      multiple
+                      onChange={handleFileChange}
+                      className="hidden"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isLoading || attachments.length >= 2}
+                      title={t("ui.attachHint")}
+                      aria-label={t("ui.attach")}
+                      className={cn(
+                        "flex h-11 w-11 flex-shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/50 bg-card/80 text-zinc-500 transition-colors hover:bg-muted hover:text-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:text-zinc-400 dark:hover:text-zinc-100",
+                        accent.focus
+                      )}
+                    >
+                      <Paperclip className="h-[18px] w-[18px]" />
+                    </button>
+
+                    <textarea
+                      ref={inputRef}
+                      value={input}
+                      onChange={(e) => setInput(e.target.value)}
+                      onKeyDown={handleKeyDown}
+                      placeholder={isTranscribing ? t("ui.transcribing") : t("typeMessage")}
+                      rows={1}
+                      aria-label={t("ui.messageInput")}
+                      style={{ maxHeight: "min(30dvh, 300px)" }}
+                      className={cn(
+                        "w-full flex-1 resize-none overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-3xl border border-border/50 bg-card/80 backdrop-blur-md px-5 py-3 shadow-sm",
+                        // 16px on phones: iOS zooms the whole page in on focus for
+                        // anything smaller, and never zooms back out.
+                        "text-base text-zinc-900 placeholder:text-zinc-400 sm:text-[14px] dark:text-zinc-50 dark:placeholder:text-zinc-500",
+                        "outline-none transition-all duration-200 hover:bg-card/90",
+                        accent.focus
+                      )}
+                    />
+
+                    <button
+                      type="button"
+                      onClick={toggleRecording}
+                      disabled={isLoading || isTranscribing}
+                      title={t(isRecording ? "ui.stopRecording" : "ui.recordHint")}
+                      aria-label={t(isRecording ? "ui.stopRecording" : "ui.record")}
+                      className={cn(
+                        "flex h-11 w-11 flex-shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                        isRecording
+                          ? "border-acc-terra bg-tint-terra text-acc-terra"
+                          : "border-border/50 bg-card/80 text-zinc-500 hover:bg-muted hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100",
+                        accent.focus
+                      )}
+                    >
+                      {isTranscribing ? (
+                        <Loader2 className="h-[18px] w-[18px] animate-spin" />
+                      ) : isRecording ? (
+                        <Square className="h-4 w-4 fill-current" />
+                      ) : (
+                        <Mic className="h-[18px] w-[18px]" />
+                      )}
+                    </button>
+
+                    <button
+                      type="submit"
+                      disabled={!canSend}
+                      aria-label={t("send")}
+                      className={cn(
+                        "flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full transition-all duration-200",
+                        canSend
+                          ? cn(
+                              "cursor-pointer text-card hover:scale-105 active:scale-95",
+                              accent.accBg
+                            )
+                          : "cursor-not-allowed bg-muted text-zinc-400 dark:text-zinc-500"
+                      )}
+                    >
+                      {isLoading ? (
+                        <Loader2 className="h-[18px] w-[18px] animate-spin" />
+                      ) : (
+                        <Send className="h-[18px] w-[18px]" />
+                      )}
+                    </button>
+                  </div>
                 </div>
               </ViewTransition>
 

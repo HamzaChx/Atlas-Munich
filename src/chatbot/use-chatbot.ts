@@ -19,13 +19,26 @@ import {
   type UIDataTypes,
   type UITools,
 } from "ai";
-import { ChatBlock, ChatMessage, ChatbotType, getChatbotForPath, CHATBOT_CONFIG } from "./types";
+import {
+  type ChatAttachmentInput,
+  type ChatBlock,
+  type ChatMessage,
+  type ChatMessageTrace,
+  type ChatbotType,
+  getChatbotForPath,
+  CHATBOT_CONFIG,
+} from "./types";
 // Locale-free on purpose: with the plain Next hooks, /fr/bureaucracy matched no
 // persona and a handoff dropped the reader back into English.
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { setPendingMessage } from "@/components/chatbot/chat-seed";
 import { getDeclinedHandoffs, addDeclinedHandoff } from "./declined-handoffs";
-import type { CitedGuide, ProposeHandoffInput, RequestLocationInput } from "./tools";
+import type {
+  CitedGuide,
+  ProposeHandoffInput,
+  RequestLocationInput,
+  SuggestFollowUpsInput,
+} from "./tools";
 import { assistants } from "@/data/assistants";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import type { Place } from "@/types";
@@ -43,7 +56,7 @@ interface UseChatbotReturn {
   currentChatbot: ChatbotType;
   chatbotConfig: (typeof CHATBOT_CONFIG)[ChatbotType];
   isOpen: boolean;
-  sendMessage: (content: string) => Promise<void>;
+  sendMessage: (content: string, attachments?: ChatAttachmentInput[]) => Promise<void>;
   clearMessages: () => void;
   toggleOpen: () => void;
   setIsOpen: (open: boolean) => void;
@@ -191,6 +204,17 @@ function partsToBlocks(parts: UIMessagePart<UIDataTypes, UITools>[]): ChatBlock[
       continue;
     }
 
+    if (toolName === "suggestFollowUps") {
+      const input = part.input as Partial<SuggestFollowUpsInput> | undefined;
+      const clean = (input?.suggestions ?? [])
+        .filter((s): s is string => typeof s === "string" && s.trim().length > 0)
+        .slice(0, 2);
+      if (clean.length > 0) {
+        blocks.push({ type: "follow-up-suggestions", suggestions: clean });
+      }
+      continue;
+    }
+
     // searchGuidesAndFaqs grounds the model's own text — it has no block of
     // its own, so it's intentionally not handled here.
   }
@@ -202,12 +226,13 @@ function partsToBlocks(parts: UIMessagePart<UIDataTypes, UITools>[]): ChatBlock[
     for. The tools that only draw a card resolve instantly and have no status. */
 function pendingLookup(
   parts: UIMessagePart<UIDataTypes, UITools>[]
-): "searchingGuides" | "searchingPlaces" | undefined {
+): "searchingGuides" | "searchingPlaces" | "searchingOfficial" | undefined {
   for (const part of parts) {
     if (!isToolUIPart(part) || part.state === "output-available") continue;
     const toolName = getToolName(part);
     if (toolName === "searchGuidesAndFaqs") return "searchingGuides";
     if (toolName === "searchPlaces") return "searchingPlaces";
+    if (toolName === "webSearch") return "searchingOfficial";
   }
   return undefined;
 }
@@ -317,8 +342,10 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
   // could resolve. React ignores state updates after a real unmount.
 
   const sendMessage = useCallback(
-    async (content: string) => {
-      if (!content.trim() || isLoading) return;
+    async (content: string, attachments?: ChatAttachmentInput[]) => {
+      const trimmed = content.trim();
+      const hasFiles = Boolean(attachments && attachments.length > 0);
+      if ((!trimmed && !hasFiles) || isLoading) return;
 
       // Cancel any pending request
       if (abortControllerRef.current) {
@@ -326,13 +353,16 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
       }
       abortControllerRef.current = new AbortController();
 
-      // Add user message
+      const displayText = trimmed || t("attachedFiles", { count: attachments?.length ?? 0 });
+
+      // Add user message (keep only filenames in state/localStorage, never raw bytes)
       const userMessage: ChatMessage = {
         id: generateId(),
         role: "user",
-        blocks: [{ type: "text", text: content.trim() }],
+        blocks: [{ type: "text", text: displayText }],
         timestamp: new Date(),
         chatbot: currentChatbot,
+        ...(hasFiles ? { attachmentNames: attachments!.map((a) => a.name || a.mediaType) } : {}),
       };
 
       setMessages((prev) => [...prev, userMessage]);
@@ -361,6 +391,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
             currentPath: pathname,
             declinedHandoffs,
             userLocation: geolocation.coords ?? undefined,
+            ...(hasFiles ? { attachments } : {}),
           }),
           signal: abortControllerRef.current.signal,
         });
@@ -369,6 +400,22 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
           failedStatus = response.status;
           throw new Error(`Chat request failed with ${response.status}`);
         }
+
+        const traceId = response.headers.get("x-atlas-trace-id");
+        const sourcesRaw = response.headers.get("x-atlas-sources");
+        const trace: ChatMessageTrace | undefined = traceId
+          ? {
+              traceId,
+              model: response.headers.get("x-atlas-model") ?? undefined,
+              tier: response.headers.get("x-atlas-tier") ?? undefined,
+              sources: sourcesRaw
+                ? sourcesRaw
+                    .split(",")
+                    .map((s) => s.trim())
+                    .filter(Boolean)
+                : undefined,
+            }
+          : undefined;
 
         // Add placeholder assistant message and fill it in as parts arrive
         assistantId = generateId();
@@ -380,6 +427,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
           timestamp: new Date(),
           chatbot: currentChatbot,
           isStreaming: true,
+          trace,
         };
         setMessages((prev) => [...prev, assistantMessage]);
 

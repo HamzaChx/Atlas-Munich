@@ -83,6 +83,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+const founderLink =
+  "font-semibold text-zinc-900 underline decoration-current/30 underline-offset-4 dark:text-zinc-50";
+
 const sideHeading =
   "mb-4 font-display text-lg font-bold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50";
 
@@ -140,10 +143,9 @@ export default async function GuidePage({ params }: PageProps) {
         dateModified: guide.lastUpdated,
         inLanguage: locale,
         articleSection: localizedCategoryTitle,
-        author: {
-          "@type": guide.author ? "Person" : "Organization",
-          name: guide.author ?? "Atlas Munich Team",
-        },
+        author: guide.author
+          ? { "@type": "Person", name: guide.author }
+          : [{ "@id": `${BASE_URL}/#hamza-chaouki` }, { "@id": `${BASE_URL}/#mohamed-nejjar` }],
         publisher: { "@id": `${BASE_URL}/#organization` },
         mainEntityOfPage: guideUrl,
         isBasedOn: guide.primarySource.url,
@@ -350,6 +352,31 @@ export default async function GuidePage({ params }: PageProps) {
                 {resourceList}
               </section>
             )}
+
+            <p className="mt-16 text-[0.9375rem] text-zinc-600 dark:text-zinc-400">
+              {t.rich("maintainedBy", {
+                hamza: (chunks) => (
+                  <a
+                    href="https://hamzachaouki.com/"
+                    target="_blank"
+                    rel="noopener"
+                    className={founderLink}
+                  >
+                    {chunks}
+                  </a>
+                ),
+                mohamed: (chunks) => (
+                  <a
+                    href="https://mohamednejjar.com/"
+                    target="_blank"
+                    rel="noopener"
+                    className={founderLink}
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
           </article>
 
           <aside className="hidden lg:block">

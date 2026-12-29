@@ -354,7 +354,8 @@
     "updates": {
       "title": "Ce qui change",
       "planned": "Prévu"
-    }
+    },
+    "maintainedBy": "Tenu à jour par <hamza>Hamza Chaouki</hamza> et <mohamed>Mohamed Nejjar</mohamed>"
   },
   "footer": {
     "guides": "Guides",
@@ -1697,7 +1698,26 @@
       "locationConfirm": "Partager ma position",
       "locationDeny": "Pas maintenant",
       "locationDeclined": "On continue sans ta position.",
-      "locationShared": "Position partagée."
+      "locationShared": "Position partagée.",
+      "searchingOfficial": "Je vérifie les sources officielles…",
+      "attachedFiles": "{count, plural, one {Un fichier joint} other {# fichiers joints}}",
+      "attach": "Joindre une photo ou un PDF",
+      "attachHint": "Joindre une photo ou un PDF (2 fichiers maximum, 3 Mo)",
+      "removeAttachment": "Retirer le fichier",
+      "tooManyFiles": "Tu peux joindre 2 fichiers maximum par message.",
+      "fileUnreadable": "Impossible de lire ce fichier. Essaies-en un autre.",
+      "fileTooLarge": "Ce PDF est trop lourd. La limite est de 2,8 Mo.",
+      "fileUnsupported": "Joins une image JPEG, PNG ou WebP, ou un PDF.",
+      "record": "Enregistrer un message vocal",
+      "recordHint": "Message vocal en darija, français, anglais ou allemand",
+      "stopRecording": "Arrêter l'enregistrement",
+      "transcribing": "Je transcris ton message vocal…",
+      "recordingUnsupported": "Ce navigateur ne peut pas enregistrer de son.",
+      "transcriptionFailed": "Impossible de transcrire ton message vocal. Réessaie ou écris-le.",
+      "microphoneDenied": "Le micro est bloqué. Autorise-le dans les réglages de ton navigateur.",
+      "report": "Signaler",
+      "reported": "Signalé",
+      "reportLabel": "Signaler une réponse fausse"
     }
   },
   "legal": {

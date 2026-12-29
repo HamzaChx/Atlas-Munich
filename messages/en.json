@@ -354,7 +354,8 @@
     "updates": {
       "title": "What is changing",
       "planned": "Planned"
-    }
+    },
+    "maintainedBy": "Maintained by <hamza>Hamza Chaouki</hamza> and <mohamed>Mohamed Nejjar</mohamed>"
   },
   "footer": {
     "guides": "Guides",
@@ -1685,7 +1686,26 @@
       "locationConfirm": "Share location",
       "locationDeny": "Not now",
       "locationDeclined": "Continuing without your location.",
-      "locationShared": "Location shared."
+      "locationShared": "Location shared.",
+      "searchingOfficial": "Checking official sources…",
+      "attachedFiles": "{count, plural, one {Attached a file} other {Attached # files}}",
+      "attach": "Attach a photo or PDF",
+      "attachHint": "Attach a photo or PDF (up to 2 files, 3 MB)",
+      "removeAttachment": "Remove file",
+      "tooManyFiles": "You can attach up to 2 files per message.",
+      "fileUnreadable": "We could not read this file. Try another one.",
+      "fileTooLarge": "This PDF is too large. The limit is 2.8 MB.",
+      "fileUnsupported": "Attach a JPEG, PNG or WebP image, or a PDF.",
+      "record": "Record a voice note",
+      "recordHint": "Voice note in Darija, English, French or German",
+      "stopRecording": "Stop recording",
+      "transcribing": "Writing down your voice note…",
+      "recordingUnsupported": "This browser cannot record audio.",
+      "transcriptionFailed": "We could not write down your voice note. Try again or type it.",
+      "microphoneDenied": "The microphone is blocked. Allow it in your browser settings.",
+      "report": "Report",
+      "reported": "Reported",
+      "reportLabel": "Report a wrong answer"
     }
   },
   "legal": {

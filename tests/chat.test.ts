@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { buildSystemPrompt } from "@/chatbot/prompt-builder";
+import { formatRetrievedContextForPrompt, retrieveGroundedContext } from "@/chatbot/retrieval";
 import { toolsForChatbot } from "@/chatbot/tools";
 import { CHATBOT_CONFIG, getChatbotForPath, type ChatbotType } from "@/chatbot/types";
 import { parseChatRequest } from "@/chatbot/validate-request";
@@ -10,7 +11,7 @@ const personas = Object.keys(CHATBOT_CONFIG) as ChatbotType[];
 
 /** Runs a tool the way the SDK does, without a model. */
 async function run(bot: ChatbotType, locale: Locale, name: string, input: unknown) {
-  const tool = toolsForChatbot(bot, locale)?.[name];
+  const tool = toolsForChatbot(bot, locale)[name];
   if (!tool?.execute) throw new Error(`${bot} has no runnable ${name}`);
   return (await tool.execute(input as never, { toolCallId: "t", messages: [] })) as never;
 }
@@ -56,6 +57,16 @@ describe("parseChatRequest", () => {
     expect(result.request.messages[0]).toEqual({ role: "user", content: "x".repeat(8000) });
   });
 
+  it("takes a letter without a question", () => {
+    const attachments = [{ mediaType: "application/pdf", data: "JVBERi0=" }];
+    const messages = [{ role: "user", content: "" }];
+    expect(parseChatRequest({ ...valid, messages }).ok).toBe(false);
+    const result = parseChatRequest({ ...valid, messages, attachments });
+    if (!result.ok) throw new Error(result.error);
+    expect(result.request.messages[0].content).toMatch(/document/);
+    expect(result.request.attachments).toBe(attachments);
+  });
+
   it("drops a location that is not on Earth", () => {
     const at = (userLocation: unknown) => {
       const result = parseChatRequest({ ...valid, userLocation });
@@ -93,13 +104,42 @@ describe("tools", () => {
   });
 });
 
+describe("grounding", () => {
+  it("finds our passages in any language, with what the page sets apart", async () => {
+    for (const [locale, question] of [
+      ["en", "What documents do I need for the Anmeldung?"],
+      ["fr", "Quels documents pour l'Anmeldung ?"],
+      ["de", "Welche Unterlagen brauche ich für die Anmeldung?"],
+    ] as const) {
+      const found = await retrieveGroundedContext(question, locale);
+      expect(found.lowConfidence).toBe(false);
+      expect(found.chunks[0].lastVerified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(formatRetrievedContextForPrompt(found)).toContain(found.chunks[0].text);
+    }
+  });
+
+  it("finds them through the classifier's wording when the question's own does not match", async () => {
+    const darija = "wach khassni ntsejjel f lmdina?";
+    expect((await retrieveGroundedContext(darija, "en")).lowConfidence).toBe(true);
+    const found = await retrieveGroundedContext(darija, "en", {
+      extraSearchQuery: "Anmeldung documents",
+    });
+    expect(found.chunks.some((chunk) => chunk.slug === "anmeldung-city-registration")).toBe(true);
+  });
+
+  it("admits it when we have written nothing", async () => {
+    const found = await retrieveGroundedContext("pizza recipe", "en");
+    expect(found).toMatchObject({ chunks: [], faqs: [], lowConfidence: true });
+  });
+});
+
 describe("system prompt", () => {
   const now = new Date("2027-01-15T12:00:00Z");
 
   it("carries the date and the page, for every persona and language", () => {
     for (const bot of personas) {
       for (const locale of ["en", "fr", "de"] as const) {
-        const prompt = buildSystemPrompt(bot, locale, "/", [], now);
+        const prompt = buildSystemPrompt(bot, locale, "/", [], { now });
         expect(prompt).toContain("2027");
         expect(prompt).not.toMatch(/undefined|\[object Object\]/);
       }
@@ -108,13 +148,13 @@ describe("system prompt", () => {
 
   it("gives the specialists the guide they answer from", () => {
     const section = getGuideBySlug("anmeldung-city-registration")!.sections[0];
-    expect(buildSystemPrompt("dalilah", "en", "/", [], now)).toContain(section.title);
+    expect(buildSystemPrompt("dalilah", "en", "/", [], { now })).toContain(section.title);
   });
 
   /* Figures and links that were once written into the prompts by hand. */
   it("contains none of the figures we retired", () => {
     for (const bot of personas) {
-      const prompt = buildSystemPrompt(bot, "en", "/", [], now);
+      const prompt = buildSystemPrompt(bot, "en", "/", [], { now });
       expect(prompt).not.toMatch(/(?<![\d.,])934|11[.,]208|12\.41|538\s?€|€\s?538|\/rathaus\//);
     }
   });

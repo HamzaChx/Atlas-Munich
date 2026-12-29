@@ -17,6 +17,8 @@ const MAX_MESSAGE_CHARS = 8000;
 /** Reject oversized payloads before we even slice/filter them. */
 const MAX_INCOMING_MESSAGES = 100;
 const MAX_PATH_CHARS = 200;
+/** What an uploaded letter without a question means. */
+const ATTACHMENT_ONLY_QUESTION = "Explain this document and tell me what I need to do.";
 
 export interface ValidChatRequest {
   messages: { role: "user" | "assistant"; content: string }[];
@@ -25,6 +27,8 @@ export interface ValidChatRequest {
   currentPath: string;
   declinedHandoffs: ChatbotType[];
   userLocation?: { lat: number; lng: number };
+  /** Unchecked: validateAndBuildAttachmentParts reads the files themselves. */
+  attachments?: unknown;
 }
 
 export type ChatRequestResult =
@@ -66,7 +70,14 @@ export function parseChatRequest(body: unknown): ChatRequestResult {
   }
   if (!isChatbotType(chatbotType)) return { ok: false, error: "Unknown chatbot type" };
 
-  const conversation = messages
+  const hasAttachments = Array.isArray(body.attachments) && body.attachments.length > 0;
+  const last: unknown = messages.at(-1);
+  const turns =
+    hasAttachments && isRecord(last) && last.role === "user" && !String(last.content ?? "").trim()
+      ? [...messages.slice(0, -1), { role: "user", content: ATTACHMENT_ONLY_QUESTION }]
+      : messages;
+
+  const conversation = turns
     .slice(-MAX_HISTORY_MESSAGES)
     .filter(
       (message): message is { role: unknown; content: string } =>
@@ -89,6 +100,7 @@ export function parseChatRequest(body: unknown): ChatRequestResult {
         ? [...new Set(body.declinedHandoffs.filter(isChatbotType))]
         : [],
       userLocation: parseLocation(body.userLocation),
+      ...(body.attachments != null ? { attachments: body.attachments } : {}),
     },
   };
 }

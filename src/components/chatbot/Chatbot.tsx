@@ -8,11 +8,10 @@
 // ============================================
 
 import { useState, useRef, useEffect, type FormEvent, type KeyboardEvent } from "react";
-import { createPortal } from "react-dom";
 import Image from "next/image";
 // Locale-free (/fr/chat reads as /chat), so the hide list below holds in every locale
 import { usePathname } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useChatbot } from "@/chatbot/use-chatbot";
 import type { ChatBlock } from "@/chatbot/types";
 import { cn } from "@/lib/utils";
@@ -29,15 +28,14 @@ import {
   Trash2,
 } from "lucide-react";
 import { ChatBlocks } from "./blocks";
-import { HandoffToast, SuccessToast } from "./notifications";
 import { ASSISTANT_ACCENTS, type AssistantAccent } from "./chat-themes";
 
 /* ------------------------------------------------------------------ */
 /*  Sub-components                                                     */
 /* ------------------------------------------------------------------ */
 
-function formatTimestamp(date: Date): string {
-  return date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+function formatTimestamp(date: Date, locale: string): string {
+  return date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 }
 
 function ChatBubble({
@@ -71,6 +69,7 @@ function ChatBubble({
   onConfirmLocationRequest: (messageId: string) => void;
   onDenyLocationRequest: (messageId: string) => void;
 }) {
+  const locale = useLocale();
   return (
     <div className={cn("group flex gap-2.5", isUser ? "flex-row-reverse" : "flex-row")}>
       {!isUser && (
@@ -82,10 +81,15 @@ function ChatBubble({
           )}
         </span>
       )}
-      <div className={cn("flex min-w-0 flex-col gap-0.5", isUser ? "items-end" : "items-start")}>
+      <div
+        className={cn(
+          "flex max-w-[82%] min-w-0 flex-col gap-0.5",
+          isUser ? "items-end" : "items-start"
+        )}
+      >
         <div
           className={cn(
-            "chat-message-enter max-w-[82%] rounded-2xl px-3.5 py-2.5 text-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.04)]",
+            "chat-message-enter max-w-full rounded-2xl px-3.5 py-2.5 text-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.04)]",
             isUser
               ? "rounded-br-md bg-foreground text-background"
               : cn("rounded-bl-md text-foreground", accent.tint)
@@ -105,7 +109,7 @@ function ChatBubble({
           />
         </div>
         <span className="px-1 text-[10px] font-medium tabular-nums text-zinc-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:text-zinc-500">
-          {formatTimestamp(timestamp)}
+          {formatTimestamp(timestamp, locale)}
         </span>
       </div>
     </div>
@@ -160,15 +164,11 @@ export function Chatbot() {
     error,
     currentChatbot,
     chatbotConfig,
-    notification,
     isOpen,
-    showSuccessNotification,
     sendMessage,
     clearMessages,
     toggleOpen,
     setIsOpen,
-    dismissNotification,
-    dismissSuccessNotification,
     confirmHandoff,
     denyHandoff,
     confirmLocationRequest,
@@ -205,16 +205,6 @@ export function Chatbot() {
       localStorage.setItem("atlas-chatbot-interacted", "true");
     }
   };
-
-  useEffect(() => {
-    const handleOpenChatbot = () => {
-      setIsOpen(true);
-      setShowNudge(false);
-      markInteracted();
-    };
-    window.addEventListener("open-chatbot", handleOpenChatbot);
-    return () => window.removeEventListener("open-chatbot", handleOpenChatbot);
-  }, [setIsOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -298,13 +288,6 @@ export function Chatbot() {
 
   return (
     <div className="chatbot-container">
-      {showSuccessNotification &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <SuccessToast chatbotName={currentChatbot} onDismiss={dismissSuccessNotification} />,
-          document.body
-        )}
-
       {/* =================== Chat panel =================== */}
       <div
         className={cn(
@@ -314,6 +297,11 @@ export function Chatbot() {
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-4 scale-[0.97] opacity-0"
         )}
+        // Closed only hides it visually. Without this its buttons stay in the
+        // tab order of every page, in front of nothing.
+        inert={!isOpen}
+        role="dialog"
+        aria-label={chatbotConfig.name}
         style={
           isExpanded ? undefined : { bottom: "6rem", right: "1rem", top: "auto", left: "auto" }
         }
@@ -327,14 +315,6 @@ export function Chatbot() {
             "ring-1 ring-border/50 dark:ring-white/10"
           )}
         >
-          {notification && (
-            <HandoffToast
-              message={notification.message}
-              onDismiss={dismissNotification}
-              className="absolute inset-x-3 top-3 z-30"
-            />
-          )}
-
           {/* ---- Header ---- */}
           <header
             className={cn(
@@ -375,16 +355,16 @@ export function Chatbot() {
                   quietButton,
                   "group hover:bg-tint-terra hover:text-acc-terra dark:hover:bg-tint-terra dark:hover:text-acc-terra"
                 )}
-                title="Clear chat"
-                aria-label="Clear chat"
+                title={t("ui.clear")}
+                aria-label={t("ui.clear")}
               >
                 <Trash2 className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
               </button>
               <button
                 onClick={() => setIsExpanded(!isExpanded)}
                 className={cn(quietButton, "hidden sm:flex")}
-                title={isExpanded ? "Minimize" : "Expand"}
-                aria-label={isExpanded ? "Minimize" : "Expand"}
+                title={isExpanded ? t("ui.minimize") : t("ui.expand")}
+                aria-label={isExpanded ? t("ui.minimize") : t("ui.expand")}
               >
                 {isExpanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
               </button>
@@ -394,8 +374,8 @@ export function Chatbot() {
                   setIsExpanded(false);
                 }}
                 className={quietButton}
-                title="Close chat"
-                aria-label="Close chat"
+                title={t("ui.close")}
+                aria-label={t("ui.close")}
               >
                 <X className="h-4 w-4" />
               </button>
@@ -507,7 +487,10 @@ export function Chatbot() {
             )}
 
             {error && (
-              <div className="flex items-start gap-2 rounded-2xl bg-tint-terra px-4 py-3 text-[13px] text-acc-terra">
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-2xl bg-tint-terra px-4 py-3 text-[13px] text-acc-terra"
+              >
                 <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" />
                 <p>{error}</p>
               </div>
@@ -532,7 +515,7 @@ export function Chatbot() {
                 onKeyDown={handleKeyDown}
                 placeholder={t("typeMessage")}
                 rows={1}
-                aria-label="Message input"
+                aria-label={t("ui.messageInput")}
                 style={{ maxHeight: "300px" }}
                 className={cn(
                   "w-full flex-1 resize-none overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-3xl border border-border/50 bg-card/80 backdrop-blur-md px-5 py-3.5 shadow-sm",
@@ -547,7 +530,7 @@ export function Chatbot() {
               <button
                 type="submit"
                 disabled={!canSend}
-                aria-label="Send message"
+                aria-label={t("send")}
                 className={cn(
                   "flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full transition-all duration-200",
                   canSend
@@ -576,7 +559,7 @@ export function Chatbot() {
 
       {/* =================== Launcher ===================
           Desktop only: on mobile "Ask Atlas AI" inside the search overlay
-          opens this same widget, and a corner button here would sit on top
+          goes to the chat page, and a corner button here would sit on top
           of the floating nav controls. */}
       <div
         className={cn(
@@ -590,15 +573,15 @@ export function Chatbot() {
               <button
                 onClick={() => setShowNudge(false)}
                 className="absolute right-2 top-2 cursor-pointer rounded-full p-0.5 text-zinc-400 transition-colors hover:text-zinc-600 dark:hover:text-zinc-300"
-                aria-label="Dismiss"
+                aria-label={t("ui.dismiss")}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
               <p className="pr-4 text-[13px] font-semibold text-zinc-900 dark:text-zinc-50">
-                New in Munich?
+                {t("ui.nudgeTitle")}
               </p>
               <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-                {chatbotConfig.name} is here to help you settle in.
+                {t("ui.nudgeBody", { name: chatbotConfig.name })}
               </p>
             </div>
           </div>
@@ -616,7 +599,7 @@ export function Chatbot() {
               ? "h-12 w-12 bg-foreground text-background hover:scale-105"
               : "h-14 w-14 hover:scale-110"
           )}
-          aria-label={isOpen ? "Close chat" : "Open AI assistant"}
+          aria-label={isOpen ? t("ui.close") : t("ui.open")}
         >
           {isOpen ? (
             <ChevronDown className="h-5 w-5" />

@@ -37,5 +37,6 @@ export const CATEGORY_ACCENTS: Record<CategoryKey, CategoryAccent> = {
   "university-life": accent("green"),
   career: accent("plum"),
   "useful-apps": accent("saffron"),
+  "health-insurance": accent("teal"),
   "halal-food": accent("teal"),
 };

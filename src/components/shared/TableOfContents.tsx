@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { GuideSection } from "@/types";
 
@@ -8,13 +9,13 @@ interface TableOfContentsProps {
   sections: GuideSection[];
   className?: string;
   label?: string;
+  /** The topic's tint and accent, worn by the section being read. */
+  activeClass: string;
 }
 
-export function TableOfContents({
-  sections,
-  className,
-  label = "On this page",
-}: TableOfContentsProps) {
+export function TableOfContents({ sections, className, label, activeClass }: TableOfContentsProps) {
+  const t = useTranslations("guidePage");
+  const heading = label ?? t("onThisPage");
   const [activeId, setActiveId] = React.useState<string>("");
 
   React.useEffect(() => {
@@ -55,28 +56,30 @@ export function TableOfContents({
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       });
     }
   };
 
   return (
-    <nav className={cn("space-y-1", className)} aria-label="Table of contents">
+    <nav className={cn("space-y-1", className)} aria-label={t("onThisPage")}>
       {/* Pass label="" when the caller already heads the list itself. */}
-      {label && (
-        <p className="mb-3 text-sm font-semibold text-zinc-900 dark:text-zinc-50">{label}</p>
+      {heading && (
+        <p className="mb-3 px-4 font-display text-lg font-bold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
+          {heading}
+        </p>
       )}
-      <ul className="space-y-1 text-sm">
+      <ul className="space-y-1 text-[0.9375rem]">
         {sections.map((section) => (
           <li key={section.id}>
             <a
               href={`#${section.id}`}
               onClick={(e) => handleClick(e, section.id)}
               className={cn(
-                "block rounded-md py-1.5 pl-3 transition-colors hover:text-zinc-900 dark:hover:text-zinc-50",
+                "block rounded-2xl px-4 py-2 leading-snug outline-none transition-colors focus-visible:ring-2 focus-visible:ring-(--guide-accent)",
                 activeId === section.id
-                  ? "border-l-2 border-emerald-500 bg-emerald-100 dark:bg-emerald-500/10 font-medium text-emerald-700 dark:text-emerald-400"
-                  : "border-l-2 border-transparent text-zinc-500 hover:border-zinc-400 dark:hover:border-zinc-600"
+                  ? cn("font-semibold", activeClass)
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
               )}
             >
               {section.title}
@@ -89,10 +92,10 @@ export function TableOfContents({
                       href={`#${sub.id}`}
                       onClick={(e) => handleClick(e, sub.id)}
                       className={cn(
-                        "block rounded-md py-1 pl-6 text-sm transition-colors hover:text-zinc-900 dark:hover:text-zinc-50",
+                        "block rounded-2xl py-1.5 pl-8 pr-4 leading-snug outline-none transition-colors focus-visible:ring-2 focus-visible:ring-(--guide-accent)",
                         activeId === sub.id
-                          ? "font-medium text-emerald-700 dark:text-emerald-400"
-                          : "text-zinc-500"
+                          ? cn("font-semibold", activeClass)
+                          : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
                       )}
                     >
                       {sub.title}

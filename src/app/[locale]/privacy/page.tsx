@@ -1,50 +1,25 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import {
-  Baby,
-  Bot,
-  Building2,
-  CalendarClock,
-  Compass,
-  Cookie,
-  Database,
-  Globe,
-  Lock,
-  Mail,
-  Scale,
-  UserCheck,
-  Users,
-} from "lucide-react";
 
 import { LegalDocument, type LegalAccent } from "@/components/legal/LegalDocument";
 import { LEGAL } from "@/lib/legal-config";
 
-/* One hue and icon per section, on the landing tint system */
+/* One hue per section, on the landing tint system */
 const accents: Record<string, LegalAccent> = {
-  overview: { icon: Compass, tint: "bg-zellige-soft", text: "text-zellige", dot: "bg-zellige" },
-  controller: { icon: Building2, tint: "bg-tint-blue", text: "text-acc-blue", dot: "bg-acc-blue" },
-  data: { icon: Database, tint: "bg-tint-terra", text: "text-acc-terra", dot: "bg-acc-terra" },
-  legalBasis: { icon: Scale, tint: "bg-tint-plum", text: "text-acc-plum", dot: "bg-acc-plum" },
-  storage: {
-    icon: Cookie,
-    tint: "bg-tint-saffron",
-    text: "text-acc-saffron",
-    dot: "bg-acc-saffron",
-  },
-  ai: { icon: Bot, tint: "bg-tint-green", text: "text-acc-green", dot: "bg-acc-green" },
-  recipients: { icon: Users, tint: "bg-tint-blue", text: "text-acc-blue", dot: "bg-acc-blue" },
-  transfers: { icon: Globe, tint: "bg-tint-plum", text: "text-acc-plum", dot: "bg-acc-plum" },
-  retention: {
-    icon: CalendarClock,
-    tint: "bg-tint-saffron",
-    text: "text-acc-saffron",
-    dot: "bg-acc-saffron",
-  },
-  rights: { icon: UserCheck, tint: "bg-zellige-soft", text: "text-zellige", dot: "bg-zellige" },
-  security: { icon: Lock, tint: "bg-tint-terra", text: "text-acc-terra", dot: "bg-acc-terra" },
-  minors: { icon: Baby, tint: "bg-tint-green", text: "text-acc-green", dot: "bg-acc-green" },
-  contact: { icon: Mail, tint: "bg-tint-blue", text: "text-acc-blue", dot: "bg-acc-blue" },
+  overview: { tint: "bg-zellige-soft", text: "text-zellige", dot: "bg-zellige" },
+  controller: { tint: "bg-tint-blue", text: "text-acc-blue", dot: "bg-acc-blue" },
+  data: { tint: "bg-tint-terra", text: "text-acc-terra", dot: "bg-acc-terra" },
+  legalBasis: { tint: "bg-tint-plum", text: "text-acc-plum", dot: "bg-acc-plum" },
+  storage: { tint: "bg-tint-saffron", text: "text-acc-saffron", dot: "bg-acc-saffron" },
+  ai: { tint: "bg-tint-green", text: "text-acc-green", dot: "bg-acc-green" },
+  recipients: { tint: "bg-tint-blue", text: "text-acc-blue", dot: "bg-acc-blue" },
+  transfers: { tint: "bg-tint-plum", text: "text-acc-plum", dot: "bg-acc-plum" },
+  retention: { tint: "bg-tint-saffron", text: "text-acc-saffron", dot: "bg-acc-saffron" },
+  rights: { tint: "bg-zellige-soft", text: "text-zellige", dot: "bg-zellige" },
+  security: { tint: "bg-tint-terra", text: "text-acc-terra", dot: "bg-acc-terra" },
+  minors: { tint: "bg-tint-green", text: "text-acc-green", dot: "bg-acc-green" },
+  contact: { tint: "bg-tint-blue", text: "text-acc-blue", dot: "bg-acc-blue" },
 };
 
 export default function PrivacyPage() {

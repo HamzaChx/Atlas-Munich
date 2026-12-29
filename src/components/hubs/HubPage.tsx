@@ -9,7 +9,9 @@ import { guides } from "@/data/guides";
 import { localizeGuides } from "@/data/guides-i18n";
 import { getGuideExplorer } from "@/lib/guide-tree-server";
 import { FaqTopicGrid } from "@/components/shared";
+import { PageHead } from "@/components/shared/PageHead";
 import { getFaqsByHub } from "@/data/faqs";
+import { localizeFaqs } from "@/data/faqs-i18n";
 import { faqPageJsonLd } from "@/lib/structured-data";
 import { LifestyleGuides } from "./LifestyleGuides";
 import type { HubKey } from "@/types";
@@ -35,11 +37,11 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
   const explorerTopics = hubGuides.length > 0 ? await getGuideExplorer(locale, hubKey) : [];
   /* The questions that belong to this stage of the move. They used to live on
      a single /faq page where a reader had to know to look for them. */
-  const hubFaqs = getFaqsByHub(hubKey);
+  const hubFaqs = await localizeFaqs(getFaqsByHub(hubKey), locale);
   const faqSchema = faqPageJsonLd(hubFaqs);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-ground">
       {faqSchema && (
         <script
           type="application/ld+json"
@@ -47,39 +49,32 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
         />
       )}
 
-      <section className="mx-auto flex max-w-2xl flex-col items-center px-5 pb-10 pt-14 text-center sm:pb-14 sm:pt-20 2xl:max-w-3xl">
-        <h1 className="rise rise-1 font-display text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl 2xl:text-6xl">
-          {t(`${hubKey}.title`)} <span className="text-bloom">{t(`${hubKey}.titleHighlight`)}</span>
-        </h1>
-        <p className="rise rise-2 mt-4 max-w-md text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg 2xl:max-w-lg 2xl:text-xl">
-          {t(`${hubKey}.subtitle`)}
-        </p>
-      </section>
+      <PageHead
+        title={`${t(`${hubKey}.title`)} ${t(`${hubKey}.titleHighlight`)}`}
+        subtitle={t(`${hubKey}.subtitle`)}
+      />
 
-      {/* The tree needs a wide stage beside its panel. */}
-      <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+      <div className="page-shell pb-20 sm:pb-28">
         {hubGuides.length > 0 && (
           /* Straight on the page, no tinted panel: each topic brings its own
-             colour to its branch, and a coloured ground would fight all five. */
+             colour to its branch, and a coloured ground would fight them all. */
           <section aria-label={t("guidesTitle")}>
             <LifestyleGuides topics={explorerTopics} />
           </section>
         )}
 
         {helpers.length > 0 && (
-          <section className="reveal mt-14">
-            <h2 className="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
-              {t("helpersTitle")}
-            </h2>
+          <section className="mt-20 sm:mt-28">
+            <h2 className="display-section text-zinc-900 dark:text-zinc-50">{t("helpersTitle")}</h2>
             <div className="mt-5 flex flex-col gap-2.5">
               {helpers.map((helper) => (
                 <Link
                   key={helper.key}
                   href={helper.chatPath!}
-                  className="group flex items-center gap-4 rounded-xl bg-card px-4 py-3.5 shadow-[0_1px_8px_rgb(0_0_0/0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgb(0_0_0/0.1)] dark:shadow-none dark:ring-1 dark:ring-border dark:hover:bg-zinc-800/60"
+                  className="group flex items-center gap-4 rounded-2xl bg-muted px-4 py-3.5 transition-colors hover:bg-tint-blue"
                 >
                   {helper.avatar && (
-                    <span className="flex h-10 w-10 shrink-0 overflow-hidden rounded-lg shadow-sm">
+                    <span className="flex h-10 w-10 shrink-0 overflow-hidden rounded-lg">
                       <Image
                         src={helper.avatar}
                         alt=""
@@ -106,12 +101,12 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
         )}
 
         {hubFaqs.length > 0 && (
-          <section id="questions" className="reveal mt-14 scroll-mt-24">
-            <h2 className="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
+          <section id="questions" className="mt-20 scroll-mt-24 sm:mt-28">
+            <h2 className="display-section text-zinc-900 dark:text-zinc-50">
               {t("questionsTitle")}
             </h2>
-            <div className="mt-5">
-              <FaqTopicGrid faqs={hubFaqs} hub={hub} />
+            <div className="mt-8">
+              <FaqTopicGrid faqs={hubFaqs} />
             </div>
           </section>
         )}

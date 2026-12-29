@@ -6,7 +6,7 @@ export const categories: Category[] = [
     key: "rent-housing",
     title: "Rent & Housing",
     description:
-      "Find apartments, understand rental contracts, navigate the Munich housing market, and avoid scams.",
+      "Finding a flat, what a landlord may ask, rental contracts, and how to avoid scams.",
     icon: "Home",
     color: "from-blue-500 to-cyan-500",
   },
@@ -15,16 +15,25 @@ export const categories: Category[] = [
     key: "kvr-residence",
     title: "KVR & Residence Permit",
     description:
-      "City registration (Anmeldung), residence permits, visa extensions, and all bureaucratic procedures.",
+      "Your first 30 days, registering your address (Anmeldung), residence permits, and changing your studies.",
     icon: "FileText",
     color: "from-emerald-500 to-teal-500",
+  },
+  {
+    id: 6,
+    key: "health-insurance",
+    title: "Health & Insurance",
+    description:
+      "Student health insurance, finding a doctor, on-call numbers, and mental health support.",
+    icon: "HeartPulse",
+    color: "from-teal-500 to-cyan-500",
   },
   {
     id: 3,
     key: "university-life",
     title: "University Life",
     description:
-      "Student ID, semester tickets, course registration, libraries, and campus resources.",
+      "Fees, student card, transport ticket, course registration, libraries, and where to get help.",
     icon: "GraduationCap",
     color: "from-purple-500 to-pink-500",
   },
@@ -32,15 +41,17 @@ export const categories: Category[] = [
     id: 4,
     key: "career",
     title: "Career & Jobs",
-    description: "Job search, internships, Werkstudent positions, CV tips, and networking events.",
+    description:
+      "Student jobs, staying after graduation, the EU Blue Card, and your first tax return.",
     icon: "Briefcase",
     color: "from-rose-500 to-pink-500",
   },
   {
     id: 5,
     key: "useful-apps",
-    title: "Useful Apps & Tools",
-    description: "Essential apps for transport, banking, communication, and daily life in Munich.",
+    title: "Everyday Life & Apps",
+    description:
+      "Letters, contracts and scams, plus the apps for transport, banking and daily life.",
     icon: "Smartphone",
     color: "from-indigo-500 to-violet-500",
   },

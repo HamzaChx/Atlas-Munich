@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,7 @@ export function ThemeToggle({
   className?: string;
   tone?: "default" | "hero";
 }) {
+  const t = useTranslations("common");
   const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
@@ -35,7 +37,7 @@ export function ThemeToggle({
           surface[tone],
           className
         )}
-        aria-label="Toggle theme"
+        aria-label={t("toggleTheme")}
       >
         <Sun className="h-4.5 w-4.5" />
       </button>
@@ -52,7 +54,7 @@ export function ThemeToggle({
         surface[tone],
         className
       )}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={t(isDark ? "lightMode" : "darkMode")}
     >
       <Moon
         className={cn(

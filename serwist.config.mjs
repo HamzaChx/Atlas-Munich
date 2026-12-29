@@ -26,8 +26,11 @@ export default await serwist({
     // their real paths.
     "public/*.jpeg",
     "public/*.webp",
-    "public/atlas.png",
     "public/logo.png",
+    "public/masonry/**",
+    "public/characters/**",
+    // Only ever requested by whoever builds a link preview.
+    "public/og/**",
     // The homepage film. Its poster also goes through /_next/image, and the
     // loop is 1.9 MB, just under the 2 MB precache cap, so it would otherwise
     // be pushed on every install. A cached video response also can't answer

@@ -1,16 +1,10 @@
 import { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import {
-  ContributorCard,
-  OpenContributorCard,
-  type Contributor,
-} from "@/components/about/ContributorCards";
-import { ZelligeRosette } from "@/components/home";
-import { alternatesFor, localizedUrl } from "@/lib/urls";
+import { ContributorCard, type Contributor } from "@/components/about/ContributorCards";
+import { PageHead } from "@/components/shared/PageHead";
+import { pageMetadata } from "@/lib/metadata";
 
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { HeartHandshake, Mail } from "lucide-react";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -22,38 +16,33 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "/about",
     title: `${t("title")} ${t("titleHighlight")}`,
     description: t("subtitle"),
-    alternates: alternatesFor(locale, "/about"),
-    openGraph: {
-      title: `${t("title")} ${t("titleHighlight")}`,
-      description: t("subtitle"),
-      type: "website",
-      url: localizedUrl(locale, "/about"),
-    },
-  };
+  });
 }
 
 const contributors: Contributor[] = [
   {
     name: "Hamza Chaouki",
-    role: "Founder & Community Lead",
-    photo: "/hamzafounder.jpeg",
+    role: "hamza",
+    photo: "/hamzafounder.webp",
     url: "https://hamzachaouki.com/",
     linkedin: "https://www.linkedin.com/in/hamza-chaouki/",
     focalY: 55,
-    tint: "bg-tint-terra",
-    photoAccent: "text-[oklch(0.86_0.1_50)]",
+    plate: "bg-tint-terra",
+    acc: "text-acc-terra",
   },
   {
     name: "Mohamed Nejjar",
-    role: "AI & Technology Lead",
-    photo: "/mohamedfounder.png",
+    role: "mohamed",
+    photo: "/mohamedfounder.webp",
     url: "https://mohamednejjar.com/",
     linkedin: "https://www.linkedin.com/in/mohamed-nejjar1/",
-    tint: "bg-tint-blue",
-    photoAccent: "text-[oklch(0.86_0.085_250)]",
+    plate: "bg-tint-blue",
+    acc: "text-acc-blue",
   },
 ];
 
@@ -64,105 +53,57 @@ export default async function AboutPage({ params }: PageProps) {
   setRequestLocale(locale);
   const t = await getTranslations("about");
 
-  const manifesto = [
-    t("manifesto.items.practical"),
-    t("manifesto.items.studentAware"),
-    t("manifesto.items.openSource"),
-  ];
-
   return (
-    <div className="min-h-screen bg-background">
-      {/* ========== HERO ========== */}
-      <section className="mx-auto flex max-w-2xl flex-col items-center px-5 pb-14 pt-14 text-center sm:pb-20 sm:pt-20 2xl:max-w-3xl">
-        <span className="rise rise-1 eyebrow">{t("badge")}</span>
+    <div className="min-h-screen bg-ground">
+      <PageHead title={t("headline")} subtitle={t("subtitle")} />
 
-        <h1 className="rise rise-2 font-display mt-4 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl 2xl:text-6xl">
-          {t("title")} <span className="text-bloom">{t("titleHighlight")}</span>
-        </h1>
-
-        <p className="rise rise-3 mt-4 max-w-md text-base leading-relaxed text-zinc-500 dark:text-zinc-400 sm:text-lg 2xl:max-w-lg 2xl:text-xl">
-          {t("subtitle")}
-        </p>
-
-        <div className="rise rise-4 mt-8 flex flex-col items-center gap-3 sm:flex-row">
-          <Button
-            asChild
-            className="rounded-full bg-zinc-900 px-6 text-white shadow-md shadow-zinc-900/15 hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-900 dark:shadow-none dark:hover:bg-zinc-200"
-          >
-            {/* Contributing and getting in touch now live on the Community
-                hub, so this page can stay one thing: who we are. */}
-            <Link href="/community#contribute">
-              <HeartHandshake className="mr-2 h-4 w-4" />
-              {t("howToContribute")}
-            </Link>
-          </Button>
-          <Button
-            asChild
-            variant="ghost"
-            className="rounded-full px-6 text-zinc-600 hover:bg-card hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-50"
-          >
-            <Link href="/community#contribute">
-              <Mail className="mr-2 h-4 w-4" />
-              {t("getInTouch")}
-            </Link>
-          </Button>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-6xl 2xl:max-w-[96rem] px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8 2xl:px-12">
-        {/* ========== STORY: one column, read top to bottom, with the
-            rosette standing in the empty width beside it on wide screens ========== */}
-        <section className="reveal mb-16 sm:mb-24 lg:grid lg:grid-cols-12 lg:gap-12">
-          <div className="max-w-2xl lg:col-span-7">
-            <span className="eyebrow">{t("story.badge")}</span>
-            <h2 className="font-display mt-3 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl 2xl:text-4xl">
-              {t("story.title")}
-            </h2>
-
-            <p className="mt-3 text-sm font-medium text-zinc-400 dark:text-zinc-500">
-              {manifesto.join("  ·  ")}
-            </p>
-
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
-              <p>{t("story.p1")}</p>
-              <p>
-                <span className="font-semibold text-zinc-900 dark:text-zinc-50">
-                  {t("story.p2Start")}
-                </span>
-                {t("story.p2End")}
-              </p>
-              <p>{t("story.p3")}</p>
-            </div>
-          </div>
-
-          <div className="relative col-span-5 hidden lg:block">
-            <ZelligeRosette
-              uid="story"
-              spin="480s"
-              className="top-1/2 right-[-9rem] -translate-y-1/2"
-              svgClassName="h-[34rem] w-[34rem]"
-            />
-          </div>
+      {/* ========== WHO AND WHY ========== */}
+      <div className="page-shell grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <section aria-label={t("contributors.title")}>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+            {contributors.map((contributor) => (
+              <li key={contributor.name}>
+                <ContributorCard
+                  {...contributor}
+                  role={t(`contributors.roles.${contributor.role}`)}
+                  websiteLabel={t("contributors.website")}
+                />
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* ========== THE TEAM ========== */}
-        <section className="reveal">
-          <span className="eyebrow">{t("contributors.badge")}</span>
-          <h2 className="font-display mt-3 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
-            {t("contributors.title")}
+        <section aria-labelledby="story">
+          <h2 id="story" className="display-section text-zinc-900 dark:text-zinc-50">
+            {t("story.title")}
           </h2>
-
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
-            {contributors.map((contributor) => (
-              <ContributorCard key={contributor.name} {...contributor} />
-            ))}
-            <OpenContributorCard
-              youLabel={t("contributors.you")}
-              joinLabel={t("contributors.joinTeam")}
-            />
+          <div className="mt-6 max-w-[38rem] space-y-4 text-pretty text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
+            <p>{t("story.p1")}</p>
+            <p>{t("story.p2")}</p>
           </div>
         </section>
       </div>
+
+      {/* ========== CONTACT: the footer's "Contact" link lands here ========== */}
+      <section id="contact" className="page-shell scroll-mt-28 pb-24 pt-20 sm:pb-32 sm:pt-28">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-tint-saffron p-7 sm:p-10 lg:flex-row lg:items-center">
+          <h2 className="display-section text-zinc-900 dark:text-zinc-50">{t("getInTouch")}</h2>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="mailto:hamza.chaouki@tum.de"
+              className="inline-flex min-h-12 items-center break-all rounded-full bg-acc-saffron px-6 font-semibold text-card outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-acc-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-tint-saffron"
+            >
+              hamza.chaouki@tum.de
+            </a>
+            <Link
+              href="/community#contribute"
+              className="inline-flex min-h-12 items-center rounded-full px-6 font-semibold text-acc-saffron outline-none ring-1 ring-inset ring-current/40 transition-colors hover:bg-card/50 focus-visible:ring-2"
+            >
+              {t("howToContribute")}
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

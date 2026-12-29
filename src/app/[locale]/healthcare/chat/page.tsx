@@ -1,12 +1,16 @@
 import { type Metadata } from "next";
 import { DedicatedChat } from "@/components/chatbot/DedicatedChat";
 import { CHAT_THEMES } from "@/components/chatbot/chat-themes";
+import { translatedMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Chat with Loubna – Healthcare Navigator",
-  description:
-    "Ask Loubna about health insurance, finding a doctor, understanding medical processes, and navigating the German healthcare system in Munich.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return translatedMetadata(locale, "healthcare", "/healthcare/chat");
+}
 
 export default function HealthcareChatPage() {
   return (

@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { checkRateLimit, getClientIdentifier } from "@/lib/rate-limit";
+
 /**
  * Street-following directions for the places map, proxied through our own
  * origin rather than called from the browser.
@@ -99,6 +101,15 @@ async function callOsrm(coordinates: string) {
 }
 
 export async function POST(request: NextRequest) {
+  /* The upstream is a volunteer-run demo server. Being a good guest there is
+     part of being allowed to use it. */
+  const limit = checkRateLimit("directions", getClientIdentifier(request.headers));
+  if (!limit.allowed) {
+    const response = jsonError("rate_limited", 429);
+    response.headers.set("Retry-After", String(limit.retryAfterSeconds));
+    return response;
+  }
+
   let body: unknown;
   try {
     body = await request.json();

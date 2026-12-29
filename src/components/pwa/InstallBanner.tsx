@@ -12,24 +12,21 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import { Download, X } from "lucide-react";
 
-import {
-  dismissInstall,
-  isInstallDismissed,
-  recordVisit,
-  useInstallPrompt,
-} from "./use-install-prompt";
+import { usePathname } from "@/i18n/navigation";
+import { dismissInstall, shouldOfferInstall, useInstallPrompt } from "./use-install-prompt";
 
 export function InstallBanner() {
   const t = useTranslations("nav");
+  const pathname = usePathname();
   const { canInstall, promptInstall } = useInstallPrompt();
   const [eligible, setEligible] = React.useState(false);
 
   React.useEffect(() => {
     // localStorage is browser-only, so eligibility can only be settled here.
-    setEligible(recordVisit() >= 2 && !isInstallDismissed());
+    setEligible(shouldOfferInstall());
   }, []);
 
-  if (!eligible || !canInstall) return null;
+  if (!eligible || !canInstall || pathname.split("/").includes("chat")) return null;
 
   return (
     <div

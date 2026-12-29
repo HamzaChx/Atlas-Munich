@@ -45,8 +45,8 @@ export function HeroStage({ children, caption, playLabel, pauseLabel }: HeroStag
     video.muted = true;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } })
-      .connection?.saveData;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+      ?.saveData;
     if (reduceMotion || saveData) userPaused.current = true;
 
     const tryPlay = () => {
@@ -120,7 +120,7 @@ export function HeroStage({ children, caption, playLabel, pauseLabel }: HeroStag
           loop
           muted
           playsInline
-          preload="auto"
+          preload="none"
           disablePictureInPicture
           disableRemotePlayback
           onPlaying={() => {
@@ -150,7 +150,11 @@ export function HeroStage({ children, caption, playLabel, pauseLabel }: HeroStag
             title={label}
             className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-hero-cream/10 text-hero-cream ring-1 ring-hero-cream/25 transition-colors duration-200 hover:bg-hero-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-gold"
           >
-            <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+            <svg
+              viewBox="0 0 48 48"
+              className="absolute inset-0 h-full w-full -rotate-90"
+              aria-hidden="true"
+            >
               <circle
                 ref={ringRef}
                 cx="24"
@@ -166,12 +170,22 @@ export function HeroStage({ children, caption, playLabel, pauseLabel }: HeroStag
               />
             </svg>
             {playing ? (
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
+              <svg
+                viewBox="0 0 16 16"
+                className="h-3.5 w-3.5"
+                fill="currentColor"
+                aria-hidden="true"
+              >
                 <rect x="3" y="2" width="3.5" height="12" rx="1" />
                 <rect x="9.5" y="2" width="3.5" height="12" rx="1" />
               </svg>
             ) : (
-              <svg viewBox="0 0 16 16" className="ml-0.5 h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
+              <svg
+                viewBox="0 0 16 16"
+                className="ml-0.5 h-3.5 w-3.5"
+                fill="currentColor"
+                aria-hidden="true"
+              >
                 <path d="M4 2.6v10.8a1 1 0 0 0 1.5.86l8.6-5.4a1 1 0 0 0 0-1.72L5.5 1.74A1 1 0 0 0 4 2.6Z" />
               </svg>
             )}

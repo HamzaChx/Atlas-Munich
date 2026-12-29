@@ -2,17 +2,10 @@
 
 import { useMemo } from "react";
 import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
-import {
-  ArrowRight,
-  Building2,
-  Landmark,
-  Mail,
-  Printer,
-  SquareStack,
-  type LucideIcon,
-} from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { Printer } from "lucide-react";
 
+import { PageHead } from "@/components/shared/PageHead";
 import { cn } from "@/lib/utils";
 import { LEGAL, fillLegalTokens } from "@/lib/legal-config";
 
@@ -35,10 +28,10 @@ export type LegalSection = {
   blocks: LegalBlock[];
 };
 
-export type LegalAccent = { icon: LucideIcon; tint: string; text: string; dot: string };
+export type LegalAccent = { tint: string; text: string; dot: string };
 
 /* The six brand hues, cycled when a section has no explicit accent. */
-const FALLBACK_ACCENTS: Omit<LegalAccent, "icon">[] = [
+const FALLBACK_ACCENTS: LegalAccent[] = [
   { tint: "bg-zellige-soft", text: "text-zellige", dot: "bg-zellige" },
   { tint: "bg-tint-blue", text: "text-acc-blue", dot: "bg-acc-blue" },
   { tint: "bg-tint-terra", text: "text-acc-terra", dot: "bg-acc-terra" },
@@ -52,22 +45,16 @@ const FALLBACK_ACCENTS: Omit<LegalAccent, "icon">[] = [
 /** Provider identification card, driven by legal-config rather than i18n. */
 function ControllerCard() {
   return (
-    <div className="mt-4 rounded-2xl bg-card p-5 shadow-[0_1px_8px_rgb(0_0_0/0.05)] dark:bg-foreground/[0.075] dark:shadow-none dark:ring-1 dark:ring-border">
-      <div className="flex items-start gap-3.5">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tint-blue">
-          <Building2 className="h-[18px] w-[18px] text-acc-blue" />
-        </span>
-        <div className="min-w-0 text-sm leading-relaxed">
-          <p className="font-semibold text-zinc-900 dark:text-zinc-50">{LEGAL.entity}</p>
-          <p className="text-zinc-600 dark:text-zinc-400">{LEGAL.operator}</p>
-          <a
-            href={`mailto:${LEGAL.email}`}
-            className="mt-2 inline-flex items-center gap-1.5 font-semibold text-zellige transition-opacity hover:opacity-80"
-          >
-            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-            {LEGAL.email}
-          </a>
-        </div>
+    <div className="mt-4 rounded-2xl bg-muted p-5">
+      <div className="min-w-0 text-base leading-relaxed">
+        <p className="font-semibold text-zinc-900 dark:text-zinc-50">{LEGAL.entity}</p>
+        <p className="text-zinc-600 dark:text-zinc-400">{LEGAL.operator}</p>
+        <a
+          href={`mailto:${LEGAL.email}`}
+          className="mt-2 inline-flex items-center gap-1.5 font-semibold text-zellige transition-opacity hover:opacity-80"
+        >
+          {LEGAL.email}
+        </a>
       </div>
     </div>
   );
@@ -78,31 +65,24 @@ function AuthorityCard({ labels }: { labels: Record<string, string> }) {
   const authority = LEGAL.supervisoryAuthority;
 
   return (
-    <div className="mt-4 rounded-2xl bg-card p-5 shadow-[0_1px_8px_rgb(0_0_0/0.05)] dark:bg-foreground/[0.075] dark:shadow-none dark:ring-1 dark:ring-border">
-      <div className="flex items-start gap-3.5">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tint-plum">
-          <Landmark className="h-[18px] w-[18px] text-acc-plum" />
-        </span>
-        <div className="min-w-0 text-sm leading-relaxed">
-          <p className="text-xs font-semibold uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
-            {labels.authority}
-          </p>
-          <p className="mt-1 font-semibold text-zinc-900 dark:text-zinc-50">{authority.name}</p>
-          <div className="mt-1 text-zinc-600 dark:text-zinc-400">
-            {authority.lines.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-            <p>{authority.phone}</p>
-          </div>
-          <a
-            href={authority.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-block font-semibold text-zellige transition-opacity hover:opacity-80"
-          >
-            {authority.url.replace(/^https?:\/\//, "")}
-          </a>
+    <div className="mt-4 rounded-2xl bg-muted p-5">
+      <div className="min-w-0 text-base leading-relaxed">
+        <p className="text-zinc-600 dark:text-zinc-400">{labels.authority}</p>
+        <p className="mt-1 font-semibold text-zinc-900 dark:text-zinc-50">{authority.name}</p>
+        <div className="mt-1 text-zinc-600 dark:text-zinc-400">
+          {authority.lines.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <p>{authority.phone}</p>
         </div>
+        <a
+          href={authority.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block font-semibold text-zellige transition-opacity hover:opacity-80"
+        >
+          {authority.url.replace(/^https?:\/\//, "")}
+        </a>
       </div>
     </div>
   );
@@ -123,17 +103,14 @@ function Blocks({
         switch (block.t) {
           case "h":
             return (
-              <h3
-                key={i}
-                className="pt-2 text-[15px] font-semibold text-zinc-900 dark:text-zinc-50"
-              >
+              <h3 key={i} className="pt-2 text-lg font-semibold text-zinc-900 dark:text-zinc-50">
                 {fillLegalTokens(block.x)}
               </h3>
             );
 
           case "p":
             return (
-              <p key={i} className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+              <p key={i} className="text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
                 {fillLegalTokens(block.x)}
               </p>
             );
@@ -142,12 +119,12 @@ function Blocks({
             return (
               <ul key={i} className="space-y-2.5">
                 {block.x.map((item, j) => (
-                  <li key={j} className="flex gap-3 text-sm leading-relaxed">
+                  <li key={j} className="flex gap-3 text-base leading-relaxed">
                     <span
-                      className={cn("mt-[0.5rem] h-1.5 w-1.5 shrink-0 rounded-full", accent.dot)}
+                      className={cn("mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full", accent.dot)}
                       aria-hidden="true"
                     />
-                    <span className="text-zinc-600 dark:text-zinc-300">
+                    <span className="text-zinc-700 dark:text-zinc-300">
                       {fillLegalTokens(item)}
                     </span>
                   </li>
@@ -159,19 +136,11 @@ function Blocks({
             return (
               <dl key={i} className="space-y-2.5">
                 {block.x.map((row, j) => (
-                  <div
-                    key={j}
-                    className="rounded-xl bg-card p-3.5 shadow-[0_1px_6px_rgb(0_0_0/0.04)] dark:bg-foreground/[0.05] dark:shadow-none"
-                  >
-                    <dt
-                      className={cn(
-                        "text-[13px] font-semibold uppercase tracking-wide",
-                        accent.text
-                      )}
-                    >
+                  <div key={j} className="rounded-2xl bg-muted p-4">
+                    <dt className={cn("text-base font-semibold", accent.text)}>
                       {fillLegalTokens(row.k)}
                     </dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                    <dd className="mt-1 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
                       {fillLegalTokens(row.v)}
                     </dd>
                   </div>
@@ -181,8 +150,16 @@ function Blocks({
 
           case "table":
             return (
-              <div key={i} className="-mx-1 overflow-x-auto px-1 py-1">
-                <table className="w-full min-w-[38rem] border-collapse text-left text-[13px]">
+              <div
+                key={i}
+                // Wider than a phone, so it scrolls; focusable so a keyboard
+                // can scroll it too.
+                tabIndex={0}
+                role="region"
+                aria-label={block.head.join(", ")}
+                className="-mx-1 overflow-x-auto rounded-xl px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-zellige"
+              >
+                <table className="w-full min-w-[38rem] border-collapse text-left text-[0.9375rem]">
                   <thead>
                     <tr className={accent.tint}>
                       {block.head.map((cell) => (
@@ -228,7 +205,7 @@ function Blocks({
           case "note":
             return (
               <div key={i} className={cn("rounded-2xl p-4 sm:p-5", accent.tint)}>
-                <p className={cn("text-sm font-medium leading-relaxed", accent.text)}>
+                <p className={cn("text-base font-medium leading-relaxed", accent.text)}>
                   {fillLegalTokens(block.x)}
                 </p>
               </div>
@@ -250,6 +227,9 @@ function Blocks({
 
 /* ----------------------------------------------------------------- shell */
 
+const siblingLink =
+  "inline-flex min-h-12 items-center rounded-md font-semibold text-zinc-900 underline decoration-current/30 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-zellige dark:text-zinc-50";
+
 export function LegalDocument({
   namespace,
   version,
@@ -261,7 +241,7 @@ export function LegalDocument({
   namespace: string;
   version: string;
   effective: string;
-  /** Optional per-section icon and hue, keyed by section id. */
+  /** Optional per-section hue, keyed by section id. */
   accents?: Record<string, LegalAccent>;
   sibling: { href: string; label: string };
 }) {
@@ -289,71 +269,44 @@ export function LegalDocument({
   );
 
   const accentFor = (id: string, index: number): LegalAccent => {
-    const explicit = accents?.[id];
-    if (explicit) return explicit;
-    const fallback = FALLBACK_ACCENTS[index % FALLBACK_ACCENTS.length];
-    return { icon: SquareStack, ...fallback };
+    return accents?.[id] ?? FALLBACK_ACCENTS[index % FALLBACK_ACCENTS.length];
   };
 
-  const effectiveDate = new Intl.DateTimeFormat(undefined, {
+  const effectiveDate = new Intl.DateTimeFormat(useLocale(), {
     year: "numeric",
     month: "long",
     day: "numeric",
   }).format(new Date(effective));
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* ========== HERO ========== */}
-      <section className="mx-auto flex max-w-2xl flex-col items-center px-5 pb-8 pt-14 text-center sm:pb-12 sm:pt-20 2xl:max-w-3xl">
-        <h1 className="rise rise-1 font-display text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl 2xl:text-6xl">
-          {t("title")} <span className="text-bloom">{t("titleHighlight")}</span>
-        </h1>
-
-        <p className="rise rise-2 mt-4 text-base leading-relaxed text-zinc-500 dark:text-zinc-400 sm:text-lg 2xl:text-xl">
-          {t("subtitle")}
-        </p>
-
-        <div className="rise rise-3 mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-zinc-500 dark:text-zinc-400">
-          <span>
-            <span className="font-semibold text-zinc-800 dark:text-zinc-100">{labels.version}</span>{" "}
-            {version}
-          </span>
-          <span className="h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-600" aria-hidden="true" />
-          <span>
-            <span className="font-semibold text-zinc-800 dark:text-zinc-100">
-              {labels.effective}
-            </span>{" "}
-            <time dateTime={effective}>{effectiveDate}</time>
-          </span>
-        </div>
-
-        <div className="rise rise-4 no-print mt-7 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-zinc-900/15 transition-all hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-900 dark:shadow-none dark:hover:bg-zinc-200"
-          >
-            <Printer className="h-4 w-4" aria-hidden="true" />
-            {labels.print}
-          </button>
-          <Link
-            href={sibling.href}
-            className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-zinc-700 transition-colors hover:bg-card dark:text-zinc-300 dark:hover:bg-foreground/10"
-          >
-            {sibling.label}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
-      </section>
+    <div className="min-h-screen bg-ground">
+      <PageHead title={`${t("title")} ${t("titleHighlight")}`} subtitle={t("subtitle")}>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="no-print inline-flex min-h-12 items-center gap-2 rounded-full bg-tint-blue px-6 font-semibold text-acc-blue outline-none focus-visible:ring-2 focus-visible:ring-zellige"
+        >
+          <Printer className="h-4 w-4" aria-hidden="true" />
+          {labels.print}
+        </button>
+        <Link href={sibling.href} className={cn("no-print", siblingLink)}>
+          {sibling.label}
+        </Link>
+      </PageHead>
 
       {/* ========== DOCUMENT ========== */}
-      <section
-        id="legal-body"
-        className="mx-auto max-w-4xl scroll-mt-24 px-4 pb-16 pt-6 sm:px-6 sm:pb-24 lg:px-8 lg:pt-4 2xl:max-w-5xl 2xl:px-12"
-      >
+      <section id="legal-body" className="page-shell scroll-mt-24 pb-20 sm:pb-28">
+        <p className="mb-12 flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem] text-zinc-600 dark:text-zinc-400">
+          <span>
+            {labels.version} {version}
+          </span>
+          <span>
+            {labels.effective} <time dateTime={effective}>{effectiveDate}</time>
+          </span>
+        </p>
         <div>
           {/* The document itself */}
-          <div className="mt-6 lg:mt-0">
+          <div>
             {sections.map((section, index) => {
               const accent = accentFor(section.id, index);
 
@@ -362,33 +315,18 @@ export function LegalDocument({
                   key={section.id}
                   id={section.id}
                   className={cn(
-                    "scroll-mt-32 print:mb-8",
-                    index > 0 && "mt-10 border-t border-zinc-100 pt-10 dark:border-border"
+                    "grid scroll-mt-24 gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] print:mb-8 print:block",
+                    index > 0 && "mt-12 border-t border-border pt-12"
                   )}
                 >
-                  <header className="mb-5 flex items-start gap-3.5">
-                    <span
-                      className={cn(
-                        "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
-                        accent.tint
-                      )}
-                    >
-                      <accent.icon
-                        className={cn("h-[18px] w-[18px]", accent.text)}
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
-                        <span className="mr-2 text-sm font-medium tabular-nums text-zinc-400 dark:text-zinc-500">
-                          {index + 1}
-                        </span>
-                        {section.title}
-                      </h2>
-                      <p className="mt-1 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-                        {section.summary}
-                      </p>
-                    </div>
+                  <header>
+                    <h2 className="display-wide text-balance font-display text-2xl font-extrabold leading-tight tracking-[-0.03em] text-zinc-900 sm:text-[1.75rem] dark:text-zinc-50">
+                      <span className={cn("mr-2 tabular-nums", accent.text)}>{index + 1}.</span>
+                      {section.title}
+                    </h2>
+                    <p className="mt-2 max-w-[26rem] text-pretty leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      {section.summary}
+                    </p>
                   </header>
 
                   <Blocks blocks={section.blocks} accent={accent} labels={labels} />
@@ -399,27 +337,22 @@ export function LegalDocument({
         </div>
 
         {/* ========== CONTACT ========== */}
-        <div className="reveal no-print mt-14 rounded-[2rem] bg-tint-saffron p-8 text-center sm:mt-20 sm:p-10 dark:ring-1 dark:ring-border">
-          <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-zinc-50 sm:text-2xl">
+        <div className="no-print mt-20 rounded-[2rem] bg-tint-saffron p-6 sm:mt-28 sm:p-12">
+          <h2 className="display-section max-w-[18ch] text-zinc-900 dark:text-zinc-50">
             {labels.questionsTitle}
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-base">
+          <p className="mt-4 max-w-[38rem] text-pretty text-lg leading-relaxed text-zinc-700 dark:text-zinc-200">
             {labels.questionsBody}
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a
               href={`mailto:${LEGAL.email}`}
-              className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-zinc-900/15 transition-all hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-900 dark:shadow-none dark:hover:bg-zinc-200"
+              className="inline-flex min-h-12 items-center rounded-full bg-acc-saffron px-6 font-semibold text-card outline-none focus-visible:ring-2 focus-visible:ring-acc-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-tint-saffron"
             >
-              <Mail className="h-4 w-4" aria-hidden="true" />
               {labels.writeUs}
             </a>
-            <Link
-              href={sibling.href}
-              className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-zinc-700 transition-colors hover:bg-card dark:text-zinc-300 dark:hover:bg-foreground/10"
-            >
+            <Link href={sibling.href} className={siblingLink}>
               {sibling.label}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

@@ -509,7 +509,7 @@ export function PlacesExplorer({ places }: { places: Place[] }) {
                     {filter.label}
                     <span
                       className={cn(
-                        "text-xs tabular-nums opacity-70",
+                        "text-xs tabular-nums",
                         active ? accent?.text : "text-zinc-400 dark:text-zinc-500"
                       )}
                     >
@@ -530,6 +530,7 @@ export function PlacesExplorer({ places }: { places: Place[] }) {
               onValueChange={(value) => setDistrictFilter(value === "all" ? null : value)}
             >
               <SelectTrigger
+                aria-label={t("advancedFilters.district")}
                 size="sm"
                 className="h-9 w-auto min-w-[8.5rem] rounded-full border-0 bg-card px-3.5 text-[13px] font-semibold text-zinc-600 shadow-sm dark:bg-foreground/[0.075] dark:text-zinc-300 dark:shadow-none"
               >
@@ -577,6 +578,7 @@ export function PlacesExplorer({ places }: { places: Place[] }) {
                 }
               >
                 <SelectTrigger
+                  aria-label={t("advancedFilters.cuisine")}
                   size="sm"
                   className="h-9 w-auto min-w-[8.5rem] rounded-full border-0 bg-card px-3.5 text-[13px] font-semibold text-zinc-600 shadow-sm dark:bg-foreground/[0.075] dark:text-zinc-300 dark:shadow-none"
                 >
@@ -671,7 +673,7 @@ export function PlacesExplorer({ places }: { places: Place[] }) {
               )}
               <PlacesBrowser
                 places={filteredPlaces}
-                categories={categoryFilters}
+                label={categoryLabelMap[selectedCategory]}
                 tripSlugs={tripSlugs}
                 onToggleTrip={toggleTripStop}
                 tripFull={tripSlugs.length >= MAX_STOPS}

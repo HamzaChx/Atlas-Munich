@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { places } from "@/data/places";
 import type { PlaceCategory } from "@/types";
+import { translatedMetadata } from "@/lib/metadata";
 
 const BASE_URL = "https://atlasmunich.de";
 
@@ -17,35 +18,14 @@ const SCHEMA_TYPE_BY_CATEGORY: Record<PlaceCategory, string> = {
   park: "Park",
 };
 
-export const metadata: Metadata = {
-  title: "Halal Food & Community Places in Munich",
-  description:
-    "Discover halal restaurants, mosques, Moroccan butchers, cafés, and study spots in Munich. Community-verified places with interactive map.",
-  keywords: [
-    "halal restaurants Munich",
-    "halal food Munich",
-    "mosque Munich",
-    "Moroccan restaurant Munich",
-    "halal butcher Munich",
-    "Muslim places Munich",
-    "study spots Munich",
-    "Moroccan community Munich",
-    "halal grocery Munich",
-  ],
-  openGraph: {
-    title: "Halal Food & Community Places in Munich | Atlas Munich",
-    description:
-      "Discover halal restaurants, mosques, Moroccan butchers, cafés, and study spots in Munich. Community-verified places with interactive map.",
-    type: "website",
-    url: "https://atlasmunich.de/map",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Halal Food & Community Places in Munich | Atlas Munich",
-    description:
-      "Discover halal restaurants, mosques, Moroccan butchers, cafés, and study spots in Munich.",
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return translatedMetadata(locale, "map", "/map");
+}
 
 export default function PlacesLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {

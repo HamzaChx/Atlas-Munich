@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Share2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,7 @@ interface ShareButtonProps {
   variant?: "default" | "outline" | "ghost";
   size?: "default" | "sm" | "lg" | "icon";
   showText?: boolean;
+  showIcon?: boolean;
   text?: string;
 }
 
@@ -18,8 +20,10 @@ export function ShareButton({
   variant = "outline",
   size = "lg",
   showText = true,
-  text = "Share",
+  showIcon = true,
+  text,
 }: ShareButtonProps) {
+  const t = useTranslations("common");
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
@@ -33,8 +37,9 @@ export function ShareButton({
           url: url,
         });
         return;
-      } catch {
-        // User cancelled or share failed, fall back to clipboard
+      } catch (error) {
+        // Closing the share sheet is an answer, not a failure.
+        if (error instanceof DOMException && error.name === "AbortError") return;
       }
     }
 
@@ -70,13 +75,13 @@ export function ShareButton({
     >
       {copied ? (
         <>
-          <Check className="mr-2 h-4 w-4" />
-          {showText && "Link copied!"}
+          {showIcon && <Check className="h-4 w-4" />}
+          {showText && t("linkCopied")}
         </>
       ) : (
         <>
-          <Share2 className="mr-2 h-4 w-4" />
-          {showText && text}
+          {showIcon && <Share2 className="h-4 w-4" />}
+          {showText && (text ?? t("share"))}
         </>
       )}
     </Button>

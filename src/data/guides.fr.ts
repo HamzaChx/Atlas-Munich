@@ -2,105 +2,128 @@ import { GuideTranslation } from "@/types";
 
 export const guideTranslations: Record<string, GuideTranslation> = {
   "find-apartment-munich": {
-    title: "Comment trouver un appartement à Munich",
+    title: "Comment trouver un logement à Munich",
     summary:
-      "Munich est l'un des marchés locatifs les plus compétitifs d'Allemagne. Ce guide vous accompagne tout au long du processus, de la recherche sur les plateformes jusqu'à la signature de votre contrat, pour que vous puissiez aborder cette étape avec confiance.",
+      "À Munich, il y a plus de personnes qui cherchent que de logements à louer. Voici où chercher, quoi envoyer, ce qu'un propriétaire peut demander et comment éviter les arnaques.",
+    updates: [
+      {
+        id: "rent-index-2027",
+        text: "La ville renouvelle son indice des loyers tous les deux ans. L'actuel date de mars 2025, un nouveau loyer moyen est donc attendu en 2027.",
+      },
+      {
+        id: "rent-reform",
+        text: "Le 17 décembre 2026, le Bundestag a adopté de nouvelles règles pour les logements meublés, les locations de courte durée et les loyers indexés. Le Bundesrat doit encore voter, et elles ne concerneraient que les nouveaux contrats.",
+      },
+    ],
     sections: [
       {
         id: "the-munich-market",
-        title: "Comprendre le marché munichois",
-        content: `Munich figure régulièrement parmi les villes les plus chères d'Allemagne en matière de location. La demande dépasse largement l'offre, en particulier pour les appartements meublés près des universités ou du centre-ville. L'indice des loyers de la ville (Mietspiegel 2025) indique un loyer net hors charges moyen de 15,38 euros par mètre carré, et les nouvelles annonces sont souvent bien au-dessus.
+        title: "Savoir ce qui est normal ici",
+        answer:
+          "Le loyer moyen hors charges est de 15,38 euros par mètre carré, et les nouvelles annonces demandent souvent plus. Commencez à chercher deux à trois mois avant de déménager.",
+        content: `**Le loyer hors charges (Kaltmiete)** ne couvre que le logement. **Le loyer charges comprises (Warmmiete)** ajoute les charges (Nebenkosten), comme le chauffage et l'eau. L'électricité et internet sont en général en plus. Comparez les logements avec le loyer charges comprises.
 
-La bonne nouvelle, c'est qu'avec de la préparation et la bonne stratégie, il est tout à fait possible de trouver un bon logement. D'après notre expérience, la plupart de ceux qui y parviennent ont leurs documents prêts à l'avance, répondent aux annonces rapidement, et traitent chaque candidature comme une candidature à un emploi.
+**Le plafonnement des loyers (Mietpreisbremse)** limite les nouveaux loyers jusqu'au 31 décembre 2029. Le loyer de départ peut dépasser le loyer de référence local de 10 pour cent au maximum. Vous trouvez ce loyer avec le [calculateur gratuit de la ville](https://stadt.muenchen.de/infos/mietspiegel.html).
 
-Un point important à connaître dès le départ : de nombreux propriétaires demandent une preuve de revenus ou une attestation d'inscription, un rapport de solvabilité et une Selbstauskunft remplie (un formulaire de déclaration personnelle). Aucun de ces documents n'est exigé par la loi, et ce qu'un propriétaire peut demander est limité. Il ne peut demander une preuve de revenus qu'une fois qu'il vous a choisi, il ne peut pas exiger votre copie gratuite des données SCHUFA, et il ne peut pas photocopier votre pièce d'identité. Préparez vos documents avant de commencer vos recherches, mais remettez-les étape par étape.
+Le plafonnement ne s'applique pas :
 
-Munich applique aussi un frein aux loyers (Mietpreisbremse), en vigueur jusqu'au 31 décembre 2029. Pour un nouveau contrat, le loyer de départ peut dépasser d'au plus 10 % le loyer de référence local, que vous pouvez consulter avec le calculateur gratuit en ligne du Mietspiegel de la ville. Les logements loués pour la première fois après le 1er octobre 2014 et la première location après une rénovation complète en sont exemptés. Si un propriétaire invoque une exception, il doit vous en informer avant la signature.`,
+- aux logements loués pour la première fois après le 1er octobre 2014
+- à la première location après une rénovation complète
+- aux locations pour un usage temporaire et aux chambres en résidence étudiante
+
+Si le propriétaire invoque une exception, il doit vous le dire avant la signature.`,
       },
       {
         id: "where-to-search",
-        title: "Où chercher un appartement",
-        content: `Il existe plusieurs plateformes à utiliser en parallèle, car les annonces disparaissent souvent dans les heures qui suivent leur mise en ligne.
+        title: "Chercher à plusieurs endroits à la fois",
+        answer:
+          "Créez des alertes sur deux ou trois portails et répondez en quelques heures. Demandez en même temps une résidence étudiante, car l'attente est longue.",
+        content: `- **WG-Gesucht :** le premier endroit pour une chambre en colocation (WG).
+- **ImmobilienScout24 :** le plus grand portail, pour les logements entiers et les meublés.
+- **Immowelt et Kleinanzeigen :** plus de propriétaires privés. Soyez très prudent sur Kleinanzeigen.
+- **Panneaux et groupes :** les panneaux des universités et les groupes d'étudiants marocains ont souvent les chambres et sous-locations en premier.
+- **Résidences étudiantes :** le Studierendenwerk a plus de 9 000 places, à environ 400,60 euros par mois en moyenne. En première année, vous pouvez postuler dès le 15 mai pour le semestre d'hiver et dès le 15 novembre pour le semestre d'été.
 
-**ImmobilienScout24** est le plus grand portail immobilier d'Allemagne. Il couvre aussi bien les locations à long terme que les options meublées à court terme. Vous pouvez configurer des alertes par e-mail pour les nouvelles annonces correspondant à vos critères, ce qui est vraiment utile étant donné la rapidité du marché.
-
-**WG-Gesucht** est la référence pour les chambres en WG et les logements étudiants. L'aspect communautaire signifie que les propriétaires sont souvent plus accessibles, et vous pouvez créer un profil personnel qui reste visible et invite les gens à vous contacter directement.
-
-**Immowelt** et **Kleinanzeigen** (anciennement eBay Kleinanzeigen) méritent également d'être consultés, surtout Kleinanzeigen pour les propriétaires particuliers qui contournent les grandes plateformes. Soyez particulièrement prudent. Ne payez jamais rien avant d'avoir vu le logement en personne et signé un contrat. Une caution n'est due qu'au début de la location, et des « frais de réservation » sont un signe d'arnaque.
-
-Certaines annonces passent par un agent immobilier (Makler). Selon le « Bestellerprinzip », vous ne payez les frais d'agence que si vous avez vous-même mandaté l'agent et qu'il n'a pris le logement en charge qu'en raison de votre recherche. Si c'est le propriétaire qui a mandaté l'agent, c'est lui qui paie. Un agent ne peut jamais vous demander d'avance.
-
-Au-delà des principaux portails, les tableaux d'affichage des universités (physiques et numériques) proposent souvent des chambres publiées par des étudiants quittant Munich. Le Studierendenwerk München Oberbayern gère plus de 9 000 chambres et appartements étudiants à Munich, Freising et Rosenheim, pour environ 400,60 euros par mois en moyenne. Il y a un délai d'attente, alors postulez le plus tôt possible, idéalement plusieurs mois avant votre arrivée.`,
+**Agents immobiliers (Makler) :** vous ne payez que si vous avez mandaté l'agent vous-même et qu'il a pris le logement à cause de votre demande. Sinon, c'est le propriétaire qui paie. Un agent ne peut jamais demander d'avance.`,
         subsections: [
           {
             id: "wg-vs-private",
-            title: "Colocation ou appartement privé",
-            content: `Une WG (Wohngemeinschaft) est un appartement partagé où vous louez une chambre privée et partagez la cuisine, la salle de bain et les espaces communs avec d'autres personnes. C'est de loin l'option la plus abordable et la plus conviviale pour les étudiants et les jeunes professionnels nouvellement arrivés à Munich. Les coûts sont moins élevés, vous avez généralement une communauté immédiate, et beaucoup de colocataires sont heureux de vous aider à vous repérer dans la vie de la ville.
+            title: "Colocation ou logement à vous ?",
+            content: `Pour la plupart des nouveaux arrivants, une **WG** est plus facile au début. Elle coûte moins cher, beaucoup de chambres sont meublées, et ce sont les colocataires qui choisissent, pas une société qui veut trois fiches de paie.
 
-Un appartement privé vous offre plus d'indépendance et d'intimité. C'est la meilleure option une fois que vous êtes installé, que vous avez un revenu stable et que vous avez idéalement déjà établi un historique SCHUFA. Pour la plupart des nouveaux arrivants, commencer en WG puis déménager dans un appartement privé après six à douze mois est un parcours pratique et courant.`,
+Un **logement à vous** est plus facile à obtenir avec un revenu régulier. Une sous-location (Zwischenmiete) de quelques mois est aussi un bon début, tant que vous pouvez y déclarer votre adresse.`,
           },
         ],
       },
       {
         id: "your-application",
-        title: "Constituer un dossier solide",
-        content: `À Munich, votre candidature est votre première impression. D'après notre expérience, les annonces populaires reçoivent des dizaines de réponses, alors se démarquer est essentiel. Les meilleures candidatures sont complètes, soignées et personnalisées.
+        title: "Envoyer un dossier complet",
+        answer:
+          "Écrivez un message court et personnel en allemand et gardez vos documents prêts en un seul PDF. Ne donnez les documents sensibles qu'une fois que le propriétaire vous a choisi.",
+        content: `**Dans le premier message,** dites qui vous êtes, ce que vous étudiez ou faites comme travail, quand vous voulez emménager, combien de personnes y vivront et pourquoi ce logement. Quelques phrases en allemand aident, même si le reste est en anglais.
 
-Commencez par un court message d'introduction en allemand si possible. Vous n'avez pas besoin d'être bilingue, mais même quelques phrases en allemand suivies d'un texte en anglais montre un effort et fait bonne impression auprès des propriétaires particuliers. Présentez-vous, expliquez pourquoi vous venez à Munich, et dites quelque chose de précis sur l'appartement (pas simplement un copier-coller).
+**Ce qu'un propriétaire peut demander, et quand :**
 
-Avec votre message, préparez vos documents sous forme d'un seul PDF bien présenté : une brève lettre de motivation, votre attestation d'inscription ou des informations sur votre emploi et votre employeur, une preuve de revenus comme une fiche de paie, un relevé bancaire ou une attestation de bourse (en masquant les informations dont le propriétaire n'a pas besoin), un rapport de solvabilité destiné aux bailleurs, et une Selbstauskunft remplie (les propriétaires fournissent souvent la leur). N'envoyez pas de copie de votre passeport à des propriétaires que vous n'avez pas rencontrés, car les escrocs s'en servent pour usurper votre identité. Montrer votre pièce d'identité en personne suffit, et un propriétaire n'a pas le droit de la photocopier.
+| Document | Quand |
+| --- | --- |
+| Fiche de renseignements (Selbstauskunft) | Quand vous voulez le logement |
+| Preuve de revenus | Une fois qu'il vous a choisi |
+| Rapport de solvabilité pour bailleurs | Une fois qu'il vous a choisi |
+| Pièce d'identité | À regarder, pas à copier |
 
-La rapidité compte. D'après notre expérience, il est utile de configurer des notifications sur les plateformes que vous utilisez et de répondre dans les deux premières heures suivant la mise en ligne d'une nouvelle annonce.`,
+Vous pouvez laisser vides les questions sur la nationalité, une grossesse, le casier judiciaire ou votre ancien propriétaire. Répondez honnêtement aux questions autorisées.
+
+**Pas encore de dossier SCHUFA ?** La SCHUFA est une agence privée de solvabilité, et elle ne sait rien de vous à votre arrivée. Dites-le, et montrez plutôt un relevé bancaire, une fiche de paie ou une attestation de bourse. Masquez ce dont le propriétaire n'a pas besoin. Il ne peut pas exiger votre copie gratuite des données SCHUFA.`,
+        warning:
+          "N'envoyez pas de copie de votre passeport à quelqu'un que vous n'avez pas rencontré. Les escrocs s'en servent pour usurper des identités.",
       },
       {
         id: "viewing-and-deciding",
-        title: "Les visites et votre décision",
-        content: `Si vous êtes invité à une visite (Besichtigung), traitez-la comme un entretien dans les deux sens. Le propriétaire vous évalue, mais vous évaluez aussi le logement. Arrivez à l'heure, soyez présentable et soyez prêt à confirmer clairement votre situation.
+        title: "Visiter avant de payer",
+        answer:
+          "Ne payez rien avant d'avoir vu le logement en personne et signé le contrat. La caution n'est due qu'au début de la location.",
+        content: `**Pendant la visite, vérifiez :**
 
-Lors de la visite, vérifiez l'état des fenêtres, du chauffage, des équipements de la salle de bain et des appareils inclus. Examinez l'entrée de l'immeuble, les boîtes aux lettres et l'entretien général. Renseignez-vous sur la situation internet, les charges (Nebenkosten) et le montant de la caution. Le maximum légal est de trois mois de Kaltmiete, et vous pouvez la payer en trois mensualités.
+- les fenêtres, le chauffage, la pression de l'eau, l'humidité ou les moisissures
+- quels meubles et appareils restent
+- le loyer charges comprises, la caution et ce que couvrent les charges
+- si vous pouvez y déclarer votre adresse
 
-Si vous postulez depuis l'étranger et ne pouvez pas assister aux visites en personne, certains propriétaires proposeront une visite guidée par appel vidéo. Soyez transparent sur votre situation. De nombreux candidats internationaux font face exactement à ce défi. Ne transférez pourtant aucun argent avant d'avoir vu le logement en personne et signé un contrat.
+**Les signes d'une arnaque :**
 
-Ne vous sentez pas obligé d'accepter un appartement sur lequel vous avez des doutes simplement parce que le marché est compétitif. Faites confiance à votre intuition, surtout si quelque chose dans l'annonce vous semble inhabituel.`,
+- le propriétaire est "à l'étranger" et vous enverra les clés
+- le loyer est bien trop bas pour le quartier
+- on vous demande une caution, des "frais de réservation" ou une copie du passeport avant la visite
+- quelqu'un vous pousse à payer aujourd'hui
+
+Si vous êtes encore à l'étranger, un appel vidéo est un bon premier aperçu, mais ce n'est pas une visite. Réservez d'abord un logement temporaire et décidez une fois sur place.`,
+        warning:
+          "Si vous avez déjà payé un escroc, appelez tout de suite votre banque, prévenez le portail et [portez plainte en ligne](https://portal.onlinewache.polizei.de/de/by/).",
       },
       {
         id: "your-rental-contract",
-        title: "Comprendre votre contrat de location",
-        content: `Votre Mietvertrag (contrat de location) est un document juridiquement contraignant. Prenez le temps de le lire attentivement avant de signer, idéalement avec l'aide d'un germanophone ou d'un outil de traduction pour les sections dont vous n'êtes pas sûr.
-
-Les chiffres clés à comprendre sont la Kaltmiete (le loyer de base hors charges), les Nebenkosten (les charges d'exploitation comme l'eau, le chauffage, l'entretien de l'immeuble) et la Warmmiete (le paiement mensuel total combinant les deux). Demandez toujours un détail de ce qui est inclus dans les Nebenkosten.
-
-La caution ne peut pas dépasser trois mois de Kaltmiete. Vous pouvez la payer en trois mensualités égales, la première au début de la location. Le propriétaire doit la conserver séparément de son propre patrimoine, et les intérêts vous reviennent. Après votre départ, elle vous est restituée, déduction faite des créances légitimes, par exemple pour des dommages dépassant l'usure normale.
-
-Vérifiez le préavis. Pour un contrat à durée indéterminée, il est d'environ trois mois : votre lettre signée doit parvenir au propriétaire au plus tard le troisième jour ouvrable d'un mois, et la location prend alors fin à la fin du deuxième mois qui suit. Un e-mail ou un message WhatsApp ne suffit pas, envoyez donc une lettre signée, idéalement avec preuve de réception. Pour une chambre meublée dans le logement même du propriétaire, le préavis est plus court.
-
-Une fois emménagé, vous devez enregistrer votre adresse dans l'un des Bürgerbüro de Munich (qui dépendent du KVR) dans les deux semaines. Apportez votre passeport ou votre carte d'identité et la Wohnungsgeberbestätigung. Il s'agit de la confirmation écrite d'emménagement que votre propriétaire doit vous remettre dans les deux semaines suivant votre emménagement, et votre contrat de location ne la remplace pas. L'enregistrement (Anmeldung) est une obligation légale, et de nombreuses démarches ultérieures demandent l'attestation d'enregistrement que vous recevez.`,
-      },
-    ],
-    faqs: [
-      {
-        id: "faq-apartment-1",
-        question: "Ai-je besoin d'un rapport SCHUFA et comment en obtenir un ?",
+        title: "Lire le contrat avant de signer",
         answer:
-          "La SCHUFA est l'organisme de renseignement de crédit le plus connu en Allemagne, une entreprise privée. De nombreux propriétaires demandent un rapport de solvabilité pour vérifier que vous payez vos factures. Vous pouvez demander gratuitement votre copie des données SCHUFA (Datenkopie nach Art. 15 DSGVO) sur meineschufa.de aussi souvent que nécessaire, et pas seulement une fois par an. Les propriétaires ne peuvent cependant pas exiger cette copie gratuite, car elle contient bien plus que ce dont ils ont besoin. S'ils veulent vérifier votre solvabilité, remettez-leur un rapport destiné à la location. Si vous êtes nouveau en Allemagne et n'avez pas d'historique SCHUFA, un relevé bancaire ou une fiche de paie peut montrer que vous pouvez payer le loyer. Être transparent à ce sujet dans votre candidature vaut toujours mieux que de ne pas le mentionner.",
+          "Vérifiez quatre choses : le loyer charges comprises, la caution, le préavis et si le contrat se termine à une date fixe.",
+        content: `- **Caution (Kaution) :** trois mois de loyer hors charges au maximum. Vous pouvez la payer en trois mensualités, la première au début de la location. Elle vous est rendue après votre départ, moins les sommes justifiées.
+- **Préavis :** environ trois mois pour un contrat à durée indéterminée. Votre lettre doit arriver au plus tard le troisième jour ouvrable du mois pour que ce mois compte.
+- **Comment résilier :** sur papier, avec votre signature. Un e-mail ou WhatsApp ne compte pas.
+- **Contrat à durée déterminée :** en général, vous ne pouvez pas partir plus tôt. Demandez donc ce qui se passe si vous y êtes obligé.
+
+À la remise des clés, notez chaque rayure dans un état des lieux (Übergabeprotokoll) et prenez des photos. D'après notre expérience, c'est ce qui sauve votre caution plus tard.
+
+Demandez le même jour l'attestation d'emménagement du propriétaire (Wohnungsgeberbestätigung). Vous en avez besoin pour [déclarer votre adresse](/guides/anmeldung-city-registration) dans les deux semaines.`,
       },
       {
-        id: "faq-apartment-2",
-        question: "Qu'est-ce qu'une Selbstauskunft et dois-je la remplir ?",
+        id: "problems-and-help",
+        title: "Trouver de l'aide en cas de problème",
         answer:
-          "Une Selbstauskunft est un formulaire de déclaration personnelle dans lequel vous fournissez des informations sur vos revenus, votre emploi et les personnes qui emménageront avec vous. De nombreux propriétaires la demandent dans le cadre de la candidature, et ils fournissent souvent leur propre version. Remplissez-la toujours honnêtement. Un propriétaire peut vous interroger sur vos revenus, votre emploi et votre employeur, le nombre de personnes qui emménageront et une éventuelle procédure d'insolvabilité en cours. Les questions sur votre nationalité, votre casier judiciaire, une grossesse, votre adhésion à une association de locataires ou les coordonnées de votre ancien propriétaire ne sont pas autorisées, vous pouvez donc les laisser vides.",
-      },
-      {
-        id: "faq-apartment-3",
-        question: "Est-il sûr de payer une caution avant de voir l'appartement ?",
-        answer:
-          "Non. Ne payez jamais avant d'avoir vu le logement en personne et signé un contrat. Une caution n'est due qu'au début de la location. Les arnaques existent même après une vraie visite : en 2025, la police de Munich a signalé des étudiantes qui avaient payé la caution et le premier loyer le jour même de la visite et ont perdu cet argent. Si quelqu'un vous presse de payer pour « sécuriser » un logement, c'est un signal d'alarme majeur d'une arnaque à la location.",
-      },
-      {
-        id: "faq-apartment-4",
-        question: "Combien de temps à l'avance dois-je commencer mes recherches ?",
-        answer:
-          "D'après notre expérience, il est utile de commencer à chercher deux à trois mois avant votre date d'emménagement souhaitée si possible. Le marché munichois est rapide et compétitif, et ce délai vous donne le temps de postuler à plusieurs logements sans vous sentir pressé. Si vous déménagez depuis l'étranger, rejoindre des groupes d'étudiants marocains à Munich peut également vous aider à trouver des sous-locations ou un hébergement temporaire pendant que vous cherchez sur place.",
+          "Le conseil aux locataires de la ville est gratuit. Demandez-leur avant de payer une somme que vous ne comprenez pas ou de renoncer à votre caution.",
+        content: `- **Conseil de la ville (Mietberatung) :** gratuit, pour les logements à Munich. Franziskanerstraße 8, téléphone 089 233-40200.
+- **Association de locataires (Mieterverein München) :** 120 euros par an, deux ans au minimum, conseil juridique compris.
+- **Conseil juridique du Studierendenwerk :** gratuit pour les étudiants, par téléphone.
+
+**Le décompte annuel des charges** doit vous parvenir dans les 12 mois après la fin de la période concernée. Ensuite, le propriétaire ne peut en général plus réclamer de supplément. Vous avez alors 12 mois pour contester.`,
       },
     ],
     resources: [
@@ -112,364 +135,531 @@ Une fois emménagé, vous devez enregistrer votre adresse dans l'un des Bürgerb
       {
         id: "res-apartment-2",
         title: "WG-Gesucht",
-        description:
-          "La meilleure plateforme pour les chambres en colocation et logements étudiants",
+        description: "Chambres en colocation et sous-locations",
       },
       {
         id: "res-apartment-3",
-        title: "Studierendenwerk München Oberbayern",
-        description: "Résidences étudiantes à Munich, Freising et Rosenheim",
+        title: "Résidences étudiantes du Studierendenwerk",
+        description: "Prix, délais d'attente et candidature",
+      },
+      {
+        id: "res-apartment-5",
+        title: "Conseil aux locataires de la ville (Mietberatung)",
+        description: "Conseil gratuit pour les locataires à Munich, en allemand",
       },
       {
         id: "res-apartment-4",
         title: "Copie gratuite des données SCHUFA",
-        description:
-          "Demandez votre copie gratuite des données SCHUFA (Art. 15 RGPD), aussi souvent que nécessaire",
+        description: "Voyez ce que la SCHUFA a enregistré sur vous (art. 15 RGPD)",
       },
     ],
     dossier: {
       facts: [
         {
-          id: "deposit",
-          value:
-            "La caution ne peut pas dépasser trois mois de loyer hors charges, et vous pouvez la payer en trois mensualités.",
+          id: "no-prepayment",
+          value: "Ne payez rien avant d'avoir vu le logement en personne et signé le contrat.",
         },
         {
-          id: "no-prepayment",
+          id: "deposit",
           value:
-            "Ne payez jamais rien avant d'avoir vu le logement en personne et signé le contrat.",
+            "La caution est de trois mois de loyer hors charges au maximum, payable en trois fois.",
         },
         {
           id: "broker-fee",
-          value:
-            "Vous ne payez des frais d'agence que si vous avez vous-même mandaté l'agent. Sinon, c'est le propriétaire qui paie.",
-        },
-        {
-          id: "rent-brake",
-          value:
-            "Jusqu'à fin 2029, un nouveau loyer ne peut pas dépasser de plus de 10 % le Mietspiegel. Les logements loués pour la première fois après octobre 2014 sont exemptés.",
+          value: "Vous ne payez un agent que si vous l'avez mandaté vous-même.",
         },
         {
           id: "registration",
-          value:
-            "Votre propriétaire doit confirmer votre emménagement dans les deux semaines, et vous devez vous enregistrer dans les deux semaines suivant votre emménagement.",
+          value: "Déclarez votre adresse dans les deux semaines après l'emménagement.",
         },
       ],
       documents: [
         {
-          id: "passport-or-id",
-          label: "Passeport ou carte d'identité",
-          note: "Montrez-le en personne. Un propriétaire n'a pas le droit de le photocopier, n'envoyez donc pas de copie.",
+          id: "cover-letter",
+          label: "Courte lettre de présentation",
+          note: "Qui vous êtes, combien de personnes emménagent et pourquoi ce logement.",
+        },
+        {
+          id: "job-or-enrolment",
+          label: "Certificat de scolarité ou informations sur votre emploi",
+          note: "Où vous étudiez, ou votre métier et votre employeur.",
+        },
+        {
+          id: "selbstauskunft",
+          label: "Fiche de renseignements (Selbstauskunft)",
+          note: "Le propriétaire a souvent son propre formulaire.",
         },
         {
           id: "proof-of-income",
           label: "Preuve de revenus",
-          note: "Une fiche de paie ou un relevé bancaire, en masquant ce dont le propriétaire n'a pas besoin. Seulement une fois que vous êtes choisi.",
-        },
-        {
-          id: "job-or-enrolment",
-          label: "Attestation d'inscription ou informations sur votre emploi",
-          note: "Où vous étudiez, ou votre emploi et votre employeur.",
+          note: "Fiche de paie, relevé bancaire ou attestation de bourse. Seulement une fois choisi.",
         },
         {
           id: "tenant-credit-report",
           label: "Rapport de solvabilité pour bailleurs",
-          note: "Un rapport destiné à la location. Un propriétaire ne peut pas exiger votre copie gratuite des données SCHUFA.",
+          note: "Seulement si vous avez déjà un historique en Allemagne.",
         },
         {
-          id: "selbstauskunft",
-          label: "Formulaire de déclaration personnelle (Selbstauskunft)",
-          note: "Répondez honnêtement aux questions autorisées. Les questions sur la nationalité, une grossesse ou le casier judiciaire ne sont pas autorisées.",
-        },
-        {
-          id: "cover-letter",
-          label: "Courte lettre de motivation",
-          note: "Qui vous êtes, combien de personnes emménageront et pourquoi ce logement.",
+          id: "passport-or-id",
+          label: "Passeport ou carte d'identité",
+          note: "Montrez-le en personne. N'envoyez pas de copie.",
         },
       ],
     },
   },
 
-  "anmeldung-city-registration": {
-    title: "Comment effectuer votre Anmeldung à Munich",
+  "first-30-days-munich": {
+    title: "Vos 30 premiers jours à Munich",
     summary:
-      "L'Anmeldung est votre enregistrement officiel auprès de la ville de Munich. C'est l'une des premières choses à faire après votre arrivée, et presque tout le reste en dépend. Voici exactement comment procéder.",
+      "Chaque document obtenu les premières semaines ouvre la porte au suivant. Suivez ces étapes dans l'ordre et vous ne manquerez aucun délai.",
     sections: [
       {
-        id: "what-is-anmeldung",
-        title: "Qu'est-ce que l'Anmeldung et pourquoi est-elle importante ?",
-        content: `L'Anmeldung est l'enregistrement de votre adresse auprès de la ville de Munich. En Allemagne, ce n'est ni facultatif ni une simple formalité. C'est une obligation légale : vous devez vous enregistrer dans les deux semaines suivant votre emménagement dans un logement. La loi n'exige pas que l'adresse soit permanente.
-
-De nombreuses autres démarches en dépendent. Les banques, les administrations et les propriétaires demandent souvent une preuve de votre adresse enregistrée, et c'est votre premier enregistrement qui déclenche l'envoi de votre numéro fiscal, dont votre employeur a besoin avant votre première fiche de paie. C'est pourquoi cette démarche doit figurer en tête de votre liste.
-
-Lors du rendez-vous, vous recevez une confirmation d'enregistrement (Anmeldebestätigung), un document imprimé qui indique votre nouvelle adresse. Si l'on vous demande plus tard une Meldebescheinigung officielle, vous pouvez la demander séparément. Elle est gratuite au format PDF via le service en ligne de la ville une fois que vous êtes enregistré à Munich, ou coûte 5 euros sur papier. Conservez votre confirmation en lieu sûr.`,
+        id: "before-you-land",
+        title: "Préparer ces choses avant le voyage",
+        answer:
+          "Réglez une première adresse, l'assurance maladie et l'argent du départ. Ce sont les trois choses les plus longues une fois sur place.",
+        content: `- **Une adresse que vous pouvez déclarer.** Avant de réserver, demandez si le propriétaire signera l'attestation d'emménagement (Wohnungsgeberbestätigung). Un hôtel ou une auberge ne compte pas comme un emménagement.
+- **L'assurance maladie.** Les étudiants choisissent une caisse publique, qui informe ensuite l'université. Il vous faut aussi une assurance voyage pour les jours avant le début du semestre.
+- **Une résidence étudiante.** Postulez le plus tôt possible. L'attente dure souvent plusieurs semestres.
+- **Vos originaux.** Acte de naissance, diplômes et relevés, avec des traductions certifiées. D'après notre expérience, ils sont bien plus difficiles à obtenir depuis l'étranger.
+- **De l'argent pour les premières semaines.** La caution et le premier loyer arrivent avant le premier versement du compte bloqué.`,
       },
       {
-        id: "when-to-register",
-        title: "Quand s'enregistrer",
-        content: `La loi allemande vous impose d'effectuer votre Anmeldung dans les **14 jours** suivant votre emménagement dans votre logement à Munich. Cela vaut aussi lorsque vous déménagez à l'intérieur de la ville. Vous ne pouvez pas vous enregistrer avant d'avoir emménagé, car un enregistrement à une date future n'est pas légalement possible. En pratique, enregistrez-vous dès que possible, car vos autres démarches en dépendent.
+        id: "register-address",
+        title: "Déclarer votre adresse",
+        answer:
+          "Réservez un rendez-vous au Bürgerbüro dès que vous connaissez votre date d'emménagement. Vous devez vous déclarer dans les 14 jours après l'emménagement.",
+        content: `1. Faites signer la Wohnungsgeberbestätigung quand vous recevez les clés.
+2. Réservez un rendez-vous dans l'un des six Bürgerbüros. Rien n'est possible sans rendez-vous.
+3. Apportez votre passeport et l'attestation signée.
+4. Gardez l'attestation d'enregistrement que vous recevez. Banques et administrations la demanderont.
+5. Mettez votre nom complet sur la boîte aux lettres le jour même. Les documents suivants arrivent par courrier.
 
-Un séjour à l'hôtel ou en auberge de jeunesse ne compte pas comme un emménagement. Si vous n'êtes enregistré nulle part ailleurs en Allemagne, vous ne devez vous enregistrer qu'à partir du moment où ce séjour dépasse trois mois. En revanche, une sous-location ou un meublé temporaire compte comme un logement : le délai de 14 jours commence le jour de votre emménagement, même si vous prévoyez de déménager bientôt.
-
-Point important : vous ne pouvez vous enregistrer qu'à une adresse où vous vivez réellement. Votre propriétaire, ou la personne qui vous fournit le logement, doit confirmer votre emménagement par écrit dans les deux semaines. Cette confirmation s'appelle la **Wohnungsgeberbestätigung** (confirmation du bailleur). Demandez-la lors de la signature du bail ou dès votre emménagement. Si vous ne l'avez pas encore, vous pouvez quand même vous enregistrer en remplissant la déclaration de la ville expliquant pourquoi elle manque, puis la remettre plus tard.`,
+Tous les détails sont dans notre [guide de l'Anmeldung](/guides/anmeldung-city-registration).`,
+        warning: "Une déclaration tardive peut vous coûter une amende jusqu'à 1 000 euros.",
       },
       {
-        id: "what-you-need",
-        title: "Ce que vous devez apporter au Bürgerbüro",
-        content: `Apportez les originaux des documents suivants à votre rendez-vous :
+        id: "bank-and-sim",
+        title: "Ouvrir un compte et prendre une carte SIM",
+        answer:
+          "Il vous faut un compte (IBAN) pour le loyer, le salaire et l'assurance, et un numéro allemand pour presque chaque formulaire.",
+        content: `- **Carte SIM :** commencez par une carte prépayée. Il faut prouver votre identité pour l'activer, gardez donc votre passeport à portée de main.
+- **Compte bancaire :** beaucoup de banques demandent l'attestation d'enregistrement. Toute personne en séjour légal dans l'UE peut demander un compte de base (Basiskonto), même sans adresse fixe.
+- **Compte bloqué :** donnez votre nouvel IBAN au prestataire pour recevoir le versement mensuel.
 
-**Votre passeport ou votre carte d'identité.** Il en faut un en cours de validité pour chaque personne que vous enregistrez, enfants compris. Les citoyens allemands apportent leur carte d'identité, ainsi que leur passeport s'ils en ont un, afin que l'adresse puisse être mise à jour.
-
-**Wohnungsgeberbestätigung.** Le formulaire signé par votre propriétaire qui confirme votre emménagement. Vous pouvez le télécharger sur le site de la ville et demander à votre propriétaire de le remplir et de le signer avant votre rendez-vous. Si vous ne l'avez pas encore, apportez à la place la déclaration de la ville sur la confirmation manquante.
-
-**Le formulaire d'enregistrement (Meldeschein).** Il ne figure pas sur la liste des documents exigés par la ville, mais le remplir avant votre venue vous fait gagner du temps. Vous pouvez le télécharger sur le site de la ville. Les colocataires s'enregistrent chacun pour soi, mais les époux, partenaires et enfants qui emménagent ensemble partagent un seul formulaire, et l'un d'eux peut enregistrer tout le monde.
-
-**Une procuration, si quelqu'un s'enregistre à votre place.** La personne que vous envoyez a besoin d'une Vollmacht signée, de sa propre pièce d'identité et des pièces d'identité originales de toutes les personnes à enregistrer. Le formulaire de la ville comprend une page de Vollmacht.
-
-**Vos papiers de véhicule, si vous avez une voiture.** Vous pouvez faire mettre à jour l'adresse sur vos papiers de véhicule lors du même rendez-vous si vous gardez votre plaque d'immatriculation. Cela coûte 12,60 euros.
-
-Avoir tous vos documents en ordre avant de partir rend le rendez-vous plus simple.`,
+Plus de détails dans notre guide des [applis et de la banque](/guides/essential-apps-munich).`,
       },
       {
-        id: "the-appointment",
-        title: "Prendre rendez-vous et ce qui vous attend",
-        content: `Les rendez-vous pour l'Anmeldung se prennent via le système de réservation en ligne de la ville sur stadt.muenchen.de. Il existe six Bürgerbüros (bureaux du service aux citoyens) : Orleansplatz, Leonrodstraße, Scheidplatz, Forstenrieder Allee, Pasing et Ruppertstraße. Vous pouvez choisir n'importe lequel.
+        id: "finish-enrolment",
+        title: "Terminer votre inscription, si vous étudiez",
+        answer:
+          "Votre lettre d'admission fixe le délai. Ce qui bloque le plus souvent, c'est l'avis de l'assurance et les frais de semestre.",
+        content: `1. Demandez à votre caisse d'envoyer l'avis numérique à votre université.
+2. Payez les frais de semestre avec la référence exacte.
+3. Déposez ou envoyez les documents listés dans votre lettre d'admission.
+4. Téléchargez votre certificat de scolarité. Il vous le faut pour l'abonnement étudiant et le titre de séjour.
 
-Les Bürgerbüros ne reçoivent que sur rendez-vous, il n'est donc pas possible de s'y présenter sans réservation. D'après notre expérience, les créneaux partent le plus vite autour de la rentrée universitaire, en octobre et en avril. Si vous ne trouvez pas de rendez-vous dans votre délai de 14 jours, réservez le premier créneau disponible et surveillez les annulations. Si vous remplissez les conditions de l'enregistrement en ligne (voir ci-dessous), vous évitez complètement l'attente.
-
-Lors du rendez-vous, l'agent vérifie vos documents, traite votre enregistrement et vous remet votre **confirmation d'enregistrement** sur place. Conservez-la précieusement, car on pourra vous la demander.
-
-Les formulaires sont en allemand. D'après notre expérience, le personnel est généralement serviable, même si votre allemand est limité.`,
-        subsections: [
-          {
-            id: "online-option",
-            title: "Peut-on s'enregistrer en ligne ?",
-            content: `Oui, si vous remplissez les conditions. Munich accepte l'enregistrement en ligne via le service national wohnsitzanmeldung.gov.de, et il est gratuit. Il vous faut une carte d'identité allemande ou une carte eID avec la fonction d'identification en ligne activée, son code PIN à 6 chiffres, et un smartphone compatible NFC avec l'application AusweisApp. Vous téléversez aussi votre Wohnungsgeberbestätigung. Ce service est destiné aux personnes qui déménagent à l'intérieur de l'Allemagne, car il récupère vos données depuis votre enregistrement précédent. Si vous arrivez de l'étranger avec un passeport, enregistrez-vous en personne dans un Bürgerbüro.`,
-          },
-        ],
+Vous n'avez pas à attendre l'Anmeldung pour vous inscrire. Voir [votre premier semestre](/guides/student-life-munich).`,
       },
       {
-        id: "after-registration",
-        title: "Après votre enregistrement",
-        content: `Une fois enregistré, vous recevez immédiatement votre confirmation d'enregistrement. Après votre premier enregistrement en Allemagne, l'Office fédéral central des impôts (Bundeszentralamt für Steuern, BZSt) vous envoie par courrier votre **Steueridentifikationsnummer** (numéro d'identification fiscale), à votre adresse enregistrée. Cela prend environ deux à quatre semaines. Inscrivez votre nom complet de façon lisible sur votre boîte aux lettres pour que le courrier vous parvienne. S'il n'arrive pas, vous pouvez demander au BZSt de le renvoyer via son formulaire en ligne.
+        id: "apply-permit",
+        title: "Demander votre titre de séjour",
+        answer:
+          "Faites la demande en ligne juste après l'Anmeldung, et toujours avant l'expiration de votre visa. Aucun rendez-vous n'est nécessaire pour la demande.",
+        content: `À Munich, le traitement peut durer jusqu'à 10 mois. Si vous faites la demande à temps, votre séjour reste légal jusqu'à la décision.
 
-Votre numéro fiscal est un numéro permanent qui vous est attribué en Allemagne. Votre employeur en a besoin avant votre première fiche de paie. Si vous commencez un emploi peu après votre arrivée, prévenez votre employeur qu'il devra peut-être attendre quelques semaines, ou que vous le lui transmettrez dès réception de la lettre.
+Enregistrez la page de confirmation en PDF dès l'envoi du formulaire. C'est votre preuve pour l'employeur et les autres administrations.
 
-Si vous changez d'adresse à Munich, vous devez effectuer une **Ummeldung** (changement d'adresse) dans les 14 jours suivant votre déménagement. Cela vaut même pour un déménagement dans le même immeuble, par exemple à un autre étage. La procédure est identique à celle de l'Anmeldung initiale. Vous n'avez pas besoin de vous désenregistrer de votre ancienne adresse en Allemagne, cela se fait automatiquement.`,
+Les citoyens de l'UE sautent cette étape. Les autres trouvent les documents et les coûts dans notre [guide du titre de séjour](/guides/residence-permit-students).`,
+        warning:
+          "Si votre visa expire avant la demande, vous perdez cette protection et votre séjour n'est peut-être plus légal.",
+      },
+      {
+        id: "open-letters",
+        title: "Ouvrir chaque lettre",
+        answer:
+          "Dans les semaines après l'Anmeldung, plusieurs lettres arrivent. Certaines font courir un délai, regardez donc la boîte aux lettres tous les jours ou tous les deux jours.",
+        content: `| Lettre | Quoi faire |
+| --- | --- |
+| Numéro fiscal (Steuer-ID), après 2 à 4 semaines environ | À garder toute la vie. Votre employeur en a besoin. |
+| Redevance audiovisuelle (Rundfunkbeitrag) | Répondre. Une seule personne paie par logement. |
+| Carte d'assurance maladie | À prendre à chaque visite chez le médecin. |
+| Office des étrangers | Envoyer ce qui est demandé avant la date indiquée. |
+
+Notre guide des [lettres et contrats](/guides/letters-contracts-scams) montre comment répondre.`,
+      },
+      {
+        id: "free-help",
+        title: "Trouver de l'aide gratuite sur place",
+        answer:
+          "Le Welcome Center de la ville, Ruppertstraße 11, aide les nouveaux arrivants pour les démarches, le travail, la langue et le logement. Sans rendez-vous.",
+        content: `**Horaires :** lundi et vendredi de 9 à 13 h, mardi et jeudi de 9 à 13 h et de 14 à 17 h, mercredi de 10 à 15 h.
+
+**Pour un suivi plus long, aussi gratuit :**
+
+- **à partir de 27 ans :** conseil en migration pour adultes (MBE)
+- **moins de 27 ans :** service de migration pour les jeunes (JMD)
+- **étudiants :** conseil social, juridique et psychologique du Studierendenwerk
+
+Appelez ou écrivez avant d'y aller, et demandez quelles langues y sont parlées.`,
       },
     ],
     faqs: [
       {
-        id: "faq-anmeldung-1",
-        question: "Que se passe-t-il si je dépasse le délai de 14 jours ?",
+        id: "faq-first-1",
+        question: "J'ai une sous-location de deux mois seulement. Dois-je quand même me déclarer ?",
         answer:
-          "Un enregistrement tardif constitue une infraction administrative passible d'une amende pouvant aller jusqu'à 1 000 euros. Si vous avez dépassé le délai, enregistrez-vous dès que possible. Ne tardez pas une fois que vous avez emménagé.",
+          "Si vous vous installez à Munich, oui : dans les 14 jours, puis de nouveau quand vous changez d'adresse. Il existe une exception pour les personnes qui vivent normalement à l'étranger et ne restent qu'un temps. Elles doivent se déclarer après trois mois. Si vous êtes venu étudier ou travailler, ne comptez pas dessus, car le titre de séjour, le numéro fiscal et le compte bancaire dépendent de cette déclaration.",
       },
       {
-        id: "faq-anmeldung-2",
-        question:
-          "Mon propriétaire refuse de me donner la Wohnungsgeberbestätigung. Que puis-je faire ?",
+        id: "faq-first-2",
+        question: "Je ne trouve aucun rendez-vous au Bürgerbüro dans les 14 jours. Que faire ?",
         answer:
-          "En droit allemand, votre propriétaire doit vous fournir la Wohnungsgeberbestätigung dans un délai de deux semaines suivant votre emménagement. S'il refuse ou tarde, vous devez en informer sans délai le bureau d'enregistrement. À Munich, vous pouvez vous enregistrer malgré tout grâce à la déclaration de la ville sur la confirmation manquante, puis envoyer la confirmation plus tard via le formulaire de contact de la ville. D'après notre expérience, si vous logez dans une résidence universitaire, l'administration de la résidence s'occupe de ce document pour vous.",
+          "Réservez le premier rendez-vous disponible dans l'un des six bureaux et continuez à guetter les annulations. Gardez une capture d'écran qui montre que vous avez essayé.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-first-1",
+        title: "Welcome Center München",
+        description: "Conseil gratuit pour les nouveaux arrivants, sans rendez-vous",
       },
       {
-        id: "faq-anmeldung-3",
-        question: "Puis-je m'enregistrer à l'adresse d'un ami temporairement ?",
+        id: "res-first-2",
+        title: "Conseil en migration pour adultes (MBE)",
+        description: "Adresses et contacts, à partir de 27 ans",
+      },
+      {
+        id: "res-first-3",
+        title: "Service de migration pour les jeunes (JMD)",
+        description: "Adresses et contacts, moins de 27 ans",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "register",
+          value: "Déclarez votre adresse dans les 14 jours après l'emménagement.",
+        },
+        {
+          id: "permit",
+          value: "Demandez votre titre de séjour avant l'expiration de votre visa.",
+        },
+        {
+          id: "help",
+          value: "Aide gratuite sans rendez-vous : Welcome Center, Ruppertstraße 11.",
+        },
+      ],
+      documents: [
+        { id: "passport", label: "Passeport, avec votre visa s'il vous en fallait un" },
+        {
+          id: "landlord-confirmation",
+          label: "Wohnungsgeberbestätigung (attestation du propriétaire)",
+          note: "Signée quand vous emménagez.",
+        },
+        { id: "admission", label: "Lettre d'admission ou contrat de travail" },
+        { id: "insurance", label: "Preuve d'assurance maladie" },
+        { id: "funds", label: "Preuve de ressources", note: "Par exemple votre compte bloqué." },
+        {
+          id: "certificates",
+          label: "Acte de naissance et diplômes, avec traductions",
+          note: "Les originaux. Ils peuvent servir plus tard pour le séjour, un emploi ou un mariage.",
+        },
+      ],
+      action: { title: "Réserver un rendez-vous au Bürgerbüro" },
+    },
+  },
+
+  "anmeldung-city-registration": {
+    title: "Comment faire votre Anmeldung à Munich",
+    summary:
+      "L'Anmeldung déclare votre adresse à la ville. Elle est gratuite et obligatoire, et votre numéro fiscal, votre compte bancaire et votre titre de séjour en dépendent.",
+    sections: [
+      {
+        id: "when-to-register",
+        title: "Vérifier quand vous devez vous déclarer",
         answer:
-          "Uniquement si vous y vivez réellement. La personne qui vous fournit la chambre doit signer la Wohnungsgeberbestätigung pour vous. Proposer une adresse pour un enregistrement alors que personne n'y emménage réellement est interdit et passible d'une amende pouvant aller jusqu'à 50 000 euros. Enregistrez-vous toujours à l'adresse où vous vivez réellement, même si elle est temporaire.",
+          "Déclarez-vous dans les 14 jours après l'emménagement. Pas avant, car la ville n'accepte pas de date future.",
+        content: `C'est aussi vrai si vous déménagez dans Munich, même à un autre étage du même immeuble.
+
+**C'est un emménagement** si vous louez une chambre, un logement ou une sous-location et que vous y vivez.
+
+**Ce n'en est pas un** si vous êtes à l'hôtel ou en auberge. Si vous n'êtes déclaré nulle part en Allemagne, vous ne devez le faire que si ce séjour dépasse trois mois.
+
+**Deux exceptions pour les courts séjours :** si vous êtes déjà déclaré en Allemagne, vous pouvez utiliser un deuxième logement jusqu'à six mois sans le déclarer. Si vous vivez normalement à l'étranger et n'êtes ici que pour un temps, vous devez vous déclarer après trois mois. Si vous êtes venu étudier ou travailler, déclarez-vous dans les 14 jours.`,
+        warning: "Une déclaration tardive peut coûter une amende jusqu'à 1 000 euros.",
+      },
+      {
+        id: "the-appointment",
+        title: "Réserver un rendez-vous",
+        answer:
+          "Réservez en ligne sur stadt.muenchen.de. Vous pouvez choisir n'importe lequel des six Bürgerbüros, et aucun ne reçoit sans rendez-vous.",
+        content: `Les six bureaux sont Orleansplatz, Leonrodstraße, Scheidplatz, Forstenrieder Allee, Pasing et Ruppertstraße.
+
+Si rien n'est libre dans vos 14 jours :
+
+1. Réservez le premier créneau que vous voyez, dans n'importe quel bureau.
+2. Gardez une capture d'écran qui montre que vous avez essayé à temps.
+3. Regardez de nouveau le matin. D'après notre expérience, les créneaux annulés réapparaissent à ce moment.
+
+C'est au début des semestres, en octobre et en avril, que c'est le plus difficile.`,
+        subsections: [
+          {
+            id: "online-option",
+            title: "Se déclarer en ligne à la place",
+            content: `C'est possible si vous **déménagez à l'intérieur de l'Allemagne** et avez une carte d'identité allemande ou une carte eID pour citoyens de l'UE avec la fonction en ligne activée. C'est gratuit sur [wohnsitzanmeldung.gov.de](https://wohnsitzanmeldung.gov.de).
+
+Si vous arrivez de l'étranger avec un passeport, vous devez y aller en personne.`,
+          },
+        ],
+      },
+      {
+        id: "what-you-need",
+        title: "Apporter ces documents",
+        answer:
+          "Il vous faut deux choses : un passeport ou une carte d'identité valide pour chaque personne, et l'attestation d'emménagement du propriétaire. Apportez les originaux.",
+        content: `**Wohnungsgeberbestätigung.** La personne qui vous donne le logement doit la signer dans les deux semaines après l'emménagement. Utilisez le [formulaire de la ville](https://stadt.muenchen.de/dms/Home/Stadtverwaltung/Kreisverwaltungsreferat/fachspezifisch/HA-II/Buergerbuero/Dokumente/Wohnungsgeberbestaetigung_Internet). Votre contrat de location ne la remplace pas.
+
+**Le formulaire de déclaration (Meldeschein).** Facultatif, mais le remplir chez vous fait gagner du temps.
+
+Une famille qui emménage ensemble peut utiliser un seul formulaire, et une personne peut y aller pour tous. Les colocataires y vont chacun pour soi. Quelqu'un d'autre peut y aller pour vous avec une procuration signée (Vollmacht), sa pièce d'identité et la vôtre en original.`,
+        subsections: [
+          {
+            id: "landlord-refuses",
+            title: "Si le propriétaire ne signe pas",
+            content: `Ne l'attendez pas. Remplissez la déclaration de la ville sur l'attestation manquante (Erklärung zur fehlenden Wohnungsgeberbestätigung), faites votre Anmeldung avec elle et remettez l'attestation plus tard. La loi oblige le propriétaire à vous la donner.`,
+          },
+        ],
+        warning:
+          "Ne vous déclarez jamais à une adresse où vous n'habitez pas. Proposer une fausse adresse peut coûter jusqu'à 50 000 euros d'amende.",
+      },
+      {
+        id: "what-is-anmeldung",
+        title: "Aller au rendez-vous",
+        answer:
+          "L'agent saisit vos données et vous donne l'attestation d'enregistrement (Anmeldebestätigung) sur place. Vérifiez votre nom et votre adresse avant de partir.",
+        content: `Une lettre fausse dans votre nom peut vous suivre dans le numéro fiscal, le compte bancaire et le titre de séjour. Faites-la corriger tout de suite.
+
+Les formulaires sont en allemand. D'après notre expérience, le personnel aide même si votre allemand est limité, et vous pouvez venir accompagné.
+
+Si on vous demande plus tard une **Meldebescheinigung**, c'est un autre certificat. En PDF, il est gratuit par le service en ligne de la ville. Sur papier, il coûte 5 euros.`,
+      },
+      {
+        id: "after-registration",
+        title: "Attendre votre numéro fiscal",
+        answer:
+          "Après votre première déclaration en Allemagne, le numéro fiscal arrive par courrier en deux à quatre semaines environ. Il reste le même toute votre vie.",
+        content: `- **Mettez votre nom complet sur la boîte aux lettres.** Sinon, la lettre repart.
+- **Prévenez votre employeur** si vous commencez avant de le recevoir. Il en a besoin pour la première paie.
+- **S'il n'arrive pas,** demandez au service fiscal fédéral (BZSt) de le renvoyer avec son formulaire en ligne.
+
+Vous pouvez maintenant ouvrir un compte et [demander votre titre de séjour](/guides/residence-permit-students). Une lettre sur la [redevance audiovisuelle](/guides/letters-contracts-scams) arrivera aussi. Elle est vraie, répondez-y.
+
+Au prochain déménagement, déclarez la nouvelle adresse dans les 14 jours. Vous ne faites une Abmeldung que si vous quittez l'Allemagne.`,
       },
     ],
     resources: [
       {
         id: "res-anmeldung-1",
-        title: "Prise de rendez-vous au Bürgerbüro de Munich",
-        description: "Prenez rendez-vous pour votre Anmeldung ici",
+        title: "Réserver un rendez-vous au Bürgerbüro",
+        description: "Les six bureaux dans un seul calendrier",
       },
       {
         id: "res-anmeldung-2",
-        title: "Wohnungsgeberbestätigung Form",
-        description: "Formulaire officiel de confirmation du propriétaire",
+        title: "Formulaire Wohnungsgeberbestätigung",
+        description: "À faire signer par votre propriétaire",
       },
     ],
     dossier: {
       facts: [
-        {
-          id: "deadline",
-          value:
-            "Enregistrez-vous dans les deux semaines suivant votre emménagement. Il n'est pas possible de le faire avant d'avoir emménagé.",
-        },
+        { id: "deadline", value: "Dans les 14 jours après l'emménagement, pas avant." },
         {
           id: "cost",
-          value:
-            "L'enregistrement est gratuit. La mise à jour de l'adresse sur vos papiers de véhicule lors du même rendez-vous coûte 12,60 euros.",
+          value: "Gratuit. Changer l'adresse sur la carte grise coûte 12,60 euros.",
         },
         {
           id: "where",
-          value:
-            "Rendez-vous dans l'un des six Bürgerbüros de Munich, uniquement sur rendez-vous. Pas de passage sans réservation.",
-        },
-        {
-          id: "online",
-          value:
-            "Si vous avez une carte d'identité allemande ou une carte eID avec la fonction en ligne et que vous déménagez à l'intérieur de l'Allemagne, vous pouvez vous enregistrer en ligne gratuitement.",
+          value: "Dans l'un des six Bürgerbüros de Munich, sur rendez-vous uniquement.",
         },
       ],
       documents: [
         {
           id: "valid-id",
-          label: "Passeport ou carte d'identité en cours de validité",
-          note: "Un pour chaque personne enregistrée, enfants compris.",
+          label: "Passeport ou carte d'identité valide",
+          note: "Pour chaque personne déclarée, enfants compris.",
         },
         {
           id: "wohnungsgeberbestaetigung",
-          label: "Wohnungsgeberbestätigung (confirmation du bailleur)",
-          note: "Signée par votre propriétaire. Si elle manque, apportez la déclaration de la ville sur la confirmation manquante.",
+          label: "Wohnungsgeberbestätigung (attestation du propriétaire)",
+          note: "Signée. Si elle manque, apportez la déclaration de la ville.",
         },
         {
           id: "registration-form",
-          label: "Formulaire d'enregistrement (Meldeschein)",
-          note: "Recommandé. Le remplir à l'avance fait gagner du temps.",
+          label: "Formulaire de déclaration (Meldeschein)",
+          note: "Fait gagner du temps si vous le remplissez chez vous.",
         },
         {
           id: "power-of-attorney",
           label: "Procuration (Vollmacht)",
-          note: "Uniquement si quelqu'un s'enregistre à votre place. Cette personne apporte aussi sa propre pièce d'identité.",
+          note: "Seulement si quelqu'un y va pour vous.",
         },
         {
           id: "vehicle-papers",
-          label: "Certificat d'immatriculation (Zulassungsbescheinigung Teil I)",
-          note: "Uniquement pour mettre à jour vos papiers de voiture lors du même rendez-vous, en gardant votre plaque.",
+          label: "Carte grise (Zulassungsbescheinigung Teil I)",
+          note: "Seulement si vous avez une voiture et gardez votre plaque.",
         },
       ],
-      action: { title: "Prendre rendez-vous au Bürgerbüro" },
+      action: { title: "Réserver un rendez-vous au Bürgerbüro" },
     },
   },
 
   "residence-permit-students": {
-    title: "Obtenir votre titre de séjour en tant qu'étudiant à Munich",
+    title: "Obtenir votre titre de séjour étudiant à Munich",
     summary:
-      "Si vous êtes un étudiant non-européen en Allemagne, vous avez besoin d'un titre de séjour valide pour y rester et étudier légalement. Ce guide explique les différents types de permis, les documents nécessaires et la demande en ligne auprès de la Servicestelle für Zuwanderung und Einbürgerung de Munich, qui fait partie du KVR.",
+      "Sans nationalité de l'UE, il vous faut un titre de séjour pour étudier ici. La demande se fait en ligne, sans rendez-vous. Le plus important est de la faire avant l'expiration de votre visa.",
     sections: [
       {
         id: "do-you-need-one",
-        title: "Qui a besoin d'un titre de séjour ?",
-        content: `**Les ressortissants de l'UE** n'ont pas besoin de titre de séjour pour vivre et étudier en Allemagne. La libre circulation des personnes s'applique pleinement, et une simple Anmeldung suffit pour régulariser votre présence administrative.
+        title: "Vérifier s'il vous faut un titre",
+        answer:
+          "Les citoyens de l'UE n'en ont pas besoin. Tous les autres si, y compris les citoyens du Maroc, de l'Algérie et de la Tunisie.",
+        content: `| Vous êtes arrivé | Faites la demande |
+| --- | --- |
+| Avec un visa national (D) | Avant l'expiration du visa |
+| Sans visa, par exemple des États-Unis, du Royaume-Uni, du Canada ou du Japon | Dans les 90 jours après l'entrée en Allemagne |
 
-**Les ressortissants de pays tiers**, dont les Marocains, les Algériens et les Tunisiens, ont quant à eux l'obligation d'obtenir une **Aufenthaltserlaubnis** (autorisation de séjour) pour pouvoir rester légalement en Allemagne au-delà de leur visa initial.
-
-La plupart des étudiants arrivent avec un visa national (type D), une vignette collée dans le passeport avec une date de fin précise. Déclarez d'abord votre adresse au Bürgerbüro. Ensuite, avant l'expiration de ce visa, déposez en ligne une demande de titre de séjour auprès de la Servicestelle für Zuwanderung und Einbürgerung, qui fait partie du KVR. C'est essentiel. Si vous déposez votre demande à temps, votre séjour reste légal jusqu'à la décision de l'administration. Si vous laissez d'abord expirer votre visa, vous perdez cette protection automatique, ce qui peut nuire à votre statut légal et à vos futures demandes de visa.
-
-Les ressortissants de quelques pays, comme les États-Unis, le Canada, le Royaume-Uni, le Japon ou l'Australie, peuvent entrer en Allemagne sans visa. Ils doivent tout de même demander le titre de séjour avant le début de leurs études.`,
-      },
-      {
-        id: "permit-types",
-        title: "Les différents types de titres de séjour",
-        content: `Il existe plusieurs types d'autorisations de séjour adaptées aux différentes situations des étudiants étrangers :
-
-**Aufenthaltserlaubnis zu Studienzwecken** (titre de séjour pour études, § 16b AufenthG) : c'est le titre de séjour standard pour les étudiants admis dans un cursus à temps plein d'une université publique ou reconnue par l'État. À Munich, il est généralement délivré pour trois ans, ou seulement pour la durée de vos études si elle est plus courte, et il peut être prolongé.
-
-**Cours de langue** : si vous avez une place garantie dans un cursus à temps plein, un cours de langue préparatoire ou un Studienkolleg est couvert par ce même titre de séjour pour études. Un cours de langue sans place à l'université nécessite un titre de séjour distinct pour cours de langue.
-
-**Titre de séjour pour candidats aux études (Studienbewerber)** : il vous donne jusqu'à neuf mois pour postuler à une place à l'université alors que vous êtes déjà en Allemagne.
-
-**Titre de séjour pour la recherche d'emploi** : après vos études, l'Allemagne propose un titre de séjour qui vous laisse jusqu'à 18 mois pour chercher un emploi. Il s'agit d'une demande distincte, faite après l'obtention de votre diplôme.`,
+Déclarez d'abord votre adresse. Faites ensuite la demande à la **Servicestelle für Zuwanderung und Einbürgerung**, l'office des étrangers de la ville. Beaucoup l'appellent encore Ausländerbehörde. Il fait partie du KVR, le service municipal de l'ordre public, mais ce n'est pas le Bürgerbüro.`,
+        warning:
+          "Si vous faites la demande après l'expiration du visa, vous perdez le droit automatique de rester jusqu'à la décision.",
       },
       {
         id: "documents-needed",
-        title: "Documents nécessaires pour votre demande",
-        content: `Rassemblez tous vos documents avant de déposer votre demande. Vous les téléversez avec votre demande en ligne, et la Servicestelle indique que les documents manquants ou incomplets sont l'une des causes de retard les plus fréquentes.
+        title: "Rassembler vos documents",
+        answer:
+          "Ayez tous les documents de la liste en PDF avant de commencer. Selon l'office, les documents manquants sont l'une des principales causes de retard.",
+        content: `**L'assurance maladie** doit être valable au moins un an. La carte d'une caisse publique suffit. Une assurance voyage ne suffit pas.
 
-**Formulaire de demande** : le formulaire officiel, entièrement rempli.
-
-**Pièces d'identité** : votre passeport valide et une photo biométrique récente. La photo est transmise par voie numérique par un studio photo ou une droguerie certifiés, ou vous pouvez la faire dans une cabine photo payante de la Servicestelle.
-
-**Preuve d'admission** : votre lettre d'admission ou votre certificat d'inscription (Immatrikulationsbescheinigung). D'après notre expérience, vous pouvez télécharger le certificat d'inscription sur le portail étudiant de votre université.
-
-**Preuve de moyens financiers** : vous devez montrer que vous pouvez subvenir à vos besoins pendant vos études. Pour une première demande, la solution habituelle est un compte bloqué (Sperrkonto) d'au moins 11 904 euros, qui libère 992 euros par mois. Fintiba et Expatrio sont des prestataires que beaucoup d'étudiants utilisent, ce n'est pas une recommandation officielle. Sont aussi acceptés une déclaration de prise en charge d'un garant (Verpflichtungserklärung), une attestation de bourse, ou une déclaration notariée de vos parents accompagnée de la preuve de leurs revenus des trois derniers mois.
-
-**Assurance maladie** : une preuve d'assurance maladie, par exemple la carte d'une caisse légale comme la TK, l'AOK ou la Barmer. Une assurance privée n'est acceptée que si le type et l'étendue de la couverture sont suffisants. L'assurance doit être valable au moins un an, et une assurance voyage ne suffit pas.
-
-**Visa d'entrée** : votre visa étudiant, si votre nationalité en exige un.
-
-**Déclaration de domicile** : elle ne figure pas sur la liste des documents, mais vous devez déclarer votre adresse au Bürgerbüro avant de déposer votre demande.
-
-L'administration vérifie l'authenticité des documents et vous écrira si elle a besoin d'autres pièces.`,
-      },
-      {
-        id: "application-process",
-        title: "Déposer votre demande",
-        content: `Vous ne prenez pas rendez-vous pour déposer votre demande. Vous envoyez votre demande et vos documents via le formulaire en ligne de la ville pour le titre de séjour pour études. Téléversez vos documents en PDF si possible. Vous pouvez aussi envoyer votre demande par la poste, mais vous ne recevez alors aucune confirmation automatique et le traitement peut prendre plus de temps. Par la poste, envoyez des copies, jamais les originaux.
-
-La Servicestelle für Zuwanderung und Einbürgerung est distincte du Bürgerbüro qui gère l'Anmeldung. Utilisez donc bien le formulaire de titre de séjour, et non une réservation au Bürgerbüro.
-
-Dès que vous envoyez votre demande en ligne, une confirmation s'affiche. Enregistrez-la en PDF. Elle indique que votre visa ou titre de séjour actuel reste valable au-delà de sa date d'expiration et que vous pouvez continuer à travailler dans les mêmes conditions qu'avant. C'est ce qu'on appelle la fiction légale (Legalfiktion). Vous pouvez présenter cette confirmation aux administrations ou à votre employeur.
-
-L'administration examine votre demande puis vous envoie un rendez-vous. Le traitement peut prendre jusqu'à 12 mois. Déposez donc votre demande le plus tôt possible et conservez précieusement votre confirmation. D'après notre expérience, il est utile d'apporter à ce rendez-vous les originaux de tout ce que vous avez téléversé.
-
-Un premier titre de séjour coûte 100 euros. Il n'y a pas de frais si votre bourse provient de fonds publics allemands, d'une fondation allemande ou d'un programme financé par l'UE.
-
-Une fois votre carte de séjour électronique (eAT) commandée, elle est généralement prête à être retirée au bout de quatre à six semaines, et vous réservez le rendez-vous de retrait en ligne. Si vous choisissez l'envoi direct, elle vous est envoyée par la poste en trois semaines environ.
-
-À réception de votre carte, vérifiez l'orthographe de votre nom, la date de validité et les conditions qui y figurent. Une mention du § 16b, al. 3 AufenthG signifie que la règle des 140 jours de travail décrite ci-dessous s'applique à vous.`,
+**La photo** est prise par un studio ou une droguerie certifiés, qui l'envoient à l'office en numérique. Vous pouvez aussi utiliser la borne payante à la Servicestelle.`,
         subsections: [
           {
-            id: "working-as-student",
-            title: "Combien pouvez-vous travailler en tant qu'étudiant ?",
-            content: `En tant qu'étudiant non-européen en Allemagne, vous êtes autorisé à travailler **140 jours complets ou 280 demi-journées par année civile** (§ 16b, al. 3 AufenthG). Une journée de quatre heures de travail au maximum compte comme une demi-journée. Le travail effectué pendant les vacances universitaires est décompté du même quota. Les emplois d'assistant étudiant au sein de votre université (HiWi, tutorat) et les stages obligatoires prévus par votre règlement d'études ne sont pas décomptés. Les stages facultatifs sont décomptés, qu'ils soient rémunérés ou non. La limite s'applique par année civile : renouveler votre titre de séjour ne vous redonne pas 140 jours.
+            id: "proof-of-funds",
+            title: "Compte bloqué et autres preuves de ressources",
+            content: `Vous devez prouver 992 euros par mois. Pour une première demande, une seule de ces preuves suffit :
 
-Veillez à ne pas dépasser cette limite, car cela peut mettre votre titre de séjour en danger. C'est à vous et à votre employeur de tenir le compte. Si vous souhaitez travailler plus de 140 jours, il vous faut l'autorisation de la Servicestelle avant de commencer, et elle n'est accordée qu'en cas de difficultés financières particulières.`,
+- un compte bloqué (Sperrkonto) avec au moins 11 904 euros, qui verse 992 euros par mois. Le montant est le même en 2026 et 2027.
+- une attestation de bourse
+- un engagement de prise en charge par un garant (Verpflichtungserklärung)
+- une déclaration notariée de vos parents, avec leurs revenus des trois derniers mois`,
           },
         ],
       },
       {
+        id: "application-process",
+        title: "Faire la demande en ligne",
+        answer:
+          "Remplissez le formulaire en ligne de la ville et déposez vos documents. L'office vous écrit ensuite avec un rendez-vous.",
+        content: `1. Ouvrez le [formulaire en ligne](https://service.muenchen.de/intelliform/forms/01/02/02/kontaktabhaufenthaltfuerstudienzwecke/index) et déposez vos documents, si possible en PDF.
+2. Enregistrez la page de confirmation en PDF. Elle dit que votre visa ou titre actuel reste valable et que vous pouvez continuer à travailler comme avant.
+3. Répondez si l'office demande d'autres documents.
+4. Allez au rendez-vous. D'après notre expérience, il est utile d'apporter les originaux.
+5. Retirez votre carte (eAT) après quatre à six semaines, ou faites-la livrer.
+6. Vérifiez votre nom, les dates et la feuille annexe (Zusatzblatt) avec vos règles de travail.
+
+**Durée :** la ville parle de 10 mois au maximum. La TUM dit à ses étudiants de compter environ un an.
+
+**Coût :** 100 euros pour un premier titre. Il est gratuit si votre bourse vient de fonds publics allemands, d'une fondation allemande ou d'un programme de l'UE.`,
+      },
+      {
+        id: "working-as-student",
+        title: "Savoir combien vous pouvez travailler",
+        answer:
+          "Vous pouvez travailler 140 jours complets ou 280 demi-journées par année civile. Un jour de quatre heures au maximum compte pour une moitié.",
+        content: `**Il existe une deuxième façon de compter.** Une semaine avec 20 heures de travail au maximum pendant les cours peut compter pour 2,5 jours. Pendant les vacances universitaires, c'est possible chaque semaine, quel que soit le nombre d'heures. La règle la plus favorable s'applique, semaine par semaine.
+
+**Ceci ne compte pas :**
+
+- les emplois étudiants à votre université, par exemple comme HiWi ou tuteur
+- les stages obligatoires prévus par votre règlement d'études
+- les congés et les jours de maladie
+
+**Ceci compte :** le travail pendant les vacances universitaires et les stages volontaires, payés ou non.
+
+Le compteur repart chaque janvier, pas au renouvellement du titre. Tenez vous-même une liste de vos jours de travail.`,
+        warning:
+          "Travailler plus sans autorisation peut coûter jusqu'à 5 000 euros d'amende et mettre votre titre en danger.",
+      },
+      {
+        id: "travel-while-waiting",
+        title: "Voyager pendant l'attente",
+        answer:
+          "Ne réservez pas de voyage avec la seule confirmation en ligne. Si votre visa ou titre a expiré, il vous faut une Fiktionsbescheinigung pour revenir.",
+        content: `Une **Fiktionsbescheinigung** est un document officiel qui dit que votre séjour est légal jusqu'à la décision. Il y en a deux sortes :
+
+| Sorte | Pour qui | Retour en Allemagne |
+| --- | --- | --- |
+| Fortgeltungsfiktion (§ 81, al. 4) | Vous avez fait la demande avant l'expiration du visa ou du titre | À emporter avec le passeport et l'ancien titre |
+| Erlaubnisfiktion (§ 81, al. 3) | Vous êtes venu sans visa et avez demandé un premier titre | Pas autorisé |
+
+Demandez-la à la Servicestelle au +49 89 233-96010, bien avant le voyage. Emportez tous vos papiers, même dans l'espace Schengen. Le plus sûr est de voyager tant que votre carte ou visa est encore valable.`,
+      },
+      {
         id: "renewing-permit",
-        title: "Renouveler votre titre de séjour",
-        content: `Déposez votre demande de prolongation en ligne avant l'expiration de votre titre de séjour actuel, avec le même formulaire en ligne que pour votre première demande. Vous n'avez pas besoin de rendez-vous pour la déposer. Il n'existe pas de délai officiel minimum, mais le traitement peut prendre des mois. N'attendez donc pas le dernier moment.
+        title: "Renouveler à temps",
+        answer:
+          "Faites la demande en ligne avant l'expiration du titre, avec le même formulaire. La TUM conseille à ses étudiants de le faire un an à l'avance.",
+        content: `Déposez la version actuelle de vos documents :
 
-Téléversez des versions à jour de vos documents : une **Immatrikulationsbescheinigung** récente, une preuve de moyens financiers actualisée et la preuve d'une assurance maladie toujours valable. À partir du 4e semestre, ajoutez votre relevé de notes. Si vous avez dépassé la durée normale des études (Regelstudienzeit), ajoutez une attestation de votre université confirmant que vous suivez vos études normalement, vos chances de réussite et la date prévue de votre diplôme.
+- certificat de scolarité
+- preuve de ressources et assurance maladie
+- relevé de notes, à partir du 4e semestre
+- une lettre de votre université sur votre avancement, si vous dépassez la durée normale des études (Regelstudienzeit)
 
-Si vous déposez votre demande avant l'expiration de votre titre, celui-ci reste valable, y compris ses conditions de travail, jusqu'à la décision de l'administration. La confirmation enregistrée après l'envoi en est la preuve. Si vous déposez votre demande en retard, vous perdez cette protection automatique, et l'administration ne la rétablit que pour éviter une situation de grande injustice.
+Cela coûte 93 euros, ou 96 euros si la prolongation est de trois mois au maximum. Si vous faites la demande à temps, votre ancien titre et ses règles de travail restent valables jusqu'à la décision.
 
-Une prolongation coûte 93 euros, ou 96 euros si elle porte sur trois mois ou moins.
-
-Une bonne habitude : notez un rappel dans votre calendrier trois mois avant l'expiration de votre titre, pour toujours avoir le temps de rassembler vos documents.`,
+Si vous voulez changer de matière ou si vos examens se passent mal, lisez d'abord [ce guide](/guides/change-or-leave-studies).`,
+      },
+      {
+        id: "permit-types",
+        title: "Trouver le bon titre pour vous",
+        answer:
+          "La plupart des étudiants ont besoin du titre pour études (§ 16b). D'autres étapes ont leur propre titre.",
+        content: `| Votre situation | Titre |
+| --- | --- |
+| Admis dans un cursus à temps plein | Études, § 16b. À Munich, en général pour trois ans. |
+| Accepté dans un Studienkolleg ou un cours de langue exigé par votre admission | Aussi § 16b |
+| Encore à la recherche d'une place d'études | Candidats aux études, § 17. Neuf mois au maximum. |
+| Diplôme obtenu | [Recherche d'emploi ou travail](/guides/stay-after-graduation) |`,
       },
     ],
     faqs: [
       {
         id: "faq-permit-1",
-        question: "Qu'est-ce qu'un compte bloqué (Sperrkonto) et en ai-je besoin ?",
+        question: "Quel prestataire choisir pour le compte bloqué ?",
         answer:
-          "Un Sperrkonto est un compte bancaire bloqué en Allemagne qui prouve à l'administration que vous avez assez d'argent pour subvenir à vos besoins. Pour un premier titre de séjour pour études, il doit contenir au moins 11 904 euros, et vous pouvez retirer au maximum 992 euros par mois. Fintiba et Expatrio sont des prestataires que beaucoup d'étudiants utilisent, ce n'est pas une recommandation officielle. Le compte bloqué n'est pas toujours nécessaire : une déclaration de prise en charge d'un garant (Verpflichtungserklärung), une attestation de bourse ou une déclaration notariée de vos parents avec la preuve de leurs revenus sont aussi acceptées.",
+          "Comparez les frais et le temps d'ouverture. Fintiba et Expatrio sont des prestataires que beaucoup d'étudiants utilisent. Nous n'en recommandons aucun, et personne ne nous paie pour cela. Avant de virer l'argent, vérifiez que le prestataire figure sur la liste de la représentation allemande qui traite votre visa.",
       },
       {
-        id: "faq-permit-2",
-        question: "Puis-je voyager au Maroc pendant le renouvellement de mon titre de séjour ?",
+        id: "faq-permit-4",
+        question: "Mon titre expire bientôt et l'office n'a pas répondu. Que puis-je faire ?",
         answer:
-          "Cela dépend du type de fiction légale dont vous bénéficiez, alors vérifiez avant de réserver. Si vous avez déposé votre demande avant l'expiration de votre visa ou de votre titre de séjour, l'ancien titre continue de s'appliquer (Fortgeltungsfiktion). Si vous êtes entré sans visa et avez demandé votre premier titre sans en avoir aucun (Erlaubnisfiktion, § 81, al. 3 AufenthG), la Servicestelle indique que cela ne vous autorise pas à revenir en Allemagne. En voyage, emportez tous les documents qui prouvent votre droit au séjour, même à l'intérieur de l'espace Schengen. Si possible, voyagez pendant que votre carte de séjour est encore valable, et interrogez la Servicestelle sur votre cas avant de réserver vos billets.",
-      },
-      {
-        id: "faq-permit-3",
-        question: "Quelle est la différence entre le KVR et l'Ausländerbehörde ?",
-        answer:
-          "Le KVR (Kreisverwaltungsreferat) est le service municipal de Munich qui gère de nombreuses démarches administratives. Le service des étrangers de Munich (Ausländerbehörde) s'appelle désormais Servicestelle für Zuwanderung und Einbürgerung et fait partie du KVR. Il s'occupe des titres de séjour, des visas et des questions d'immigration. Vous déclarez votre adresse au Bürgerbüro, mais vous demandez votre titre de séjour en ligne auprès de la Servicestelle, qui vous envoie ensuite un rendez-vous.",
+          "Vérifiez que vous avez la confirmation de votre demande en ligne, car elle protège votre séjour. S'il vous faut un document en urgence, pour un voyage ou un emploi, appelez le +49 89 233-96010 et demandez un rendez-vous d'urgence. Apportez une preuve de l'urgence.",
       },
     ],
     resources: [
       {
         id: "res-permit-1",
-        title: "Titre de séjour pour études (Servicestelle de Munich)",
-        description: "Conditions, documents et demande en ligne",
+        title: "Titre de séjour pour études (Munich)",
+        description: "Conditions, documents et formulaire en ligne",
       },
       {
-        id: "res-permit-2",
-        title: "Fintiba Blocked Account",
-        description: "Un prestataire de compte bloqué que beaucoup d'étudiants utilisent, pas une recommandation officielle",
+        id: "res-permit-4",
+        title: "Règles de travail pour étudiants internationaux (Munich)",
+        description: "Ce qui compte dans les 140 jours, en allemand",
       },
       {
         id: "res-permit-3",
-        title: "TU Munich International Office",
-        description: "Conseils pour les démarches d'immigration des étudiants TUM",
+        title: "TUM pour les étudiants internationaux",
+        description: "Conseils visa et séjour pour les étudiants de la TUM",
       },
     ],
     dossier: {
@@ -477,473 +667,1369 @@ Une bonne habitude : notez un rappel dans votre calendrier trois mois avant l'ex
         {
           id: "apply-before-expiry",
           value:
-            "Déposez votre demande avant l'expiration de votre visa D ou de votre titre actuel. Votre séjour reste alors légal jusqu'à la décision.",
-        },
-        {
-          id: "fees",
-          value: "Un premier titre coûte 100 euros. Une prolongation coûte 93 euros.",
+            "Faites la demande avant l'expiration du visa ou du titre. Votre séjour reste alors légal.",
         },
         {
           id: "online-application",
-          value:
-            "Déclarez d'abord votre adresse, puis faites la demande avec le formulaire en ligne. Aucun rendez-vous n'est nécessaire pour la déposer. L'administration vous en envoie un.",
+          value: "En ligne, sans rendez-vous. Déclarez d'abord votre adresse.",
         },
         {
-          id: "blocked-account",
-          value:
-            "Pour une première demande, le compte bloqué doit contenir au moins 11 904 euros, avec 992 euros libérés par mois.",
+          id: "fees",
+          value: "100 euros pour un premier titre, 93 euros pour une prolongation.",
         },
-        {
-          id: "processing-time",
-          value: "Le traitement peut prendre jusqu'à 12 mois.",
-        },
+        { id: "blocked-account", value: "Un compte bloqué doit contenir au moins 11 904 euros." },
+        { id: "processing-time", value: "Jusqu'à 10 mois, parfois plus." },
       ],
       documents: [
-        {
-          id: "application-form",
-          label: "Formulaire de demande rempli",
-          note: "Le formulaire officiel, téléversé avec votre demande en ligne.",
-        },
-        {
-          id: "passport",
-          label: "Passeport valide",
-        },
+        { id: "application-form", label: "Formulaire de demande rempli" },
+        { id: "passport", label: "Passeport valide" },
         {
           id: "biometric-photo",
-          label: "Photo biométrique transmise numériquement",
-          note: "Par un studio photo ou une droguerie certifiés, ou la cabine payante de la Servicestelle.",
+          label: "Photo biométrique, envoyée en numérique",
+          note: "D'un studio certifié, d'une droguerie ou de la borne à l'office.",
         },
-        {
-          id: "admission",
-          label: "Lettre d'admission ou certificat d'inscription",
-        },
+        { id: "admission", label: "Lettre d'admission ou certificat de scolarité" },
         {
           id: "health-insurance",
           label: "Preuve d'assurance maladie",
-          note: "Valable au moins un an. Une assurance voyage ne suffit pas.",
+          note: "Valable au moins un an. Pas une assurance voyage.",
         },
         {
           id: "proof-of-funds",
-          label: "Preuve de financement",
-          note: "Compte bloqué, déclaration d'un garant, bourse ou déclaration notariée des parents.",
+          label: "Preuve de ressources",
+          note: "Compte bloqué, bourse, garant ou parents.",
         },
         {
           id: "entry-visa",
-          label: "Visa étudiant",
-          note: "Seulement si votre nationalité exige un visa.",
+          label: "Votre visa d'entrée",
+          note: "Seulement s'il vous en fallait un.",
         },
         {
           id: "transcripts",
           label: "Relevé de notes",
-          note: "Pour les prolongations à partir du 4e semestre.",
+          note: "Pour une prolongation à partir du 4e semestre.",
         },
       ],
       action: { title: "Faire la demande en ligne" },
     },
   },
 
-  "student-life-munich": {
-    title: "Votre premier semestre à la TUM ou à la LMU",
+  "change-or-leave-studies": {
+    title: "Changer ou arrêter vos études sans perdre votre titre de séjour",
     summary:
-      "S'adapter à une nouvelle université dans un nouveau pays peut sembler difficile au départ. Ce guide couvre tout, de l'inscription et l'activation de votre carte étudiante à la recherche de salles d'étude et à la façon de tirer le meilleur parti de votre temps dans l'une des meilleures universités d'Allemagne.",
+      "Votre titre de séjour dépend de vos études. Si vous voulez changer, ou si vos examens se passent mal, parlez à l'office des étrangers avant que quoi que ce soit ne soit définitif.",
     sections: [
       {
-        id: "enrollment-and-id",
-        title: "Inscription et carte étudiante",
-        content: `Une fois admis à la TUM ou à la LMU, vous devrez procéder à votre **Immatrikulation** (inscription officielle). Ce processus se fait en ligne et nécessite de fournir les documents demandés par votre université : relevés de notes, diplômes, preuve d'assurance maladie, et parfois justificatif de résidence.
+        id: "check-your-permit",
+        title: "Vérifier à quoi votre titre est lié",
+        answer:
+          "Regardez la feuille annexe (Zusatzblatt) remise avec votre carte. Elle peut lier votre titre à un cursus ou à une université.",
+        content: `- **S'il est lié à votre inscription,** demandez un nouveau titre avant d'être officiellement désinscrit. C'est ce que la TUM dit à ses étudiants.
+- **S'il ne l'est pas,** vous devez quand même informer l'office des étrangers. Il décide alors de garder, modifier ou retirer votre titre.
 
-Dans le cadre de l'inscription, vous devrez régler le **Semesterbeitrag**: les frais de semestre, qui s'élèvent généralement entre 150 et 180 euros. Ce montant comprend les frais administratifs, une contribution au fonds d'aide sociale des étudiants (Studentenwerk), et surtout le ticket de transport pour tout le semestre.
-
-Après votre inscription, vous recevrez votre **TUMcard** (à la TUM) ou votre **LMU Card** (à la LMU). Cette carte est multi-usage : elle sert de carte d'identité universitaire, de carte de bibliothèque, de ticket de transport (une fois chargée pour le semestre), et permet l'accès aux bâtiments et équipements du campus. Ayez-la toujours avec vous.`,
+Les citoyens de l'UE n'ont pas besoin de titre. Seules les parties sur l'assurance, le logement et le BAföG les concernent.`,
       },
       {
-        id: "semester-ticket",
-        title: "Le ticket semestriel et les transports à Munich",
-        content: `L'un des grands avantages inclus dans votre Semesterbeitrag est le **ticket de transport semestriel**. Il vous permet d'utiliser librement l'ensemble du réseau MVV (Münchner Verkehrsgesellschaft) pendant toute la durée du semestre, métro (U-Bahn), tramway, bus et trains de banlieue (S-Bahn).
+        id: "change-course",
+        title: "Changer de matière ou d'université",
+        answer:
+          "Un changement est en général possible une fois avant le début du 4e semestre. Ensuite, seulement dans des cas exceptionnels. L'office des étrangers doit être d'accord.",
+        content: `| Quand | Ce qui est possible |
+| --- | --- |
+| Nouvelle spécialité dans la même matière | Pas d'accord particulier nécessaire |
+| Avant le 4e semestre | Un changement est en général possible |
+| À partir du 4e semestre | Seulement avec de bonnes raisons, et si vous pouvez finir en 10 ans au total |
 
-Ce ticket est chargé directement sur votre carte étudiante et couvre une zone géographique très étendue : l'ensemble de la ville de Munich, les communes environnantes, et même les lignes jusqu'à l'aéroport de Munich, au lac de Starnberg (Starnberger See) et au lac d'Ammersee. C'est un avantage considérable par rapport aux autres résidents de Munich qui paient leurs trajets séparément.
+1. Obtenez la lettre d'admission pour les nouvelles études.
+2. Envoyez-la à l'office avec votre relevé de notes. À partir du 4e semestre, ajoutez vos raisons, votre plan d'études et une lettre sur les crédits reconnus.
+3. À partir du 4e semestre, attendez l'accord avant de vous inscrire.
+4. Signalez le changement au plus tard 14 jours après la nouvelle inscription.
 
-Pour les voyages régionaux hors du réseau MVV, par exemple pour vous rendre à Nuremberg, Augsbourg ou Salzbourg, pensez au **Bayern-Ticket**, un billet journalier à tarif réduit valable dans tout le réseau régional de Bavière. Il est particulièrement intéressant à partager entre plusieurs personnes. Vous pouvez l'acheter via l'application DB Navigator ou aux distributeurs automatiques des gares.`,
+Cela coûte 50 euros, ou jusqu'à 93 euros avec une prolongation. Si vous changez de ville, déclarez-y d'abord votre adresse. C'est alors l'office de cette ville qui s'occupe de vous.`,
       },
       {
-        id: "libraries-and-study",
-        title: "Bibliothèques, espaces d'étude et ressources du campus",
-        content: `Tant la TUM que la LMU disposent de nombreuses antennes de bibliothèques réparties sur leurs différents campus. Les horaires sont souvent étendus en période d'examens. Avec votre carte étudiante, vous pouvez emprunter des livres, accéder à des revues scientifiques numériques et réserver des salles d'étude individuelles ou en groupe.
+        id: "about-to-fail",
+        title: "Agir avant l'échec définitif",
+        answer:
+          "C'est tant que vous êtes inscrit que vous avez le plus d'options. Demandez conseil dès qu'un examen décide si vous pouvez rester.",
+        content: `En Allemagne, le nombre de tentatives par examen est limité. Quand elles sont épuisées, l'échec est définitif (endgültig nicht bestanden) et l'université vous désinscrit.
 
-La **Bayerische Staatsbibliothek** (Bibliothèque nationale de Bavière), située près d'Odeonsplatz, est l'une des plus grandes bibliothèques scientifiques d'Europe. L'accès y est gratuit avec votre carte étudiante, et son système de lecture est ouvert jusqu'en soirée. C'est un excellent endroit pour des sessions d'étude approfondies, avec un calme et un niveau de ressources difficile à égaler.
+1. **Demandez au conseil d'études de votre département** quelles tentatives et quels délais il vous reste, et si une maladie peut les prolonger.
+2. **Cherchez une autre formation maintenant.** Après un échec définitif, vous ne pouvez en général pas continuer dans la même matière ou une matière très proche. Demandez à la nouvelle université, elle seule peut vous le dire.
+3. **Parlez à l'office des étrangers** de vos options avant que la décision n'arrive.
+4. **Prenez un conseil juridique** si vous pensez qu'une décision est fausse. Le délai de recours est dans la lettre.`,
+      },
+      {
+        id: "after-exmatriculation",
+        title: "Si vous êtes déjà désinscrit",
+        answer:
+          "Prévenez l'office des étrangers tout de suite. La loi l'exige, car la raison de votre séjour n'existe plus.",
+        content: `Réglez ensuite le reste dans la même semaine :
 
-En dehors des bibliothèques, les **Mensen** (restaurants universitaires) peuvent servir d'espace de travail aux heures creuses. Les principaux campus, TUM Arcisstrasse et TUM Garching côté TUM, Geschwister-Scholl-Platz côté LMU, offrent aussi des espaces communs et des salles de groupe à réserver. Explorez votre campus dès les premières semaines pour repérer les endroits qui vous conviennent le mieux.`,
+- **Assurance maladie :** appelez votre caisse. Le tarif étudiant dépend de l'inscription.
+- **Emploi :** prévenez votre employeur. Un contrat de Werkstudent n'est possible qu'avec une inscription.
+- **BAföG :** signalez-le tout de suite, sinon vous devrez rembourser.
+- **Résidence étudiante :** demandez combien de temps vous pouvez rester. Selon la TUM, les anciens étudiants ont en général trois mois après le prochain contrôle d'inscription en mai ou novembre.
+- **Documents :** téléchargez votre certificat de désinscription et vos relevés tant que votre compte marche encore.`,
+        warning:
+          "Ne pas prévenir l'office peut avoir des conséquences pour votre titre et peut même être une infraction pénale, selon la ville.",
+      },
+      {
+        id: "other-permits",
+        title: "Passer à une formation ou à un emploi",
+        answer:
+          "Sans diplôme, vous ne pouvez pas passer à n'importe quel titre, mais certaines voies sont ouvertes. L'office décide au cas par cas.",
+        content: `La ville cite ces voies :
+
+- **Une formation professionnelle (Ausbildung)** dans un métier en pénurie, à l'école ou en entreprise. Les soins et beaucoup de métiers manuels en sont des exemples.
+- **Un titre auquel vous avez droit,** par exemple dans certains cas familiaux, ou une carte bleue européenne si vous avez déjà un diplôme reconnu et un emploi qui correspond.
+
+Si votre projet n'est pas dans la liste, demandez quand même. Faites-le avant de signer un contrat ou d'abandonner votre place.
+
+Si vous avez obtenu votre diplôme, d'autres règles s'appliquent. Voir [rester après le diplôme](/guides/stay-after-graduation).`,
+      },
+      {
+        id: "get-advice",
+        title: "Prendre conseil tôt et gratuitement",
+        answer:
+          "Vous n'êtes pas la première personne à qui cela arrive. Parlez à quelqu'un de neutre avant de vous convaincre que tout est fini.",
+        content: `- **Office des étrangers :** [formulaire de contact](https://service.muenchen.de/intelliform/forms/01/02/02/abhkontakt/index) ou +49 89 233-96010. Demandez un conseil sur vos possibilités de rester.
+- **Conseil juridique du Studierendenwerk :** gratuit, seulement par téléphone, +49 151 25734975. Mardi de 10 à 13 h, mercredi et jeudi de 15 à 18 h.
+- **Conseil psychologique du Studierendenwerk :** gratuit et confidentiel.
+- **Conseil d'études général** de votre université, si vous doutez de la matière et non des études.
+
+En cas de crise psychique, appelez Krisendienste Bayern au 0800 655 3000, gratuit, jour et nuit.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-change-1",
+        title: "Arrêt des études : ce que dit la ville",
+        description: "Votre obligation d'informer et vos options, en allemand",
+      },
+      {
+        id: "res-change-2",
+        title: "Échec définitif à la TUM",
+        description: "Ce qui se passe ensuite et à qui parler, en allemand",
+      },
+      {
+        id: "res-change-3",
+        title: "Conseil juridique gratuit pour étudiants",
+        description: "Studierendenwerk, par téléphone",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "tell-office",
+          value:
+            "Signalez un changement dans les 14 jours après la nouvelle inscription, et une désinscription tout de suite.",
+        },
+        {
+          id: "fourth-semester",
+          value:
+            "Avant le 4e semestre, un changement est en général possible. Ensuite, c'est une exception.",
+        },
+        { id: "change-fee", value: "Modifier le titre coûte 50 euros." },
+        {
+          id: "who-to-call",
+          value:
+            "Office des étrangers : +49 89 233-96010. Conseil juridique gratuit : +49 151 25734975.",
+        },
+      ],
+      documents: [
+        { id: "new-admission", label: "Lettre d'admission pour les nouvelles études" },
+        { id: "transcript", label: "Relevé de notes actuel" },
+        {
+          id: "reasons",
+          label: "Vos raisons du changement, par écrit",
+          note: "À partir du 4e semestre.",
+        },
+        {
+          id: "study-plan",
+          label: "Plan pour le reste de vos études",
+          note: "À partir du 4e semestre.",
+        },
+        {
+          id: "credits",
+          label: "Lettre sur les crédits reconnus",
+          note: "À partir du 4e semestre, de la nouvelle université.",
+        },
+      ],
+      action: { title: "Contacter l'office des étrangers" },
+    },
+  },
+
+  "student-health-insurance": {
+    title: "Assurance maladie et médecin pendant les études",
+    summary:
+      "Sans assurance maladie, pas d'inscription dans une université allemande, et un choix du début est définitif. Voici ce qu'il vous faut, ce que cela coûte et quoi faire si vous êtes malade.",
+    updates: [
+      {
+        id: "care-rate-2027",
+        text: "L'assurance dépendance passe de 35,91 à 38,48 euros par mois si vous avez 23 ans ou plus et pas d'enfant. Pour les autres, elle reste à 30,78 euros.",
+      },
+      {
+        id: "pharmacy-2027",
+        text: "En pharmacie, vous payez au moins 7,50 et au plus 15 euros par médicament prescrit, au lieu de 5 à 10 euros.",
+      },
+    ],
+    sections: [
+      {
+        id: "how-it-works",
+        title: "Choisir le bon système",
+        answer:
+          "Si vous avez moins de 30 ans et êtes inscrit, vous êtes normalement dans l'assurance publique, au tarif étudiant. Vous choisissez la caisse, pas le système.",
+        content: `- **L'assurance publique (gesetzliche Krankenversicherung)** est gérée par des caisses à but non lucratif, les Krankenkassen, comme TK, AOK, Barmer ou DAK. Elles ne peuvent pas vous refuser à cause de votre âge ou de votre santé.
+- **L'assurance privée (private Krankenversicherung)** est un contrat avec une entreprise. Le prix dépend de l'âge et de la santé, et souvent vous payez d'abord le médecin puis demandez le remboursement.`,
         subsections: [
           {
-            id: "moodle-campus-online",
-            title: "TUM Moodle, TUMOnline et LMU Campus Online",
-            content: `À la **TUM**, vous utiliserez principalement deux plateformes numériques. **TUMOnline** est le portail officiel pour gérer votre inscription aux cours, consulter vos notes, accéder à vos documents officiels (Immatrikulationsbescheinigung, relevés de notes) et gérer votre compte étudiant. **Moodle** est la plateforme d'apprentissage où vos professeurs publient les supports de cours, les devoirs et les annonces importantes. Consultez Moodle régulièrement, c'est là que se passe l'essentiel de la communication pédagogique.
+            id: "insured-abroad",
+            title: "Si vous êtes assuré dans un autre pays",
+            content: `Les étudiants de l'UE peuvent en général rester assurés chez eux et utiliser leur carte européenne d'assurance maladie (EHIC). Quelques autres pays ont un accord qui couvre les étudiants, par exemple la Turquie et la Tunisie.
 
-À la **LMU**, l'équivalent de TUMOnline s'appelle **LSF** (Lehre, Studium, Forschung) pour l'inscription aux cours et la gestion administrative, tandis que **LMU Moodle** joue le même rôle que le Moodle de la TUM pour le contenu pédagogique.
-
-Inscrivez-vous à vos cours sur ces portails dès que l'inscription est ouverte. Pour les cours populaires, les places partent très vite et les délais sont stricts.`,
+Si vous êtes assuré au Maroc ou ailleurs hors de l'UE, demandez **par écrit** à une caisse allemande si votre couverture compte avant de vous y fier. Une assurance voyage ne compte pas, ni pour l'université ni pour le titre de séjour.`,
           },
         ],
       },
       {
-        id: "student-services",
-        title: "Services de soutien aux étudiants",
-        content: `Les deux universités disposent d'un **Bureau des Relations Internationales** (International Office) qui accompagne spécifiquement les étudiants internationaux. Ce bureau peut vous aider pour des questions liées à votre inscription, à la reconnaissance de diplômes étrangers, aux démarches administratives, et à l'intégration académique et sociale. N'hésitez pas à les contacter dès votre arrivée.
+        id: "before-you-enrol",
+        title: "S'assurer avant de s'inscrire",
+        answer:
+          "Inscrivez-vous dans une caisse publique et demandez-lui d'informer votre université. Faites-le au moins deux semaines avant le début du semestre.",
+        content: `1. Choisissez une caisse publique. La plupart acceptent une inscription en ligne avant votre arrivée.
+2. Donnez-lui le nom de votre université. Le numéro de la TUM pour cela est H0001558.
+3. La caisse envoie un avis numérique. Vous ne remettez aucun papier.
 
-Le **Studentenwerk München** est l'organisme central de services aux étudiants. Il gère les résidences universitaires, les Mensen, un service de conseil psychologique, et des aides financières telles que le BAföG (aide sociale étudiante, généralement réservée aux Allemands et à certains Européens) et d'autres programmes de soutien.
+Il vous faut cet avis même si vous avez une assurance privée ou une assurance dans un autre pays de l'UE. N'importe quelle caisse publique signale alors, gratuitement, que vous êtes exempté.
 
-Le **Sprachenzentrum** (centre de langues) de la TUM et de la LMU propose des cours de langue, notamment d'allemand à différents niveaux, souvent gratuits ou à tarif très réduit pour les étudiants inscrits. Profitez-en : améliorer votre niveau d'allemand vous sera utile dans tous les aspects de votre vie à Munich.
-
-Enfin, les **Hochschulgruppen** (associations et clubs étudiants) sont un excellent moyen de se socialiser, de rencontrer des personnes partageant vos intérêts, et de s'intégrer à la vie du campus. Des groupes marocains et nord-africains existent également au sein des deux universités.`,
+**Si vous arrivez avant le début du semestre,** il vous faut une assurance voyage du jour de l'arrivée jusqu'au début de votre assurance étudiante.`,
       },
       {
-        id: "academic-culture",
-        title: "La culture académique et ce qui vous attend",
-        content: `Le système universitaire allemand peut être différent de ce à quoi vous êtes habitué. Voici quelques points importants à comprendre dès le départ.
+        id: "what-it-costs",
+        title: "Savoir ce que cela coûte",
+        answer:
+          "Comptez environ 140 à 160 euros par mois. Les soins sont presque les mêmes partout, comparez donc le supplément et le service.",
+        content: `| Élément | Par mois |
+| --- | --- |
+| Assurance maladie | 87,38 euros, partout pareil |
+| Supplément (Zusatzbeitrag) | Fixé par chaque caisse |
+| Assurance dépendance, moins de 23 ans ou avec un enfant | 30,78 euros |
+| Assurance dépendance, 23 ans ou plus sans enfant | 38,48 euros dès janvier 2027 |
 
-Les **Vorlesungen** (cours magistraux) sont généralement de grands cours où des centaines d'étudiants suivent passivement la présentation d'un professeur. L'interaction est rare. En revanche, les **Übungen** (travaux dirigés) et les **Tutorien** (tutorats) sont des groupes plus petits où vous appliquez ce que vous avez appris en cours magistral, ce sont des séances essentielles à ne pas négliger.
+Vous êtes lié à votre caisse pendant 12 mois. Ensuite vous pouvez changer, et la nouvelle caisse résilie l'ancien contrat pour vous.`,
+        warning:
+          "Avec deux mois de retard, votre couverture peut se réduire aux urgences pendant que la dette augmente. Appelez votre caisse avant de manquer un paiement.",
+      },
+      {
+        id: "public-or-private",
+        title: "Bien réfléchir avant de passer au privé",
+        answer:
+          "Vous pouvez sortir de l'assurance publique pendant les trois premiers mois. La TUM le déconseille aux étudiants.",
+        content: `Une assurance privée peut sembler moins chère à 22 ans. Mais les primes augmentent avec l'âge et la maladie, beaucoup de contrats bon marché excluent des soins importants, et l'office des étrangers n'accepte le privé que si la couverture est suffisante.
 
-La structure des examens est souvent de type **"tout ou rien"** : dans de nombreuses matières, votre note finale repose sur un seul examen en fin de semestre. Commencez à réviser tôt, bien avant la période d'examens officielle. L'erreur classique est de sous-estimer la densité du programme et de se retrouver dépassé en fin de semestre.
+Si quelqu'un vous pousse à signer vite, demandez d'abord à une caisse publique ou au Studierendenwerk. Les deux sont gratuits.`,
+        subsections: [
+          {
+            id: "turning-30",
+            title: "Si vous avez 30 ans ou plus",
+            content: `Le tarif étudiant se termine avec le semestre de vos 30 ans. Ensuite, vous pouvez en général rester comme membre volontaire, ce qui coûte plus cher.
 
-Les **Sprechstunden** (heures de permanence) sont des créneaux pendant lesquels les professeurs ou leurs assistants reçoivent les étudiants individuellement. Utilisez-les sans hésiter si vous avez des questions sur le cours ou sur votre parcours académique, les professeurs apprécient généralement les étudiants proactifs.
+Si vous commencez vos études à 30 ans ou plus, ou faites un doctorat, le tarif étudiant ne s'applique pas. Entrer dans l'assurance publique peut alors être difficile. Demandez donc à une caisse avant de déménager.`,
+          },
+        ],
+        warning: "Vous ne pouvez pas revenir sur cette exemption tant que vous êtes étudiant.",
+      },
+      {
+        id: "seeing-a-doctor",
+        title: "Aller chez le médecin",
+        answer:
+          "Commencez par un généraliste (Hausarzt) et apportez votre carte d'assurance. Avec l'assurance publique, une visite normale ne vous coûte rien.",
+        content: `- **Cherchez un généraliste tant que vous allez bien.** Beaucoup de cabinets n'acceptent de nouveaux patients qu'à certaines périodes. Doctolib montre les rendez-vous libres et permet de filtrer par langue.
+- **Pour un spécialiste,** le généraliste vous donne une lettre (Überweisung).
+- **À la pharmacie (Apotheke),** vous payez 10 pour cent du prix d'un médicament prescrit, dès janvier 2027 au moins 7,50 et au plus 15 euros. Vous ne payez jamais plus que le prix du médicament.
+- **Trop malade pour travailler ?** Prévenez votre employeur le premier jour. Après trois jours, il faut un arrêt de travail, et l'employeur peut le demander plus tôt.
+- **Trop malade pour un examen ?** Voyez un médecin le jour même et vérifiez votre règlement d'examens. Certaines facultés veulent leur propre formulaire.`,
+        subsections: [
+          {
+            id: "specialist-appointments",
+            title: "Si aucun spécialiste n'a de rendez-vous",
+            content: `Le service de rendez-vous (Terminservicestelle) vous en trouve un, normalement en quatre semaines. Appelez le 116117 ou utilisez son site. Il faut une Überweisung, sauf pour les ophtalmologues et les gynécologues. Vous ne pouvez pas choisir le cabinet.`,
+          },
+        ],
+      },
+      {
+        id: "emergencies",
+        title: "Savoir qui appeler en urgence",
+        answer:
+          "Vie en danger : 112. Impossible d'attendre l'ouverture du cabinet : 116117. Crise psychique : 0800 655 3000.",
+        content: `| Numéro | Pour |
+| --- | --- |
+| 112 | Ambulance et pompiers |
+| 116117 | Médecins de garde, jour et nuit, en allemand |
+| 0800 655 3000 | Krisendienste Bayern : toute crise psychique, gratuit, jour et nuit, avec interprètes |
+| 0800 1110111 | TelefonSeelsorge : quelqu'un à qui parler, gratuit et anonyme |
+| 030 443 509 821 | MuTeS : une ligne d'écoute musulmane, jour et nuit |`,
+        subsections: [
+          {
+            id: "mental-health",
+            title: "Si vous vous sentez déprimé, seul ou dépassé",
+            content: `Vous n'avez pas besoin d'être en danger pour appeler. La ligne de crise et TelefonSeelsorge sont aussi là pour la solitude, l'angoisse et le stress des examens.
 
-L'honnêteté académique est prise très au sérieux en Allemagne. Le plagiat, même partiel, peut entraîner l'annulation de votre note et, dans les cas graves, votre exclusion. Citez toujours vos sources correctement.`,
+Demander de l'aide est confidentiel. Votre médecin et les lignes d'écoute ne peuvent rien dire à votre université, à votre famille ou à l'office des étrangers. Le Studierendenwerk offre aussi un conseil psychologique gratuit, sans diagnostic nécessaire.`,
+          },
+        ],
       },
     ],
     faqs: [
       {
-        id: "faq-student-1",
-        question: "Puis-je travailler tout en étudiant à la TUM ou à la LMU ?",
+        id: "faq-insurance-2",
+        question: "Mon emploi de Werkstudent peut-il remplacer mon assurance étudiante ?",
         answer:
-          "Oui, les étudiants non-européens sont autorisés à travailler jusqu'à 140 jours complets ou 280 demi-journées par année civile, y compris le travail effectué pendant les vacances universitaires. La forme d'emploi la plus adaptée aux étudiants est le poste de **Werkstudent**, un contrat à temps partiel qui offre des avantages fiscaux et d'assurance spécifiques. Vérifiez toujours les conditions inscrites sur votre titre de séjour avant d'accepter un emploi.",
+          "Non. Comme Werkstudent, vous ne payez pas de cotisation maladie sur votre salaire, vous continuez donc à payer votre assurance étudiante vous-même. Si vous travaillez régulièrement plus de 20 heures par semaine pendant les cours, vous pouvez être considéré comme salarié normal, et vos cotisations changent. Parlez à votre caisse avant de signer.",
       },
       {
-        id: "faq-student-2",
-        question: "Qu'est-ce que la Mensa et est-ce vraiment abordable ?",
+        id: "faq-insurance-4",
+        question: "Puis-je parler arabe ou français avec un médecin ?",
         answer:
-          "La Mensa est le restaurant universitaire géré par le **Studentenwerk München**. C'est l'option de restauration la plus économique du campus : un repas complet y coûte entre 2 et 4 euros avec votre carte étudiante, ce qui est extrêmement abordable comparé aux prix pratiqués à Munich en dehors de l'université. Plusieurs Mensen sont réparties sur les différents campus de la TUM et de la LMU, avec des menus variés changeant chaque jour. Les heures de pointe se situent entre 12h et 14h, arrivez un peu avant ou après pour éviter les files d'attente.",
+          "Souvent, oui. Filtrez par langue sur Doctolib ou demandez à votre caisse de vous aider. D'après notre expérience, il est utile de noter vos symptômes, médicaments et allergies en allemand avant la visite. Loubna, notre assistante santé, peut vous aider à préparer cette note.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-insurance-1",
+        title: "Toutes les caisses publiques et leurs suppléments",
+        description: "Liste officielle de la fédération des caisses publiques",
+      },
+      {
+        id: "res-insurance-2",
+        title: "116117 en anglais",
+        description: "Médecins de garde et cabinets où l'on parle anglais",
+      },
+      {
+        id: "res-insurance-3",
+        title: "Krisendienste Bayern",
+        description: "Aide gratuite en cas de crise, jour et nuit",
+      },
+      {
+        id: "res-insurance-4",
+        title: "Conseil et accompagnement (Studierendenwerk)",
+        description: "Conseil psychologique, social et juridique gratuit",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "notice",
+          value:
+            "Faites informer votre université par la caisse deux semaines avant le début du semestre.",
+        },
+        {
+          id: "cost",
+          value: "Environ 140 à 160 euros par mois, selon la caisse et l'âge.",
+        },
+        {
+          id: "no-way-back",
+          value: "Sortir de l'assurance publique est irréversible pendant les études.",
+        },
+        {
+          id: "on-call",
+          value: "Vie en danger : 112. Urgent : 116117. Crise psychique : 0800 655 3000.",
+        },
+      ],
+      documents: [
+        { id: "passport", label: "Passeport ou carte d'identité" },
+        {
+          id: "admission",
+          label: "Lettre d'admission",
+          note: "La caisse a besoin du nom de l'université et du début du semestre.",
+        },
+        {
+          id: "address",
+          label: "Votre adresse en Allemagne",
+          note: "La carte arrive par courrier. Prévenez la caisse si vous déménagez.",
+        },
+        {
+          id: "travel-insurance",
+          label: "Assurance voyage pour les premières semaines",
+          note: "Seulement si vous arrivez avant le début de votre assurance étudiante.",
+        },
+        {
+          id: "foreign-cover",
+          label: "EHIC ou attestation de droits",
+          note: "Seulement si vous restez assuré dans un autre pays.",
+        },
+      ],
+      action: { title: "Comparer les caisses publiques" },
+    },
+  },
+
+  "student-life-munich": {
+    title: "Votre premier semestre à Munich",
+    summary:
+      "Ce qu'il faut régler avant les cours à la TUM, à la LMU ou à la Hochschule München : inscription, frais, abonnement, portails et où trouver de l'aide.",
+    updates: [
+      {
+        id: "ticket-2027",
+        text: "L'abonnement étudiant valable dans toute l'Allemagne passe de 43 à 46,80 euros par mois.",
+      },
+      {
+        id: "tum-tuition-2027",
+        text: "La TUM augmente les frais de scolarité des étudiants hors UE qui commencent à partir du semestre d'hiver 2027/28. Si vous êtes déjà inscrit, votre tarif reste le même.",
+      },
+    ],
+    sections: [
+      {
+        id: "enrollment-and-id",
+        title: "S'inscrire et payer à temps",
+        answer:
+          "Votre lettre d'admission donne les documents et le délai. Ce qui bloque le plus souvent, c'est l'avis d'assurance manquant ou un paiement en retard.",
+        content: `**Les frais de semestre (Semesterbeitrag)** sont de 97 euros à la TUM, à la LMU et à la Hochschule München (HM). Tout le monde les paie, chaque semestre. Vous les payez aussi pour la réinscription (Rückmeldung).
+
+**Pour le semestre d'été 2027, payez au plus tard le :**
+
+| Université | Délai |
+| --- | --- |
+| LMU | 8 février 2027 |
+| HM | 14 février 2027 |
+| TUM | 15 février 2027 |
+
+Utilisez la référence exacte de votre portail et payez quelques jours plus tôt.
+
+**Votre carte d'étudiant** est votre pièce d'identité à l'université, votre carte de bibliothèque et votre preuve de statut à la Mensa. Ce n'est pas un titre de transport.`,
+        warning:
+          "Si vous manquez le délai de réinscription, vous pouvez perdre votre place à l'université.",
+      },
+      {
+        id: "tuition",
+        title: "Vérifier si vous payez des frais de scolarité",
+        answer:
+          "Cela dépend de votre université et de votre nationalité. Les citoyens de l'UE n'en paient pas pour les cursus réguliers.",
+        content: `**Pour les étudiants hors UE et EEE, par semestre :**
+
+| Université | Bachelor | Master |
+| --- | --- | --- |
+| LMU | Aucun | Aucun |
+| HM, première inscription dès l'hiver 2026/27 | 500 euros | 700 euros |
+| TUM, début dès l'hiver 2024/25 | En général 2 000 ou 3 000 euros | En général 4 000 ou 6 000 euros |
+| TUM, début dès l'hiver 2027/28 | 2 300 ou 3 400 euros | 4 600 ou 6 800 euros |
+
+Certains programmes de formation continue coûtent plus partout. Il existe des exceptions, des exonérations et des bourses, mais il faut les demander, et les délais sont courts. Lisez la page des frais de votre programme avant d'accepter votre place.`,
+      },
+      {
+        id: "semester-ticket",
+        title: "Prendre l'abonnement étudiant",
+        answer:
+          "Votre carte d'étudiant n'est pas un titre de transport. Commandez le Bayerisches Ermäßigungsticket : 46,80 euros par mois dès janvier 2027, valable dans les transports locaux de toute l'Allemagne.",
+        content: `C'est le Deutschlandticket à prix réduit pour les étudiants en Bavière. Il couvre bus, tram, U-Bahn, S-Bahn et trains régionaux, mais pas l'ICE ni l'IC. Le Deutschlandticket normal coûte 66,80 euros dès janvier 2027.
+
+1. Téléchargez votre certificat de scolarité (Immatrikulationsbescheinigung). Il ne doit pas avoir plus de deux mois. Une photo de la carte d'étudiant ne suffit pas.
+2. Commandez en ligne, par exemple chez [MVG](https://www.mvg.de/).
+3. Commandez au plus tard le 5 si vous voulez voyager dans le mois en cours.
+4. Renouvelez votre preuve quand on vous le demande, sinon la réduction s'arrête.
+
+Vous pouvez résilier chaque mois. Si vous voyagez rarement, des tickets simples ou une carte à bandes (Streifenkarte) peuvent coûter moins cher.
+
+D'anciens messages disent encore qu'un ticket de semestre est inclus dans vos frais. C'est fini depuis le semestre d'hiver 2023/24.`,
+      },
+      {
+        id: "libraries-and-study",
+        title: "Activer vos portails et trouver où étudier",
+        answer:
+          "Connectez-vous à votre portail la première semaine et notez chaque délai d'inscription. Un cours et son examen sont souvent deux inscriptions séparées.",
+        content: `- **TUM :** TUMonline pour les cours, examens, notes et attestations. Moodle pour les supports et exercices.
+- **LMU :** un nouveau portail, campusLMU, remplace LSF depuis décembre 2026. L'inscription aux cours doit y passer à l'été 2027, les examens et notes en novembre 2027. D'ici là, demandez à votre faculté lequel utiliser.
+- **Bibliothèques :** votre carte d'étudiant est votre carte de bibliothèque. Certaines permettent de réserver une place.
+- **Bayerische Staatsbibliothek :** ouverte à tous, Ludwigstraße. Pour emprunter, il faut sa propre carte.
+
+D'après notre expérience, les salles connues sont vite pleines avant les examens. Essayez quelques endroits plus calmes les premières semaines.`,
+        warning:
+          "Si vous manquez l'inscription à l'examen, vous devez en général attendre la session suivante.",
+      },
+      {
+        id: "student-services",
+        title: "Savoir qui aide pour quoi",
+        answer:
+          "La plupart des aides sont gratuites et marchent mieux tôt. Commencez par le conseil étudiant de votre département.",
+        content: `- **Conseil étudiant (Fachschaft) :** des étudiants qui ont quelques semestres d'avance. Demandez-leur les cours, les anciens examens et les rumeurs.
+- **Conseil d'études du département :** examens, crédits, plans d'études.
+- **International Office :** arrivée, inscription, semestres d'échange.
+- **Studierendenwerk :** résidences, Mensa, aide financière (BAföG) et conseil social, juridique et psychologique gratuit.
+- **Centre de langues :** cours d'allemand pour les inscrits. Les places partent vite.
+- **Groupes étudiants (Hochschulgruppen) :** de la construction de fusées au football. Beaucoup d'amitiés commencent ici.`,
+      },
+      {
+        id: "academic-culture",
+        title: "Comprendre comment on étudie ici",
+        answer:
+          "Personne ne vérifie si vous suivez, et un seul examen décide souvent de tout le cours. Travaillez chaque semaine, pas juste avant l'examen.",
+        content: `- **Allez aux séances d'exercices.** Le cours magistral (Vorlesung) explique, mais c'est dans l'Übung ou le Tutorium qu'on s'entraîne, même si c'est facultatif.
+- **Lisez votre règlement d'examens (Prüfungsordnung) maintenant.** Il dit combien de fois vous pouvez repasser un examen et combien de crédits il faut, et quand.
+- **Utilisez les heures de consultation (Sprechstunde).** Écrivez un e-mail court et poli et dites ce que vous avez déjà essayé.
+- **Demandez ce qui est permis.** Copier sans source, ou rendre un texte d'IA là où c'est interdit, peut vous faire échouer.
+
+Si cela tourne mal, agissez tôt. Ce guide montre [comment changer ou arrêter vos études](/guides/change-or-leave-studies) sans perdre votre titre de séjour.`,
+      },
+    ],
+    faqs: [
+      {
+        id: "faq-student-2",
+        question: "Comment fonctionne la Mensa ?",
+        answer:
+          "La Mensa est le restaurant universitaire, géré par le Studierendenwerk. On paie sans espèces, et les étudiants paient moins que les visiteurs avec un statut valable. Des symboles indiquent les plats avec du porc, de la viande ou de l'alcool, et il y a toujours une option végétarienne ou végane.",
       },
       {
         id: "faq-student-3",
-        question: "L'enseignement est-il en allemand ou en anglais ?",
+        question: "Les cours sont-ils en allemand ou en anglais ?",
         answer:
-          "Cela dépend de votre programme. De nombreux masters à la TUM et à la LMU sont enseignés entièrement en anglais, notamment dans les domaines de l'ingénierie, de l'informatique, de la gestion et des sciences naturelles. En revanche, les licences (Bachelor) sont souvent dispensées en allemand, et une bonne maîtrise de l'allemand est généralement requise pour y être admis. Les démarches administratives, avec les bureaux universitaires, les services du KVR, les propriétaires, se font presque toujours en allemand. Un niveau intermédiaire en allemand vous sera donc utile dans tous les cas.",
+          "Cela dépend de votre programme. Beaucoup de masters, surtout à la TUM, sont en anglais, tandis que la plupart des bachelors sont en allemand. La page de votre programme indique la langue et le certificat demandé.",
       },
     ],
     resources: [
       {
         id: "res-student-1",
-        title: "TUM International Students",
-        description: "Page officielle de la TUM pour les étudiants internationaux",
+        title: "TUM pour les étudiants internationaux",
+        description: "Arrivée, inscription et questions de visa à la TUM",
       },
       {
         id: "res-student-2",
         title: "LMU International Office",
-        description: "Soutien de la LMU pour les étudiants internationaux",
+        description: "Aide pour les étudiants internationaux de la LMU",
       },
       {
         id: "res-student-3",
-        title: "Studentenwerk München",
-        description: "Logement, Mensa, accompagnement et aide financière",
+        title: "Studierendenwerk München Oberbayern",
+        description: "Logement, Mensa, BAföG et conseil gratuit",
       },
       {
         id: "res-student-4",
-        title: "MVV Semester Ticket Info",
-        description: "Informations sur le ticket de transport semestriel",
+        title: "Abonnement réduit pour étudiants (MVV)",
+        description: "Prix, conditions et commande, en allemand",
       },
     ],
-  },
-
-  "find-werkstudent-job": {
     dossier: {
       facts: [
         {
-          id: "work-limit",
-          value:
-            "Les étudiants hors UE peuvent travailler 140 jours entiers ou 280 demi-journées par année civile. Le travail pendant les vacances universitaires compte dans la même limite.",
+          id: "semester-fee",
+          value: "Les frais de semestre sont de 97 euros à la TUM, à la LMU et à la HM.",
         },
         {
-          id: "twenty-hours",
+          id: "tuition",
           value:
-            "Restez à 20 heures par semaine maximum pendant le semestre et vous ne payez ni assurance maladie, ni dépendance, ni chômage, seulement la retraite.",
+            "La TUM et la HM font payer les nouveaux étudiants hors UE. La LMU non, pour les cursus réguliers.",
         },
         {
-          id: "tax-allowance",
+          id: "insurance-notice",
           value:
-            "L'impôt sur le revenu n'est dû qu'au-delà de 12 348 euros de revenu imposable en 2026. En dessous, une déclaration permet en général de récupérer l'impôt prélevé.",
+            "Faites informer votre université par la caisse deux semaines avant le début du semestre.",
+        },
+        {
+          id: "ticket",
+          value:
+            "Votre carte d'étudiant n'est pas un ticket. L'abonnement étudiant coûte 46,80 euros dès 2027.",
         },
       ],
       documents: [
+        { id: "admission", label: "Lettre d'admission" },
+        { id: "passport", label: "Passeport ou carte d'identité" },
         {
-          id: "cv",
-          label: "CV à l'allemande (Lebenslauf)",
-          note: "Antichronologique, une à deux pages, généralement avec photo.",
+          id: "certificates",
+          label: "Diplômes et relevés de notes",
+          note: "Originaux ou copies certifiées, selon votre lettre d'admission.",
         },
         {
-          id: "cover-letter",
-          label: "Lettre de motivation (Anschreiben)",
-          note: "Une page, rédigée pour cette entreprise.",
+          id: "insurance",
+          label: "Assurance maladie",
+          note: "La caisse envoie l'avis en numérique.",
         },
-        {
-          id: "tax-id",
-          label: "Numéro fiscal (Steueridentifikationsnummer)",
-          note: "Envoyé à votre adresse enregistrée quelques semaines après votre Anmeldung.",
-        },
-        {
-          id: "social-security",
-          label: "Numéro de sécurité sociale (Sozialversicherungsnummer)",
-          note: "Attribué lors de votre premier emploi en Allemagne et envoyé par la Deutsche Rentenversicherung.",
-        },
-        {
-          id: "residence-permit",
-          label: "Votre titre de séjour",
-          note: "Ses conditions de travail doivent couvrir l'emploi. Gardez-en une copie sur vous au travail.",
-        },
-        {
-          id: "day-log",
-          label: "Un relevé de vos jours travaillés",
-          note: "C'est à vous de les prouver face à la limite de 140 jours.",
-        },
+        { id: "fee", label: "Preuve de paiement des frais de semestre" },
       ],
     },
-    title: "Comment trouver un emploi Werkstudent à Munich",
+  },
+
+  "find-werkstudent-job": {
+    title: "Comment trouver un emploi de Werkstudent à Munich",
     summary:
-      "Un poste Werkstudent vous permet de gagner un revenu, d'acquérir de l'expérience professionnelle et de rester légalement en Allemagne tout en étudiant. Ce guide explique comment trouver de bonnes opportunités, rédiger une candidature à l'allemande, et comprendre les règles relatives aux heures de travail et aux impôts.",
+      "Un emploi de Werkstudent paie vos factures et vous fait connaître d'un employeur avant le diplôme. Voici où chercher, comment postuler et quelles limites respecter.",
+    updates: [
+      {
+        id: "minimum-wage-2027",
+        text: "Le salaire minimum passe de 13,90 à 14,60 euros de l'heure, et la limite du mini-job de 603 à 633 euros par mois.",
+      },
+    ],
     sections: [
       {
         id: "what-is-werkstudent",
-        title: "Qu'est-ce qu'un poste Werkstudent ?",
-        content: `Un poste **Werkstudent** est un contrat de travail étudiant destiné aux personnes régulièrement inscrites dans un établissement d'enseignement supérieur. C'est la forme d'emploi la plus courante et la plus avantageuse pour les étudiants en Allemagne.
+        title: "Choisir le bon type d'emploi",
+        answer:
+          "Un emploi de Werkstudent est un temps partiel pour étudiants inscrits, avec 20 heures par semaine au maximum pendant les cours. Il vous reste plus de salaire qu'à un salarié normal.",
+        content: `| Emploi | Ce que cela veut dire |
+| --- | --- |
+| Werkstudent | 20 heures par semaine au maximum pendant les cours. Vous ne payez que la retraite. |
+| Mini-job | Jusqu'à 633 euros par mois dès janvier 2027. Bien pour quelques heures par semaine. |
+| Assistant étudiant (HiWi) | Un emploi à votre université. Il ne compte pas dans les 140 jours de votre titre. |
+| Stage obligatoire | Exigé par votre règlement d'études. Il ne compte pas dans les 140 jours. |
 
-En tant que Werkstudent, vous travaillez **jusqu'à 20 heures par semaine** pendant la période des cours. Le contrat précise clairement votre statut d'étudiant, et il est renouvelable tant que vous restez inscrit dans votre université.
-
-Le principal avantage financier de ce statut est le **Werkstudentenprivileg** : tant que vous respectez la règle des 20 heures, vous êtes exonéré des cotisations d'assurance maladie, d'assurance dépendance et d'assurance chômage. Seule votre part de la cotisation retraite reste due. Vous conservez ainsi une part plus importante de votre salaire brut.
-
-Si vous êtes étudiant non-européen, un poste Werkstudent est aussi décompté du quota annuel de travail autorisé par votre titre de séjour. La section sur les heures de travail ci-dessous explique comment ce quota fonctionne.
-
-Munich regorge d'employeurs qui recrutent activement des Werkstudenten : de grandes entreprises comme BMW, Siemens, MAN et Allianz, mais aussi de nombreuses startups technologiques et des cabinets de conseil qui apprécient la flexibilité et le profil international de nombreux étudiants des grandes universités.`,
+Le salaire minimum est de 14,60 euros de l'heure dès janvier 2027. D'après notre expérience, la plupart des emplois de Werkstudent à Munich paient entre 15 et 25 euros.`,
       },
       {
         id: "where-to-find-jobs",
-        title: "Où trouver des offres d'emploi Werkstudent",
-        content: `Plusieurs canaux sont efficaces pour trouver un poste Werkstudent à Munich. Utilisez-les en parallèle pour maximiser vos chances.
+        title: "Chercher là où l'on veut des étudiants",
+        answer:
+          "Cherchez \"Werkstudent\" avec votre domaine, et regardez d'abord le portail d'emploi de votre université. Les entreprises y cherchent déjà des profils comme le vôtre.",
+        content: `- **Portails des universités :** les Career Services de la TUM et de la LMU, et les annonces de vos chaires.
+- **Sites d'emploi :** LinkedIn, Stepstone, Indeed et Xing.
+- **Sites des entreprises :** beaucoup de grandes sociétés ne publient les emplois étudiants que sur leur propre page.
+- **Les gens :** salons, professeurs et réseaux marocains de professionnels et d'étudiants à Munich.
 
-**LinkedIn** reste la plateforme la plus efficace pour les postes Werkstudent dans les secteurs de la tech, du conseil, de la finance et de l'ingénierie. Recherchez "Werkstudent Munich" et activez les alertes pour recevoir les nouvelles offres dès leur publication. Soignez votre profil LinkedIn : les recruteurs consultent activement les profils des étudiants de la TUM et de la LMU.
-
-**Stepstone** et **Indeed** sont de bonnes plateformes généralistes qui référencent de nombreuses offres Werkstudent, notamment dans les grandes entreprises. **Xing** est l'équivalent allemand de LinkedIn et reste bien utilisé dans les entreprises traditionnelles allemandes.
-
-Le **TUM Career Service** et son portail d'offres d'emploi sont spécifiquement pensés pour connecter les étudiants de la TUM et les employeurs partenaires. Le **service de carrière de la LMU** propose un fonctionnement similaire. Ces plateformes internes offrent des offres souvent plus ciblées et de meilleure qualité que les portails généralistes.
-
-Enfin, ne sous-estimez pas le **réseau informel** : les foires aux emplois organisées par les universités, les événements de networking sectoriels, et les groupes d'étudiants marocains ou nord-africains à Munich peuvent vous ouvrir des portes que vous ne trouveriez pas en ligne.`,
+Vous pouvez travailler en anglais dans beaucoup d'entreprises de tech et de recherche. Pour un emploi avec des clients, un niveau B2 en allemand est souvent demandé.`,
       },
       {
         id: "german-application",
-        title: "Rédiger une candidature à l'allemande",
-        content: `La candidature à l'allemande a ses propres codes, assez différents de ce qui se pratique dans d'autres pays. La respecter montre que vous comprenez la culture professionnelle locale et augmente significativement vos chances.
+        title: "Écrire une candidature à l'allemande",
+        answer:
+          "Envoyez un PDF avec un CV d'une à deux pages et vos certificats. Ajoutez une lettre si l'annonce la demande, dans la langue de l'annonce.",
+        content: `**CV (Lebenslauf) :**
 
-Le **Lebenslauf** (CV) est rédigé en ordre chronologique inversé, l'expérience la plus récente en premier. Contrairement à certains pays, en Allemagne il est courant et attendu d'y ajouter une **photo professionnelle** en haut à droite. Limitez le CV à une ou deux pages maximum, avec des sections claires : formation, expériences professionnelles, compétences, langues.
+- le plus récent d'abord, avec mois et années, sans trou inexpliqué
+- vos langues avec le niveau, par exemple "allemand B2"
+- les logiciels et outils utiles pour le poste
+- une photo est courante mais facultative, et personne ne peut l'exiger
 
-L'**Anschreiben** (lettre de motivation) doit faire exactement une page. Elle doit être personnalisée pour chaque poste, en expliquant précisément pourquoi vous postulez à cette entreprise en particulier et en quoi votre profil correspond aux besoins du poste. Évitez les formulations génériques.
+**Lettre de motivation (Anschreiben),** une page au maximum : pourquoi cette entreprise, ce que vous avez fait qui correspond, quand vous pouvez commencer et combien d'heures.
 
-Rédigez votre candidature dans la **langue de l'offre d'emploi** : si l'annonce est en allemand, répondez en allemand ; si elle est en anglais, répondez en anglais. Envoyez toujours vos documents sous forme d'un **seul PDF bien nommé** (par exemple : NomPrenom_Lebenslauf_Werkstudent_TUM.pdf).`,
-        subsections: [
-          {
-            id: "application-tips",
-            title: "Conseils pratiques qui font la différence",
-            content: `**Personnalisez chaque candidature.** Les recruteurs repèrent immédiatement les candidatures copiées-collées. Même un ajustement mineur de l'Anschreiben pour mentionner un projet spécifique de l'entreprise ou un aspect précis du poste fait une grande différence.
-
-**Faites un suivi après une à deux semaines.** Si vous n'avez pas eu de nouvelles après dix à quinze jours, un e-mail courtois de relance montre votre sérieux et votre motivation. La plupart des recruteurs apprécient ce type d'initiative.
-
-**Préparez vos entretiens sérieusement.** Renseignez-vous sur l'entreprise, son histoire, ses produits, ses actualités récentes. Préparez des réponses aux questions courantes : pourquoi ce poste, quel est votre parcours, où vous voyez-vous dans cinq ans. Un ou deux exemples concrets issus de vos expériences passées (stages, projets académiques, associatifs) rendront vos réponses beaucoup plus convaincantes.`,
-          },
-        ],
+Sans réponse après deux semaines, un court e-mail aimable est tout à fait correct.`,
       },
       {
         id: "work-hours-rules",
-        title: "Heures de travail, règles académiques et conditions de visa",
-        content: `La règle fondamentale à retenir est que les étudiants non-européens sont autorisés à travailler **140 jours complets ou 280 demi-journées par année civile** (§ 16b, al. 3 AufenthG). Cette limite a été relevée le 1er mars 2024 (elle était auparavant de 120/240 jours). Une journée de travail de quatre heures maximum compte comme une demi-journée ; au-delà, elle compte comme une journée complète.
+        title: "Respecter deux limites séparées",
+        answer:
+          "Deux règles s'appliquent en même temps : 20 heures par semaine pour l'assurance, et 140 jours par an pour le titre de séjour. Les citoyens de l'UE n'ont que la première.",
+        content: `| Règle | Limite | Au-delà |
+| --- | --- | --- |
+| Assurance | 20 heures par semaine pendant les cours | Vous êtes un salarié normal et payez toutes les cotisations |
+| Titre de séjour | 140 jours complets ou 280 demi-journées par an | Une amende et des problèmes avec votre titre |
 
-**Le travail pendant les vacances universitaires est aussi décompté.** En dehors de la période des cours, vous pouvez travailler davantage, même à temps plein, mais chaque jour travaillé est déduit du même quota de 140 jours. Il n'existe pas de quota séparé et illimité pour les vacances.
+**Plus de 20 heures** ne posent pas de problème pendant les vacances universitaires. Pendant les cours, c'est seulement possible la nuit, le soir ou le week-end, et 26 semaines au maximum sur un an.
 
-Il existe un second mode de calcul, et l'administration retient, semaine par semaine, celui qui vous est le plus favorable. Selon cette règle hebdomadaire, une semaine de 20 heures maximum pendant la période des cours compte pour deux jours et demi. En dehors de la période des cours, une semaine compte également pour deux jours et demi, quelle que soit la répartition des heures. Si votre rythme de travail est inhabituel, demandez à l'Ausländerbehörde comment il sera décompté avant de signer.
+**Pour votre titre,** chaque emploi compte, aussi pendant les vacances universitaires, sauf les emplois d'assistant étudiant et les stages obligatoires. Une semaine de 20 heures au maximum pendant les cours peut compter pour 2,5 jours si c'est mieux pour vous. Notre [guide du titre de séjour](/guides/residence-permit-students) explique comment compter.
 
-Ne sont **pas** décomptés des 140 jours :
-
-- **les emplois étudiants au sein de votre université** (HiWi, tutorat, *studentische Nebentätigkeit*), qui sont illimités ;
-- **les stages obligatoires** prévus par votre cursus.
-
-Le quota repart à zéro chaque mois de janvier, quelle que soit votre date d'arrivée. Gardez un suivi rigoureux de vos jours de travail : c'est à vous d'en apporter la preuve. Dépasser la limite sans autorisation spécifique est une infraction administrative passible d'une amende pouvant aller jusqu'à 5 000 euros, et peut mettre en danger votre titre de séjour. Certains étudiants utilisent un simple tableur pour noter leurs heures ; d'autres se coordonnent avec leur employeur (les RH de grandes entreprises connaissent bien ces contraintes et peuvent vous aider à les respecter).
-
-Votre **titre de séjour** doit mentionner la mention **Beschäftigung erlaubt** (emploi autorisé) pour que vous puissiez légalement travailler. Si vous avez des doutes sur les conditions figurant sur votre permis, consultez l'Ausländerbehörde avant de signer un contrat de travail. Travailler sans autorisation adéquate peut mettre en danger votre statut légal en Allemagne.`,
+Le travail indépendant n'est pas inclus. Il faut d'abord l'autorisation de l'office des étrangers.`,
+        warning:
+          "Dépasser les 140 jours sans autorisation peut coûter jusqu'à 5 000 euros et mettre votre titre de séjour en danger.",
       },
       {
         id: "taxes-and-insurance",
-        title: "Impôts, assurances et votre fiche de paie",
-        content: `Avant de commencer à travailler, vous devrez fournir à votre employeur deux numéros essentiels : votre **Steueridentifikationsnummer** (numéro d'identification fiscale à 11 chiffres, reçu par courrier après votre Anmeldung) et votre **Sozialversicherungsnummer** (numéro de sécurité sociale, attribué par votre caisse d'assurance maladie).
+        title: "Lire votre fiche de paie",
+        answer:
+          "Donnez à votre employeur votre numéro fiscal et votre numéro de sécurité sociale. Vous payez votre part de retraite, et souvent pas d'impôt au final.",
+        content: `- **Numéro fiscal :** arrive par courrier deux à quatre semaines après la première Anmeldung.
+- **Numéro de sécurité sociale :** la Deutsche Rentenversicherung l'envoie pour votre premier emploi.
+- **Retraite :** 9,3 pour cent du salaire. Sous 2 000 euros par mois, vous payez en général moins.
+- **Assurance maladie :** vous continuez à payer votre assurance étudiante vous-même.
+- **Impôt sur le revenu :** aucun si votre revenu imposable en 2026 reste sous 12 348 euros.
 
-Grâce au **Werkstudentenprivileg**, vous êtes exonéré des cotisations d'assurance maladie, d'assurance dépendance et d'assurance chômage tant que vous respectez les conditions d'éligibilité (inscription universitaire, 20 heures par semaine maximum pendant la période des cours). Votre part de la cotisation retraite reste due. C'est un avantage financier significatif.
+Si de l'impôt a été retenu, vous pouvez souvent le récupérer. Voir [votre première déclaration d'impôts](/guides/first-tax-return). Gardez chaque fiche de paie.`,
+      },
+      {
+        id: "your-rights",
+        title: "Connaître vos droits au travail",
+        answer:
+          "Les emplois étudiants sont des emplois normaux. Vous avez des congés payés, un salaire en cas de maladie et un préavis comme tout le monde.",
+        content: `- **Congés payés :** au moins quatre semaines par an, en proportion de vos jours de travail.
+- **Salaire en cas de maladie :** jusqu'à six semaines, dès que vous y travaillez depuis quatre semaines.
+- **Contrat :** les conditions principales doivent être écrites. Un e-mail ou un PDF peut suffire.
+- **Licenciement :** valable seulement sur papier avec une signature. Vous avez trois semaines pour le contester devant le tribunal.
 
-En ce qui concerne l'**impôt sur le revenu**, vous bénéficiez d'un abattement de base (Grundfreibetrag) de **12 348 euros en 2026**. Si vos revenus annuels totaux restent en dessous de ce seuil, vous ne payez pas d'impôt sur le revenu, et vous pouvez même récupérer les prélèvements effectués à la source via une déclaration fiscale annuelle.
-
-Conservez précieusement toutes vos fiches de paie. Elles vous seront utiles pour votre déclaration fiscale, pour le renouvellement de votre titre de séjour, et pour d'éventuelles démarches bancaires ou administratives.`,
+Aucun employeur sérieux ne vous demande de l'argent, vos accès bancaires ou de faire passer de l'argent par votre compte.`,
       },
     ],
     faqs: [
       {
         id: "faq-werk-1",
-        question: "Puis-je simultanément avoir un poste Werkstudent et un mini-job (603 euros) ?",
+        question: "Puis-je avoir deux emplois en même temps ?",
         answer:
-          "C'est une situation complexe. Cumuler un poste Werkstudent avec un mini-job peut, dans certains cas, vous faire perdre le bénéfice du Werkstudentenprivileg, car les heures des deux contrats sont potentiellement additionnées pour apprécier votre temps de travail total. Les règles dépendent de la nature des postes et du nombre d'heures combiné. Le plafond du mini-job est de 603 euros par mois en 2026. Si vous êtes étudiant non-européen, les deux emplois sont décomptés du même quota annuel de 140 jours. Avant d'accepter deux emplois simultanément, consultez un conseiller fiscal (Steuerberater) ou le service de conseil aux étudiants de votre université pour éviter toute mauvaise surprise.",
+          "Oui, mais additionnez les heures. Pendant les cours, le total devrait rester à 20 par semaine, sinon vous perdez les cotisations réduites. Pour le titre de séjour, les deux emplois comptent dans les mêmes 140 jours. Informez les deux employeurs.",
       },
       {
         id: "faq-werk-2",
-        question: "Combien peut-on réalistement gagner en tant que Werkstudent à Munich ?",
+        question: "Combien reste-t-il à la fin du mois ?",
         answer:
-          "Le salaire minimum légal est de 13,90 euros brut de l'heure en 2026, et les postes Werkstudent à Munich paient généralement plus, entre 15 et 25 euros brut selon le secteur et le niveau d'études. Les domaines de la tech, de l'ingénierie et de la finance tendent à proposer les rémunérations les plus élevées, parfois au-delà de 20 euros de l'heure pour des profils en master avec des compétences techniques spécifiques. À titre indicatif, à 16 euros de l'heure et 20 heures par semaine, vous pouvez dégager environ 1 380 euros brut par mois, un complément très confortable qui couvre une grande partie du coût de la vie à Munich.",
-      },
-      {
-        id: "faq-werk-3",
-        question: "Faut-il parler allemand pour trouver un poste Werkstudent ?",
-        answer:
-          "Pas nécessairement. De nombreuses entreprises internationales à Munich, dans la tech, le conseil, la finance et les startups, recrutent des Werkstudenten en anglais et travaillent dans un environnement entièrement anglophone. Cependant, pour les postes orientés vers le marché allemand, la communication avec des clients allemands, ou des rôles dans des entreprises très traditionnelles, un niveau minimum de B2 en allemand est souvent requis. En règle générale, plus votre domaine est international, moins l'allemand est indispensable.",
+          "Avec 20 heures par semaine à 16 euros de l'heure, vous gagnez environ 1 380 euros brut par mois. La retraite est retirée, et peut-être un peu d'impôt. Vous payez aussi votre assurance étudiante vous-même.",
       },
     ],
     resources: [
       {
         id: "res-werk-1",
         title: "TUM Career Service",
-        description: "Portail officiel de carrière pour les étudiants TUM",
+        description: "Portail d'emploi et conseils pour les étudiants de la TUM",
+      },
+      {
+        id: "res-werk-4",
+        title: "Règles de travail pour étudiants internationaux (Munich)",
+        description: "Ce qui compte dans les 140 jours, en allemand",
       },
       {
         id: "res-werk-2",
         title: "Stepstone Jobs",
-        description: "Recherchez 'Werkstudent Munich' pour les offres actuelles",
+        description: 'Cherchez "Werkstudent München"',
       },
       {
         id: "res-werk-3",
         title: "LinkedIn Jobs",
-        description: "Trouvez des postes Werkstudent auprès des entreprises munichoise",
+        description: "Bien pour les postes en anglais",
       },
     ],
+    dossier: {
+      facts: [
+        {
+          id: "work-limit",
+          value:
+            "Étudiants hors UE : 140 jours complets ou 280 demi-journées par an, vacances comprises.",
+        },
+        {
+          id: "twenty-hours",
+          value: "Jusqu'à 20 heures par semaine pendant les cours, vous ne payez que la retraite.",
+        },
+        {
+          id: "minimum-wage",
+          value: "Le salaire minimum est de 14,60 euros de l'heure dès janvier 2027.",
+        },
+        {
+          id: "tax-allowance",
+          value: "Pas d'impôt jusqu'à 12 348 euros de revenu imposable en 2026.",
+        },
+      ],
+      documents: [
+        {
+          id: "cv",
+          label: "CV à l'allemande (Lebenslauf)",
+          note: "Une à deux pages, le plus récent d'abord. La photo est facultative.",
+        },
+        {
+          id: "enrolment",
+          label: "Certificat de scolarité",
+          note: "Votre employeur en demande un nouveau chaque semestre.",
+        },
+        {
+          id: "cover-letter",
+          label: "Lettre de motivation (Anschreiben)",
+          note: "Une page, écrite pour cette entreprise.",
+        },
+        { id: "tax-id", label: "Numéro fiscal", note: "Une fois l'emploi obtenu." },
+        {
+          id: "social-security",
+          label: "Numéro de sécurité sociale",
+          note: "Une fois l'emploi obtenu.",
+        },
+        {
+          id: "residence-permit",
+          label: "Votre titre de séjour avec la feuille annexe",
+          note: "Seulement pour les étudiants hors UE.",
+        },
+        {
+          id: "day-log",
+          label: "Une liste de vos jours de travail",
+          note: "Pour prouver que vous êtes resté sous 140 jours.",
+        },
+      ],
+    },
   },
 
-  "essential-apps-munich": {
-    title: "Les applications indispensables pour vivre à Munich",
+  "stay-after-graduation": {
+    title: "Rester en Allemagne après le diplôme",
     summary:
-      "Les bonnes applications rendent l'installation à Munich bien plus fluide. Ce guide présente les outils que les étudiants et professionnels marocains utilisent réellement au quotidien, des transports et de la banque à la livraison de repas et à la communication.",
+      "Avec un diplôme allemand, vous avez de bonnes possibilités de rester. Le titre qu'il vous faut dépend d'une seule question : avez-vous déjà une offre d'emploi ?",
+    updates: [
+      {
+        id: "blue-card-2027",
+        text: "Le salaire minimum pour la carte bleue européenne passe de 50 700 à 53 100 euros par an. Pour les jeunes diplômés, il passe de 45 934,20 à 48 108,60 euros.",
+      },
+    ],
     sections: [
       {
-        id: "transport-apps",
-        title: "Se déplacer à Munich",
-        content: `**MVV App**: C'est l'application officielle du réseau de transports en commun de Munich (U-Bahn, S-Bahn, tramway, bus). Elle vous permet d'acheter vos tickets directement depuis votre téléphone, de consulter les horaires en temps réel, et de planifier vos trajets avec des options de correspondance détaillées. Si vous avez le ticket semestriel, votre carte étudiante fait office de titre de transport, mais l'application MVV reste utile pour les trajets en dehors de votre zone ou pour les visiteurs.
+        id: "choose-permit",
+        title: "Choisir votre titre",
+        answer:
+          "Pas encore d'emploi : demandez le titre pour recherche d'emploi. Une offre en main : demandez la carte bleue européenne ou le titre pour travailleurs qualifiés.",
+        content: `| Votre situation | Titre | Durée |
+| --- | --- | --- |
+| Diplôme, pas encore d'emploi | Recherche d'emploi (§ 20) | Jusqu'à 18 mois |
+| Emploi lié au diplôme, avec un salaire suffisant | Carte bleue européenne (§ 18g) | Jusqu'à 4 ans |
+| Tout emploi qualifié, salaire plus bas | Travailleur qualifié diplômé (§ 18b) | Jusqu'à 4 ans |
+| Vous voulez créer une entreprise | Activité indépendante (§ 21) | Demandez à l'office des étrangers |
 
-**Google Maps**: Indispensable comme solution de secours ou pour les trajets combinant plusieurs modes de transport. Google Maps intègre désormais les données du réseau MVV assez fidèlement pour la plupart des trajets du quotidien.
-
-**DB Navigator**: L'application officielle de la Deutsche Bahn, essentielle pour les trajets intercités. Si vous prévoyez de voyager en dehors de Munich, vers Nuremberg, Francfort, Berlin ou même Vienne, c'est là que vous achèterez vos billets de train. Elle permet aussi d'activer la **BahnCard** (carte de réduction sur les trains longue distance) et de gérer vos réservations.
-
-**MVG Rad**: Le système de vélos en libre-service de Munich, géré par la MVG. Des stations de vélos à quai sont réparties dans toute la ville, complétées par des vélos électriques disponibles pour les trajets plus longs ou en pente. Une option pratique et économique pour les petits trajets que les transports en commun ne couvrent pas directement.`,
+Faites la demande avant la fin de votre titre étudiant. Les citoyens de l'UE n'ont besoin de rien de tout cela.`,
+        warning:
+          "Si votre titre étudiant expire avant la demande, vous perdez le droit de rester jusqu'à la décision.",
       },
       {
-        id: "banking-apps",
-        title: "Banque et finances",
-        content: `**N26**: Une banque entièrement en ligne, très populaire auprès des étudiants et expatriés à Munich. Son application est disponible en anglais, l'ouverture de compte se fait en quelques minutes depuis votre téléphone, sans avoir à vous rendre en agence. Le compte de base est gratuit, et la carte Mastercard associée est acceptée partout. C'est souvent le premier compte que les nouveaux arrivants ouvrent à leur arrivée en Allemagne.
+        id: "job-search-permit",
+        title: "Obtenir du temps pour chercher un emploi",
+        answer:
+          "Après un diplôme allemand, vous pouvez rester jusqu'à 18 mois pour chercher du travail. Pendant ce temps, tout emploi est permis, sans limite d'heures.",
+        content: `1. Obtenez une preuve de votre réussite. Une attestation provisoire de votre université peut suffire.
+2. Préparez passeport, photo biométrique numérique, preuve d'assurance maladie, preuve de ressources et votre loyer.
+3. [Faites la demande en ligne](https://service.muenchen.de/intelliform/forms/01/02/02/kontaktabhaufenthaltfuerstudienzwecke/index) avant la fin de votre titre étudiant.
 
-**DKB (Deutsche Kreditbank)**: Un autre compte en ligne populaire, avec une carte Visa gratuite et aucun frais sur les retraits aux distributeurs en Europe. La DKB est particulièrement appréciée pour son absence totale de frais cachés. L'application est principalement en allemand, mais elle est simple à prendre en main.
+Il coûte 100 euros et peut prendre jusqu'à six mois. Il ne peut pas être prolongé, passez donc à un titre de travail dès que vous signez un contrat.
 
-**Commerzbank / Deutsche Bank**: Si vous préférez une banque traditionnelle avec des agences physiques, ce sont les deux grandes banques de détail les plus accessibles à Munich. Utile si vous avez besoin de déposer des espèces régulièrement ou si votre employeur exige un compte dans une banque classique.
+Les offices ne comptent pas tous les 18 mois à partir du même jour. Demandez quelle date vaut pour vous avant de compter sur les dernières semaines.
 
-**Wise**: L'application incontournable pour les transferts internationaux. Si vous envoyez de l'argent au Maroc ou en recevez, Wise pratique des taux de change proches du taux réel et des frais bien inférieurs à ceux des virements bancaires classiques. Beaucoup d'étudiants l'utilisent pour communiquer avec leur famille au Maroc ou pour gérer leurs finances entre deux pays.`,
+Votre assurance maladie étudiante se termine aussi. Parlez à votre caisse avant de quitter l'université.`,
       },
       {
-        id: "food-apps",
-        title: "Livraison de repas et courses",
-        content: `**Lieferando**: C'est la plateforme de livraison dominante en Allemagne, l'équivalent local de Deliveroo ou Uber Eats. Elle couvre la grande majorité des restaurants de Munich et dispose d'un filtre **halal** qui vous permet de trier les restaurants proposant des options halal. C'est un outil pratique pour les soirs où vous ne souhaitez pas cuisiner, avec une sélection de cuisine marocaine, orientale et du Moyen-Orient dans plusieurs quartiers.
+        id: "blue-card",
+        title: "Vérifier si vous avez droit à la carte bleue",
+        answer:
+          "Comparez votre salaire brut annuel avec le minimum. Si votre diplôme a trois ans au maximum, le montant réduit s'applique.",
+        content: `| Salaire brut minimum par an | 2026 | 2027 |
+| --- | --- | --- |
+| Standard | 50 700 euros | 53 100 euros |
+| Diplôme de trois ans au maximum, ou métier en pénurie | 45 934,20 euros | 48 108,60 euros |
 
-**Wolt**: Alternative à Lieferando, parfois plus rapide dans certains quartiers de Munich et avec une interface plus agréable. Elle compte moins de restaurants référencés mais tend à proposer une meilleure expérience de livraison.
+- L'emploi doit correspondre au diplôme et durer au moins six mois.
+- Un temps partiel ne réduit pas le minimum.
+- Pour le montant réduit, l'agence pour l'emploi doit donner son accord. L'office des étrangers le demande pour vous.
+- Les spécialistes en informatique peuvent l'obtenir sans diplôme, avec au moins trois ans d'expérience.
 
-**Rewe / Edeka**: Les deux grandes chaînes de supermarchés allemandes proposent chacune une application avec possibilité de livraison à domicile de vos courses. Pratique en semaine chargée ou pour les grosses commandes.
+Elle coûte 100 euros. À Munich, cela peut prendre jusqu'à sept mois.
 
-**Too Good To Go**: Une application anti-gaspillage qui vous permet d'acheter des "paniers surprise" de plats ou de courses en fin de journée à des prix très réduits (généralement 3 à 5 euros). Idéale pour faire des économies tout en découvrant différentes enseignes de Munich.
-
-**Penny / Lidl**: Ces enseignes de hard discount proposent des applications avec des promotions hebdomadaires et des coupons numériques. Activez les offres chaque semaine pour réduire sensiblement votre budget courses.`,
+**En dessous du minimum ?** Le titre pour travailleurs qualifiés (§ 18b) couvre tout emploi qualifié et n'a pas de salaire minimum général. À partir de 45 ans, il faut un salaire minimum ou une prévoyance retraite.`,
       },
       {
-        id: "communication-apps",
-        title: "Rester connecté",
-        content: `**WhatsApp**: Restez connecté avec votre famille et vos amis au Maroc via WhatsApp, qui est universellement utilisé dans les deux pays. À Munich, les groupes WhatsApp de la communauté marocaine et des étudiants internationaux sont très actifs pour partager des conseils, des annonces de logement, des offres d'emploi, et organiser des événements.
+        id: "before-you-sign",
+        title: "Vérifier le contrat avant de signer",
+        answer:
+          "Regardez le salaire, la période d'essai, le préavis et si le contrat a une date de fin. Votre titre dépend de cet emploi.",
+        content: `- **Salaire :** le contrat donne le montant avant impôts. Demandez le montant annuel, car la carte bleue l'utilise.
+- **Période d'essai (Probezeit) :** six mois au maximum. Pendant ce temps, chacun peut partir avec deux semaines de préavis.
+- **Ensuite :** selon la loi, quatre semaines pour le 15 ou la fin du mois, sauf si le contrat prévoit plus.
+- **Congés :** au moins 20 jours par an pour une semaine de cinq jours. Beaucoup de contrats offrent plus.
+- **Salaire en cas de maladie :** jusqu'à six semaines, dès que vous y travaillez depuis quatre semaines.
 
-**Telegram**: Utilisé massivement pour les groupes de cours et de promotion à la TUM et à la LMU. La plupart des chargés de TD et des représentants étudiants créent des canaux Telegram pour partager les supports de cours, les plannings d'examens, et les annulations de cours de dernière minute. Rejoignez ces canaux dès votre arrivée.
-
-**E-mail**: Pour toute communication formelle en Allemagne, avec votre propriétaire, les administrations publiques (KVR, Ausländerbehörde), votre université ou votre employeur, le format e-mail classique reste la norme. Prenez l'habitude de rédiger vos e-mails formels correctement, avec une salutation et une formule de politesse appropriées.
-
-**DeepL**: L'outil de traduction le plus précis disponible pour l'allemand. Indispensable pour déchiffrer vos courriers officiels, vos contrats, ou vos formulaires administratifs. La version gratuite est amplement suffisante pour un usage quotidien, mais l'application mobile facilite les traductions rapides en déplacement.`,
-        subsections: [
-          {
-            id: "mobile-contracts",
-            title: "Choisir un forfait mobile",
-            content: `Pour votre ligne téléphonique en Allemagne, vous avez le choix entre plusieurs opérateurs selon votre budget et vos besoins.
-
-Les trois grands opérateurs réseau sont **Telekom**, **Vodafone** et **O2**. Telekom offre la meilleure couverture réseau sur l'ensemble du territoire allemand, y compris dans les zones rurales et les sous-sols du métro munichois.
-
-Pour les budgets plus serrés, des opérateurs virtuels (MVNO) utilisent les réseaux des grands opérateurs à des tarifs bien inférieurs : **Congstar** fonctionne sur le réseau Telekom (donc excellente couverture), **Aldi Talk** sur le réseau Telekom également, et **Klarmobil** propose des forfaits compétitifs sur différents réseaux.
-
-**Notre recommandation** : si vous voulez la meilleure couverture sans payer le tarif Telekom, optez pour **Congstar**: vous bénéficiez du réseau Telekom à un prix bien plus accessible. Visez au minimum un forfait avec **10 Go de données mobiles** : à Munich, le Wi-Fi public est moins fiable qu'on ne le voudrait, et vous aurez besoin de données mobiles au quotidien.`,
-          },
-        ],
+Si votre contrat se termine, inscrivez-vous comme demandeur d'emploi (arbeitsuchend) trois mois avant. Si vous l'apprenez plus tard, faites-le dans les trois jours.`,
+        warning:
+          "En cas de licenciement, vous n'avez que trois semaines pour le contester devant le tribunal. Si vous risquez de perdre votre emploi, prévenez aussi l'office des étrangers.",
       },
       {
-        id: "admin-and-study",
-        title: "Administration, études et productivité",
-        content: `**Adobe Scan / Microsoft Lens**: Deux applications gratuites de numérisation de documents indispensables pour la vie administrative en Allemagne. Elles transforment votre téléphone en scanner et génèrent des fichiers PDF de qualité professionnelle. Vous en aurez besoin très régulièrement pour envoyer des copies de documents officiels, des formulaires remplis, ou des justificatifs à des administrations ou des propriétaires.
+        id: "change-employer",
+        title: "Changer d'employeur dans les règles",
+        answer:
+          "Regardez votre feuille annexe (Zusatzblatt) avant de démissionner. Les premiers mois ou années, l'office des étrangers a son mot à dire.",
+        content: `| Titre | Ce que vous devez faire |
+| --- | --- |
+| Carte bleue, 12 premiers mois | Signaler le changement. L'office peut le suspendre 30 jours et le refuser. |
+| Travailleur qualifié (§ 18b), deux premières années | Obtenir l'accord avant de commencer. Il coûte 50 euros et prend 10 à 12 semaines. |
 
-**ELSTER**: L'application officielle de l'administration fiscale allemande pour faire votre déclaration d'impôts. Elle est gratuite mais l'interface peut être technique. Pour une expérience plus conviviale, **Taxfix** et **Wundertax** sont deux alternatives très populaires auprès des étudiants étrangers, elles posent des questions simples et remplissent automatiquement votre déclaration, avec une interface disponible en anglais. Si vous avez travaillé en tant que Werkstudent et que votre revenu annuel est resté sous le seuil imposable, vous pouvez souvent récupérer une partie des prélèvements effectués à la source.
+Signez d'abord le nouveau contrat et gardez l'ancien emploi jusqu'à ce que le changement soit réglé. Après ces périodes, vous êtes bien plus libre. Votre feuille annexe dit ce qui vaut pour vous.`,
+      },
+      {
+        id: "settle",
+        title: "Préparer un séjour permanent",
+        answer:
+          "Avec un diplôme allemand, vous pouvez obtenir un titre permanent après deux ans dans un emploi qualifié. Apprendre l'allemand tôt fait la plus grande différence.",
+        content: `**Titre permanent (Niederlassungserlaubnis),** 113 euros, jusqu'à 12 mois de traitement :
 
-**Anki**: Un logiciel de répétition espacée, disponible sur téléphone et ordinateur, idéal pour l'apprentissage du vocabulaire allemand et pour mémoriser des notions académiques complexes. Très utilisé dans les communautés d'étudiants en médecine, droit et langues. De nombreux decks de cartes allemand-français sont disponibles en téléchargement gratuit.
+| Vous avez | Après | Allemand |
+| --- | --- | --- |
+| Un diplôme allemand et un emploi qualifié | 2 ans, avec 24 mois de cotisations retraite | B1 |
+| Carte bleue | 21 mois | B1 |
+| Carte bleue | 27 mois | A1 |
 
-**Notion / Obsidian**: Deux outils de prise de notes et d'organisation personnelle très appréciés des étudiants de master. Notion est plus accessible et collaboratif, tandis qu'Obsidian est plus puissant pour lier des idées entre elles et construire une base de connaissances personnelle. À vous de choisir selon votre style de travail.`,
+**La nationalité** est en général possible après cinq ans de séjour légal. Du côté allemand, vous pouvez garder votre nationalité d'origine. Les frais sont de 255 euros pour un adulte, et Munich parle de 18 mois ou plus. Ce n'est pas possible avec un titre pour études ou recherche d'emploi, passez donc d'abord à un titre de travail.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-graduate-1",
+        title: "Carte bleue européenne à Munich",
+        description: "Documents, coût et demande",
+      },
+      {
+        id: "res-graduate-2",
+        title: "Make it in Germany",
+        description: "Le portail du gouvernement pour les travailleurs qualifiés",
+      },
+      {
+        id: "res-graduate-3",
+        title: "S'inscrire comme demandeur d'emploi",
+        description: "Quoi faire quand votre contrat se termine, en allemand",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "apply-in-time",
+          value: "Faites la demande avant la fin de votre titre étudiant.",
+        },
+        {
+          id: "eighteen-months",
+          value: "Jusqu'à 18 mois pour chercher un emploi, sans prolongation possible.",
+        },
+        {
+          id: "blue-card-salary",
+          value:
+            "Carte bleue dès 2027 : 53 100 euros par an, ou 48 108,60 euros pour les jeunes diplômés.",
+        },
+        {
+          id: "fee",
+          value: "100 euros pour le titre de recherche d'emploi ou la carte bleue.",
+        },
+      ],
+      documents: [
+        { id: "application-form", label: "Formulaire de demande rempli" },
+        { id: "passport", label: "Passeport valide" },
+        { id: "photo", label: "Photo biométrique, envoyée en numérique" },
+        {
+          id: "degree",
+          label: "Diplôme",
+          note: "Ou une attestation provisoire de votre université.",
+        },
+        { id: "insurance", label: "Preuve d'assurance maladie" },
+        {
+          id: "funds",
+          label: "Preuve de ressources et votre loyer",
+          note: "Pour le titre de recherche d'emploi.",
+        },
+        {
+          id: "contract",
+          label: "Contrat de travail ou offre ferme",
+          note: "Pour la carte bleue ou un titre de travail.",
+        },
+      ],
+      action: { title: "Faire la demande en ligne" },
+    },
+  },
+
+  "first-tax-return": {
+    title: "Votre première déclaration d'impôts",
+    summary:
+      "Si de l'impôt a été retenu sur votre salaire et que vous avez peu gagné dans l'année, vous récupérez en général de l'argent. C'est gratuit et possible sur quatre ans.",
+    updates: [
+      {
+        id: "allowance-2027",
+        text: "Le gouvernement veut relever le montant non imposable à 12 564 euros pour 2027. Le Parlement ne l'a pas encore adopté.",
+      },
+    ],
+    sections: [
+      {
+        id: "worth-it",
+        title: "Vérifier si cela vaut la peine",
+        answer:
+          'Regardez votre attestation annuelle de salaire (Lohnsteuerbescheinigung). S\'il y a un montant à côté de "Lohnsteuer", déclarer vaut en général la peine.',
+        content: `Pour 2026, vous ne devez pas d'impôt jusqu'à 12 348 euros de revenu imposable. Votre employeur retient pourtant de l'impôt chaque mois, comme si vous gagniez autant toute l'année. Si vous n'avez travaillé que quelques mois ou si votre salaire a varié, vous avez sans doute trop payé.
+
+Les cotisations retraite ne se récupèrent pas ainsi. Ce n'est pas un impôt.`,
+      },
+      {
+        id: "must-you-file",
+        title: "Vérifier si vous devez déclarer",
+        answer:
+          "La plupart des étudiants avec un seul emploi n'y sont pas obligés. Si vous l'êtes, un délai s'applique et un retard peut coûter de l'argent.",
+        content: `Vous devez déclarer, par exemple, si :
+
+- vous aviez plusieurs employeurs en même temps et l'un utilisait la classe d'impôt VI
+- vous aviez plus de 410 euros d'autres revenus, par exemple d'un travail indépendant
+- vous avez reçu plus de 410 euros d'aides comme le chômage ou l'allocation parentale
+- le service des impôts vous le demande
+
+Si rien de cela ne s'applique, votre déclaration est volontaire.`,
+      },
+      {
+        id: "deadlines",
+        title: "Noter votre délai",
+        answer:
+          "Volontaire : vous avez quatre ans. Pour récupérer de l'argent de 2022, la déclaration doit arriver au plus tard le 31 décembre 2026.",
+        content: `| Année fiscale | Volontaire | Si vous y êtes obligé |
+| --- | --- | --- |
+| 2022 | 31 décembre 2026 | Passé |
+| 2023 | 31 décembre 2027 | Passé |
+| 2024 | 31 décembre 2028 | Passé |
+| 2025 | 31 décembre 2029 | Passé (31 juillet 2026) |
+| 2026 | 31 décembre 2030 | 2 août 2027 |
+
+Si un conseiller fiscal ou une association fiscale déclare pour vous, vous avez plus de temps.`,
+        warning:
+          "La déclaration doit être au service des impôts ce jour-là. Après, l'argent de cette année est perdu.",
+      },
+      {
+        id: "collect-papers",
+        title: "Rassembler vos documents",
+        answer:
+          "Il vous faut votre numéro fiscal, votre IBAN et la Lohnsteuerbescheinigung de chaque employeur. Vous n'envoyez les reçus que si on vous les demande.",
+        content: `**Gardez les reçus pour :**
+
+- un ordinateur, des logiciels, des livres et autres achats pour le travail ou les études
+- les frais de scolarité et de semestre
+- les candidatures, un déménagement pour un emploi et les vêtements de travail obligatoires
+
+Listez les jours au bureau et les jours de travail à la maison. Les employeurs envoient la Lohnsteuerbescheinigung au début de la nouvelle année. Demandez-la si elle n'arrive pas.`,
+      },
+      {
+        id: "claim-costs",
+        title: "Déclarer vos frais",
+        answer:
+          "Le service des impôts déduit 1 230 euros de frais de travail sans aucun reçu. N'indiquez vos frais réels que s'ils sont plus élevés.",
+        content: `| Frais | Ce qui compte |
+| --- | --- |
+| Trajet au travail | 0,38 euro par kilomètre, un seul sens, pour chaque jour sur place |
+| Travail à la maison | 6 euros par jour, 1 260 euros par an au maximum |
+| Matériel de travail | Vos frais réels, pour la part utilisée au travail |
+
+**Vos études comptent aussi, mais différemment :**
+
+- **Premier diplôme :** jusqu'à 6 000 euros par an en dépenses spéciales. Cela n'aide que dans une année où vous devez de l'impôt.
+- **Un master, ou toute formation après le premier diplôme :** en frais professionnels. S'ils dépassent vos revenus, vous pouvez reporter la perte sur les années suivantes et payer moins d'impôt une fois au travail.
+
+**Si vous êtes citoyen marocain,** la convention fiscale avec l'Allemagne a sa propre règle pour les étudiants. Demandez au service des impôts ou à une association fiscale si elle vous aide.`,
+      },
+      {
+        id: "file-with-elster",
+        title: "Déclarer en ligne avec ELSTER",
+        answer:
+          "ELSTER est le portail du service des impôts. Il est gratuit. Inscrivez-vous tôt, car le code d'activation arrive par courrier.",
+        content: `1. [Inscrivez-vous sur ELSTER](https://www.elster.de/eportal/start) avec votre numéro fiscal et attendez la lettre avec le code.
+2. Commencez une déclaration de revenus (Einkommensteuererklärung) et laissez ELSTER remplir les données que le service a déjà.
+3. Comparez les chiffres avec votre Lohnsteuerbescheinigung, ajoutez vos frais et indiquez votre IBAN.
+4. Envoyez-la et enregistrez la confirmation.
+5. Lisez la décision (Steuerbescheid). S'il y a une erreur, vous pouvez la contester dans un délai d'un mois.
+
+**Si vous voulez de l'aide :** une association fiscale (Lohnsteuerhilfeverein) la prépare pour ses membres, contre une cotisation annuelle selon le revenu. Les applis payantes posent des questions plus simples qu'ELSTER, mais comparez leur prix avec ce que vous espérez récupérer.`,
       },
     ],
     faqs: [
       {
-        id: "faq-essential-1",
-        question: "Peut-on utiliser Apple Pay ou Google Pay à Munich ?",
+        id: "faq-tax-1",
+        question: "Une déclaration peut-elle nuire à mon titre de séjour ?",
         answer:
-          "Oui, les paiements sans contact sont de plus en plus acceptés à Munich, notamment dans les supermarchés, les transports, et les grandes enseignes. N26 et DKB prennent tous deux en charge Apple Pay et Google Pay. Cependant, Munich reste une ville où le **paiement en espèces** est encore très courant, notamment dans les petits commerces, les marchés, les restaurants de quartier et certaines administrations. Gardez toujours quelques billets sur vous pour éviter les mauvaises surprises.",
+          "Déclarer est normal et n'a rien à voir avec votre titre. Mais vos salaires sont enregistrés, ils doivent donc correspondre aux jours où vous aviez le droit de travailler.",
       },
       {
-        id: "faq-essential-2",
-        question: "Y a-t-il une option de livraison de repas marocains ou arabes à Munich ?",
+        id: "faq-tax-2",
+        question: "J'ai quitté l'Allemagne. Puis-je encore récupérer mon argent ?",
         answer:
-          "Oui. Sur Lieferando et Wolt, vous pouvez filtrer les restaurants par cuisine marocaine (Marokkanisch), orientale ou halal. Les quartiers de **Schwabing**, **Neuhausen** et **Maxvorstadt** concentrent une bonne partie des restaurants marocains, moyen-orientaux et nord-africains de la ville. Certains de ces restaurants proposent aussi la livraison à domicile. Pour les produits de base, semoule, épices, légumineuses, viande halal, des épiceries et supermarchés spécialisés sont disponibles dans ces mêmes quartiers.",
+          "Oui, dans les mêmes quatre ans. Gardez votre accès à ELSTER et donnez un compte sur lequel le service peut payer. Si vous n'étiez ici qu'une partie de l'année, vous devrez peut-être aussi déclarer les revenus de l'étranger pour cette année.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-tax-1",
+        title: "ELSTER",
+        description: "Le portail gratuit du service des impôts, en allemand",
       },
       {
-        id: "faq-essential-3",
-        question: "Quelle est la meilleure application pour apprendre l'allemand ?",
+        id: "res-tax-2",
+        title: "Délais et qui doit déclarer",
+        description: "Résumé clair, valable dans toute l'Allemagne, en allemand",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "voluntary",
+          value: "Déclaration volontaire : quatre ans. Pour 2022, jusqu'au 31 décembre 2026.",
+        },
+        {
+          id: "compulsory",
+          value: "Si vous devez déclarer pour 2026 : jusqu'au 2 août 2027.",
+        },
+        { id: "cost", value: "Gratuit avec ELSTER." },
+        {
+          id: "allowance",
+          value: "Pas d'impôt jusqu'à 12 348 euros de revenu imposable en 2026.",
+        },
+      ],
+      documents: [
+        {
+          id: "wage-statement",
+          label: "Lohnsteuerbescheinigung (attestation annuelle de salaire)",
+          note: "Une de chaque employeur.",
+        },
+        { id: "tax-id", label: "Numéro fiscal" },
+        { id: "iban", label: "Votre IBAN", note: "Pour le remboursement." },
+        {
+          id: "receipts",
+          label: "Reçus des frais de travail et d'études",
+          note: "À garder. À envoyer seulement sur demande.",
+        },
+        { id: "work-days", label: "Liste de vos jours au bureau et à la maison" },
+      ],
+      action: { title: "Ouvrir ELSTER" },
+    },
+  },
+
+  "letters-contracts-scams": {
+    title: "Lettres, contrats et arnaques",
+    summary:
+      "L'Allemagne fonctionne par lettres, et un délai peut courir dès leur arrivée. Apprenez auxquelles répondre, comment sortir d'un contrat et comment repérer une arnaque.",
+    sections: [
+      {
+        id: "broadcasting-fee",
+        title: "Répondre à la lettre de la redevance",
         answer:
-          "Duolingo est un bon point de départ pour vous familiariser avec les bases de l'allemand, mais il ne suffit pas seul pour atteindre un niveau opérationnel. Pour progresser efficacement, combinez-le avec les cours en ligne gratuits de **Deutsche Welle** (DW Deutsch), particulièrement bien structurés pour les niveaux A1 à B2, et utilisez **Anki** pour mémoriser le vocabulaire clé. Pour une progression plus rapide et plus structurée, les **centres de langues de la TUM et de la LMU** proposent des cours d'allemand intensifs spécialement conçus pour les étudiants internationaux, souvent gratuits ou à tarif très réduit.",
+          "Le Rundfunkbeitrag est vrai : 18,36 euros par mois et par logement, même sans télévision. En colocation, une seule personne paie.",
+        content: `- **Quelqu'un paie déjà chez vous ?** Envoyez son numéro (Beitragsnummer) par le [site officiel](https://www.rundfunkbeitrag.de/welcome/english).
+- **Personne ne paie encore ?** Inscrivez une personne et partagez le coût.
+- **Résidence étudiante ?** Une chambre qui donne sur un couloir ouvert à tous compte comme un logement. Des chambres dans une unité commune comptent ensemble pour un.
+- **Vous recevez le BAföG ?** Demandez une exemption. C'est à vous de le faire.
+- **Vous déménagez ?** Désinscrivez-vous, sinon vous risquez de continuer à payer.
+
+Pour un étudiant international sans BAföG, un faible revenu ne suffit en général pas pour une exemption.`,
+        warning:
+          "Si vous ignorez les lettres, la dette augmente depuis le mois de votre emménagement et peut être recouvrée de force.",
+      },
+      {
+        id: "debt-letters",
+        title: "Réagir aux demandes de paiement",
+        answer:
+          "Vérifiez d'abord si vous devez vraiment cet argent. La plus urgente est l'injonction du tribunal dans une enveloppe jaune : vous avez deux semaines pour vous opposer.",
+        content: `| Lettre | Quoi faire |
+| --- | --- |
+| Rappel (Mahnung) | Payer si c'est juste. Sinon, contester par écrit. |
+| Société de recouvrement (Inkasso) | Demander sur quoi repose la demande. Ne rien signer qui reconnaît la dette. |
+| Injonction de payer du tribunal (Mahnbescheid) | Si la demande est fausse, renvoyer le formulaire d'opposition joint (Widerspruch). Il doit arriver au tribunal dans les deux semaines. |
+
+Le tribunal ne vérifie **pas** si la demande est juste avant d'envoyer un Mahnbescheid. La date sur l'enveloppe jaune fait courir le délai, gardez donc l'enveloppe.
+
+**Vous ne pouvez pas payer ?** Écrivez tôt à l'entreprise et demandez un paiement en plusieurs fois. Le conseil du Studierendenwerk est gratuit pour les étudiants.`,
+        warning:
+          "Sans opposition à temps, l'entreprise peut faire saisir votre compte ou votre salaire, même si la demande était fausse.",
+      },
+      {
+        id: "contracts",
+        title: "Sortir d'un contrat",
+        answer:
+          "Résiliez par écrit et gardez une preuve. Pour la plupart des contrats conclus en ligne, le site de l'entreprise a un bouton de résiliation.",
+        content: `- **Dans les 14 jours :** vous pouvez vous rétracter sans raison de la plupart des contrats conclus en ligne, par téléphone ou à votre porte.
+- **Pendant la première durée :** les contrats de téléphone, d'internet et de salle de sport peuvent durer jusqu'à 24 mois. En général, vous ne pouvez pas partir plus tôt.
+- **Après la première durée :** ces contrats peuvent être résiliés à tout moment avec un mois de préavis.
+- **Le bouton de résiliation (Kündigungsbutton) :** obligatoire pour les contrats que l'on peut conclure en ligne, mais pas pour les assurances ni les services financiers. Enregistrez la confirmation.
+
+Si une entreprise ne répond pas, le centre des consommateurs (Verbraucherzentrale Bayern) peut aider.
+
+**Avant de signer,** demandez-vous si vous serez encore à Munich dans deux ans. Sinon, prenez un contrat mensuel ou prépayé.`,
+      },
+      {
+        id: "liability-insurance",
+        title: "Prendre une assurance responsabilité civile",
+        answer:
+          "La responsabilité civile privée (Haftpflichtversicherung) est facultative, mais c'est l'assurance que les conseillers des consommateurs recommandent à tous.",
+        content: `En Allemagne, vous êtes responsable des dommages que vous causez, sans plafond. Cela peut être l'ordinateur d'un inconnu ou un grave accident de vélo.
+
+- Choisissez une couverture d'au moins 10 millions d'euros.
+- Vérifiez qu'elle inclut les clés perdues et les dégâts dans un logement loué.
+- Demandez si vous êtes couvert par le contrat de vos parents, s'ils vivent en Allemagne.
+
+En général, vous n'avez pas besoin des assurances téléphone, bagages ou accident proposées par les magasins et les applis.`,
+      },
+      {
+        id: "spot-scams",
+        title: "Repérer une arnaque",
+        answer:
+          "Trois signes reviennent dans presque chaque arnaque : la pression, le secret et un paiement impossible à récupérer. Arrêtez, raccrochez et vérifiez vous-même.",
+        content: `- **Faux policier ou fausse administration :** les vrais agents ne demandent jamais d'argent, de données de carte ou de code PIN au téléphone. Raccrochez et appelez le numéro officiel.
+- **"Travail facile" avec votre compte :** si vous recevez de l'argent et le transférez, vous aidez peut-être à le blanchir. Vous pouvez être puni même si vous avez seulement été imprudent.
+- **Faux tests d'embauche :** quelqu'un vous demande d'ouvrir un compte ou de vous identifier par vidéo "pour un test". Le compte servira à des fraudes à votre nom.
+- **Liens dans les messages :** des frais de colis, une "mise à jour de sécurité" de la banque. Ouvrez plutôt l'appli ou le site vous-même.
+- **Un logement que vous ne pouvez pas visiter :** voir notre [guide du logement](/guides/find-apartment-munich).
+
+**Si c'est arrivé :** bloquez vos cartes au 116 116, appelez votre banque, changez vos mots de passe et [portez plainte en ligne](https://portal.onlinewache.polizei.de/de/by/). Ce n'est pas votre faute, et agir vite aide.`,
+      },
+      {
+        id: "leave-munich",
+        title: "Quitter Munich sans factures en suspens",
+        answer:
+          "Donnez votre préavis de logement environ trois mois avant. Si vous quittez l'Allemagne, désinscrivez-vous entre une semaine avant et deux semaines après le départ.",
+        content: `1. **Logement :** résiliez sur papier avec votre signature. Prenez des photos à la remise des clés.
+2. **Contrats :** résiliez téléphone, internet, électricité et salle de sport. Un départ à l'étranger ne met pas fin à tous les contrats, demandez donc tôt.
+3. **Ville :** [désinscrivez-vous](https://stadt.muenchen.de/service/info/wohnsitzabmeldung/1063476/n0/) (Abmeldung). C'est possible en ligne. Gardez la confirmation, d'autres la demanderont.
+4. **Redevance audiovisuelle :** désinscrivez-vous avec cette confirmation.
+5. **Assurance maladie et université :** dites aux deux quand vous partez.
+6. **Compte bloqué :** demandez à l'[office des étrangers](https://stadt.muenchen.de/service/en-GB/info/cancellation-of-the-blocked-account/10424907/n0/) de libérer le reste. Cela peut prendre six à huit semaines.
+7. **Compte bancaire :** fermez-le en dernier. Votre caution et votre [remboursement d'impôts](/guides/first-tax-return) peuvent encore arriver.
+
+Si vous déménagez à l'intérieur de l'Allemagne, vous ne vous désinscrivez pas. Vous déclarez la nouvelle adresse.`,
+      },
+    ],
+    faqs: [
+      {
+        id: "faq-letters-1",
+        question: "Je ne comprends pas une lettre. Que faire en premier ?",
+        answer:
+          "Cherchez une date et le mot Frist, qui veut dire délai. Trouvez ensuite qui écrit et ce qu'on vous demande. Une appli de traduction donne une idée, mais ne signez rien sur cette seule base. Le Welcome Center, Ruppertstraße 11, aide les nouveaux arrivants sans rendez-vous.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-letters-1",
+        title: "Redevance audiovisuelle en anglais",
+        description: "Déclarer votre logement ou signaler qui paie déjà",
+      },
+      {
+        id: "res-letters-2",
+        title: "Verbraucherzentrale Bayern",
+        description: "Conseil indépendant aux consommateurs, en allemand",
+      },
+      {
+        id: "res-letters-3",
+        title: "Porter plainte en ligne",
+        description: "Police bavaroise, si ce n'est pas urgent. En danger, appelez le 110.",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "court-order",
+          value: "Opposition à une injonction du tribunal (Mahnbescheid) : deux semaines.",
+        },
+        { id: "withdrawal", value: "Se rétracter d'un contrat conclu en ligne : 14 jours." },
+        {
+          id: "broadcasting",
+          value: "La redevance est de 18,36 euros par mois et par logement, pas par personne.",
+        },
+        { id: "block-cards", value: "Bloquer ses cartes bancaires, jour et nuit : 116 116." },
+      ],
+      documents: [
+        {
+          id: "letters",
+          label: "Chaque lettre officielle, avec son enveloppe",
+          note: "Scannez-la le jour de son arrivée.",
+        },
+        { id: "contracts", label: "Vos contrats et leur date de début" },
+        {
+          id: "cancellations",
+          label: "Les confirmations de tout ce que vous avez résilié",
+          note: "Gardez-les jusqu'au paiement de la dernière facture.",
+        },
+      ],
+    },
+  },
+
+  "essential-apps-munich": {
+    title: "Les applis essentielles au quotidien à Munich",
+    summary:
+      "Les quelques applis qui facilitent les premiers mois, des tickets et de la banque aux médecins et aux lettres en allemand, avec leur coût et leurs pièges.",
+    updates: [
+      {
+        id: "tickets-2027",
+        text: "Le Deutschlandticket passe de 63 à 66,80 euros par mois, et la version étudiante en Bavière de 43 à 46,80 euros.",
+      },
+      {
+        id: "u-bahn-2027",
+        text: "Les lignes U3 et U6 doivent être fermées entre Sendlinger Tor et Implerstraße jusqu'au 1er août 2027. Vérifiez votre trajet dans l'appli.",
+      },
+    ],
+    sections: [
+      {
+        id: "transport-apps",
+        title: "Se déplacer en ville",
+        answer:
+          "Installez la MVV-App ou MVGO. Les deux montrent les trajets et vendent des tickets. Si vous voyagez presque chaque jour, un abonnement coûte moins cher.",
+        content: `- **MVV-App :** tout le réseau munichois. Sa fonction swipe calcule le prix pour vous : glissez en montant, puis en descendant.
+- **MVGO :** les mêmes tickets, avec les vélos et trottinettes à proximité.
+- **DB Navigator :** pour les trains au-delà de Munich.
+- **MyRadl :** les vélos partagés de la ville. 1 euro par 30 minutes, 9 euros au maximum pour 24 heures. Rendez le vélo à une station officielle, sinon vous payez 20 euros de plus.
+
+**Abonnements dès janvier 2027 :** le Deutschlandticket coûte 66,80 euros par mois. Les étudiants en Bavière paient 46,80 euros. Voici [comment le commander](/guides/student-life-munich).`,
+      },
+      {
+        id: "banking-apps",
+        title: "Ouvrir un compte bancaire",
+        answer:
+          "Il vous faut un compte avec IBAN pour le loyer, le salaire et l'assurance. Comparez les frais mensuels et les retraits gratuits.",
+        content: `- **Les banques en ligne** comme N26 ou DKB ouvrent un compte par appli ou appel vidéo.
+- **Les banques à guichet** comme la Stadtsparkasse München permettent de parler à quelqu'un, utile si vos papiers sortent de l'ordinaire.
+- **Compte de base (Basiskonto) :** toute personne en séjour légal dans l'UE peut le demander, même sans adresse fixe. La banque doit le proposer en dix jours ouvrables. Elle peut refuser si vous avez déjà un compte utilisable en Allemagne.
+- **Compte bloqué :** il ne verse qu'un montant fixe par mois sur votre compte normal. Il vous faut les deux.
+
+**Envoyer de l'argent au pays :** comparez les frais et le taux de change ensemble. Des services comme Wise montrent les deux avant l'envoi.`,
+      },
+      {
+        id: "mobile-contracts",
+        title: "Choisir un forfait mobile",
+        answer:
+          "Commencez avec une SIM prépayée et votre passeport. Si vous partez peut-être l'an prochain, restez au prépayé.",
+        content: `Une SIM prépayée s'achète au supermarché, en droguerie ou en ligne, et vous arrêtez quand vous voulez. La loi exige une preuve d'identité, en général par appel vidéo ou dans un bureau de poste. Vérifiez d'abord que l'opérateur accepte votre passeport.
+
+Les réseaux sont Telekom, Vodafone, O2 et 1&1. Des marques moins chères utilisent les mêmes réseaux : Congstar passe par Telekom, ALDI TALK par O2.`,
+        warning:
+          "Un contrat de 24 mois avec téléphone ne peut en général pas être résilié plus tôt, même si vous quittez l'Allemagne.",
+      },
+      {
+        id: "food-apps",
+        title: "Commander à manger et économiser sur les courses",
+        answer:
+          "Les magasins sont fermés le dimanche et les jours fériés, faites donc vos courses le samedi. Les applis des supermarchés ont des prix que tout le monde n'obtient pas.",
+        content: `- **Lieferando et Wolt :** livraison. Les restaurants mettent eux-mêmes la mention "halal", demandez donc si c'est important pour vous.
+- **Too Good To Go :** les restes de boulangeries et de cafés à petit prix. Vous ne choisissez pas, lisez donc la description si vous évitez le porc ou l'alcool.
+- **Lidl Plus, REWE, Edeka, Penny, Kaufland :** offres et bons de la semaine.
+
+Le dimanche, il reste les magasins des grandes gares, les stations-service et quelques boulangeries. Pour les bouchers halal et les restaurants marocains, regardez [notre carte](/map).
+
+Gardez un peu d'espèces. Petits cafés, boulangeries et certaines administrations ne prennent pas la carte.`,
+      },
+      {
+        id: "admin-and-study",
+        title: "Gérer papiers, médecins et allemand",
+        answer:
+          "Installez l'appli de votre caisse maladie, Doctolib, un scanner et une appli de traduction. Elles couvrent presque tout ce que demandent administrations et médecins.",
+        content: `- **Scanner :** Fichiers ou Notes sur iPhone, Google Drive sur Android. Microsoft Lens a été arrêté en 2026.
+- **DeepL :** bien pour comprendre une lettre allemande. Ne vous y fiez pas seul pour signer, et laissez de côté numéros de passeport et données médicales.
+- **Appli de votre caisse :** attestations, arrêts maladie et messages.
+- **Doctolib :** rendez-vous médicaux, avec un filtre par langue.
+- **NINA ou KATWARN :** alertes pour les tempêtes et les grands incendies.
+- **Apprendre l'allemand :** Deutsche Welle a des cours gratuits dès le niveau débutant. Combinez-les avec un cours où vous parlez.
+
+**Le courrier compte toujours.** Les administrations écrivent des lettres, mettez donc votre nom complet sur la boîte. Voir [lettres et contrats](/guides/letters-contracts-scams).`,
       },
     ],
     resources: [
       {
         id: "res-apps-1",
-        title: "MVV App",
-        description: "Application officielle des transports en commun de Munich",
+        title: "MVV",
+        description: "Trajets, tickets et prix pour Munich",
       },
       {
-        id: "res-apps-2",
-        title: "N26 Online Bank",
-        description: "Banque en ligne en anglais, très appréciée des étudiants",
-      },
-      {
-        id: "res-apps-3",
-        title: "Wise International Transfers",
-        description: "Transferts internationaux à faible coût",
+        id: "res-apps-5",
+        title: "MyRadl",
+        description: "Les vélos partagés de Munich, stations et prix",
       },
       {
         id: "res-apps-4",
-        title: "Deutsche Welle German Courses",
-        description: "Cours d'allemand gratuits et structurés pour tous les niveaux",
+        title: "Cours d'allemand de Deutsche Welle",
+        description: "Cours gratuits et structurés pour tous les niveaux",
       },
     ],
+    dossier: {
+      facts: [
+        {
+          id: "ticket",
+          value:
+            "Deutschlandticket : 66,80 euros par mois dès 2027. Étudiants en Bavière : 46,80 euros.",
+        },
+        {
+          id: "bank",
+          value: "Toute personne en séjour légal dans l'UE peut demander un compte de base.",
+        },
+      ],
+      documents: [
+        {
+          id: "passport",
+          label: "Passeport",
+          note: "Pour activer une carte SIM et ouvrir un compte.",
+        },
+        {
+          id: "registration",
+          label: "Attestation d'enregistrement de l'Anmeldung",
+          note: "Beaucoup de banques la demandent. Pas nécessaire pour un compte de base.",
+        },
+        {
+          id: "enrolment",
+          label: "Certificat de scolarité",
+          note: "Pour l'abonnement étudiant. Pas plus de deux mois.",
+        },
+      ],
+    },
   },
 };

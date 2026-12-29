@@ -244,6 +244,9 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
         playsInline
       />
     ) : (
+      // A plain <img>: the scroll handler writes transforms straight to this
+      // node, and the photos are already sized for it.
+      // eslint-disable-next-line @next/next/no-img-element
       <img
         ref={mediaRef}
         className="absolute inset-0 w-full h-full object-cover origin-center select-none [will-change:transform]"

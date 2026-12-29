@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
+import { getTranslations } from "next-intl/server";
 import { getGuideBySlug } from "@/data/guides";
+import { localizeGuide } from "@/data/guides-i18n";
 import { computeReadingTime } from "@/lib/reading-time";
-import { getCategoryByKey } from "@/data/categories";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -15,12 +16,20 @@ const PALETTE: Record<string, { acc: string; tint: string }> = {
   "university-life": { acc: "#3e7a56", tint: "#e6f2ea" },
   career: { acc: "#7c4569", tint: "#f5e9f0" },
   "useful-apps": { acc: "#c08a2e", tint: "#fbf1de" },
+  "health-insurance": { acc: "#1f7472", tint: "#e0f1f0" },
 };
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const guide = getGuideBySlug(slug);
-  const category = guide ? getCategoryByKey(guide.categoryKey) : undefined;
+export default async function Image({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  const source = getGuideBySlug(slug);
+  // Without the overlay a French or German link previewed in English.
+  const guide = source && (await localizeGuide(source, locale));
+  const t = await getTranslations({ locale });
+  const readingTime = guide && `${computeReadingTime(guide)} ${t("home.featured.minRead")}`;
   const palette = PALETTE[guide?.categoryKey ?? ""] ?? PALETTE["rent-housing"];
   const title = guide?.title ?? "Atlas Munich";
 
@@ -56,7 +65,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             color: "#6b6b66",
           }}
         >
-          {category?.title ?? "Guide"}
+          {guide ? t(`categories.${guide.categoryKey}.title`) : "Guide"}
         </span>
       </div>
 
@@ -85,7 +94,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           }}
         >
           <span style={{ fontSize: 20, fontWeight: 700, color: palette.acc }}>
-            {guide ? `${computeReadingTime(guide)} min read` : "Guide"}
+            {readingTime ?? "Guide"}
           </span>
         </div>
         <span style={{ fontSize: 26, fontWeight: 800, color: "#1c1c1a" }}>Atlas Munich</span>

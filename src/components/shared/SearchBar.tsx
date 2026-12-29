@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { track } from "@vercel/analytics";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
@@ -102,7 +102,7 @@ export function SearchBar({
             )}
           >
             <X className={size === "lg" ? "h-5 w-5" : "h-4 w-4"} />
-            <span className="sr-only">Clear search</span>
+            <span className="sr-only">{common("clearSearch")}</span>
           </button>
         )}
         {showButton && (

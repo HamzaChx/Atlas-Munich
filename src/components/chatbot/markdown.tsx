@@ -14,6 +14,7 @@
 // ============================================
 
 import { useCallback, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -190,6 +191,7 @@ function parseInline(text: string, linkClass: string, depth = 0): ReactNode[] {
 /* ------------------------------------------------------------------ */
 
 function CodeBlock({ code, lang }: { code: string; lang?: string }) {
+  const t = useTranslations("chatbot.ui");
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(() => {
@@ -208,10 +210,9 @@ function CodeBlock({ code, lang }: { code: string; lang?: string }) {
           type="button"
           onClick={handleCopy}
           className="flex cursor-pointer items-center gap-1 rounded-full px-1.5 py-0.5 text-[0.75em] font-medium text-zinc-500 transition-colors hover:bg-black/[0.04] hover:text-zinc-700 dark:text-zinc-400 dark:hover:bg-foreground/10 dark:hover:text-zinc-200"
-          aria-label={copied ? "Code copied" : "Copy code"}
         >
           {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("copied") : t("copy")}
         </button>
       </div>
       <pre className="overflow-x-auto px-3 py-2.5">

@@ -11,7 +11,6 @@
 // ============================================
 
 import * as React from "react";
-import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import {
   BookOpen,
@@ -28,7 +27,7 @@ import type { Locale } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 interface SearchResults {
-  guides: { slug: string; title: string; summary: string }[];
+  guides: { slug: string; title: string; summary: string; href: string }[];
   places: { slug: string; name: string; district?: string }[];
   faqs: { id: string; question: string }[];
 }
@@ -49,7 +48,7 @@ function ResultGroup({
 }) {
   return (
     <div className="mt-4 first:mt-1">
-      <div className="flex items-center gap-2 px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-400 dark:text-zinc-500">
+      <div className="flex items-center gap-2 px-3 pb-1 text-sm font-semibold text-zinc-600 dark:text-zinc-400">
         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         {label}
       </div>
@@ -59,90 +58,52 @@ function ResultGroup({
 }
 
 interface MobileSearchOverlayProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
+  onClose: () => void;
   locale: Locale;
 }
 
-export function MobileSearchOverlay({ open, onOpenChange, locale }: MobileSearchOverlayProps) {
+export function MobileSearchOverlay({ onClose, locale }: MobileSearchOverlayProps) {
   const t = useTranslations("nav");
   const common = useTranslations("common");
   const [query, setQuery] = React.useState("");
   const [results, setResults] = React.useState<SearchResults>(EMPTY_RESULTS);
   const [loading, setLoading] = React.useState(false);
-  const inputRef = React.useRef<HTMLInputElement>(null);
-
-  // Reset and refocus each time the overlay opens, and lock the page behind it.
-  React.useEffect(() => {
-    if (!open) return;
-    setQuery("");
-    setResults(EMPTY_RESULTS);
-    const frame = requestAnimationFrame(() => inputRef.current?.focus());
-    const { style } = document.body;
-    const previousOverflow = style.overflow;
-    style.overflow = "hidden";
-    return () => {
-      cancelAnimationFrame(frame);
-      style.overflow = previousOverflow;
-    };
-  }, [open]);
-
-  React.useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onOpenChange(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onOpenChange]);
+  const trimmed = query.trim();
+  const hasQuery = trimmed.length >= 2;
 
   // Debounced fetch against the server-side index.
   React.useEffect(() => {
-    if (!open) return;
-    const trimmed = query.trim();
-    if (trimmed.length < 2) {
-      setResults(EMPTY_RESULTS);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
+    if (!hasQuery) return;
     const controller = new AbortController();
     const timer = setTimeout(() => {
       fetch(`/api/search?q=${encodeURIComponent(trimmed)}&locale=${locale}`, {
         signal: controller.signal,
       })
-        .then((res) => res.json())
-        .then((data: SearchResults) => setResults(data))
-        .catch((err: unknown) => {
-          if (!(err instanceof DOMException && err.name === "AbortError"))
-            setResults(EMPTY_RESULTS);
+        .then((res) => {
+          if (!res.ok) throw new Error(`Search failed: ${res.status}`);
+          return res.json();
         })
-        .finally(() => setLoading(false));
+        .then((data: SearchResults) => {
+          setResults(data);
+          setLoading(false);
+        })
+        .catch((err: unknown) => {
+          // Superseded by a newer keystroke, whose own request owns the state.
+          if (err instanceof DOMException && err.name === "AbortError") return;
+          setResults(EMPTY_RESULTS);
+          setLoading(false);
+        });
     }, 250);
     return () => {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, open, locale]);
+  }, [trimmed, hasQuery, locale]);
 
-  if (!open || typeof document === "undefined") return null;
-
-  const trimmed = query.trim();
-  const hasQuery = trimmed.length >= 2;
   const hasResults = results.guides.length + results.places.length + results.faqs.length > 0;
 
-  const askAtlas = () => {
-    onOpenChange(false);
-    window.dispatchEvent(new Event("open-chatbot"));
-  };
-
-  return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={t("searchOrAsk")}
-      className="fixed inset-0 z-[70] flex flex-col bg-background animate-in fade-in duration-200 md:hidden"
-    >
+  return (
+    <>
       <div
         className="flex items-center gap-2 px-3 pb-2"
         style={{ paddingTop: "max(1rem, calc(env(safe-area-inset-top, 0) + 0.75rem))" }}
@@ -153,19 +114,23 @@ export function MobileSearchOverlay({ open, onOpenChange, locale }: MobileSearch
             aria-hidden="true"
           />
           <input
-            ref={inputRef}
+            aria-label={t("searchPlaceholder")}
             type="search"
             inputMode="search"
             enterKeyHint="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              const next = event.target.value;
+              if (trimmed !== next.trim()) setLoading(next.trim().length >= 2);
+              setQuery(next);
+            }}
             placeholder={t("searchPlaceholder")}
-            className="h-11 w-full rounded-full bg-zinc-100 pl-10 pr-4 text-[15px] text-zinc-900 outline-none placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-zellige/50 dark:bg-foreground/[0.075] dark:text-zinc-50 dark:placeholder:text-zinc-500"
+            className="h-11 w-full rounded-full bg-zinc-100 pl-10 pr-4 text-base text-zinc-900 outline-none placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-zellige/50 dark:bg-foreground/[0.075] dark:text-zinc-50 dark:placeholder:text-zinc-500"
           />
         </div>
         <button
           type="button"
-          onClick={() => onOpenChange(false)}
+          onClick={onClose}
           aria-label={t("closeSearch")}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-500 outline-none transition-colors active:bg-zinc-100 focus-visible:ring-2 focus-visible:ring-zellige/50 dark:text-zinc-400 dark:active:bg-foreground/[0.075]"
         >
@@ -189,12 +154,7 @@ export function MobileSearchOverlay({ open, onOpenChange, locale }: MobileSearch
         {hasQuery && !loading && results.guides.length > 0 && (
           <ResultGroup label={t("guides")} icon={BookOpen}>
             {results.guides.map((guide) => (
-              <Link
-                key={guide.slug}
-                href={`/guides/${guide.slug}`}
-                onClick={() => onOpenChange(false)}
-                className={ROW}
-              >
+              <Link key={guide.slug} href={guide.href} onClick={onClose} className={ROW}>
                 <span className="line-clamp-1 text-[15px] font-semibold">{guide.title}</span>
                 <span className="line-clamp-1 text-sm text-zinc-500 dark:text-zinc-400">
                   {guide.summary}
@@ -210,7 +170,7 @@ export function MobileSearchOverlay({ open, onOpenChange, locale }: MobileSearch
               <Link
                 key={place.slug}
                 href={`/map?q=${encodeURIComponent(place.name)}`}
-                onClick={() => onOpenChange(false)}
+                onClick={onClose}
                 className={ROW}
               >
                 <span className="line-clamp-1 text-[15px] font-semibold">{place.name}</span>
@@ -227,21 +187,16 @@ export function MobileSearchOverlay({ open, onOpenChange, locale }: MobileSearch
         {hasQuery && !loading && results.faqs.length > 0 && (
           <ResultGroup label={t("faq")} icon={HelpCircle}>
             {results.faqs.map((faq) => (
-              <Link
-                key={faq.id}
-                href={`/faq#${faq.id}`}
-                onClick={() => onOpenChange(false)}
-                className={ROW}
-              >
+              <Link key={faq.id} href={`/faq#${faq.id}`} onClick={onClose} className={ROW}>
                 <span className="line-clamp-2 text-[15px] font-semibold">{faq.question}</span>
               </Link>
             ))}
           </ResultGroup>
         )}
 
-        <button
-          type="button"
-          onClick={askAtlas}
+        <Link
+          href="/chat"
+          onClick={onClose}
           className={cn(
             "mb-6 flex w-full items-center gap-3.5 rounded-2xl bg-zellige-soft px-4 py-4 text-left transition-transform active:scale-[0.99]",
             hasQuery ? "mt-5" : "mt-2"
@@ -256,9 +211,8 @@ export function MobileSearchOverlay({ open, onOpenChange, locale }: MobileSearch
               {t("askAtlasAiDesc")}
             </span>
           </span>
-        </button>
+        </Link>
       </div>
-    </div>,
-    document.body
+    </>
   );
 }

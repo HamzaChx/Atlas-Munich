@@ -12,7 +12,7 @@
 // ============================================
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { Download, Menu, Search, X } from "lucide-react";
 
@@ -33,26 +33,38 @@ const CONTROL =
   "flex h-14 items-center justify-center rounded-full bg-card shadow-[0_2px_16px_-4px_rgb(0_0_0/0.18)] ring-1 ring-border outline-none transition-transform active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-zellige/50";
 
 export function MobileNav({ locale }: { locale: Locale }) {
-  const t = useTranslations("nav");
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = React.useState(false);
-  const [searchOpen, setSearchOpen] = React.useState(false);
+
+  // The chat pages, /chat/housing included, own the full viewport and put
+  // their composer exactly where this control sits.
+  if (pathname.split("/").includes("chat")) return null;
+
+  // Keyed by address: navigating underneath an open overlay closes it.
+  return <FloatingControls key={pathname} locale={locale} />;
+}
+
+function FloatingControls({ locale }: { locale: Locale }) {
+  const t = useTranslations("nav");
+  const [open, setOpen] = React.useState<"search" | "menu" | null>(null);
+  const dialogRef = React.useRef<HTMLDialogElement>(null);
   const [installHelpOpen, setInstallHelpOpen] = React.useState(false);
   const { canInstall, promptInstall, isIos, isInstalled } = useInstallPrompt();
   const showInstall = !isInstalled && (canInstall || isIos);
-  const overlayOpen = menuOpen || searchOpen || installHelpOpen;
+  const overlayOpen = open !== null || installHelpOpen;
+  const close = () => setOpen(null);
 
-  // The dedicated chat pages own the full viewport and put their composer
-  // exactly where this control sits.
-  const isChatRoute = /\/chat\/?$/.test(pathname);
-
-  // Close whichever overlay is open on navigation, since the route change
-  // happens underneath it.
+  // A native modal dialog traps focus, closes on Escape and hands focus back.
   React.useEffect(() => {
-    setMenuOpen(false);
-    setSearchOpen(false);
-    setInstallHelpOpen(false);
-  }, [pathname]);
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    desktop.addEventListener("change", close);
+    return () => {
+      desktop.removeEventListener("change", close);
+      dialog.close();
+    };
+  }, [open]);
 
   React.useEffect(() => {
     if (!installHelpOpen) return;
@@ -62,8 +74,6 @@ export function MobileNav({ locale }: { locale: Locale }) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [installHelpOpen]);
-
-  if (isChatRoute) return null;
 
   return (
     <>
@@ -80,7 +90,7 @@ export function MobileNav({ locale }: { locale: Locale }) {
           tabIndex={overlayOpen ? -1 : 0}
           onClick={() => {
             haptic();
-            setSearchOpen(true);
+            setOpen("search");
           }}
           className={cn(
             CONTROL,
@@ -119,9 +129,10 @@ export function MobileNav({ locale }: { locale: Locale }) {
           tabIndex={overlayOpen ? -1 : 0}
           onClick={() => {
             haptic();
-            setMenuOpen(true);
+            setOpen("menu");
           }}
-          aria-expanded={menuOpen}
+          aria-haspopup="dialog"
+          aria-expanded={open === "menu"}
           aria-label={t("moreTitle")}
           className={cn(CONTROL, "w-14 shrink-0 text-zinc-700 dark:text-zinc-300")}
         >
@@ -129,8 +140,15 @@ export function MobileNav({ locale }: { locale: Locale }) {
         </button>
       </div>
 
-      <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} locale={locale} />
-      <MobileSearchOverlay open={searchOpen} onOpenChange={setSearchOpen} locale={locale} />
+      <dialog
+        ref={dialogRef}
+        onCancel={close}
+        aria-label={open === "search" ? t("searchOrAsk") : t("moreTitle")}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col overflow-hidden bg-background text-foreground animate-in fade-in duration-200 open:flex"
+      >
+        {open === "menu" && <MobileMenu onClose={close} locale={locale} />}
+        {open === "search" && <MobileSearchOverlay onClose={close} locale={locale} />}
+      </dialog>
 
       {installHelpOpen && (
         <div className="fixed inset-0 z-[80] md:hidden">

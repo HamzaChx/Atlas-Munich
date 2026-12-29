@@ -1,12 +1,16 @@
 import { type Metadata } from "next";
 import { DedicatedChat } from "@/components/chatbot/DedicatedChat";
 import { CHAT_THEMES } from "@/components/chatbot/chat-themes";
+import { translatedMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Chat with Riad – Housing Application Assistant",
-  description:
-    "Paste any WG or apartment listing and Riad will write you a ready-to-send, personalised application in flawless German.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return translatedMetadata(locale, "housing", "/chat/housing");
+}
 
 export default function HousingChatPage() {
   return (

@@ -1,10 +1,8 @@
 // ============================================
 // Atlas Munich – per-assistant outbound resources
 //
-// The same links each tool's landing page (/academic, /bureaucracy,
-// /healthcare) already shows, made available to the dedicated chat pages too
-// so the "?" info button doesn't need a trip back to the landing page for
-// something as small as a link list. Zellija and the not-yet-live assistants
+// One list per assistant, shown on its landing page (/academic, /bureaucracy,
+// /healthcare) and behind the "?" button of its chat. Zellija and the not-yet-live assistants
 // carry no entry here, which is how DedicatedChat knows to skip the button.
 // ============================================
 
@@ -30,7 +28,8 @@ import type { ChatbotType } from "@/chatbot/types";
 
 export interface AssistantResourceLink {
   name: string;
-  label: string;
+  /** Key under the `resourceLinks` message namespace. */
+  labelKey: string;
   url: string;
   icon: LucideIcon;
 }
@@ -43,32 +42,35 @@ export interface AssistantResources {
   links: AssistantResourceLink[];
 }
 
-export const ASSISTANT_RESOURCES: Partial<Record<ChatbotType, AssistantResources>> = {
+/** The specialists that have somewhere official to point to. */
+export type ResourcefulChatbot = "riad" | "dalilah" | "ilham" | "loubna";
+
+export const ASSISTANT_RESOURCES: Record<ResourcefulChatbot, AssistantResources> = {
   riad: {
     namespace: "housing",
     linksKey: "platforms",
     links: [
       {
         name: "ImmobilienScout24",
-        label: "Apartments and WG rooms",
+        labelKey: "scout24",
         url: "https://www.immobilienscout24.de",
         icon: Building2,
       },
       {
         name: "WG-Gesucht",
-        label: "Shared flats and sublets",
+        labelKey: "wgGesucht",
         url: "https://www.wg-gesucht.de",
         icon: Users,
       },
       {
         name: "Immowelt",
-        label: "Apartments across Bavaria",
+        labelKey: "immowelt",
         url: "https://www.immowelt.de",
         icon: HomeIcon,
       },
       {
-        name: "eBay Kleinanzeigen",
-        label: "Private listings and short lets",
+        name: "Kleinanzeigen",
+        labelKey: "kleinanzeigen",
         url: "https://www.kleinanzeigen.de",
         icon: Tag,
       },
@@ -79,26 +81,26 @@ export const ASSISTANT_RESOURCES: Partial<Record<ChatbotType, AssistantResources
     linksKey: "authorities",
     links: [
       {
-        name: "KVR Munich",
-        label: "City registration and Anmeldung",
-        url: "https://www.muenchen.de/rathaus/kreisverwaltungsreferat",
+        name: "Bürgerbüro (KVR)",
+        labelKey: "buergerbuero",
+        url: "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0/",
         icon: Building2,
       },
       {
-        name: "Ausländerbehörde",
-        label: "Residence permits and extensions",
-        url: "https://www.muenchen.de/rathaus/auslaenderbehoerde",
+        name: "Servicestelle für Zuwanderung",
+        labelKey: "immigration",
+        url: "https://stadt.muenchen.de/service/en-GB/info/servicestelle-fur-zuwanderung-und-einburgerung/10424886/",
         icon: FileText,
       },
       {
         name: "BAMF",
-        label: "Federal Office for Migration",
+        labelKey: "bamf",
         url: "https://www.bamf.de",
         icon: Landmark,
       },
       {
         name: "Rundfunkbeitrag",
-        label: "Broadcasting fee registration",
+        labelKey: "rundfunk",
         url: "https://www.rundfunkbeitrag.de",
         icon: Radio,
       },
@@ -110,25 +112,25 @@ export const ASSISTANT_RESOURCES: Partial<Record<ChatbotType, AssistantResources
     links: [
       {
         name: "TUM Library",
-        label: "Research and databases",
+        labelKey: "library",
         url: "https://www.ub.tum.de",
         icon: Library,
       },
       {
         name: "LMU Library",
-        label: "Research and databases",
-        url: "https://www.ub.uni-muenchen.de",
+        labelKey: "library",
+        url: "https://www.ub.lmu.de/de/",
         icon: BookOpen,
       },
       {
         name: "Google Scholar",
-        label: "Literature discovery",
+        labelKey: "scholar",
         url: "https://scholar.google.com",
         icon: Search,
       },
       {
         name: "Zotero",
-        label: "Citation manager",
+        labelKey: "zotero",
         url: "https://www.zotero.org",
         icon: BookMarked,
       },
@@ -140,28 +142,32 @@ export const ASSISTANT_RESOURCES: Partial<Record<ChatbotType, AssistantResources
     links: [
       {
         name: "Techniker Krankenkasse",
-        label: "Health insurance with English support",
-        url: "https://www.tk.de",
+        labelKey: "tk",
+        url: "https://www.tk.de/en",
         icon: Shield,
       },
       {
         name: "AOK Bayern",
-        label: "Bavarian public health insurer",
-        url: "https://www.aok.de/pk/plus/",
+        labelKey: "aok",
+        url: "https://www.aok.de/pk/bayern/",
         icon: ShieldCheck,
       },
       {
         name: "Klinikum rechts der Isar",
-        label: "TUM university hospital",
+        labelKey: "tumHospital",
         url: "https://www.mri.tum.de",
         icon: Hospital,
       },
       {
         name: "LMU Klinikum",
-        label: "LMU university hospital",
+        labelKey: "lmuHospital",
         url: "https://www.lmu-klinikum.de",
         icon: Stethoscope,
       },
     ],
   },
 };
+
+export function resourcesFor(chatbot: ChatbotType): AssistantResources | undefined {
+  return (ASSISTANT_RESOURCES as Partial<Record<ChatbotType, AssistantResources>>)[chatbot];
+}

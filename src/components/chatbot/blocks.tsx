@@ -10,12 +10,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Check, X, BookOpen, MapPin, Loader2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ChatMarkdown } from "./markdown";
 import { BottomSheet, BottomSheetContent } from "@/components/ui/bottom-sheet";
 import { PlacesMap } from "@/components/shared/PlacesMap";
-import { WHATSAPP_COMMUNITY_URL } from "@/lib/site-config";
+import { WHATSAPP_COMMUNITY_URL, WHATSAPP_QR_SRC } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { CHATBOT_CONFIG, type ChatBlock } from "@/chatbot/types";
 import type { AssistantAccent } from "./chat-themes";
@@ -27,6 +28,7 @@ function GuideCitationBlock({
   block: Extract<ChatBlock, { type: "guide-citation" }>;
   accent: AssistantAccent;
 }) {
+  const t = useTranslations("chatbot.ui");
   const [open, setOpen] = useState(false);
 
   return (
@@ -35,13 +37,12 @@ function GuideCitationBlock({
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "mt-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold outline-none transition-opacity hover:opacity-80",
-          accent.tint,
+          "mt-1 inline-flex items-center gap-1.5 rounded-xl border border-border/60 bg-card px-3 py-2 text-left text-xs font-semibold outline-none transition-opacity hover:opacity-80",
           accent.acc,
           accent.focus
         )}
       >
-        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+        <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         {block.title}
       </button>
 
@@ -54,7 +55,7 @@ function GuideCitationBlock({
             href={`/guides/${block.slug}`}
             className={cn("mt-4 inline-flex items-center gap-1 text-sm font-semibold", accent.acc)}
           >
-            Read the full guide
+            {t("readGuide")}
           </Link>
         </BottomSheetContent>
       </BottomSheet>
@@ -72,26 +73,27 @@ function MapResultBlock({ block }: { block: Extract<ChatBlock, { type: "map-resu
 }
 
 function WhatsAppQrBlock({ accent }: { accent: AssistantAccent }) {
+  const t = useTranslations("chatbot.ui");
   return (
     <a
       href={WHATSAPP_COMMUNITY_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "mt-2 flex items-center gap-3 rounded-2xl px-4 py-3 outline-none transition-opacity hover:opacity-90",
-        accent.tint,
+        "mt-2 flex items-center gap-3 rounded-2xl border border-border/60 bg-card px-4 py-3 outline-none transition-opacity hover:opacity-90",
         accent.focus
       )}
     >
       <Image
-        src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(WHATSAPP_COMMUNITY_URL)}&bgcolor=ffffff&color=000000&margin=8`}
-        alt="WhatsApp community QR code"
+        src={WHATSAPP_QR_SRC}
+        alt={t("qrAlt")}
+        unoptimized
         width={56}
         height={56}
         className="h-14 w-14 shrink-0 rounded-lg bg-white"
       />
       <span className={cn("text-sm font-semibold leading-snug", accent.acc)}>
-        Ask the WhatsApp community — real people who&apos;ve been through this too.
+        {t("askCommunity")}
       </span>
     </a>
   );
@@ -110,12 +112,13 @@ function HandoffCard({
   onConfirm: (messageId: string) => void;
   onDeny: (messageId: string) => void;
 }) {
+  const t = useTranslations("chatbot.ui");
   const target = CHATBOT_CONFIG[block.chatbot];
 
   if (block.status === "declined") {
     return (
       <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-500">
-        Continuing without {target.name}.
+        {t("handoffDeclined", { name: target.name })}
       </p>
     );
   }
@@ -127,7 +130,7 @@ function HandoffCard({
           <Image src={target.avatar} alt="" fill sizes="32px" className="object-cover" />
         </span>
         <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-          Talk to {target.name}?
+          {t("handoffTitle", { name: target.name })}
         </p>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
@@ -135,7 +138,7 @@ function HandoffCard({
       </p>
       {block.status === "confirmed" ? (
         <p className="mt-3 text-xs font-semibold text-zinc-400 dark:text-zinc-500">
-          Connecting you to {target.name}…
+          {t("handoffConfirmed", { name: target.name })}
         </p>
       ) : (
         <div className="mt-3 flex gap-2">
@@ -149,7 +152,7 @@ function HandoffCard({
             )}
           >
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            Talk to {target.name}
+            {t("handoffConfirm", { name: target.name })}
           </button>
           <button
             type="button"
@@ -160,7 +163,7 @@ function HandoffCard({
             )}
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
-            No thanks
+            {t("handoffDeny")}
           </button>
         </div>
       )}
@@ -179,21 +182,18 @@ function LocationRequestCard({
   onConfirm: () => void;
   onDeny: () => void;
 }) {
+  const t = useTranslations("chatbot.ui");
   const [awaiting, setAwaiting] = useState(false);
 
   if (block.status === "denied") {
-    return (
-      <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-500">
-        Continuing without your location.
-      </p>
-    );
+    return <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-500">{t("locationDeclined")}</p>;
   }
 
   if (block.status === "granted") {
     return (
       <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-zinc-400 dark:text-zinc-500">
         <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-        Location shared.
+        {t("locationShared")}
       </p>
     );
   }
@@ -211,7 +211,7 @@ function LocationRequestCard({
           <MapPin className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-          Share your location?
+          {t("locationTitle")}
         </p>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
@@ -236,7 +236,7 @@ function LocationRequestCard({
           ) : (
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
           )}
-          Share location
+          {t("locationConfirm")}
         </button>
         <button
           type="button"
@@ -248,7 +248,7 @@ function LocationRequestCard({
           )}
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
-          Not now
+          {t("locationDeny")}
         </button>
       </div>
     </div>
@@ -300,8 +300,10 @@ export function ChatBlocks({
   onConfirmLocationRequest: (messageId: string) => void;
   onDenyLocationRequest: (messageId: string) => void;
 }) {
+  const t = useTranslations("chatbot.ui");
+
   if (streaming && blocks.length === 0) {
-    return <ChatStatusText label={statusLabel ?? "Thinking…"} />;
+    return <ChatStatusText label={statusLabel ?? t("thinking")} />;
   }
 
   return (

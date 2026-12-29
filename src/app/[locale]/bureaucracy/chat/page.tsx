@@ -1,12 +1,16 @@
 import { type Metadata } from "next";
 import { DedicatedChat } from "@/components/chatbot/DedicatedChat";
 import { CHAT_THEMES } from "@/components/chatbot/chat-themes";
+import { translatedMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Chat with Dalilah – German Bureaucracy Navigator",
-  description:
-    "Ask Dalilah about Anmeldung, residence permits, KVR appointments, and every piece of German paperwork you need to tackle in Munich.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return translatedMetadata(locale, "bureaucracy", "/bureaucracy/chat");
+}
 
 export default function BureaucracyChatPage() {
   return (

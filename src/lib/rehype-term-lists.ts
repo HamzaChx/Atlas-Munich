@@ -30,7 +30,12 @@ function toList(paragraphs: Element[]): Element {
     tagName: "ul",
     properties: { className: ["guide-terms"] },
     children: paragraphs.map(
-      (p): ElementContent => ({ type: "element", tagName: "li", properties: {}, children: p.children })
+      (p): ElementContent => ({
+        type: "element",
+        tagName: "li",
+        properties: {},
+        children: p.children,
+      })
     ),
   };
 }

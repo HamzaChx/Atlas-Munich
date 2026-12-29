@@ -15,6 +15,7 @@ import {
   GraduationCap,
   Briefcase,
   Smartphone,
+  HeartPulse,
   HelpCircle,
   type LucideIcon,
 } from "lucide-react";
@@ -33,12 +34,13 @@ export interface FaqTopicGroup {
   faqs: FAQ[];
 }
 
-const CATEGORY_ICONS: Record<CategoryKey, LucideIcon> = {
+export const CATEGORY_ICONS: Record<CategoryKey, LucideIcon> = {
   "rent-housing": Home,
   "kvr-residence": FileText,
   "university-life": GraduationCap,
   career: Briefcase,
   "useful-apps": Smartphone,
+  "health-insurance": HeartPulse,
   "halal-food": HelpCircle,
 };
 

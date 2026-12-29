@@ -205,7 +205,7 @@ export function LanguageSwitcher({
             : "opacity-0 -translate-y-2 pointer-events-none"
         )}
         role="listbox"
-        aria-label="Select language"
+        aria-label={common("language")}
       >
         <div className="p-1">
           {languages.map((language) => {

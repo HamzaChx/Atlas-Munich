@@ -24,6 +24,7 @@ const OWNER: Partial<Record<CategoryKey, ChatbotType>> = {
   "kvr-residence": "dalilah",
   "university-life": "ilham",
   career: "dalilah",
+  "health-insurance": "loubna",
 };
 
 export function personaForCategory(categoryKey: CategoryKey): GuidePersona | null {

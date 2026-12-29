@@ -12,11 +12,11 @@
 // ============================================
 
 import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { useRouter } from "next/navigation";
 import { track } from "@vercel/analytics";
 import { ArrowUp } from "lucide-react";
 
 import type { ChatbotType } from "@/chatbot/types";
+import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { ASSISTANT_ACCENTS } from "./chat-themes";
 import { setPendingMessage } from "./chat-seed";
@@ -94,7 +94,7 @@ export function ChatLaunchBox({
           aria-label={placeholder}
           style={{ maxHeight: "12rem" }}
           className={cn(
-            "w-full flex-1 resize-none self-center overflow-y-auto bg-transparent py-2.5 text-zinc-900 outline-none scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden placeholder:text-zinc-400 dark:text-zinc-50 dark:placeholder:text-zinc-500",
+            "w-full flex-1 resize-none self-center overflow-y-auto bg-transparent py-2.5 text-zinc-900 outline-none scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden placeholder:truncate placeholder:text-zinc-400 dark:text-zinc-50 dark:placeholder:text-zinc-500",
             size === "lg" ? "text-base sm:text-[17px]" : "text-[15px]"
           )}
         />

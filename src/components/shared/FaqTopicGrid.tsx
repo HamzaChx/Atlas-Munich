@@ -18,19 +18,17 @@ import { useTranslations } from "next-intl";
 
 import { BottomSheet, BottomSheetContent } from "@/components/ui/bottom-sheet";
 import { cn } from "@/lib/utils";
+import { TOPIC_ACCENTS } from "@/lib/faq-accents";
 import { groupFaqsByTopic, type FaqTopicKey } from "@/lib/faq-topics";
-import { ZELLIGE_MOTIF_MASK, motifAngle } from "./zellige-motif";
 import { FaqTopicSheet } from "./FaqTopicSheet";
 import type { FAQ } from "@/types";
-import type { Hub } from "@/data/hubs";
 
 interface FaqTopicGridProps {
   faqs: FAQ[];
-  hub: Hub;
   className?: string;
 }
 
-export function FaqTopicGrid({ faqs, hub, className }: FaqTopicGridProps) {
+export function FaqTopicGrid({ faqs, className }: FaqTopicGridProps) {
   const t = useTranslations("categories");
   const tHubs = useTranslations("hubs");
   const groups = React.useMemo(() => groupFaqsByTopic(faqs), [faqs]);
@@ -64,9 +62,9 @@ export function FaqTopicGrid({ faqs, hub, className }: FaqTopicGridProps) {
 
   return (
     <div className={className}>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {groups.map(({ topic, faqs: topicFaqs }) => {
-          const Icon = topic.icon;
+          const accent = TOPIC_ACCENTS[topic.key];
           return (
             <button
               key={topic.key}
@@ -77,43 +75,17 @@ export function FaqTopicGrid({ faqs, hub, className }: FaqTopicGridProps) {
                 setSheetOpen(true);
               }}
               className={cn(
-                "group relative overflow-hidden rounded-[1.75rem] p-4 text-left outline-none transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-5",
-                "ring-1 ring-zinc-900/[0.05] dark:ring-border",
-                "hover:-translate-y-1 hover:shadow-[0_16px_36px_-16px_rgb(0_0_0/0.22)] dark:hover:shadow-none dark:hover:ring-input",
-                "focus-visible:ring-2 focus-visible:ring-zellige/50",
-                hub.tint
+                "flex min-h-28 flex-col justify-between transition-opacity hover:opacity-85 rounded-3xl p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-zellige sm:min-h-32 sm:p-5",
+                accent.tint,
+                /* The catch-all closes the grid: it takes whatever is left
+                   of the last row at each width. */
+                topic.key === "general" && "col-span-2 sm:col-span-3 lg:col-span-2"
               )}
             >
-              {/* The zellige rosette, tinted with the hub's own accent and
-                  rotated per topic so a row of cards reads as hand-cut tiles
-                  rather than one shape stamped out three times. */}
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "zellige-motif pointer-events-none absolute -right-6 -top-6 h-24 w-24 opacity-[0.16] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 dark:opacity-[0.22]",
-                  hub.acc
-                )}
-                style={
-                  {
-                    "--motif-rot": `${motifAngle(topic.key)}deg`,
-                    maskImage: ZELLIGE_MOTIF_MASK,
-                    WebkitMaskImage: ZELLIGE_MOTIF_MASK,
-                  } as React.CSSProperties
-                }
-              />
-
-              <span
-                className={cn(
-                  "relative flex h-10 w-10 items-center justify-center rounded-xl bg-card shadow-sm transition-transform duration-300 group-hover:scale-105",
-                  hub.acc
-                )}
-              >
-                <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-              </span>
-              <span className="relative mt-4 block font-display text-[15px] font-bold leading-tight text-zinc-900 dark:text-zinc-50">
+              <span className="display-wide block text-balance font-display text-lg font-extrabold leading-tight tracking-[-0.025em] text-zinc-900 sm:text-xl dark:text-zinc-50">
                 {topicLabel(topic.key)}
               </span>
-              <span className={cn("relative mt-1 block text-xs font-semibold", hub.acc)}>
+              <span className={cn("mt-4 block text-sm font-semibold", accent.acc)}>
                 {tHubs("faqTopicCount", { count: topicFaqs.length })}
               </span>
             </button>

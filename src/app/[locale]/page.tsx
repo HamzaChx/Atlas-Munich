@@ -1,5 +1,18 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { ArrivalHero, LandingMasonrySection } from "@/components/home";
+import { ArrivalHero, Doors, FirstWeeks } from "@/components/home";
+import { alternatesFor } from "@/lib/urls";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  // The layout already supplies the title; the canonical has to come from the
+  // page, or every page without its own would claim to be the homepage.
+  return { alternates: alternatesFor(locale, "/") };
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   // Required for static rendering: without it next-intl falls back to reading
@@ -8,11 +21,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-ground">
       <ArrivalHero />
-
-      {/* ========== CATEGORIES + FEATURED GUIDES (Replaced with Masonry Section) ========== */}
-      <LandingMasonrySection />
+      <FirstWeeks />
+      <Doors />
     </div>
   );
 }

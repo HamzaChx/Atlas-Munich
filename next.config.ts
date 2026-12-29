@@ -30,13 +30,13 @@ function moved(from: string, to: string) {
 }
 
 // Map tiles (Leaflet, /map) are the only third-party images loaded
-// client-side outside of Next's own image optimizer; the WhatsApp QR code
-// goes through /_next/image, so it doesn't need its own img-src entry.
+// anywhere on the site.
 // Vercel Analytics/Speed Insights load and beacon through same-origin
 // /_vercel/* paths, so 'self' already covers them — no extra connect-src host needed.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  // React reconstructs server stacks with eval only during development.
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://*.basemaps.cartocdn.com",
   "font-src 'self' data:",
@@ -54,7 +54,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(self), interest-cohort=()",
+    value: "camera=(), microphone=(), geolocation=(self)",
   },
 ];
 
@@ -68,13 +68,6 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 80, 85, 90, 95, 100],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "api.qrserver.com",
-        pathname: "/v1/create-qr-code/**",
-      },
-    ],
   },
   async redirects() {
     return [
@@ -115,26 +108,6 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
-      // Immutable cache for hashed static assets (_next/static). Production
-      // only: those filenames are content-hashed there, so caching forever is
-      // safe. In `next dev` (Turbopack) the same URL can keep serving after
-      // an edit, so this rule made the dev server itself hand out year-long
-      // immutable caches for chunks that had just changed — edits (like hero
-      // colors or header buttons) appeared to silently revert until the
-      // browser's cache was forced out.
-      ...(process.env.NODE_ENV === "production"
-        ? [
-            {
-              source: "/_next/static/:path*",
-              headers: [
-                {
-                  key: "Cache-Control",
-                  value: "public, max-age=31536000, immutable",
-                },
-              ],
-            },
-          ]
-        : []),
       {
         // Long-lived cache for public images/fonts
         source: "/:path(.*\\.(?:png|jpg|jpeg|webp|avif|svg|ico|woff2?|ttf|otf))",

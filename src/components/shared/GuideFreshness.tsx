@@ -44,8 +44,8 @@ export function GuideFreshness({ verifiedAt, source, initial, className }: Guide
   const { stale, months } = useFreshness(verifiedAt, initial);
 
   return (
-    <div className={cn("flex flex-col items-center", className)}>
-      <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+    <div className={className}>
+      <p className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[0.9375rem] text-zinc-700 dark:text-zinc-300">
         <span className="inline-flex items-center gap-2">
           <span
             aria-hidden="true"
@@ -64,17 +64,16 @@ export function GuideFreshness({ verifiedAt, source, initial, className }: Guide
               : t("lastVerified", { date: fmtLongDate(verifiedAt, locale) })}
           </time>
         </span>
-        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-700" />
         <span>
           {stale ? t("checkSource") : t("officialSource")}:{" "}
           <a
             href={source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 font-semibold text-zinc-800 underline decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-current dark:text-zinc-200 dark:decoration-zinc-600"
+            className="font-semibold text-zinc-800 underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current dark:text-zinc-200"
           >
             {source.title}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight className="ml-0.5 inline h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </span>
       </p>

@@ -5,7 +5,6 @@ import { localizeGuides } from "@/data/guides-i18n";
 import { getHub } from "@/data/hubs";
 import { freshnessAt, type Freshness } from "@/lib/date";
 import { plainExcerpt } from "@/lib/text";
-import { minutesToRead } from "@/lib/reading-time";
 import type { CategoryKey, Guide, HubKey } from "@/types";
 
 type TreeMessages = Record<string, Record<string, string> | string>;
@@ -30,15 +29,13 @@ async function getShortLabel(): Promise<ShortLabel> {
   };
 }
 
-
 export interface ExplorerSection {
   id: string;
   /** Four words at most, from the `tree` message table. */
   label: string;
-  /** The section's real heading, shown in the preview. */
+  /** The section's real heading, for the search to match. */
   title: string;
   excerpt: string;
-  minutes: number;
   href: string;
   children: { id: string; label: string; href: string }[];
 }
@@ -53,7 +50,6 @@ export interface ExplorerGuide {
   readingTime: number;
   lastVerified: string;
   freshness: Freshness;
-  source: { title: string; url: string };
   sections: ExplorerSection[];
 }
 
@@ -66,9 +62,8 @@ export interface ExplorerTopic {
 
 /**
  * A hub's guides grouped into topics (one per category, in the hub's own
- * order), with what the explorer shows on top of the labels: summaries,
- * a plain-text excerpt and reading time per section, and each guide's
- * freshness. Excerpts are cut here so the full prose never reaches the
+ * order), with what the tree, the list and the search need: labels,
+ * summaries, each guide's freshness, and a plain-text excerpt per section. Excerpts are cut here so the full prose never reaches the
  * client. Topics with no guides yet are left out rather than shown empty.
  */
 export async function getGuideExplorer(locale: string, hubKey: HubKey): Promise<ExplorerTopic[]> {
@@ -89,16 +84,11 @@ export async function getGuideExplorer(locale: string, hubKey: HubKey): Promise<
     readingTime: guide.readingTime,
     lastVerified: guide.lastVerified,
     freshness: freshnessAt(guide.lastVerified),
-    source: guide.primarySource,
     sections: guide.sections.map((section) => ({
       id: section.id,
       label: shortLabel(`${guide.slug}.${section.id}`) ?? section.title,
       title: section.title,
-      excerpt: plainExcerpt(section.content, 220),
-      minutes: minutesToRead(
-        section.content,
-        ...(section.subsections ?? []).map((sub) => sub.content)
-      ),
+      excerpt: plainExcerpt(section.answer, 220),
       href: `/guides/${guide.slug}#${section.id}`,
       children: (section.subsections ?? []).map((sub) => ({
         id: sub.id,

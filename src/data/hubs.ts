@@ -23,8 +23,8 @@ export interface Hub {
   assistants: ChatbotType[];
   /**
    * How the hub draws its guides. "graph" is the collapsible index shared with
-   * /guides; "explorer" is a topic tree beside a detail pane, built to stay
-   * calm as a broad hub collects many guides.
+   * /guides; "explorer" is the guide tree with every guide on it, and
+   * the same guides as a list.
    */
   guidesLayout?: "graph" | "explorer";
   /** Flat brand tokens, no gradients. */
@@ -65,7 +65,14 @@ export const hubs: Hub[] = [
     /* The key is historical; the page is /guides, the one home for every
        guide, and the nav calls it Guides. /lifestyle redirects there. */
     route: "/guides",
-    categoryKeys: ["rent-housing", "kvr-residence", "university-life", "career", "useful-apps"],
+    categoryKeys: [
+      "rent-housing",
+      "kvr-residence",
+      "health-insurance",
+      "university-life",
+      "career",
+      "useful-apps",
+    ],
     assistants: [],
     guidesLayout: "explorer",
     tint: "bg-tint-plum",
@@ -98,8 +105,8 @@ export function getHubForCategory(categoryKey: CategoryKey): Hub | undefined {
 }
 
 /**
- * Where to browse a category's guides: the owning hub, opened on that topic
- * when the hub draws the explorer tree (`/guides#kvr-residence`). For
+ * Where to browse a category's guides: the owning hub, with that topic
+ * marked when the hub draws the guide tree (`/guides#kvr-residence`). For
  * visible links; structured data wants the plain route without the hash.
  */
 export function categoryHref(categoryKey: CategoryKey): string {

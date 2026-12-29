@@ -1,12 +1,16 @@
 import { type Metadata } from "next";
 import { DedicatedChat } from "@/components/chatbot/DedicatedChat";
 import { CHAT_THEMES } from "@/components/chatbot/chat-themes";
+import { translatedMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Chat with Ilham – Academic Research Companion",
-  description:
-    "Ask Ilham to help you research, structure, and refine academic work at TUM or LMU – from thesis outlines to citations.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return translatedMetadata(locale, "academic", "/academic/chat");
+}
 
 export default function AcademicChatPage() {
   return (

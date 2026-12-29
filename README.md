@@ -7,9 +7,9 @@
 
 **Your Complete Guide to Thriving in Munich**
 
-![Atlas Munich Screenshot](./public/atlas.png)
+![Atlas Munich Screenshot](./public/og/en.png)
 
-Built by Hamza Chaouki, for the Moroccan community. Everything you need to navigate life in Munich — from your first Anmeldung to finding the best tajine in town.
+Built by Hamza Chaouki, for the Moroccan community. Everything you need to navigate life in Munich, from your first Anmeldung to finding the best tajine in town.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
@@ -38,6 +38,7 @@ Atlas Munich is a comprehensive web platform designed to help members of the Mor
 
 - 🏠 **Housing & Registration** - Finding accommodation and completing bureaucratic procedures
 - 🍽️ **Food & Dining** - Discovering halal restaurants and Moroccan cuisine
+- 🩺 **Health Insurance** - What cover you need, what it costs and how to find a doctor
 - 📚 **Practical Guides** - Step-by-step tutorials for common tasks
 - 🗺️ **Places & Services** - Community-recommended locations
 - ❓ **FAQs** - Answers to frequently asked questions
@@ -45,34 +46,29 @@ Atlas Munich is a comprehensive web platform designed to help members of the Mor
 
 ## ✨ Features
 
-- **🌐 Multilingual Support** - Available in English, French, and German
-- **🔍 Smart Search** - Fuzzy search powered by Fuse.js to find guides quickly
-- **🗺️ Interactive Maps** - Explore places with Leaflet.js integration
-- **📱 Responsive Design** - Beautiful, modern UI that works on all devices
-- **🌓 Dark Mode** - Eye-friendly theme switching with next-themes
-- **♿ Accessible** - Built with accessibility in mind using Radix UI components
-- **⚡ Lightning Fast** - Optimized with Next.js 16 and Turbopack
-- **🎨 Modern UI** - Styled with Tailwind CSS and shadcn/ui components
-- **🧹 Clean Code** - Automated linting, formatting, and pre-commit hooks
+- **Sourced guides**: first 30 days, housing, Anmeldung, residence permit, changing studies, health insurance, first semester, student jobs, staying after graduation, tax return, letters and scams, and everyday apps. Each one names its official source and the day it was last checked, and warns once that is six months ago.
+- **Three languages**: English, French and German, down to the search results, the FAQs and the link previews.
+- **Assistants that read the guides**: they answer from the site's own pages, link to them, and say so when we have not written about something.
+- **Search that tolerates typos**, in the language you type.
+- **Map** of community-recommended places, with a trip planner.
+- **Works offline**: an installable PWA, for the queue at the KVR.
+- **No accounts**: whatever is personal stays in your browser.
 
 ## 🛠️ Tech Stack
 
-- **Framework:** [Next.js 16](https://nextjs.org/) with App Router
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
-- **UI Components:** [Radix UI](https://www.radix-ui.com/) + [shadcn/ui](https://ui.shadcn.com/)
-- **Internationalization:** [next-intl](https://next-intl-docs.vercel.app/)
-- **Maps:** [Leaflet](https://leafletjs.com/) + [React Leaflet](https://react-leaflet.js.org/)
-- **Search:** [Fuse.js](https://fusejs.io/)
-- **Content:** [react-markdown](https://github.com/remarkjs/react-markdown)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Code Quality:** ESLint, Prettier, Husky, lint-staged
+- [Next.js 16](https://nextjs.org/) (App Router, Turbopack), [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/), [Radix UI](https://www.radix-ui.com/), [Lucide](https://lucide.dev/)
+- [next-intl](https://next-intl.dev/) for translations
+- [AI SDK](https://ai-sdk.dev/) with OpenAI for the assistants
+- [Leaflet](https://leafletjs.com/) for the map
+- [Serwist](https://serwist.pages.dev/) for the service worker
+- [Vitest](https://vitest.dev/), ESLint, Prettier, Husky
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- **Node.js 20+** and npm/yarn/pnpm
+- **Node.js 24** (20.9 or later should work) and npm
 - **Git** for version control
 
 ### Quick Start
@@ -90,119 +86,77 @@ cd Atlas-Munich
 npm install
 ```
 
-3. **Run the development server**
+3. **Configure it (optional)**
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable                    | What it does          | Without it                                         |
+| --------------------------- | --------------------- | -------------------------------------------------- |
+| `OPENAI_API_KEY`            | Powers the assistants | The site works; the chats say they are unavailable |
+| `NEXT_PUBLIC_CARTO_API_KEY` | CARTO map tiles       | Every map tile is stamped "API key required"       |
+
+4. **Run the development server**
 
 ```bash
 npm run dev
 ```
 
-4. **Open your browser**
-
-Navigate to [http://localhost:3000](http://localhost:3000) to see the application.
+Open [http://localhost:3000](http://localhost:3000).
 
 ### Available Scripts
 
 ```bash
-npm run dev           # Start development server with Turbopack
-npm run build         # Build for production
-npm run start         # Start production server
-npm run lint          # Check for linting errors
-npm run lint:fix      # Auto-fix linting errors
-npm run format        # Format code with Prettier
-npm run format:check  # Check code formatting
+npm run dev           # Development server
+npm run build         # Production build, then the service worker
+npm run start         # Serve the production build
+npm test              # Tests: content, search, assistants, API
+npm run typecheck     # TypeScript
+npm run lint          # ESLint (lint:fix to fix)
+npm run format        # Prettier (format:check to check only)
+npm run check         # Everything CI checks, except the build
 ```
 
-## 🧹 Code Quality & Linting
-
-This project uses automated tools to maintain code quality and consistency:
-
-### **Tools**
-
-- **ESLint** - Identifies and fixes code quality issues
-- **Prettier** - Enforces consistent code formatting
-- **Husky** - Manages git hooks for automation
-- **lint-staged** - Runs linters on staged files only (fast!)
-
-### **Automated Workflow**
-
-#### **During Development**
-
-- **Format on Save** - VS Code auto-formats files when you save (if you have Prettier extension)
-- **ESLint Auto-fix** - Unused imports are removed automatically on save
-
-#### **Before Commit (Pre-commit Hook)**
-
-When you run `git commit`, the following happens automatically:
-
-1. **ESLint** runs on staged `.ts`, `.tsx`, `.js`, `.jsx` files
-   - Removes unused imports
-   - Fixes auto-fixable issues
-   - Reports remaining errors
-2. **Prettier** formats staged files
-3. **Commit blocked** if there are unfixable errors
-
-### **Manual Commands**
-
-```bash
-# Fix all linting issues in the codebase
-npm run lint:fix
-
-# Format all files
-npm run format
-
-# Check if files are properly formatted (CI/CD)
-npm run format:check
-```
-
-### **First-Time Setup**
-
-After cloning, Husky is automatically initialized via the `prepare` script. The pre-commit hook is ready to use immediately.
-
-### **VS Code Setup (Recommended)**
-
-Install the recommended extensions when prompted:
-
-- **Prettier** - Code formatter
-- **ESLint** - Linting
-- **Tailwind CSS IntelliSense** - Tailwind autocomplete
-
-Settings are pre-configured in [.vscode/settings.json](.vscode/settings.json).
+`git commit` lints and formats what you staged. GitHub Actions runs `check` and the build on every pull request.
 
 ## 📁 Project Structure
 
 ```
-Atlas-Munich/
-├── src/
-│   ├── app/              # Next.js app directory (pages & routes)
-│   │   ├── about/        # About page
-│   │   ├── category/     # Category pages
-│   │   ├── faq/          # FAQ page
-│   │   ├── guides/       # Guides listing & individual guides
-│   │   ├── places/       # Places listing
-│   │   └── search/       # Search page
-│   ├── components/       # React components
-│   │   ├── home/         # Home page specific components
-│   │   ├── layout/       # Layout components (Header, Footer)
-│   │   ├── shared/       # Shared/reusable components
-│   │   └── ui/           # shadcn/ui components
-│   ├── data/             # Static data (guides, places, categories, etc.)
-│   ├── i18n/             # Internationalization configuration
-│   ├── lib/              # Utility functions
-│   └── types/            # TypeScript type definitions
-├── messages/             # Translation files (en, de, fr)
-├── public/               # Static assets
-└── ...config files
+src/
+├── app/[locale]/     # Pages
+├── app/api/          # chat, search, directions
+├── chatbot/          # Personas, prompts and tools of the assistants (see its README)
+├── components/       # React components
+├── data/             # Guides, FAQs and places, with .fr and .de overlays
+├── i18n/             # Locale routing
+└── lib/              # Search ranking, metadata, rate limits, helpers
+messages/             # Interface texts (en, fr, de)
+scripts/              # Asset generation (link previews, line art)
+tests/                # Vitest
 ```
+
+## ✍️ Editing the content
+
+Guides live in `src/data/guides.ts` in English, with French and German overlays in `guides.fr.ts` and `guides.de.ts` matched by `id`. FAQs work the same way.
+
+Every guide section has the same shape, so readers can skim it: a `title` that names a task, an `answer` that says what to do in one or two sentences, `content` with the steps or a table, and an optional `warning` for a costly mistake. Announced changes go in `updates`: with a `from` date once they are decided, without one while they are only planned. Move them into the text and delete the entry once they are old news. `npm test` checks that all three languages state the same figures.
+
+1. Change the fact in all three languages.
+2. Move `lastVerified` only if you re-read the official source that day.
+3. Run `npm test`. It fails on a missing translation, a link to a guide that does not exist, an em dash or an emoji.
+
+The assistants and the search read the same files, so there is nothing else to update.
 
 ## 🌐 Internationalization
 
 The project supports three languages:
 
-- 🇬🇧 English (`en`)
-- 🇫🇷 French (`fr`)
-- 🇩🇪 German (`de`)
+- English (`en`)
+- French (`fr`)
+- German (`de`)
 
-Translation files are located in the `messages/` directory. To add or update translations, edit the corresponding JSON file.
+Interface texts are in `messages/`. Every key has to exist in all three files.
 
 A Moroccan Arabic (Darija) locale is on the roadmap but not implemented yet.
 
@@ -254,7 +208,7 @@ We welcome contributions from the community! Here's how to get started:
 - **Small PRs** - Focus on one feature/fix at a time
 - **Clear Commits** - Use descriptive commit messages
 - **Test Locally** - Run `npm run dev` and test your changes
-- **Check Build** - Run `npm run build` to ensure it builds successfully
+- **Check it** - Run `npm run check` and `npm run build` before opening the pull request
 
 The automated tools will help keep your code clean, so focus on solving the problem!
 

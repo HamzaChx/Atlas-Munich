@@ -13,7 +13,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Check, X, BookOpen, MapPin, Loader2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { ChatMarkdown } from "./markdown";
+import { ChatMarkdown, ChatUserText } from "./markdown";
 import { BottomSheet, BottomSheetContent } from "@/components/ui/bottom-sheet";
 import { PlacesMap } from "@/components/shared/PlacesMap";
 import { WHATSAPP_COMMUNITY_URL, WHATSAPP_QR_SRC } from "@/lib/site-config";
@@ -37,7 +37,7 @@ function GuideCitationBlock({
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "mt-1 inline-flex items-center gap-1.5 rounded-xl border border-border/60 bg-card px-3 py-2 text-left text-xs font-semibold outline-none transition-opacity hover:opacity-80",
+          "inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-background/85 px-3 py-2 text-left text-xs font-semibold outline-none transition-colors hover:bg-muted/70",
           accent.acc,
           accent.focus
         )}
@@ -80,7 +80,7 @@ function WhatsAppQrBlock({ accent }: { accent: AssistantAccent }) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "mt-2 flex items-center gap-3 rounded-2xl border border-border/60 bg-card px-4 py-3 outline-none transition-opacity hover:opacity-90",
+        "flex items-center gap-3 rounded-xl border border-border/80 bg-background/85 px-4 py-3 outline-none transition-colors hover:bg-muted/70",
         accent.focus
       )}
     >
@@ -124,7 +124,7 @@ function HandoffCard({
   }
 
   return (
-    <div className="mt-2 rounded-2xl border border-black/[0.06] bg-white/70 p-4 dark:border-border dark:bg-black/20">
+    <div className="rounded-xl border border-border/80 bg-background/85 p-4">
       <div className="flex items-center gap-2.5">
         <span className="relative block h-8 w-8 shrink-0 overflow-hidden rounded-full">
           <Image src={target.avatar} alt="" fill sizes="32px" className="object-cover" />
@@ -199,7 +199,7 @@ function LocationRequestCard({
   }
 
   return (
-    <div className="mt-2 rounded-2xl border border-black/[0.06] bg-white/70 p-4 dark:border-border dark:bg-black/20">
+    <div className="rounded-xl border border-border/80 bg-background/85 p-4">
       <div className="flex items-center gap-2.5">
         <span
           className={cn(
@@ -274,11 +274,31 @@ function ChatStatusText({ label }: { label: string }) {
   );
 }
 
+/**
+ * Adjacent text blocks happen when a silent tool (like searchGuidesAndFaqs)
+ * sits between two text parts in the stream. Merging them avoids an artificial
+ * blank-line gap between the parts.
+ */
+function mergeAdjacentTextBlocks(blocks: ChatBlock[]): ChatBlock[] {
+  const merged: ChatBlock[] = [];
+  for (const block of blocks) {
+    const prev = merged[merged.length - 1];
+    if (block.type === "text" && prev?.type === "text") {
+      const glue = /\s$/.test(prev.text) || /^\s/.test(block.text) ? "" : "\n\n";
+      merged[merged.length - 1] = { type: "text", text: `${prev.text}${glue}${block.text}` };
+    } else {
+      merged.push(block);
+    }
+  }
+  return merged;
+}
+
 export function ChatBlocks({
   blocks,
   messageId,
   linkClass,
   accent,
+  isUser = false,
   streaming,
   statusLabel,
   onConfirmHandoff,
@@ -292,6 +312,8 @@ export function ChatBlocks({
   /** Text colour class for links inside text blocks, e.g. `text-acc-blue` */
   linkClass: string;
   accent: AssistantAccent;
+  /** True for user messages, which keep plain whitespace instead of full block markdown */
+  isUser?: boolean;
   /** True while the message is still being written */
   streaming?: boolean;
   /** Named tool-call status to show while there's no visible block yet */
@@ -308,12 +330,16 @@ export function ChatBlocks({
     return <ChatStatusText label={statusLabel ?? t("thinking")} />;
   }
 
+  const normalizedBlocks = mergeAdjacentTextBlocks(blocks);
+
   return (
-    <div className="space-y-1">
-      {blocks.map((block, i) => {
+    <div className="space-y-2.5">
+      {normalizedBlocks.map((block, i) => {
         switch (block.type) {
           case "text":
-            return (
+            return isUser ? (
+              <ChatUserText key={i} text={block.text} linkClass={linkClass} />
+            ) : (
               <ChatMarkdown key={i} text={block.text} linkClass={linkClass} streaming={streaming} />
             );
           case "guide-citation":
@@ -346,14 +372,14 @@ export function ChatBlocks({
           case "follow-up-suggestions":
             if (!onSelectSuggestion || streaming) return null;
             return (
-              <div key={i} className="mt-2.5 flex flex-wrap gap-1.5">
+              <div key={i} className="flex flex-wrap gap-1.5 border-t border-border/60 pt-2.5">
                 {block.suggestions.map((suggestion) => (
                   <button
                     key={suggestion}
                     type="button"
                     onClick={() => onSelectSuggestion(suggestion)}
                     className={cn(
-                      "cursor-pointer rounded-full border border-black/[0.08] bg-white/75 px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-white dark:border-border dark:bg-black/25 dark:text-zinc-200 dark:hover:bg-black/40",
+                      "cursor-pointer rounded-full border border-border/80 bg-background/90 px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:border-foreground/25 hover:bg-muted/60",
                       accent.focus
                     )}
                   >

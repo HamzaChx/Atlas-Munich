@@ -7,7 +7,14 @@
 // flat plaster card, tint header, tinted assistant bubbles, ink user bubbles.
 // ============================================
 
-import { useState, useRef, useEffect, type FormEvent, type KeyboardEvent } from "react";
+import {
+  useState,
+  useRef,
+  useEffect,
+  type CSSProperties,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import Image from "next/image";
 // Locale-free (/fr/chat reads as /chat), so the hide list below holds in every locale
 import { usePathname } from "@/i18n/navigation";
@@ -28,6 +35,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { ChatBlocks } from "./blocks";
 import { ASSISTANT_ACCENTS, type AssistantAccent } from "./chat-themes";
+import { MoroccanStar } from "./MoroccanStar";
 
 /* ------------------------------------------------------------------ */
 /*  Sub-components                                                     */
@@ -41,10 +49,12 @@ function ChatBubble({
   blocks,
   messageId,
   isUser,
+  assistantName,
   avatar,
   accent,
   timestamp,
   showAvatar,
+  isExpanded = false,
   streaming = false,
   statusLabel,
   onConfirmHandoff,
@@ -55,11 +65,14 @@ function ChatBubble({
   blocks: ChatBlock[];
   messageId: string;
   isUser: boolean;
+  assistantName: string;
   avatar: string;
   accent: AssistantAccent;
   timestamp: Date;
   /** False for continuation messages in a consecutive run from the same sender */
   showAvatar: boolean;
+  /** Expanded desktop panel gets full 15px editorial sizing */
+  isExpanded?: boolean;
   /** True while the answer is still arriving */
   streaming?: boolean;
   statusLabel?: string;
@@ -72,9 +85,14 @@ function ChatBubble({
   return (
     <div className={cn("group flex gap-2.5", isUser ? "flex-row-reverse" : "flex-row")}>
       {!isUser && (
-        <span className="mt-0.5 h-7 w-7 flex-shrink-0">
+        <span className="mt-1 h-7 w-7 flex-shrink-0">
           {showAvatar && (
-            <span className="relative block h-7 w-7 overflow-hidden rounded-full">
+            <span
+              className={cn(
+                "relative block h-7 w-7 overflow-hidden rounded-full ring-2",
+                accent.ring
+              )}
+            >
               <Image src={avatar} alt="" fill sizes="28px" className="object-cover" />
             </span>
           )}
@@ -82,23 +100,34 @@ function ChatBubble({
       )}
       <div
         className={cn(
-          "flex max-w-[82%] min-w-0 flex-col gap-0.5",
-          isUser ? "items-end" : "items-start"
+          "flex min-w-0 flex-col gap-0.5",
+          isUser ? "max-w-[80%] items-end" : "max-w-[88%] items-start"
         )}
       >
         <div
+          style={!isUser ? ({ "--bubble-acc": accent.varAcc } as CSSProperties) : undefined}
           className={cn(
-            "chat-message-enter max-w-full rounded-2xl px-3.5 py-2.5 text-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.04)]",
+            "chat-message-enter max-w-full rounded-2xl",
+            isExpanded ? "text-[15px]" : "text-[14px]",
             isUser
-              ? "rounded-br-md bg-foreground text-background"
-              : cn("rounded-bl-md text-foreground", accent.tint)
+              ? "tadelakt-user rounded-se-[4px] px-3.5 py-2.5"
+              : cn("tadelakt-assistant text-foreground", isExpanded ? "px-4 py-3.5" : "px-3.5 py-3")
           )}
         >
+          {!isUser && showAvatar && (
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <MoroccanStar className={cn("h-3 w-3 shrink-0", accent.acc)} />
+              <span className={cn("font-display text-[11px] font-bold tracking-tight", accent.acc)}>
+                {assistantName}
+              </span>
+            </div>
+          )}
           <ChatBlocks
             blocks={blocks}
             messageId={messageId}
             linkClass={isUser ? "text-background" : accent.acc}
             accent={accent}
+            isUser={isUser}
             streaming={streaming}
             statusLabel={statusLabel}
             onConfirmHandoff={onConfirmHandoff}
@@ -126,14 +155,17 @@ function TypingIndicator({
 }) {
   return (
     <div className="flex gap-2.5">
-      <span className="relative mt-0.5 h-7 w-7 flex-shrink-0 overflow-hidden rounded-full">
+      <span
+        className={cn(
+          "relative mt-1 h-7 w-7 flex-shrink-0 overflow-hidden rounded-full ring-2",
+          accent.ring
+        )}
+      >
         <Image src={avatar} alt="" fill sizes="28px" className="object-cover" />
       </span>
       <div
-        className={cn(
-          "chat-message-enter flex items-center gap-2 rounded-2xl rounded-bl-md px-4 py-3.5",
-          accent.tint
-        )}
+        style={{ "--bubble-acc": accent.varAcc } as CSSProperties}
+        className="chat-message-enter tadelakt-assistant flex items-center gap-2 rounded-2xl px-4 py-3"
       >
         <div className="flex items-center gap-1.5">
           {[0, 0.15, 0.3].map((delay) => (
@@ -278,18 +310,18 @@ export function Chatbot() {
         }
       >
         <div
+          style={{ "--bubble-acc": accent.varAcc } as CSSProperties}
           className={cn(
-            "relative flex flex-col overflow-hidden bg-card",
+            "relative flex flex-col overflow-hidden bg-ground",
             isExpanded
               ? "h-full w-full rounded-none"
-              : "h-[560px] max-h-[calc(100dvh-8rem)] rounded-2xl border border-border shadow-lg",
-            "ring-1 ring-border/50"
+              : "h-[580px] max-h-[calc(100dvh-8rem)] rounded-2xl border border-foreground/15 shadow-[0_18px_48px_-16px_rgb(17_36_69/0.24)]"
           )}
         >
           {/* ---- Header ---- */}
           <header
             className={cn(
-              "absolute inset-x-0 top-0 z-10 flex flex-shrink-0 items-center justify-between gap-2 px-4 py-3 bg-card/70 border-b border-border/50 transition-colors"
+              "absolute inset-x-0 top-0 z-10 flex flex-shrink-0 items-center justify-between gap-2 px-4 py-3 bg-ground/85 backdrop-blur-xl border-b border-border/70 transition-colors"
             )}
           >
             <div className="flex min-w-0 items-center gap-2.5">
@@ -308,10 +340,11 @@ export function Chatbot() {
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
+                  <MoroccanStar className={cn("h-3.5 w-3.5 flex-shrink-0", accent.acc)} />
                   <p className="truncate font-display text-sm font-semibold leading-tight text-zinc-900">
                     {chatbotConfig.name}
                   </p>
-                  <span className="flex-shrink-0 rounded-full bg-card/70 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-zinc-500">
+                  <span className="flex-shrink-0 rounded-full bg-card px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-zinc-500 border border-border/70">
                     {aiBadge}
                   </span>
                 </div>
@@ -439,10 +472,12 @@ export function Chatbot() {
                 blocks={msg.blocks}
                 messageId={msg.id}
                 isUser={msg.role === "user"}
+                assistantName={chatbotConfig.name}
                 avatar={chatbotConfig.avatar}
                 accent={accent}
                 timestamp={msg.timestamp}
                 showAvatar={i === 0 || messages[i - 1].role !== msg.role}
+                isExpanded={isExpanded}
                 streaming={msg.isStreaming}
                 statusLabel={msg.statusLabel}
                 onConfirmHandoff={confirmHandoff}
@@ -502,9 +537,9 @@ export function Chatbot() {
                 disabled={!canSend}
                 aria-label={t("send")}
                 className={cn(
-                  "flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full transition-colors duration-200",
+                  "flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full transition-all duration-200",
                   canSend
-                    ? "cursor-pointer bg-zellige text-white"
+                    ? cn("cursor-pointer text-card hover:scale-105 active:scale-95", accent.accBg)
                     : "cursor-not-allowed bg-muted text-zinc-400"
                 )}
               >
@@ -536,10 +571,12 @@ export function Chatbot() {
       >
         <button
           onClick={toggleOpen}
+          style={{ "--bubble-acc": accent.varAcc } as CSSProperties}
           className={cn(
-            "group relative flex cursor-pointer items-center justify-center rounded-full transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-            "shadow-sm",
-            isOpen ? "h-12 w-12 bg-foreground text-background" : "h-14 w-14"
+            "group relative flex cursor-pointer items-center justify-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95",
+            isOpen
+              ? "tadelakt-user h-12 w-12 hover:scale-105"
+              : "tadelakt-fab gap-2.5 py-1.5 pl-1.5 pr-4 text-foreground hover:-translate-y-0.5"
           )}
           aria-label={isOpen ? t("ui.close") : t("ui.open")}
         >
@@ -547,14 +584,30 @@ export function Chatbot() {
             <CaretDownIcon className="h-5 w-5" />
           ) : (
             <>
-              <Image
-                src={chatbotConfig.avatar}
-                alt=""
-                width={112}
-                height={112}
-                sizes="56px"
-                className={cn("h-14 w-14 rounded-full object-cover ring-2", accent.ring)}
-              />
+              <span className="relative flex-shrink-0">
+                <Image
+                  src={chatbotConfig.avatar}
+                  alt=""
+                  width={80}
+                  height={80}
+                  sizes="40px"
+                  className={cn("h-10 w-10 rounded-full object-cover ring-2", accent.ring)}
+                />
+                <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3 items-center justify-center rounded-full bg-card">
+                  <span className="h-1.5 w-1.5 rounded-full bg-acc-green" />
+                </span>
+              </span>
+              <span className="flex flex-col items-start text-left">
+                <span className="flex items-center gap-1.5">
+                  <span className="font-display text-sm font-semibold leading-tight text-foreground">
+                    {chatbotConfig.name}
+                  </span>
+                  <MoroccanStar className={cn("h-3.5 w-3.5 shrink-0", accent.acc)} />
+                </span>
+                <span className={cn("text-[11px] font-medium leading-tight", accent.acc)}>
+                  {aiBadge}
+                </span>
+              </span>
             </>
           )}
         </button>

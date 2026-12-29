@@ -22,6 +22,8 @@ export interface AssistantAccent {
   ring: string;
   /** Composer focus treatment */
   focus: string;
+  /** Raw CSS custom property for hairline frames (e.g. `var(--acc-blue)`) */
+  varAcc: string;
 }
 
 const TERRA: AssistantAccent = {
@@ -31,6 +33,7 @@ const TERRA: AssistantAccent = {
   accHover: "group-hover:text-acc-terra",
   ring: "ring-acc-terra/40",
   focus: "focus:border-acc-terra/60 focus:ring-2 focus:ring-acc-terra/20",
+  varAcc: "var(--acc-terra)",
 };
 
 const BLUE: AssistantAccent = {
@@ -40,6 +43,7 @@ const BLUE: AssistantAccent = {
   accHover: "group-hover:text-acc-blue",
   ring: "ring-acc-blue/40",
   focus: "focus:border-acc-blue/60 focus:ring-2 focus:ring-acc-blue/20",
+  varAcc: "var(--acc-blue)",
 };
 
 const GREEN: AssistantAccent = {
@@ -49,6 +53,7 @@ const GREEN: AssistantAccent = {
   accHover: "group-hover:text-acc-green",
   ring: "ring-acc-green/40",
   focus: "focus:border-acc-green/60 focus:ring-2 focus:ring-acc-green/20",
+  varAcc: "var(--acc-green)",
 };
 
 const SAFFRON: AssistantAccent = {
@@ -58,6 +63,7 @@ const SAFFRON: AssistantAccent = {
   accHover: "group-hover:text-acc-saffron",
   ring: "ring-acc-saffron/40",
   focus: "focus:border-acc-saffron/60 focus:ring-2 focus:ring-acc-saffron/20",
+  varAcc: "var(--acc-saffron)",
 };
 
 const TEAL: AssistantAccent = {
@@ -67,6 +73,7 @@ const TEAL: AssistantAccent = {
   accHover: "group-hover:text-acc-teal",
   ring: "ring-acc-teal/40",
   focus: "focus:border-acc-teal/60 focus:ring-2 focus:ring-acc-teal/20",
+  varAcc: "var(--acc-teal)",
 };
 
 /* One hue per assistant, chosen by what the portrait looks like first and

@@ -18,6 +18,7 @@ import {
   useCallback,
   useMemo,
   type ChangeEvent,
+  type CSSProperties,
   type FormEvent,
   type KeyboardEvent,
   type ReactNode,
@@ -52,6 +53,7 @@ import {
   FileText,
 } from "lucide-react";
 import { ChatBlocks } from "./blocks";
+import { MoroccanStar } from "./MoroccanStar";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { BottomSheet, BottomSheetContent } from "@/components/ui/bottom-sheet";
 import { resourcesFor } from "@/data/assistant-resources";
@@ -78,6 +80,7 @@ function ChatBubble({
   blocks,
   messageId,
   isUser,
+  assistantName,
   avatar,
   accent,
   timestamp,
@@ -95,6 +98,7 @@ function ChatBubble({
   blocks: ChatBlock[];
   messageId: string;
   isUser: boolean;
+  assistantName: string;
   avatar: string;
   accent: AssistantAccent;
   timestamp: Date;
@@ -139,9 +143,14 @@ function ChatBubble({
   return (
     <div className={cn("group flex gap-3", isUser ? "flex-row-reverse" : "flex-row")}>
       {!isUser && (
-        <span className="mt-0.5 h-8 w-8 flex-shrink-0">
+        <span className="mt-1 h-8 w-8 flex-shrink-0">
           {showAvatar && (
-            <span className="relative block h-8 w-8 overflow-hidden rounded-full">
+            <span
+              className={cn(
+                "relative block h-8 w-8 overflow-hidden rounded-full ring-2",
+                accent.ring
+              )}
+            >
               <Image src={avatar} alt="" fill sizes="32px" className="object-cover" />
             </span>
           )}
@@ -150,18 +159,27 @@ function ChatBubble({
 
       <div
         className={cn(
-          "flex max-w-[min(42rem,85%)] min-w-0 flex-col gap-1",
-          isUser ? "items-end" : "items-start"
+          "flex min-w-0 flex-col gap-1",
+          isUser ? "max-w-[min(36rem,80%)] items-end" : "max-w-[min(44rem,88%)] items-start"
         )}
       >
         <div
+          style={!isUser ? ({ "--bubble-acc": accent.varAcc } as CSSProperties) : undefined}
           className={cn(
-            "dc-message-enter max-w-full rounded-2xl px-4 py-3 text-[14px] shadow-[0_1px_2px_rgb(0_0_0/0.04)]",
+            "dc-message-enter max-w-full rounded-2xl text-[15px]",
             isUser
-              ? "rounded-br-md bg-foreground text-background"
-              : cn("rounded-bl-md text-foreground", accent.tint)
+              ? "tadelakt-user rounded-se-[4px] px-4 py-2.5"
+              : "tadelakt-assistant px-4 py-3.5 text-foreground sm:px-5"
           )}
         >
+          {!isUser && showAvatar && (
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <MoroccanStar className={cn("h-3.5 w-3.5 shrink-0", accent.acc)} />
+              <span className={cn("font-display text-xs font-bold tracking-tight", accent.acc)}>
+                {assistantName}
+              </span>
+            </div>
+          )}
           {isUser && attachmentNames && attachmentNames.length > 0 && (
             <div className="mb-1.5 flex flex-wrap gap-1.5">
               {attachmentNames.map((name, idx) => (
@@ -180,6 +198,7 @@ function ChatBubble({
             messageId={messageId}
             linkClass={isUser ? "text-background" : accent.acc}
             accent={accent}
+            isUser={isUser}
             streaming={streaming}
             statusLabel={statusLabel}
             onConfirmHandoff={onConfirmHandoff}
@@ -247,14 +266,17 @@ function TypingIndicator({
 }) {
   return (
     <div className="flex gap-3">
-      <span className="relative mt-0.5 h-8 w-8 flex-shrink-0 overflow-hidden rounded-full">
+      <span
+        className={cn(
+          "relative mt-1 h-8 w-8 flex-shrink-0 overflow-hidden rounded-full ring-2",
+          accent.ring
+        )}
+      >
         <Image src={avatar} alt="" fill sizes="32px" className="object-cover" />
       </span>
       <div
-        className={cn(
-          "dc-message-enter flex items-center gap-2.5 rounded-2xl rounded-bl-md px-4 py-3.5",
-          accent.tint
-        )}
+        style={{ "--bubble-acc": accent.varAcc } as CSSProperties}
+        className="dc-message-enter tadelakt-assistant flex items-center gap-2.5 rounded-2xl px-4 py-3"
       >
         <div className="flex items-center gap-1.5">
           {[0, 0.15, 0.3].map((delay) => (
@@ -265,7 +287,7 @@ function TypingIndicator({
             />
           ))}
         </div>
-        <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{label}</span>
+        <span className="text-xs font-medium text-zinc-500">{label}</span>
       </div>
     </div>
   );
@@ -369,7 +391,7 @@ interface DedicatedChatProps {
 }
 
 /** Matches the canvas below, so the boundary costs no layout shift. */
-const CANVAS = "flex flex-col h-[calc(100dvh-var(--header-h))] bg-card";
+const CANVAS = "flex flex-col h-[calc(100dvh-var(--header-h))] bg-background";
 
 /* Reading ?q= means useSearchParams, which needs a Suspense boundary to stay
    statically prerenderable. Owning it here rather than in each of the four
@@ -671,7 +693,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
             {/* ---- Header ---- */}
             <header
               className={cn(
-                "absolute inset-x-0 top-0 z-10 backdrop-blur-2xl bg-card/70 border-b border-border/50"
+                "absolute inset-x-0 top-0 z-10 backdrop-blur-2xl bg-background/80 border-b border-border/70"
               )}
             >
               <div className="mx-auto w-full max-w-3xl flex flex-shrink-0 items-center gap-3 px-4 py-3">
@@ -838,6 +860,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                     blocks={msg.blocks}
                     messageId={msg.id}
                     isUser={msg.role === "user"}
+                    assistantName={chatbotConfig.name}
                     avatar={chatbotConfig.avatar}
                     accent={accent}
                     timestamp={msg.timestamp}
@@ -890,7 +913,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
             {/* ---- Composer ---- */}
             <form
               onSubmit={handleSubmit}
-              className="absolute inset-x-0 bottom-0 z-10 flex-shrink-0 px-3 py-4 sm:px-6 sm:py-6 pt-12 bg-gradient-to-t from-card via-card/95 to-transparent pointer-events-none"
+              className="absolute inset-x-0 bottom-0 z-10 flex-shrink-0 px-3 py-4 sm:px-6 sm:py-6 pt-12 bg-gradient-to-t from-background via-background/95 to-transparent pointer-events-none"
               style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
             >
               <ViewTransition name="chat-composer">

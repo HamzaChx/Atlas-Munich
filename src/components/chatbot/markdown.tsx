@@ -69,7 +69,7 @@ function ChatLink({
   children: ReactNode;
 }) {
   const base = cn(
-    "inline-flex items-baseline gap-0.5 font-medium break-words underline decoration-current/40 underline-offset-2 transition-colors hover:decoration-current",
+    "inline font-medium break-words underline decoration-current/40 underline-offset-2 transition-colors hover:decoration-current",
     linkClass
   );
 
@@ -85,7 +85,7 @@ function ChatLink({
     const Icon = href.startsWith("tel:") ? Phone : Mail;
     return (
       <a href={href} className={base}>
-        <Icon className="h-3 w-3 self-center" aria-hidden="true" />
+        <Icon className="mr-0.5 inline h-3 w-3 align-[-0.12em]" aria-hidden="true" />
         {children}
       </a>
     );
@@ -94,7 +94,7 @@ function ChatLink({
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={base}>
       {children}
-      <ArrowUpRight className="h-3 w-3 self-center" aria-hidden="true" />
+      <ArrowUpRight className="ml-0.5 inline h-3 w-3 align-[-0.12em]" aria-hidden="true" />
     </a>
   );
 }
@@ -202,8 +202,8 @@ function CodeBlock({ code, lang }: { code: string; lang?: string }) {
   }, [code]);
 
   return (
-    <div className="my-2 overflow-hidden rounded-xl border border-black/[0.07] bg-white/70 dark:border-border dark:bg-black/20">
-      <div className="flex items-center justify-between border-b border-black/[0.06] px-3 py-1.5 dark:border-border/80">
+    <div className="overflow-hidden rounded-xl border border-border/80 bg-background/85">
+      <div className="flex items-center justify-between border-b border-border/60 px-3 py-1.5">
         <span className="text-[0.72em] font-semibold tracking-[0.1em] text-zinc-500 uppercase dark:text-zinc-400">
           {lang || "text"}
         </span>
@@ -258,22 +258,24 @@ function renderList(items: ListItem[], linkClass: string, keyPrefix: string): Re
   const Wrapper = ordered ? "ol" : "ul";
 
   return (
-    <Wrapper key={keyPrefix} className="my-1.5 space-y-1.5">
+    <Wrapper key={keyPrefix} className="space-y-1.5">
       {groups.map(({ item, children }, i) => (
-        <li key={i} className="flex items-start gap-2 leading-relaxed">
+        <li key={i} className="flex items-start gap-2 leading-[1.55]">
           {ordered ? (
-            <span className="mt-[0.1em] inline-flex h-[1.35em] w-[1.35em] flex-shrink-0 items-center justify-center rounded-full bg-current/10 text-[0.78em] font-bold tabular-nums">
+            <span className="mt-[0.12em] inline-flex h-[1.35em] w-[1.35em] flex-shrink-0 items-center justify-center rounded-full bg-current/10 text-[0.78em] font-bold tabular-nums">
               {item.marker}
             </span>
           ) : (
             <span
-              className="mt-[0.55em] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-current opacity-30"
+              className="mt-[0.58em] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-current opacity-35"
               aria-hidden="true"
             />
           )}
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1" dir="auto">
             {parseInline(item.content, linkClass)}
-            {children.length > 0 && renderList(children, linkClass, `${keyPrefix}-${i}`)}
+            {children.length > 0 && (
+              <div className="mt-1.5">{renderList(children, linkClass, `${keyPrefix}-${i}`)}</div>
+            )}
           </div>
         </li>
       ))}
@@ -291,7 +293,7 @@ function renderTable(rows: string[], linkClass: string, key: string): ReactNode 
   const [head, ...body] = cells;
 
   return (
-    <div key={key} className="my-2 overflow-x-auto">
+    <div key={key} className="overflow-x-auto">
       <table className="w-full border-collapse text-left text-[0.92em]">
         <thead>
           <tr className="border-b border-current/15">
@@ -356,7 +358,7 @@ function renderBlocks(text: string, linkClass: string): ReactNode[] {
     }
 
     if (RULE_RE.test(trimmed)) {
-      out.push(<hr key={key++} className="my-3 border-0 border-t border-current/15" />);
+      out.push(<hr key={key++} className="my-2 border-0 border-t border-current/15" />);
       i += 1;
       continue;
     }
@@ -367,8 +369,9 @@ function renderBlocks(text: string, linkClass: string): ReactNode[] {
       out.push(
         <p
           key={key++}
+          dir="auto"
           className={cn(
-            "font-display mt-3 mb-1 font-bold tracking-tight first:mt-0",
+            "font-display pt-1.5 font-bold tracking-tight first:pt-0",
             level === 1 ? "text-[1.15em]" : level === 2 ? "text-[1.08em]" : "text-[1em]"
           )}
         >
@@ -405,7 +408,8 @@ function renderBlocks(text: string, linkClass: string): ReactNode[] {
       out.push(
         <blockquote
           key={key++}
-          className="my-2 border-l-2 border-current/25 pl-3 leading-relaxed opacity-90"
+          dir="auto"
+          className="border-l-2 border-current/25 pl-3 leading-[1.55] opacity-90"
         >
           {parseInline(quoted.join(" "), linkClass)}
         </blockquote>
@@ -453,7 +457,7 @@ function renderBlocks(text: string, linkClass: string): ReactNode[] {
       i += 1;
     }
     out.push(
-      <p key={key++} className="my-1 leading-relaxed">
+      <p key={key++} dir="auto" className="leading-[1.55]">
         {paragraph.map((l, n) => (
           <span key={n}>
             {n > 0 && <br />}
@@ -512,6 +516,76 @@ function stabilizeStream(text: string): string {
   return lines.join("\n");
 }
 
+const USER_LINK_SOURCE = [
+  "(?<url>(?:https?://|www\\.)[^\\s<>()\\[\\]]+)",
+  "(?<email>[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})",
+  `(?<pathPre>^|[\\s(])(?<path>/(?:${INTERNAL_ROOTS})(?:/[A-Za-z0-9\\-_]+)*)`,
+].join("|");
+
+function parseUserInline(text: string, linkClass: string): ReactNode[] {
+  const pattern = new RegExp(USER_LINK_SOURCE, "g");
+  const result: ReactNode[] = [];
+  let last = 0;
+  let key = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = pattern.exec(text)) !== null) {
+    const g = match.groups ?? {};
+    if (match.index > last) result.push(text.slice(last, match.index));
+    last = match.index + match[0].length;
+
+    if (g.url) {
+      const trimmed = g.url.replace(/[.,;:!?)\]}'"]+$/, "");
+      last = match.index + trimmed.length;
+      const href = safeHref(trimmed);
+      if (href) {
+        result.push(
+          <ChatLink key={key++} href={href} linkClass={linkClass}>
+            {prettyUrl(trimmed)}
+          </ChatLink>
+        );
+      } else {
+        result.push(trimmed);
+      }
+    } else if (g.email) {
+      result.push(
+        <ChatLink key={key++} href={`mailto:${g.email}`} linkClass={linkClass}>
+          {g.email}
+        </ChatLink>
+      );
+    } else if (g.path) {
+      if (g.pathPre) result.push(g.pathPre);
+      result.push(
+        <ChatLink key={key++} href={g.path} linkClass={linkClass}>
+          {g.path}
+        </ChatLink>
+      );
+    }
+
+    pattern.lastIndex = last;
+  }
+
+  if (last < text.length) result.push(text.slice(last));
+  return result.length > 0 ? result : [text];
+}
+
+/**
+ * Plain-text renderer for user messages: preserves the reader's own line
+ * breaks via `whitespace-pre-wrap` and linkifies URLs/emails/paths without
+ * turning dashes, numbers, or pasted listings into markdown blocks.
+ */
+export function ChatUserText({ text, linkClass }: { text: string; linkClass: string }) {
+  const normalized = text
+    .replace(/\r\n?/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return (
+    <p dir="auto" className="whitespace-pre-wrap break-words leading-[1.52]">
+      {parseUserInline(normalized, linkClass)}
+    </p>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  Entry point                                                        */
 /* ------------------------------------------------------------------ */
@@ -529,5 +603,9 @@ export function ChatMarkdown({
 }) {
   const source = stripLegacyTldr(streaming ? stabilizeStream(text) : text);
 
-  return <div className="space-y-0.5">{renderBlocks(source, linkClass)}</div>;
+  return (
+    <div className="space-y-2.5 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+      {renderBlocks(source, linkClass)}
+    </div>
+  );
 }

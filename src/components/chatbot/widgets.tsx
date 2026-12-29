@@ -28,8 +28,7 @@ export function isWidgetLang(lang: string | undefined): lang is WidgetLang {
   return Boolean(lang && (WIDGET_LANGS as readonly string[]).includes(lang.toLowerCase()));
 }
 
-const SHELL =
-  "my-2.5 overflow-hidden rounded-2xl border border-black/[0.07] bg-white/75 dark:border-border dark:bg-black/20";
+const SHELL = "overflow-hidden rounded-xl border border-border/80 bg-background/85";
 
 /** Supports **bold** emphasis inside structured widget lines. */
 function inline(text: string): ReactNode {
@@ -272,9 +271,9 @@ function CalloutWidget({ body }: { body: string }) {
   const Icon = kind.icon;
 
   return (
-    <div className={cn("my-2.5 flex gap-2.5 rounded-2xl px-3.5 py-3", kind.cls)}>
+    <div className={cn("flex gap-2.5 rounded-xl px-3.5 py-3", kind.cls)}>
       <Icon className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
-      <p className="leading-relaxed text-zinc-800 dark:text-zinc-100">{inline(text)}</p>
+      <p className="leading-[1.55] text-zinc-800">{inline(text)}</p>
     </div>
   );
 }

@@ -4,9 +4,8 @@ import { getChildGuides, guides } from "@/data/guides";
 import { localizeGuides } from "@/data/guides-i18n";
 import { getHub } from "@/data/hubs";
 import { freshnessAt, type Freshness } from "@/lib/date";
-import { neededPapers } from "@/lib/guide-text";
 import { plainExcerpt } from "@/lib/text";
-import type { CategoryKey, Guide, GuideDossier, HubKey } from "@/types";
+import type { CategoryKey, Guide, GuideDocument, HubKey } from "@/types";
 
 type TreeMessages = Record<string, Record<string, string> | string>;
 
@@ -51,9 +50,8 @@ export interface ExplorerGuide {
   readingTime: number;
   lastVerified: string;
   freshness: Freshness;
-  /** The first thing its checklist says, usually the deadline. */
-  fact?: GuideDossier["facts"][number];
-  needed: string[];
+  documents: GuideDocument[];
+  primarySource: Guide["primarySource"];
   sections: ExplorerSection[];
   /** The task guides under an overview; empty for a guide that stands alone. */
   children: ExplorerGuide[];
@@ -68,10 +66,9 @@ export interface ExplorerTopic {
 
 /**
  * A hub's guides grouped into topics (one per category, in the hub's own
- * order), overviews with their tasks inside. Each carries what the tree, the
- * list and the search need: labels, summaries, freshness and a plain-text
- * excerpt per section, cut here so the full prose never reaches the client.
- * Topics with no guides yet are left out rather than shown empty.
+ * order), with task guides nested under their overview. The map and tree
+ * show one entry per overview, while search also indexes the tasks. Only
+ * short excerpts of the section answers reach the client.
  */
 export async function getGuideExplorer(locale: string, hubKey: HubKey): Promise<ExplorerTopic[]> {
   const hub = getHub(hubKey);
@@ -93,8 +90,8 @@ export async function getGuideExplorer(locale: string, hubKey: HubKey): Promise<
     readingTime: guide.readingTime,
     lastVerified: guide.lastVerified,
     freshness: freshnessAt(guide.lastVerified),
-    fact: guide.dossier?.facts[0],
-    needed: neededPapers(guide),
+    documents: guide.dossier?.documents ?? [],
+    primarySource: guide.primarySource,
     sections: guide.sections.map((section) => ({
       id: section.id,
       label: shortLabel(`${guide.slug}.${section.id}`) ?? section.title,

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { arrivalStops } from "@/data/arrival-stops";
 import { categories } from "@/data/categories";
 import { getAllFaqs } from "@/data/faqs";
 import { loadFaqOverlay } from "@/data/faqs-i18n";
@@ -75,6 +76,18 @@ describe("guides", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     const keys = categories.map((category) => category.key);
     for (const guide of guides) expect(keys).toContain(guide.categoryKey);
+  });
+
+  it("keeps every arrival stop linked to a room object and its preparation documents", () => {
+    for (const stop of arrivalStops) {
+      const guide = guides.find((entry) => entry.slug === stop.slug && !entry.parent);
+      expect(guide, stop.id).toBeDefined();
+      const source = stop.task
+        ? getChildGuides(stop.slug).find((child) => child.slug === stop.task)
+        : guide;
+      const documents = source?.dossier?.documents.map(({ id }) => id);
+      expect(documents, stop.id).toEqual(expect.arrayContaining(stop.documents));
+    }
   });
 
   it("only relate to guides that exist", () => {

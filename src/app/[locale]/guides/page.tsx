@@ -4,16 +4,6 @@ import { setRequestLocale } from "next-intl/server";
 import { HubPage } from "@/components/hubs/HubPage";
 import { translatedMetadata } from "@/lib/metadata";
 
-/**
- * The one home for every guide: search on top, then the tree (or the list).
- *
- * This used to be two pages for the same guides: a search-plus-outline
- * index here and the tree at /lifestyle, which the nav called "Lifestyle"
- * even though its branches are housing, KVR and residence permits. The tree
- * moved here, /lifestyle redirects (next.config.ts), and the hub keeps its
- * internal key "lifestyle" so FAQ and message keys did not have to move.
- */
-
 interface PageProps {
   params: Promise<{ locale: string }>;
 }

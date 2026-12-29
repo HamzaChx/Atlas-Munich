@@ -18,18 +18,18 @@ import {
   useCallback,
   useMemo,
   type ChangeEvent,
+  type CSSProperties,
   type FormEvent,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { useChatbot, blocksToText } from "@/chatbot/use-chatbot";
 import type { ChatAttachmentInput, ChatBlock, ChatMessageTrace } from "@/chatbot/types";
-import { prepareChatAttachment } from "@/chatbot/client-attachments";
+import { attachmentErrorKey, prepareChatAttachment } from "@/chatbot/client-attachments";
 import { cn } from "@/lib/utils";
 import { takePendingMessage } from "./chat-seed";
 import { LandingContext, type LandingBridge } from "./landing-context";
@@ -53,10 +53,10 @@ import {
   FileText,
 } from "lucide-react";
 import { ChatBlocks } from "./blocks";
-import { HandoffToast, SuccessToast } from "./notifications";
+import { MoroccanStar } from "./MoroccanStar";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { BottomSheet, BottomSheetContent } from "@/components/ui/bottom-sheet";
-import { ASSISTANT_RESOURCES } from "@/data/assistant-resources";
+import { resourcesFor } from "@/data/assistant-resources";
 import {
   ASSISTANT_ACCENTS,
   type AssistantAccent,
@@ -72,14 +72,15 @@ export { CHAT_THEMES };
 /*  Message row                                                        */
 /* ------------------------------------------------------------------ */
 
-function formatTimestamp(date: Date): string {
-  return date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+function formatTimestamp(date: Date, locale: string): string {
+  return date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 }
 
 function ChatBubble({
   blocks,
   messageId,
   isUser,
+  assistantName,
   avatar,
   accent,
   timestamp,
@@ -97,6 +98,7 @@ function ChatBubble({
   blocks: ChatBlock[];
   messageId: string;
   isUser: boolean;
+  assistantName: string;
   avatar: string;
   accent: AssistantAccent;
   timestamp: Date;
@@ -113,6 +115,8 @@ function ChatBubble({
   onDenyLocationRequest: (messageId: string) => void;
   onSelectSuggestion: (suggestion: string) => void;
 }) {
+  const t = useTranslations("chatbot.ui");
+  const locale = useLocale();
   const [copied, setCopied] = useState(false);
   const [reported, setReported] = useState(false);
 
@@ -139,24 +143,43 @@ function ChatBubble({
   return (
     <div className={cn("group flex gap-3", isUser ? "flex-row-reverse" : "flex-row")}>
       {!isUser && (
-        <span className="mt-0.5 h-8 w-8 flex-shrink-0">
+        <span className="mt-1 h-8 w-8 flex-shrink-0">
           {showAvatar && (
-            <span className="relative block h-8 w-8 overflow-hidden rounded-full">
+            <span
+              className={cn(
+                "relative block h-8 w-8 overflow-hidden rounded-full ring-2",
+                accent.ring
+              )}
+            >
               <Image src={avatar} alt="" fill sizes="32px" className="object-cover" />
             </span>
           )}
         </span>
       )}
 
-      <div className={cn("flex min-w-0 flex-col gap-1", isUser ? "items-end" : "items-start")}>
+      <div
+        className={cn(
+          "flex min-w-0 flex-col gap-1",
+          isUser ? "max-w-[min(36rem,80%)] items-end" : "max-w-[min(44rem,88%)] items-start"
+        )}
+      >
         <div
+          style={!isUser ? ({ "--bubble-acc": accent.varAcc } as CSSProperties) : undefined}
           className={cn(
-            "dc-message-enter max-w-[min(42rem,85%)] rounded-2xl px-4 py-3 text-[14px] shadow-[0_1px_2px_rgb(0_0_0/0.04)]",
+            "dc-message-enter max-w-full rounded-2xl text-[15px]",
             isUser
-              ? "rounded-br-md bg-foreground text-background"
-              : cn("rounded-bl-md text-foreground", accent.tint)
+              ? "tadelakt-user rounded-se-[4px] px-4 py-2.5"
+              : "tadelakt-assistant px-4 py-3.5 text-foreground sm:px-5"
           )}
         >
+          {!isUser && showAvatar && (
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <MoroccanStar className={cn("h-3.5 w-3.5 shrink-0", accent.acc)} />
+              <span className={cn("font-display text-xs font-bold tracking-tight", accent.acc)}>
+                {assistantName}
+              </span>
+            </div>
+          )}
           {isUser && attachmentNames && attachmentNames.length > 0 && (
             <div className="mb-1.5 flex flex-wrap gap-1.5">
               {attachmentNames.map((name, idx) => (
@@ -175,6 +198,7 @@ function ChatBubble({
             messageId={messageId}
             linkClass={isUser ? "text-background" : accent.acc}
             accent={accent}
+            isUser={isUser}
             streaming={streaming}
             statusLabel={statusLabel}
             onConfirmHandoff={onConfirmHandoff}
@@ -192,7 +216,7 @@ function ChatBubble({
           )}
         >
           <span className="text-[11px] font-medium tabular-nums text-zinc-400 dark:text-zinc-500">
-            {formatTimestamp(timestamp)}
+            {formatTimestamp(timestamp, locale)}
           </span>
           {!isUser && !streaming && (
             <>
@@ -202,24 +226,24 @@ function ChatBubble({
                   "flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-zinc-400",
                   "transition-colors hover:bg-muted hover:text-zinc-600 dark:hover:text-zinc-300"
                 )}
-                aria-label="Copy message"
+                aria-label={t("copy")}
               >
                 {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                {copied ? "Copied" : "Copy"}
+                {copied ? t("copied") : t("copy")}
               </button>
               {trace?.traceId && (
                 <button
                   onClick={handleReport}
                   disabled={reported}
-                  title={`Trace ${trace.traceId}${trace.model ? ` · ${trace.model}` : ""}`}
+                  title={t("reportLabel")}
                   className={cn(
                     "flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-zinc-400",
                     "transition-colors hover:bg-muted hover:text-zinc-600 disabled:cursor-default disabled:opacity-70 dark:hover:text-zinc-300"
                   )}
-                  aria-label="Report wrong answer"
+                  aria-label={t("reportLabel")}
                 >
                   <Flag className="h-3 w-3" />
-                  {reported ? "Reported" : "Report"}
+                  {reported ? t("reported") : t("report")}
                 </button>
               )}
             </>
@@ -242,14 +266,17 @@ function TypingIndicator({
 }) {
   return (
     <div className="flex gap-3">
-      <span className="relative mt-0.5 h-8 w-8 flex-shrink-0 overflow-hidden rounded-full">
+      <span
+        className={cn(
+          "relative mt-1 h-8 w-8 flex-shrink-0 overflow-hidden rounded-full ring-2",
+          accent.ring
+        )}
+      >
         <Image src={avatar} alt="" fill sizes="32px" className="object-cover" />
       </span>
       <div
-        className={cn(
-          "dc-message-enter flex items-center gap-2.5 rounded-2xl rounded-bl-md px-4 py-3.5",
-          accent.tint
-        )}
+        style={{ "--bubble-acc": accent.varAcc } as CSSProperties}
+        className="dc-message-enter tadelakt-assistant flex items-center gap-2.5 rounded-2xl px-4 py-3"
       >
         <div className="flex items-center gap-1.5">
           {[0, 0.15, 0.3].map((delay) => (
@@ -260,7 +287,7 @@ function TypingIndicator({
             />
           ))}
         </div>
-        <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{label}</span>
+        <span className="text-xs font-medium text-zinc-500">{label}</span>
       </div>
     </div>
   );
@@ -301,7 +328,7 @@ function WelcomeScreen({
           width={128}
           height={128}
           sizes="96px"
-          priority
+          preload
           className={cn("relative h-24 w-24 rounded-full object-cover ring-2", accent.ring)}
         />
       </div>
@@ -364,7 +391,7 @@ interface DedicatedChatProps {
 }
 
 /** Matches the canvas below, so the boundary costs no layout shift. */
-const CANVAS = "flex flex-col h-[calc(100dvh-var(--header-h))] bg-card";
+const CANVAS = "flex flex-col h-[calc(100dvh-var(--header-h))] bg-background";
 
 /* Reading ?q= means useSearchParams, which needs a Suspense boundary to stay
    statically prerenderable. Owning it here rather than in each of the four
@@ -380,16 +407,13 @@ export function DedicatedChat(props: DedicatedChatProps) {
 function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
   const {
     messages,
+    restored,
     isLoading,
     error,
     chatbotConfig,
     currentChatbot,
-    notification,
-    showSuccessNotification,
     sendMessage,
     clearMessages,
-    dismissNotification,
-    dismissSuccessNotification,
     confirmHandoff,
     denyHandoff,
     confirmLocationRequest,
@@ -403,8 +427,9 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
 
   // Undefined for assistants with no outbound-resources entry (Zellija, and
   // anyone not yet live) — that absence is exactly what hides the "?" button.
-  const resources = ASSISTANT_RESOURCES[currentChatbot];
+  const resources = resourcesFor(currentChatbot);
   const tResources = useTranslations(resources?.namespace ?? "chatbot");
+  const tLinks = useTranslations("resourceLinks");
 
   const [input, setInput] = useState("");
   const [attachments, setAttachments] = useState<ChatAttachmentInput[]>([]);
@@ -471,12 +496,6 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
   }, []);
 
   useEffect(() => {
-    if (!notification) return;
-    const timer = setTimeout(dismissNotification, notification.duration);
-    return () => clearTimeout(timer);
-  }, [notification, dismissNotification]);
-
-  useEffect(() => {
     const ta = inputRef.current;
     if (!ta) return;
     ta.style.height = "auto";
@@ -490,7 +509,8 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
      The two sources get different rules on purpose. */
   const autoSentRef = useRef(false);
   useEffect(() => {
-    if (autoSentRef.current) return;
+    // Wait for the saved thread: the message continues it, or stands down for it.
+    if (!restored || autoSentRef.current) return;
 
     /* A paste handed over by a launch box is an explicit request made a
        moment ago. It sends even when a previous thread was restored — it
@@ -513,7 +533,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
     autoSentRef.current = true;
     router.replace(pathname, { scroll: false });
     sendMessage(seed);
-  }, [messages.length, searchParams, pathname, router, sendMessage, theme.chatbotType]);
+  }, [restored, messages.length, searchParams, pathname, router, sendMessage, theme.chatbotType]);
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
@@ -523,7 +543,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
     setUploadError(null);
     const remainingSlots = Math.max(0, 2 - attachments.length);
     if (remainingSlots === 0) {
-      setUploadError("You can attach up to 2 files per message.");
+      setUploadError(t("ui.tooManyFiles"));
       return;
     }
 
@@ -532,7 +552,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
       try {
         next.push(await prepareChatAttachment(file));
       } catch (err) {
-        setUploadError(err instanceof Error ? err.message : "Could not attach file.");
+        setUploadError(t(`ui.${attachmentErrorKey(err)}`));
       }
     }
 
@@ -551,7 +571,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
     }
 
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
-      setUploadError("Voice recording is not supported in this browser.");
+      setUploadError(t("ui.recordingUnsupported"));
       return;
     }
 
@@ -575,17 +595,14 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
           const form = new FormData();
           form.append("audio", new File([blob], "voice-note.webm", { type: blob.type }));
           const res = await fetch("/api/ask/transcribe", { method: "POST", body: form });
-          if (!res.ok) {
-            const data = (await res.json().catch(() => ({}))) as { error?: string };
-            throw new Error(data.error || "Could not transcribe voice note.");
-          }
+          if (!res.ok) throw new Error(`Transcription failed with ${res.status}`);
           const data = (await res.json()) as { text?: string };
           if (data.text) {
             setInput((prev) => (prev.trim() ? `${prev.trim()} ${data.text}` : data.text!));
             inputRef.current?.focus();
           }
-        } catch (err) {
-          setUploadError(err instanceof Error ? err.message : "Voice transcription failed.");
+        } catch {
+          setUploadError(t("ui.transcriptionFailed"));
         } finally {
           setIsTranscribing(false);
         }
@@ -594,7 +611,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
       recorder.start();
       setIsRecording(true);
     } catch {
-      setUploadError("Microphone permission was denied.");
+      setUploadError(t("ui.microphoneDenied"));
     }
   };
 
@@ -663,26 +680,11 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
 
   return (
     <>
-      {showSuccessNotification &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <SuccessToast chatbotName={currentChatbot} onDismiss={dismissSuccessNotification} />,
-          document.body
-        )}
-
-      {notification && (
-        <HandoffToast
-          message={notification.message}
-          onDismiss={dismissNotification}
-          className="fixed right-3 top-[4.5rem] z-[60] w-[min(22rem,calc(100vw-1.5rem))] sm:right-5 sm:top-20"
-        />
-      )}
-
       {/* Full-height edge-to-edge agentic canvas */}
-      <div className={cn("relative overflow-hidden", CANVAS)}>
+      <div className={cn("ask-classic relative overflow-hidden", CANVAS)}>
         {showLanding ? (
           <LandingContext.Provider value={landingBridge}>
-            <div className="min-h-0 flex-1 overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="ask-landing min-h-0 flex-1 overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {landing}
             </div>
           </LandingContext.Provider>
@@ -691,11 +693,11 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
             {/* ---- Header ---- */}
             <header
               className={cn(
-                "absolute inset-x-0 top-0 z-10 backdrop-blur-2xl bg-card/70 border-b border-border/50"
+                "absolute inset-x-0 top-0 z-10 backdrop-blur-2xl bg-background/80 border-b border-border/70"
               )}
             >
               <div className="mx-auto w-full max-w-3xl flex flex-shrink-0 items-center gap-3 px-4 py-3">
-                <Link href={backPath} className={quietButton} aria-label="Back">
+                <Link href={backPath} className={quietButton} aria-label={t("ui.back")}>
                   <ArrowLeft className="h-[18px] w-[18px]" />
                 </Link>
 
@@ -706,7 +708,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                     width={80}
                     height={80}
                     sizes="40px"
-                    priority
+                    preload
                     className={cn("h-10 w-10 rounded-full object-cover ring-2", accent.ring)}
                   />
                   <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-card">
@@ -732,8 +734,8 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                   <button
                     onClick={() => setInfoOpen(true)}
                     className={quietButton}
-                    title={`About ${chatbotConfig.name}`}
-                    aria-label={`About ${chatbotConfig.name}`}
+                    title={t("ui.about", { name: chatbotConfig.name })}
+                    aria-label={t("ui.about", { name: chatbotConfig.name })}
                   >
                     <HelpCircle className="h-4 w-4" />
                   </button>
@@ -760,8 +762,8 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                     quietButton,
                     "group hover:bg-tint-terra hover:text-acc-terra dark:hover:bg-tint-terra dark:hover:text-acc-terra"
                   )}
-                  title="Clear conversation"
-                  aria-label="Clear conversation"
+                  title={t("ui.clear")}
+                  aria-label={t("ui.clear")}
                 >
                   <Trash2 className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                 </button>
@@ -807,7 +809,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                               {link.name}
                             </p>
                             <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
-                              {link.label}
+                              {tLinks(link.labelKey)}
                             </p>
                           </div>
                           <ArrowUpRight
@@ -830,7 +832,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
               className="relative min-h-0 flex-1 overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               role="log"
               aria-live="polite"
-              aria-label="Chat messages"
+              aria-label={t("ui.chatMessages")}
             >
               <div
                 className={cn(
@@ -858,6 +860,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                     blocks={msg.blocks}
                     messageId={msg.id}
                     isUser={msg.role === "user"}
+                    assistantName={chatbotConfig.name}
                     avatar={chatbotConfig.avatar}
                     accent={accent}
                     timestamp={msg.timestamp}
@@ -883,7 +886,10 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                 )}
 
                 {error && (
-                  <div className="flex items-start gap-2.5 rounded-2xl bg-tint-terra px-4 py-3 text-sm text-acc-terra">
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-2xl bg-tint-terra px-4 py-3 text-sm text-acc-terra"
+                  >
                     <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" />
                     <p>{error}</p>
                   </div>
@@ -896,10 +902,10 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                 <button
                   onClick={scrollToBottom}
                   className="dc-scroll-fab-enter absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background shadow-[0_8px_24px_-8px_rgb(0_0_0/0.4)]"
-                  aria-label="Scroll to latest message"
+                  aria-label={t("ui.scrollToLatest")}
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
-                  Latest
+                  {t("ui.latest")}
                 </button>
               )}
             </div>
@@ -907,7 +913,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
             {/* ---- Composer ---- */}
             <form
               onSubmit={handleSubmit}
-              className="absolute inset-x-0 bottom-0 z-10 flex-shrink-0 px-3 py-4 sm:px-6 sm:py-6 pt-12 bg-gradient-to-t from-card via-card/95 to-transparent pointer-events-none"
+              className="absolute inset-x-0 bottom-0 z-10 flex-shrink-0 px-3 py-4 sm:px-6 sm:py-6 pt-12 bg-gradient-to-t from-background via-background/95 to-transparent pointer-events-none"
               style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
             >
               <ViewTransition name="chat-composer">
@@ -928,7 +934,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                             onClick={() =>
                               setAttachments((prev) => prev.filter((_, i) => i !== idx))
                             }
-                            aria-label="Remove attachment"
+                            aria-label={t("ui.removeAttachment")}
                             className="cursor-pointer rounded-full p-0.5 text-zinc-400 hover:bg-muted hover:text-zinc-700 dark:hover:text-zinc-200"
                           >
                             <X className="h-3 w-3" />
@@ -955,8 +961,8 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isLoading || attachments.length >= 2}
-                      title="Attach photo or PDF (max 2, 3 MB)"
-                      aria-label="Attach photo or PDF"
+                      title={t("ui.attachHint")}
+                      aria-label={t("ui.attach")}
                       className={cn(
                         "flex h-11 w-11 flex-shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/50 bg-card/80 text-zinc-500 transition-colors hover:bg-muted hover:text-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:text-zinc-400 dark:hover:text-zinc-100",
                         accent.focus
@@ -970,10 +976,10 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
                       onKeyDown={handleKeyDown}
-                      placeholder={isTranscribing ? "Transcribing voice note…" : t("typeMessage")}
+                      placeholder={isTranscribing ? t("ui.transcribing") : t("typeMessage")}
                       rows={1}
-                      aria-label="Message input"
-                      style={{ maxHeight: "300px" }}
+                      aria-label={t("ui.messageInput")}
+                      style={{ maxHeight: "min(30dvh, 300px)" }}
                       className={cn(
                         "w-full flex-1 resize-none overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-3xl border border-border/50 bg-card/80 backdrop-blur-md px-5 py-3 shadow-sm",
                         // 16px on phones: iOS zooms the whole page in on focus for
@@ -988,8 +994,8 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                       type="button"
                       onClick={toggleRecording}
                       disabled={isLoading || isTranscribing}
-                      title={isRecording ? "Stop recording" : "Voice note (Darija, EN, FR, DE)"}
-                      aria-label={isRecording ? "Stop voice recording" : "Record voice note"}
+                      title={t(isRecording ? "ui.stopRecording" : "ui.recordHint")}
+                      aria-label={t(isRecording ? "ui.stopRecording" : "ui.record")}
                       className={cn(
                         "flex h-11 w-11 flex-shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                         isRecording
@@ -1010,7 +1016,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                     <button
                       type="submit"
                       disabled={!canSend}
-                      aria-label="Send message"
+                      aria-label={t("send")}
                       className={cn(
                         "flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full transition-all duration-200",
                         canSend
@@ -1035,12 +1041,13 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                 {aiDisclaimer}
               </p>
               <p className="mt-1 hidden text-center text-[11px] text-zinc-400 sm:block dark:text-zinc-500 pointer-events-auto">
-                <kbd className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px]">Enter</kbd> to
-                send,{" "}
-                <kbd className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px]">
-                  Shift + Enter
-                </kbd>{" "}
-                for a new line
+                {t.rich("ui.enterHint", {
+                  kbd: (chunks) => (
+                    <kbd className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
+                      {chunks}
+                    </kbd>
+                  ),
+                })}
               </p>
             </form>
           </>

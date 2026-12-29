@@ -60,11 +60,11 @@ interface PlacesMapProps {
 function MapSkeleton({ className }: { className?: string }) {
   const t = useTranslations("places");
   return (
-    <div className="overflow-hidden rounded-[2rem] bg-card shadow-[0_2px_24px_rgb(0_0_0/0.08)] dark:shadow-none dark:ring-1 dark:ring-border">
+    <div className="overflow-hidden atlas-panel">
       <div className={cn("flex w-full items-center justify-center bg-muted", className)}>
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-zellige border-t-transparent" />
-          <span className="text-sm text-zinc-500 dark:text-zinc-400">{t("loadingMap")}</span>
+          <span className="text-sm text-zinc-500">{t("loadingMap")}</span>
         </div>
       </div>
     </div>

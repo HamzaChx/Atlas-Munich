@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { Share2, Check } from "lucide-react";
+import { ShareNetworkIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "@/lib/utils";
 
 interface ShareButtonProps {
@@ -10,6 +11,7 @@ interface ShareButtonProps {
   variant?: "default" | "outline" | "ghost";
   size?: "default" | "sm" | "lg" | "icon";
   showText?: boolean;
+  showIcon?: boolean;
   text?: string;
 }
 
@@ -18,8 +20,10 @@ export function ShareButton({
   variant = "outline",
   size = "lg",
   showText = true,
-  text = "Share",
+  showIcon = true,
+  text,
 }: ShareButtonProps) {
+  const t = useTranslations("common");
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
@@ -33,8 +37,9 @@ export function ShareButton({
           url: url,
         });
         return;
-      } catch {
-        // User cancelled or share failed, fall back to clipboard
+      } catch (error) {
+        // Closing the share sheet is an answer, not a failure.
+        if (error instanceof DOMException && error.name === "AbortError") return;
       }
     }
 
@@ -62,21 +67,20 @@ export function ShareButton({
       size={size}
       onClick={handleShare}
       className={cn(
-        "transition-all duration-200",
-        copied &&
-          "bg-emerald-100 dark:bg-emerald-500/20 border-emerald-300 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300",
+        "transition-colors duration-200",
+        copied && "bg-emerald-100 border-emerald-300 text-emerald-700",
         className
       )}
     >
       {copied ? (
         <>
-          <Check className="mr-2 h-4 w-4" />
-          {showText && "Link copied!"}
+          {showIcon && <CheckIcon className="h-4 w-4" />}
+          {showText && t("linkCopied")}
         </>
       ) : (
         <>
-          <Share2 className="mr-2 h-4 w-4" />
-          {showText && text}
+          {showIcon && <ShareNetworkIcon className="h-4 w-4" />}
+          {showText && (text ?? t("share"))}
         </>
       )}
     </Button>

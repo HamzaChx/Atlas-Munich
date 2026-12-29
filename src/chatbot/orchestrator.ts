@@ -7,8 +7,8 @@
 //      high-stakes legal/visa/medical queries, and live web-search need,
 //      plus generates clean English/German search keywords for cross-lingual retrieval.
 //   2. Retrieve:
-//      deterministic hybrid section-level retrieval over localized Atlas Munich
-//      guides + FAQs, carrying SHA-256 content hashes and lastUpdated dates.
+//      the same three-language search as the site (src/data/content-search.ts),
+//      carrying SHA-256 content hashes and the date the facts were last checked.
 //   3. Answer (gpt-6-luna; medium reasoning effort on high-stakes/multimodal):
 //      grounded system prompt + persona tools + allowlisted official German/Munich
 //      webSearch when needed.
@@ -17,7 +17,17 @@
 //      a privacy-safe JSON trace on completion.
 // ============================================
 
-import { generateObject, jsonSchema, streamText, stepCountIs, type ModelMessage } from "ai";
+import {
+  generateObject,
+  jsonSchema,
+  streamText,
+  stepCountIs,
+  type ModelMessage,
+  type StopCondition,
+  type ToolSet,
+} from "ai";
+import type { Locale } from "@/i18n/routing";
+import { logFailure } from "@/lib/log-failure";
 import { buildSystemPrompt, PROMPT_VERSION } from "./prompt-builder";
 import { toolsForChatbot } from "./tools";
 import { resolveModel, REASONING_EFFORT, type ModelTier, type ResolvedModel } from "./models";
@@ -37,6 +47,24 @@ export interface TurnClassification {
   highStakes: boolean;
   searchQuery: string;
 }
+
+/**
+ * A turn may search, show a card and then write: three steps, plus one spare
+ * for a second search. Every step is a model call, so the number is also a
+ * ceiling on what one question can cost.
+ */
+const MAX_STEPS = 4;
+
+/** Follow-up chips close an answer, so once they are out there is nothing left
+    to say and another model call would only repeat it. */
+const answeredWithFollowUps: StopCondition<ToolSet> = ({ steps }) => {
+  const calls = steps.at(-1)?.toolCalls ?? [];
+  return (
+    calls.length > 0 &&
+    calls.every((call) => call.toolName === "suggestFollowUps") &&
+    steps.some((step) => step.text.trim() !== "")
+  );
+};
 
 const ARABIC_SCRIPT_RE = /[\u0600-\u06ff]/;
 const ARABIZI_DARIJA_RE =
@@ -165,7 +193,7 @@ function buildSourceHeaderValue(retrieval: RetrievalResult): string {
   for (const chunk of retrieval.chunks) {
     if (seen.has(chunk.slug)) continue;
     seen.add(chunk.slug);
-    entries.push(`${chunk.slug}@${chunk.lastUpdated}:${chunk.contentHash.slice(0, 8)}`);
+    entries.push(`${chunk.slug}@${chunk.lastVerified}:${chunk.contentHash.slice(0, 8)}`);
   }
   return entries.slice(0, 5).join(", ");
 }
@@ -173,7 +201,7 @@ function buildSourceHeaderValue(retrieval: RetrievalResult): string {
 export interface OrchestrateChatParams {
   conversation: ModelMessage[];
   chatbotType: ChatbotType;
-  locale: string;
+  locale: Locale;
   currentPath: string;
   declinedHandoffs?: ChatbotType[];
   userLocation?: { lat: number; lng: number };
@@ -254,7 +282,12 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
       maxOutputTokens: 8192,
       abortSignal,
       tools,
-      stopWhen: stepCountIs(4),
+      // Cards often come before the answer. The last step is for writing only,
+      // so a turn can never spend all its steps on cards and end empty.
+      prepareStep: ({ stepNumber }) =>
+        stepNumber === MAX_STEPS - 1 ? { toolChoice: "none" as const } : undefined,
+      stopWhen: [stepCountIs(MAX_STEPS), answeredWithFollowUps],
+      onError: ({ error }) => logFailure(`Chat API error [${traceId}]:`, error),
       providerOptions: {
         openai: { reasoningEffort: REASONING_EFFORT[modelChoice.tier] },
       },
@@ -284,7 +317,7 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
           retrievedDocs: retrieval.chunks.map((c) => ({
             docId: c.docId,
             slug: c.slug,
-            lastUpdated: c.lastUpdated,
+            lastVerified: c.lastVerified,
             contentHash: c.contentHash,
             score: c.score,
           })),
@@ -302,10 +335,7 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
   try {
     result = startStream(resolved);
   } catch (primaryError) {
-    console.warn(
-      `[ask:${traceId}] Primary tier ${resolved.tier} failed, falling back:`,
-      primaryError
-    );
+    logFailure(`Chat API tier ${resolved.tier} failed, falling back [${traceId}]:`, primaryError);
     fallbackUsed = true;
     const fallbackTier: ModelTier = resolved.tier === "highStakes" ? "default" : "classifier";
     resolved = resolveModel(fallbackTier, true);

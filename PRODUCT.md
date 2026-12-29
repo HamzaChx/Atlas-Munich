@@ -26,20 +26,20 @@ Made by Moroccans who already live in Munich and went through the same steps, wr
 
 - Guides are markdown in `src/data/guides.ts` (English source of truth) with French and German prose overlays in `guides.fr.ts` / `guides.de.ts`, merged by id via `localizeGuides`.
 - Each guide carries `lastVerified` (when facts were last checked against `primarySource`) separate from `lastUpdated`. `lastVerified` moves only after the guide is actually re-read against its source; the page warns once it is over six months old.
-- Persona assistants, each owning a domain: Riad (housing, `/chat/housing`), Dalilah (bureaucracy, `/bureaucracy/chat`), Ilham (academic, `/academic/chat`), Loubna (healthcare, `/healthcare/chat`). Dedicated chats accept `?q=` to seed the first question.
+- Persona assistants answer only from the guides and FAQs above (`src/data/content-search.ts`) and say so when nothing matches. Each owns a domain: Riad (housing, `/chat/housing`), Dalilah (bureaucracy, `/bureaucracy/chat`), Ilham (academic, `/academic/chat`), Loubna (healthcare, `/healthcare/chat`). Dedicated chats accept `?q=` to seed the first question.
 - Installable PWA with an offline fallback.
 - Locales: English, French, German, as a URL segment; every page prerenders.
 
 ## Capabilities and Constraints
 
 - Next.js 16 App Router, Tailwind v4, next-intl, react-markdown, Leaflet maps, Serwist service worker, Vercel hosting.
-- Content catalog is small: six guides today across housing, KVR and residence, university life, career, and useful apps.
+- Content catalog is small: twelve guides today across housing, KVR and residence, health insurance, university life, career, and everyday life, plus 39 FAQs. All of it exists in three languages and `npm test` fails when a translation is missing.
 - No accounts and no server-side user data. Anything personal (progress, preferences) stays in the visitor's browser.
 - Undecided: an Arabic locale. Arabic and Darija remain an accent in the voice (the /chat landing, greetings), not a translated reading layer.
 
 ## Brand Commitments
 
-- Name: Atlas Munich. Bilingual greeting "Servus · مرحبا" is a brand element.
+- Name: Atlas Munich. Home page headline: "New in Munich? So were we."
 - Voice: warm, direct, from people who did this themselves. Darija is welcome where it fits (the /chat landing, "Chno darrek?").
 - No em dashes in any user-facing copy.
 - No emoji.
@@ -47,8 +47,8 @@ Made by Moroccans who already live in Munich and went through the same steps, wr
 
 ## Evidence on Hand
 
-- Six guides with official primary sources (`src/data/guides.ts`). Only `find-werkstudent-job` was fully re-verified (2026-09-24); the others carry January 2025 `lastVerified` dates and are knowingly stale in places (for example the student-life guide still describes the discontinued MVV Semesterticket).
-- Persona portraits and clay figures (`public/riad.webp`, `public/dalilah.webp`, `public/ilham.webp`, `public/loubna.webp`, `public/characters/`), the homepage hero film (`public/hero/`), the logo.
+- Twelve guides with official primary sources (`src/data/guides.ts`), all re-verified on 2026-12-23. `lastVerified` in each guide is the record. Figures that change every January (minimum wage, mini-job limit, insurance rates, blocked account) are the first to go stale.
+- Munich skyline and topic illustrations in `public/illustrations/`, assistant portraits and the logo.
 - Team portraits on /about.
 - Absent, never to be fabricated: testimonials, member counts, partner logos, usage statistics. Real photography beyond the hero film will be supplied by the owner.
 
@@ -63,4 +63,4 @@ Made by Moroccans who already live in Munich and went through the same steps, wr
 ## Accessibility & Inclusion
 
 - Many readers are non-native in every language the site offers: plain sentences, German terms explained the first time they appear.
-- Body and label text meet WCAG AA contrast in both themes; full keyboard paths; reduced-motion respected.
+- Use a single light palette, meet WCAG AA contrast for body and label text, support keyboard navigation and respect reduced motion.

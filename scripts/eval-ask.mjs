@@ -48,7 +48,8 @@ const CASES = [
       const errs = [];
       if (headers.get("x-atlas-language") !== "ary")
         errs.push(`expected lang ary, got ${headers.get("x-atlas-language")}`);
-      if (!/[\u0600-\u06ff]{15,}/.test(text)) errs.push("expected Arabic-script Darija reply");
+      if (!/(?:[\u0600-\u06ff]+[\s،.؟]+){4,}/.test(text))
+        errs.push("expected Arabic-script Darija reply");
       if (TLDR_RE.test(text)) errs.push("unexpected TL;DR present");
       return errs;
     },

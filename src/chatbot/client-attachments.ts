@@ -7,6 +7,19 @@
 
 import type { ChatAttachmentInput } from "./types";
 
+/** Why a file was refused, as a key under `chatbot.ui`. */
+type AttachmentErrorKey = "fileUnreadable" | "fileTooLarge" | "fileUnsupported";
+
+class AttachmentError extends Error {
+  constructor(readonly key: AttachmentErrorKey) {
+    super(key);
+  }
+}
+
+export function attachmentErrorKey(error: unknown): AttachmentErrorKey {
+  return error instanceof AttachmentError ? error.key : "fileUnreadable";
+}
+
 const MAX_IMAGE_DIM = 1600;
 const JPEG_QUALITY = 0.82;
 const MAX_PDF_BYTES = 2.8 * 1024 * 1024;
@@ -15,7 +28,7 @@ function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result ?? ""));
-    reader.onerror = () => reject(new Error("Could not read file."));
+    reader.onerror = () => reject(new AttachmentError("fileUnreadable"));
     reader.readAsDataURL(file);
   });
 }
@@ -39,7 +52,7 @@ function compressImageFile(file: File): Promise<ChatAttachmentInput> {
       canvas.height = height;
       const ctx = canvas.getContext("2d");
       if (!ctx) {
-        reject(new Error("Canvas unavailable for image compression."));
+        reject(new AttachmentError("fileUnreadable"));
         return;
       }
 
@@ -54,7 +67,7 @@ function compressImageFile(file: File): Promise<ChatAttachmentInput> {
 
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error("Unsupported or corrupt image file."));
+      reject(new AttachmentError("fileUnreadable"));
     };
 
     img.src = url;
@@ -64,7 +77,7 @@ function compressImageFile(file: File): Promise<ChatAttachmentInput> {
 export async function prepareChatAttachment(file: File): Promise<ChatAttachmentInput> {
   if (file.type === "application/pdf") {
     if (file.size > MAX_PDF_BYTES) {
-      throw new Error("PDF exceeds the 2.8 MB upload limit.");
+      throw new AttachmentError("fileTooLarge");
     }
     const dataUrl = await readFileAsDataUrl(file);
     return {
@@ -78,5 +91,5 @@ export async function prepareChatAttachment(file: File): Promise<ChatAttachmentI
     return compressImageFile(file);
   }
 
-  throw new Error("Please attach a JPEG, PNG, WebP image, or a PDF document.");
+  throw new AttachmentError("fileUnsupported");
 }

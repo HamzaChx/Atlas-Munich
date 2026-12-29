@@ -7,47 +7,54 @@
 // flat plaster card, tint header, tinted assistant bubbles, ink user bubbles.
 // ============================================
 
-import { useState, useRef, useEffect, type FormEvent, type KeyboardEvent } from "react";
-import { createPortal } from "react-dom";
+import {
+  useState,
+  useRef,
+  useEffect,
+  type CSSProperties,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import Image from "next/image";
 // Locale-free (/fr/chat reads as /chat), so the hide list below holds in every locale
 import { usePathname } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useChatbot } from "@/chatbot/use-chatbot";
 import type { ChatBlock } from "@/chatbot/types";
 import { cn } from "@/lib/utils";
 import {
-  X,
-  Send,
-  Loader2,
-  ChevronDown,
-  Maximize2,
-  Minimize2,
-  ArrowUpRight,
-  AlertCircle,
-  MessageCircle,
-  Trash2,
-} from "lucide-react";
+  XIcon,
+  PaperPlaneRightIcon,
+  CircleNotchIcon,
+  CaretDownIcon,
+  ArrowsOutSimpleIcon,
+  ArrowsInSimpleIcon,
+  ArrowUpRightIcon,
+  WarningCircleIcon,
+  TrashIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { ChatBlocks } from "./blocks";
-import { HandoffToast, SuccessToast } from "./notifications";
 import { ASSISTANT_ACCENTS, type AssistantAccent } from "./chat-themes";
+import { MoroccanStar } from "./MoroccanStar";
 
 /* ------------------------------------------------------------------ */
 /*  Sub-components                                                     */
 /* ------------------------------------------------------------------ */
 
-function formatTimestamp(date: Date): string {
-  return date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+function formatTimestamp(date: Date, locale: string): string {
+  return date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 }
 
 function ChatBubble({
   blocks,
   messageId,
   isUser,
+  assistantName,
   avatar,
   accent,
   timestamp,
   showAvatar,
+  isExpanded = false,
   streaming = false,
   statusLabel,
   onConfirmHandoff,
@@ -58,11 +65,14 @@ function ChatBubble({
   blocks: ChatBlock[];
   messageId: string;
   isUser: boolean;
+  assistantName: string;
   avatar: string;
   accent: AssistantAccent;
   timestamp: Date;
   /** False for continuation messages in a consecutive run from the same sender */
   showAvatar: boolean;
+  /** Expanded desktop panel gets full 15px editorial sizing */
+  isExpanded?: boolean;
   /** True while the answer is still arriving */
   streaming?: boolean;
   statusLabel?: string;
@@ -71,31 +81,53 @@ function ChatBubble({
   onConfirmLocationRequest: (messageId: string) => void;
   onDenyLocationRequest: (messageId: string) => void;
 }) {
+  const locale = useLocale();
   return (
     <div className={cn("group flex gap-2.5", isUser ? "flex-row-reverse" : "flex-row")}>
       {!isUser && (
-        <span className="mt-0.5 h-7 w-7 flex-shrink-0">
+        <span className="mt-1 h-7 w-7 flex-shrink-0">
           {showAvatar && (
-            <span className="relative block h-7 w-7 overflow-hidden rounded-full">
+            <span
+              className={cn(
+                "relative block h-7 w-7 overflow-hidden rounded-full ring-2",
+                accent.ring
+              )}
+            >
               <Image src={avatar} alt="" fill sizes="28px" className="object-cover" />
             </span>
           )}
         </span>
       )}
-      <div className={cn("flex min-w-0 flex-col gap-0.5", isUser ? "items-end" : "items-start")}>
+      <div
+        className={cn(
+          "flex min-w-0 flex-col gap-0.5",
+          isUser ? "max-w-[80%] items-end" : "max-w-[88%] items-start"
+        )}
+      >
         <div
+          style={!isUser ? ({ "--bubble-acc": accent.varAcc } as CSSProperties) : undefined}
           className={cn(
-            "chat-message-enter max-w-[82%] rounded-2xl px-3.5 py-2.5 text-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.04)]",
+            "chat-message-enter max-w-full rounded-2xl",
+            isExpanded ? "text-[15px]" : "text-[14px]",
             isUser
-              ? "rounded-br-md bg-foreground text-background"
-              : cn("rounded-bl-md text-foreground", accent.tint)
+              ? "tadelakt-user rounded-se-[4px] px-3.5 py-2.5"
+              : cn("tadelakt-assistant text-foreground", isExpanded ? "px-4 py-3.5" : "px-3.5 py-3")
           )}
         >
+          {!isUser && showAvatar && (
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <MoroccanStar className={cn("h-3 w-3 shrink-0", accent.acc)} />
+              <span className={cn("font-display text-[11px] font-bold tracking-tight", accent.acc)}>
+                {assistantName}
+              </span>
+            </div>
+          )}
           <ChatBlocks
             blocks={blocks}
             messageId={messageId}
             linkClass={isUser ? "text-background" : accent.acc}
             accent={accent}
+            isUser={isUser}
             streaming={streaming}
             statusLabel={statusLabel}
             onConfirmHandoff={onConfirmHandoff}
@@ -104,8 +136,8 @@ function ChatBubble({
             onDenyLocationRequest={onDenyLocationRequest}
           />
         </div>
-        <span className="px-1 text-[10px] font-medium tabular-nums text-zinc-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:text-zinc-500">
-          {formatTimestamp(timestamp)}
+        <span className="px-1 text-[10px] font-medium tabular-nums text-zinc-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          {formatTimestamp(timestamp, locale)}
         </span>
       </div>
     </div>
@@ -123,14 +155,17 @@ function TypingIndicator({
 }) {
   return (
     <div className="flex gap-2.5">
-      <span className="relative mt-0.5 h-7 w-7 flex-shrink-0 overflow-hidden rounded-full">
+      <span
+        className={cn(
+          "relative mt-1 h-7 w-7 flex-shrink-0 overflow-hidden rounded-full ring-2",
+          accent.ring
+        )}
+      >
         <Image src={avatar} alt="" fill sizes="28px" className="object-cover" />
       </span>
       <div
-        className={cn(
-          "chat-message-enter flex items-center gap-2 rounded-2xl rounded-bl-md px-4 py-3.5",
-          accent.tint
-        )}
+        style={{ "--bubble-acc": accent.varAcc } as CSSProperties}
+        className="chat-message-enter tadelakt-assistant flex items-center gap-2 rounded-2xl px-4 py-3"
       >
         <div className="flex items-center gap-1.5">
           {[0, 0.15, 0.3].map((delay) => (
@@ -141,7 +176,7 @@ function TypingIndicator({
             />
           ))}
         </div>
-        <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">{label}</span>
+        <span className="text-[11px] font-medium text-zinc-500">{label}</span>
       </div>
     </div>
   );
@@ -160,15 +195,11 @@ export function Chatbot() {
     error,
     currentChatbot,
     chatbotConfig,
-    notification,
     isOpen,
-    showSuccessNotification,
     sendMessage,
     clearMessages,
     toggleOpen,
     setIsOpen,
-    dismissNotification,
-    dismissSuccessNotification,
     confirmHandoff,
     denyHandoff,
     confirmLocationRequest,
@@ -179,17 +210,13 @@ export function Chatbot() {
 
   const [input, setInput] = useState("");
   const [isExpanded, setIsExpanded] = useState(false);
-  const [showNudge, setShowNudge] = useState(false);
-  const nudgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const hasInteractedRef = useRef<boolean>(
-    typeof window !== "undefined" && localStorage.getItem("atlas-chatbot-interacted") === "true"
-  );
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const accent = ASSISTANT_ACCENTS[currentChatbot];
 
   const shouldHideChatbot =
+    pathname === "/" ||
     pathname === "/faq" ||
     pathname.startsWith("/faq/") ||
     pathname === "/community" ||
@@ -198,40 +225,6 @@ export function Chatbot() {
     pathname.startsWith("/bureaucracy") ||
     pathname.startsWith("/academic") ||
     pathname.startsWith("/healthcare");
-
-  const markInteracted = () => {
-    if (!hasInteractedRef.current) {
-      hasInteractedRef.current = true;
-      localStorage.setItem("atlas-chatbot-interacted", "true");
-    }
-  };
-
-  useEffect(() => {
-    const handleOpenChatbot = () => {
-      setIsOpen(true);
-      setShowNudge(false);
-      markInteracted();
-    };
-    window.addEventListener("open-chatbot", handleOpenChatbot);
-    return () => window.removeEventListener("open-chatbot", handleOpenChatbot);
-  }, [setIsOpen]);
-
-  useEffect(() => {
-    if (isOpen) {
-      // Nudge bubble must disappear the instant the widget opens, regardless
-      // of which of several call sites (toggle, event, deep link) opened it.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setShowNudge(false);
-      if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
-      markInteracted();
-      return;
-    }
-    if (hasInteractedRef.current) return;
-    nudgeTimerRef.current = setTimeout(() => setShowNudge(true), 8000);
-    return () => {
-      if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
-    };
-  }, [isOpen]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -294,51 +287,41 @@ export function Chatbot() {
   const showTypingIndicator = isLoading && !messages.some((msg) => msg.isStreaming);
 
   const quietButton =
-    "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-card/70 text-zinc-600 transition-colors hover:bg-card active:scale-90 dark:text-zinc-300";
+    "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-card/70 text-zinc-600 transition-colors hover:bg-card active:scale-90";
 
   return (
     <div className="chatbot-container">
-      {showSuccessNotification &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <SuccessToast chatbotName={currentChatbot} onDismiss={dismissSuccessNotification} />,
-          document.body
-        )}
-
       {/* =================== Chat panel =================== */}
       <div
         className={cn(
-          "fixed z-[9999] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "fixed z-[9999] transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
           isExpanded ? "inset-0 h-full w-full max-w-full" : "w-[420px] max-w-[calc(100vw-2rem)]",
           isOpen
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-4 scale-[0.97] opacity-0"
         )}
+        // Closed only hides it visually. Without this its buttons stay in the
+        // tab order of every page, in front of nothing.
+        inert={!isOpen}
+        role="dialog"
+        aria-label={chatbotConfig.name}
         style={
           isExpanded ? undefined : { bottom: "6rem", right: "1rem", top: "auto", left: "auto" }
         }
       >
         <div
+          style={{ "--bubble-acc": accent.varAcc } as CSSProperties}
           className={cn(
-            "relative flex flex-col overflow-hidden bg-card",
+            "relative flex flex-col overflow-hidden bg-ground",
             isExpanded
               ? "h-full w-full rounded-none"
-              : "h-[560px] max-h-[calc(100dvh-8rem)] rounded-[2rem] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.4)] dark:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)]",
-            "ring-1 ring-border/50 dark:ring-white/10"
+              : "h-[580px] max-h-[calc(100dvh-8rem)] rounded-2xl border border-foreground/15 shadow-[0_18px_48px_-16px_rgb(17_36_69/0.24)]"
           )}
         >
-          {notification && (
-            <HandoffToast
-              message={notification.message}
-              onDismiss={dismissNotification}
-              className="absolute inset-x-3 top-3 z-30"
-            />
-          )}
-
           {/* ---- Header ---- */}
           <header
             className={cn(
-              "absolute inset-x-0 top-0 z-10 flex flex-shrink-0 items-center justify-between gap-2 px-4 py-3 backdrop-blur-2xl bg-card/70 border-b border-border/50 transition-colors"
+              "absolute inset-x-0 top-0 z-10 flex flex-shrink-0 items-center justify-between gap-2 px-4 py-3 bg-ground/85 backdrop-blur-xl border-b border-border/70 transition-colors"
             )}
           >
             <div className="flex min-w-0 items-center gap-2.5">
@@ -352,15 +335,16 @@ export function Chatbot() {
                   className={cn("h-9 w-9 rounded-full object-cover ring-2", accent.ring)}
                 />
                 <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-card">
-                  <span className="dc-online-pulse h-1.5 w-1.5 rounded-full bg-acc-green" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-acc-green" />
                 </span>
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <p className="truncate font-display text-sm font-bold leading-tight text-zinc-900 dark:text-zinc-50">
+                  <MoroccanStar className={cn("h-3.5 w-3.5 flex-shrink-0", accent.acc)} />
+                  <p className="truncate font-display text-sm font-semibold leading-tight text-zinc-900">
                     {chatbotConfig.name}
                   </p>
-                  <span className="flex-shrink-0 rounded-full bg-card/70 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                  <span className="flex-shrink-0 rounded-full bg-card px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-zinc-500 border border-border/70">
                     {aiBadge}
                   </span>
                 </div>
@@ -371,22 +355,23 @@ export function Chatbot() {
             <div className="flex flex-shrink-0 items-center gap-1">
               <button
                 onClick={clearMessages}
-                className={cn(
-                  quietButton,
-                  "group hover:bg-tint-terra hover:text-acc-terra dark:hover:bg-tint-terra dark:hover:text-acc-terra"
-                )}
-                title="Clear chat"
-                aria-label="Clear chat"
+                className={cn(quietButton, "group hover:bg-tint-terra hover:text-acc-terra")}
+                title={t("ui.clear")}
+                aria-label={t("ui.clear")}
               >
-                <Trash2 className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+                <TrashIcon className="h-4 w-4 transition-transform duration-300" />
               </button>
               <button
                 onClick={() => setIsExpanded(!isExpanded)}
                 className={cn(quietButton, "hidden sm:flex")}
-                title={isExpanded ? "Minimize" : "Expand"}
-                aria-label={isExpanded ? "Minimize" : "Expand"}
+                title={isExpanded ? t("ui.minimize") : t("ui.expand")}
+                aria-label={isExpanded ? t("ui.minimize") : t("ui.expand")}
               >
-                {isExpanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+                {isExpanded ? (
+                  <ArrowsInSimpleIcon className="h-4 w-4" />
+                ) : (
+                  <ArrowsOutSimpleIcon className="h-4 w-4" />
+                )}
               </button>
               <button
                 onClick={() => {
@@ -394,10 +379,10 @@ export function Chatbot() {
                   setIsExpanded(false);
                 }}
                 className={quietButton}
-                title="Close chat"
-                aria-label="Close chat"
+                title={t("ui.close")}
+                aria-label={t("ui.close")}
               >
-                <X className="h-4 w-4" />
+                <XIcon className="h-4 w-4" />
               </button>
             </div>
           </header>
@@ -432,7 +417,7 @@ export function Chatbot() {
 
                 <h2
                   className={cn(
-                    "font-display font-bold tracking-tight text-zinc-900 dark:text-zinc-50",
+                    "font-display font-semibold tracking-tight text-zinc-900",
                     isExpanded ? "text-xl" : "text-lg"
                   )}
                 >
@@ -442,13 +427,13 @@ export function Chatbot() {
 
                 <p
                   className={cn(
-                    "mt-3 leading-relaxed text-zinc-500 dark:text-zinc-400",
+                    "mt-3 leading-relaxed text-zinc-500",
                     isExpanded ? "max-w-md text-sm" : "max-w-[280px] text-[13px]"
                   )}
                 >
                   {t(`welcome.${currentChatbot}`)}
                 </p>
-                <p className="mt-1.5 max-w-[280px] text-[11px] leading-relaxed text-zinc-400 dark:text-zinc-500">
+                <p className="mt-1.5 max-w-[280px] text-[11px] leading-relaxed text-zinc-400">
                   {aiDisclaimer}
                 </p>
 
@@ -458,19 +443,17 @@ export function Chatbot() {
                     isExpanded ? "max-w-lg sm:grid-cols-2" : "max-w-[320px]"
                   )}
                 >
-                  {suggestions.map((question, i) => (
+                  {suggestions.map((question) => (
                     <button
                       key={question}
                       onClick={() => sendMessage(question)}
-                      style={{ animationDelay: `${i * 70 + 120}ms` }}
                       className={cn(
-                        "dc-chip-stagger group/chip flex cursor-pointer items-start justify-between gap-2 rounded-2xl px-3.5 py-2.5 text-left text-xs text-zinc-700 dark:text-zinc-200",
-                        "transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0",
-                        accent.tint
+                        "group/chip flex cursor-pointer items-start justify-between gap-2 rounded-2xl px-3.5 py-2.5 text-left text-xs text-zinc-700",
+                        "atlas-panel transition-colors hover:border-zellige"
                       )}
                     >
                       <span className="leading-snug">{question}</span>
-                      <ArrowUpRight
+                      <ArrowUpRightIcon
                         className={cn(
                           "mt-0.5 h-3.5 w-3.5 flex-shrink-0 transition-transform duration-200 group-hover/chip:translate-x-0.5 group-hover/chip:-translate-y-0.5",
                           accent.acc
@@ -489,10 +472,12 @@ export function Chatbot() {
                 blocks={msg.blocks}
                 messageId={msg.id}
                 isUser={msg.role === "user"}
+                assistantName={chatbotConfig.name}
                 avatar={chatbotConfig.avatar}
                 accent={accent}
                 timestamp={msg.timestamp}
                 showAvatar={i === 0 || messages[i - 1].role !== msg.role}
+                isExpanded={isExpanded}
                 streaming={msg.isStreaming}
                 statusLabel={msg.statusLabel}
                 onConfirmHandoff={confirmHandoff}
@@ -507,8 +492,11 @@ export function Chatbot() {
             )}
 
             {error && (
-              <div className="flex items-start gap-2 rounded-2xl bg-tint-terra px-4 py-3 text-[13px] text-acc-terra">
-                <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" />
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-2xl bg-tint-terra px-4 py-3 text-[13px] text-acc-terra"
+              >
+                <WarningCircleIcon className="mt-0.5 h-4 w-4 flex-shrink-0" />
                 <p>{error}</p>
               </div>
             )}
@@ -520,7 +508,7 @@ export function Chatbot() {
           <form
             onSubmit={handleSubmit}
             className={cn(
-              "absolute inset-x-0 bottom-0 z-10 flex-shrink-0 p-4 pt-8 bg-gradient-to-t from-background via-background/90 to-transparent",
+              "absolute inset-x-0 bottom-0 z-10 flex-shrink-0 p-4 bg-ground",
               isExpanded && "sm:px-6 sm:pb-6"
             )}
           >
@@ -532,14 +520,14 @@ export function Chatbot() {
                 onKeyDown={handleKeyDown}
                 placeholder={t("typeMessage")}
                 rows={1}
-                aria-label="Message input"
+                aria-label={t("ui.messageInput")}
                 style={{ maxHeight: "300px" }}
                 className={cn(
-                  "w-full flex-1 resize-none overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-3xl border border-border/50 bg-card/80 backdrop-blur-md px-5 py-3.5 shadow-sm",
+                  "w-full flex-1 resize-none overflow-y-auto scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl border border-zinc-300 bg-card px-4 py-3",
                   // 16px on phones: iOS zooms the whole page in on focus for
                   // anything smaller, and never zooms back out.
-                  "text-base text-zinc-900 placeholder:text-zinc-400 sm:text-[13px] dark:text-zinc-50 dark:placeholder:text-zinc-500",
-                  "outline-none transition-all duration-200 hover:bg-card/90",
+                  "text-base text-zinc-900 placeholder:text-zinc-400 sm:text-[13px]",
+                  "outline-none transition-colors duration-200 hover:bg-card/90",
                   accent.focus,
                   isExpanded && "sm:py-4 sm:text-sm"
                 )}
@@ -547,24 +535,24 @@ export function Chatbot() {
               <button
                 type="submit"
                 disabled={!canSend}
-                aria-label="Send message"
+                aria-label={t("send")}
                 className={cn(
                   "flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full transition-all duration-200",
                   canSend
                     ? cn("cursor-pointer text-card hover:scale-105 active:scale-95", accent.accBg)
-                    : "cursor-not-allowed bg-muted text-zinc-400 dark:text-zinc-500"
+                    : "cursor-not-allowed bg-muted text-zinc-400"
                 )}
               >
                 {isLoading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <CircleNotchIcon className="h-4 w-4 animate-spin" />
                 ) : (
-                  <Send className="h-4 w-4" />
+                  <PaperPlaneRightIcon className="h-4 w-4" />
                 )}
               </button>
             </div>
             <p
               className={cn(
-                "mt-2.5 text-center text-[10px] leading-snug text-zinc-400 dark:text-zinc-500",
+                "mt-2.5 text-center text-[10px] leading-snug text-zinc-400",
                 isExpanded && "sm:mx-auto sm:max-w-3xl"
               )}
             >
@@ -574,69 +562,51 @@ export function Chatbot() {
         </div>
       </div>
 
-      {/* =================== Launcher ===================
-          Desktop only: on mobile "Ask Atlas AI" inside the search overlay
-          opens this same widget, and a corner button here would sit on top
-          of the floating nav controls. */}
+      {/* On mobile the Ask tab opens the full chat. */}
       <div
         className={cn(
           "fixed bottom-5 right-5 z-[10000]",
           !isOpen || !isExpanded ? "hidden md:block" : "hidden"
         )}
       >
-        {showNudge && !isOpen && (
-          <div className="chat-message-enter absolute bottom-full right-0 mb-3 w-60">
-            <div className="relative rounded-2xl rounded-br-md bg-card px-4 py-3 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.28)] ring-1 ring-border dark:ring-border">
-              <button
-                onClick={() => setShowNudge(false)}
-                className="absolute right-2 top-2 cursor-pointer rounded-full p-0.5 text-zinc-400 transition-colors hover:text-zinc-600 dark:hover:text-zinc-300"
-                aria-label="Dismiss"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-              <p className="pr-4 text-[13px] font-semibold text-zinc-900 dark:text-zinc-50">
-                New in Munich?
-              </p>
-              <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-                {chatbotConfig.name} is here to help you settle in.
-              </p>
-            </div>
-          </div>
-        )}
-
         <button
-          onClick={() => {
-            toggleOpen();
-            setShowNudge(false);
-          }}
+          onClick={toggleOpen}
+          style={{ "--bubble-acc": accent.varAcc } as CSSProperties}
           className={cn(
-            "group relative flex cursor-pointer items-center justify-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-            "shadow-[0_10px_30px_-8px_rgb(0_0_0/0.35)] active:scale-95",
+            "group relative flex cursor-pointer items-center justify-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95",
             isOpen
-              ? "h-12 w-12 bg-foreground text-background hover:scale-105"
-              : "h-14 w-14 hover:scale-110"
+              ? "tadelakt-user h-12 w-12 hover:scale-105"
+              : "tadelakt-fab gap-2.5 py-1.5 pl-1.5 pr-4 text-foreground hover:-translate-y-0.5"
           )}
-          aria-label={isOpen ? "Close chat" : "Open AI assistant"}
+          aria-label={isOpen ? t("ui.close") : t("ui.open")}
         >
           {isOpen ? (
-            <ChevronDown className="h-5 w-5" />
+            <CaretDownIcon className="h-5 w-5" />
           ) : (
             <>
-              <Image
-                src={chatbotConfig.avatar}
-                alt=""
-                width={112}
-                height={112}
-                sizes="56px"
-                className={cn("h-14 w-14 rounded-full object-cover ring-2", accent.ring)}
-              />
-              <span
-                className={cn(
-                  "absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-card",
-                  accent.acc
-                )}
-              >
-                <MessageCircle className="h-3 w-3" />
+              <span className="relative flex-shrink-0">
+                <Image
+                  src={chatbotConfig.avatar}
+                  alt=""
+                  width={80}
+                  height={80}
+                  sizes="40px"
+                  className={cn("h-10 w-10 rounded-full object-cover ring-2", accent.ring)}
+                />
+                <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3 items-center justify-center rounded-full bg-card">
+                  <span className="h-1.5 w-1.5 rounded-full bg-acc-green" />
+                </span>
+              </span>
+              <span className="flex flex-col items-start text-left">
+                <span className="flex items-center gap-1.5">
+                  <span className="font-display text-sm font-semibold leading-tight text-foreground">
+                    {chatbotConfig.name}
+                  </span>
+                  <MoroccanStar className={cn("h-3.5 w-3.5 shrink-0", accent.acc)} />
+                </span>
+                <span className={cn("text-[11px] font-medium leading-tight", accent.acc)}>
+                  {aiBadge}
+                </span>
               </span>
             </>
           )}

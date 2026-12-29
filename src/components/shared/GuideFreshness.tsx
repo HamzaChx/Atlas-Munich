@@ -16,7 +16,7 @@
 
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { cn } from "@/lib/utils";
 import { fmtLongDate, freshnessAt, type Freshness } from "@/lib/date";
@@ -44,8 +44,8 @@ export function GuideFreshness({ verifiedAt, source, initial, className }: Guide
   const { stale, months } = useFreshness(verifiedAt, initial);
 
   return (
-    <div className={cn("flex flex-col items-center", className)}>
-      <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+    <div className={className}>
+      <p className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[0.9375rem] text-zinc-700">
         <span className="inline-flex items-center gap-2">
           <span
             aria-hidden="true"
@@ -57,24 +57,23 @@ export function GuideFreshness({ verifiedAt, source, initial, className }: Guide
           <time
             dateTime={verifiedAt}
             title={stale ? fmtLongDate(verifiedAt, locale) : undefined}
-            className={cn(stale && "font-semibold text-zinc-800 dark:text-zinc-200")}
+            className={cn(stale && "font-semibold text-zinc-800")}
           >
             {stale
               ? t("checkedAgo", { months })
               : t("lastVerified", { date: fmtLongDate(verifiedAt, locale) })}
           </time>
         </span>
-        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-700" />
         <span>
           {stale ? t("checkSource") : t("officialSource")}:{" "}
           <a
             href={source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 font-semibold text-zinc-800 underline decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-current dark:text-zinc-200 dark:decoration-zinc-600"
+            className="font-semibold text-zinc-800 underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current"
           >
             {source.title}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRightIcon className="ml-0.5 inline h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </span>
       </p>
@@ -82,31 +81,16 @@ export function GuideFreshness({ verifiedAt, source, initial, className }: Guide
   );
 }
 
-/** One line for cards: coloured dot plus either the date or the age. */
-export function FreshnessBadge({
-  verifiedAt,
-  initial,
-  className,
-}: {
-  verifiedAt: string;
-  initial: Freshness;
-  className?: string;
-}) {
+/** On cards, only when a guide is overdue a check. The date itself is on the guide. */
+export function StaleBadge({ verifiedAt, initial }: { verifiedAt: string; initial: Freshness }) {
   const t = useTranslations("guidePage");
-  const locale = useLocale();
   const { stale, months } = useFreshness(verifiedAt, initial);
+  if (!stale) return null;
 
   return (
-    <span className={cn("inline-flex items-center gap-1.5", className)}>
-      <span
-        aria-hidden="true"
-        className={cn("h-1.5 w-1.5 rounded-full", stale ? "bg-acc-saffron" : "bg-acc-green")}
-      />
-      <time dateTime={verifiedAt}>
-        {stale
-          ? t("checkedAgo", { months })
-          : t("lastVerified", { date: fmtLongDate(verifiedAt, locale) })}
-      </time>
+    <span className="inline-flex items-center gap-1.5">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-acc-saffron" />
+      <time dateTime={verifiedAt}>{t("checkedAgo", { months })}</time>
     </span>
   );
 }

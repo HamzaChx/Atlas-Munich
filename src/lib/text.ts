@@ -17,3 +17,11 @@ export function plainExcerpt(markdown: string, max = 200): string {
   const cut = plain.slice(0, max);
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.]$/, "")}…`;
 }
+
+/**
+ * The first sentence, for cards and short answers: a whole thought instead of
+ * a cut-off one. A dot after a one- or two-digit number is a German date
+ * ("am 1. Januar"), not an end.
+ */
+export const firstSentence = (text: string) =>
+  text.match(/^.+?(?:[!?]|(?<!\b\d{1,2})\.)(?=\s|$)/)?.[0] ?? text;

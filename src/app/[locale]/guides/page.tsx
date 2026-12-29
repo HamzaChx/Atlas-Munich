@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 
 import { HubPage } from "@/components/hubs/HubPage";
-import { alternatesFor, localizedUrl } from "@/lib/urls";
+import { translatedMetadata } from "@/lib/metadata";
 
 /**
- * The one home for every guide: search on top, the living tree below.
+ * The one home for every guide: search on top, then the tree (or the list).
  *
- * This used to be two pages for the same six guides: a search-plus-outline
+ * This used to be two pages for the same guides: a search-plus-outline
  * index here and the tree at /lifestyle, which the nav called "Lifestyle"
  * even though its branches are housing, KVR and residence permits. The tree
  * moved here, /lifestyle redirects (next.config.ts), and the hub keeps its
@@ -20,19 +20,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "hubs" });
-
-  const title = `${t("lifestyle.title")} ${t("lifestyle.titleHighlight")}`;
-  return {
-    title,
-    description: t("lifestyle.subtitle"),
-    alternates: alternatesFor(locale, "/guides"),
-    openGraph: {
-      title: `${title} | Atlas Munich`,
-      description: t("lifestyle.subtitle"),
-      url: localizedUrl(locale, "/guides"),
-    },
-  };
+  return translatedMetadata(locale, "guides", "/guides");
 }
 
 export default async function GuidesPage({ params }: PageProps) {

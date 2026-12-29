@@ -14,7 +14,7 @@ export const runtime = "nodejs";
 export async function POST(request: NextRequest) {
   try {
     const clientId = getClientIdentifier(request.headers);
-    const rl = await checkRateLimitDistributed(`feedback:${clientId}`);
+    const rl = await checkRateLimitDistributed("feedback", clientId);
     if (!rl.allowed) {
       return NextResponse.json({ error: "Too many feedback submissions." }, { status: 429 });
     }

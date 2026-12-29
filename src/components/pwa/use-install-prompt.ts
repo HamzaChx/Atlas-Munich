@@ -44,12 +44,20 @@ function startListening() {
 const VISITS_KEY = "atlas-visit-count";
 const DISMISSED_KEY = "atlas-install-dismissed";
 
-/** Bumped once per page load; the banner waits for the second visit. */
-export function recordVisit(): number {
-  if (typeof window === "undefined") return 0;
-  const next = Number(localStorage.getItem(VISITS_KEY) ?? "0") + 1;
-  localStorage.setItem(VISITS_KEY, String(next));
-  return next;
+/** Count once per document, including when Strict Mode replays effects. */
+let counted = false;
+export function shouldOfferInstall() {
+  try {
+    if (localStorage.getItem(DISMISSED_KEY) === "true") return false;
+    let visits = Number(localStorage.getItem(VISITS_KEY) ?? "0");
+    if (!counted) {
+      localStorage.setItem(VISITS_KEY, String(++visits));
+      counted = true;
+    }
+    return visits >= 2;
+  } catch {
+    return false;
+  }
 }
 
 export function useInstallPrompt() {
@@ -95,11 +103,10 @@ export function useInstallPrompt() {
   return { canInstall, promptInstall, isIos, isInstalled };
 }
 
-export function isInstallDismissed() {
-  if (typeof window === "undefined") return true;
-  return localStorage.getItem(DISMISSED_KEY) === "true";
-}
-
 export function dismissInstall() {
-  localStorage.setItem(DISMISSED_KEY, "true");
+  try {
+    localStorage.setItem(DISMISSED_KEY, "true");
+  } catch {
+    // The banner will still close for this visit.
+  }
 }

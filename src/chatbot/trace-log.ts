@@ -16,7 +16,7 @@ export type GroundingMode = "internal" | "internal+web" | "web-only" | "low-conf
 export interface TraceRetrievedDoc {
   docId: string;
   slug: string;
-  lastUpdated: string;
+  lastVerified: string;
   contentHash: string;
   score: number;
 }

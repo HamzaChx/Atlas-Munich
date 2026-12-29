@@ -1,93 +1,74 @@
-"use client";
-
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { GUIDE_ART } from "@/lib/category-accents";
+import { firstSentence } from "@/lib/text";
 import { cn } from "@/lib/utils";
-import { ArrowRight } from "lucide-react";
-import { Guide } from "@/types";
+import type { Guide, GuideDossier } from "@/types";
+import { ChecklistProgress } from "./ChecklistProgress";
 
-const categoryStyles: Record<string, string> = {
-  "rent-housing": "group-hover:text-amber-700 dark:group-hover:text-amber-500",
-  "kvr-residence": "group-hover:text-blue-600 dark:group-hover:text-blue-400",
-  "university-life": "group-hover:text-emerald-600 dark:group-hover:text-emerald-400",
-  career: "group-hover:text-purple-600 dark:group-hover:text-purple-400",
-  "useful-apps": "group-hover:text-rose-600 dark:group-hover:text-rose-400",
-};
-
-interface GuideCardProps {
-  guide: Guide;
-  className?: string;
-  showCategory?: boolean;
-}
-
-export function GuideCard({ guide, className, showCategory = true }: GuideCardProps) {
-  const t = useTranslations("guidePage");
-  const hoverColor =
-    categoryStyles[guide.categoryKey] || "group-hover:text-zinc-600 dark:group-hover:text-zinc-300";
-
+/**
+ * One guide: its topic, its name, one sentence, and the fact that matters most
+ * (usually the deadline), so a reader can act on the list without opening it.
+ */
+export function GuideCard({
+  guide,
+  fact,
+  needed,
+  pointed,
+  children,
+}: {
+  guide: Pick<Guide, "slug" | "title" | "summary" | "categoryKey" | "readingTime">;
+  fact?: GuideDossier["facts"][number];
+  /** The papers its checklist asks for, to show how far the reader got. */
+  needed: string[];
+  pointed?: boolean;
+  children?: React.ReactNode;
+}) {
+  const t = useTranslations("hubs.explorer");
+  const category = useTranslations("categories");
+  const kinds = useTranslations("guidePage.dossier.kinds");
   return (
     <Link
       href={`/guides/${guide.slug}`}
-      className={cn("group block py-6 sm:py-8 outline-none", className)}
+      data-guide={guide.slug}
+      className={cn(
+        "atlas-panel group flex h-full w-full flex-col gap-2 p-4 transition-colors hover:border-zellige sm:gap-3 sm:p-5",
+        pointed && "ring-2 ring-zellige"
+      )}
     >
-      <div className="flex flex-col h-full transition-transform duration-500 group-hover:-translate-y-1">
-        {/* Meta Row */}
-        <div className="flex flex-wrap items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-4">
-          {showCategory && (
-            <>
-              <span className="text-zinc-500 dark:text-zinc-300">
-                {guide.categoryKey.replace(/-/g, " ")}
-              </span>
-              <span className="h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-            </>
-          )}
-          <span>
-            {guide.readingTime} {t("minRead")}
+      <span className="flex items-start justify-between gap-4">
+        <span>
+          <span className="block text-sm font-semibold text-zinc-600">
+            {category(`${guide.categoryKey}.title`)}
           </span>
-        </div>
-
-        {/* Separator Line */}
-        <div className="h-[1px] w-full bg-zinc-200 dark:bg-zinc-800 mb-6 transition-colors group-hover:bg-zinc-300 dark:group-hover:bg-zinc-700" />
-
-        {/* Title */}
-        <h3
-          className={cn(
-            "font-display text-xl sm:text-2xl font-bold leading-tight tracking-tight text-zinc-900 dark:text-zinc-50 transition-colors duration-300",
-            hoverColor
-          )}
-        >
-          {guide.title}
-        </h3>
-
-        {/* Summary */}
-        <p className="mt-4 line-clamp-3 text-base leading-relaxed text-zinc-500 dark:text-zinc-400 flex-grow">
-          {guide.summary}
-        </p>
-
-        {/* Read More */}
-        <div className="mt-8 flex items-center font-bold uppercase tracking-widest text-[11px] text-zinc-900 dark:text-zinc-50 transition-all duration-300 opacity-50 group-hover:opacity-100">
-          EXPLORE
-          <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </div>
-      </div>
+          <span className="mt-1 block text-pretty text-lg font-semibold leading-tight tracking-tight group-hover:text-zellige sm:mt-2 sm:text-xl">
+            {guide.title}
+          </span>
+        </span>
+        <Image
+          src={GUIDE_ART[guide.categoryKey]}
+          alt=""
+          width={256}
+          height={256}
+          sizes="64px"
+          className="size-12 shrink-0 object-contain motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 sm:size-16"
+        />
+      </span>
+      <span className="text-pretty text-[0.9375rem] leading-normal text-zinc-600 max-sm:hidden">
+        {firstSentence(guide.summary)}
+      </span>
+      {fact && (
+        <span className="text-pretty text-[0.9375rem] leading-normal text-zinc-800">
+          <span className="font-semibold text-zinc-900">{kinds(fact.kind)}: </span>
+          {fact.value}
+        </span>
+      )}
+      <span className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-600 sm:pt-2">
+        <span>{t("minutes", { count: guide.readingTime })}</span>
+        <ChecklistProgress slug={guide.slug} needed={needed} />
+        {children}
+      </span>
     </Link>
-  );
-}
-
-export function GuideCardSkeleton({ className }: { className?: string }) {
-  return (
-    <div className={cn("block py-6 sm:py-8", className)}>
-      <div className="flex flex-col h-full">
-        <div className="h-3 w-32 rounded bg-zinc-200 dark:bg-zinc-800 mb-4 animate-pulse" />
-        <div className="h-[1px] w-full bg-zinc-200 dark:bg-zinc-800 mb-6" />
-        <div className="h-8 w-full rounded bg-zinc-200 dark:bg-zinc-800 mb-2 animate-pulse" />
-        <div className="h-8 w-3/4 rounded bg-zinc-200 dark:bg-zinc-800 mb-6 animate-pulse" />
-        <div className="space-y-2 mb-8">
-          <div className="h-4 w-full rounded bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
-          <div className="h-4 w-5/6 rounded bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
-        </div>
-        <div className="h-4 w-20 rounded bg-zinc-200 dark:bg-zinc-800 animate-pulse" />
-      </div>
-    </div>
   );
 }

@@ -709,7 +709,7 @@ export const places: Place[] = [
     lat: 48.13394,
     lng: 11.54141,
     tags: ["halal", "restaurant", "turkish"],
-    description: "Abant Restaurant is a halal restaurant in Munich — Turkish cuisine.",
+    description: "Abant Restaurant is a halal restaurant in Munich. Turkish cuisine.",
     verified: false,
     rating: 4.7,
     reviewCount: 634,
@@ -1376,7 +1376,7 @@ export const places: Place[] = [
     lng: 11.586,
     tags: ["library", "study", "public", "central"],
     description:
-      "Munich's central public library — easily accessible, well equipped, and open to everyone.",
+      "Munich's central public library. Easily accessible, well equipped, and open to everyone.",
     verified: false,
   },
   {
@@ -1389,7 +1389,7 @@ export const places: Place[] = [
     lng: 11.5433,
     tags: ["library", "study", "public", "extended-hours", "open-library"],
     description:
-      '"Open library" concept — accessible 7am to 11pm daily even outside staffed service hours, plus a reading café.',
+      '"Open library" concept. Accessible 7am to 11pm daily even outside staffed service hours, plus a reading café.',
     verified: false,
   },
   {
@@ -1441,7 +1441,7 @@ export const places: Place[] = [
     lng: 11.5679,
     tags: ["uni-spot", "study", "tum", "open-space", "free"],
     description:
-      "TUM's main hallway and atrium areas with informal seating between lectures — busy, but handy for quick sessions between classes.",
+      "TUM's main hallway and atrium areas with informal seating between lectures. Busy, but handy for quick sessions between classes.",
     verified: false,
   },
   {
@@ -1480,7 +1480,7 @@ export const places: Place[] = [
     lng: 11.5723,
     tags: ["cafe", "hidden-gem", "museum", "quiet", "art"],
     description:
-      "Quiet winter-garden café inside the modern art museum — calm, bright, and rarely crowded with students.",
+      "Quiet winter-garden café inside the modern art museum. Calm, bright, and rarely crowded with students.",
     verified: false,
   },
   {
@@ -1493,7 +1493,7 @@ export const places: Place[] = [
     lng: 11.6083,
     tags: ["cafe", "coworking", "hidden-gem", "creative", "laptop-friendly"],
     description:
-      "Café and creative coworking space built from shipping containers in the Werksviertel — laid-back, good WiFi, off most students' radar.",
+      "Café and creative coworking space built from shipping containers in the Werksviertel. Laid-back, good WiFi, off most students' radar.",
     verified: false,
   },
   {
@@ -1506,7 +1506,7 @@ export const places: Place[] = [
     lng: 11.6034,
     tags: ["outdoor", "hidden-gem", "free", "seasonal"],
     description:
-      "On sunny days, the lawns around Kleinhesselohersee become an unofficial outdoor study spot for LMU/TUM students — free, green, and quiet on weekday mornings.",
+      "On sunny days, the lawns around Kleinhesselohersee become an unofficial outdoor study spot for LMU/TUM students. Free, green, and quiet on weekday mornings.",
     verified: false,
   },
 

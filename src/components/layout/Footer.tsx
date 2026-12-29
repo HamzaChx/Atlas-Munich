@@ -1,20 +1,9 @@
 import { Link } from "@/i18n/navigation";
-import Image from "next/image";
-import { Github, Mail } from "lucide-react";
+import { START_TOPICS } from "@/data/topics";
+import { Brand } from "./Brand";
 import { useTranslations } from "next-intl";
 
-/* Topic links go to the guide itself, not to the hub it sits on: a reader
-   who clicks "Housing & Rent" expects the housing guide, not the map. */
 const linkColumns = [
-  {
-    titleKey: "guides",
-    links: [
-      { labelKey: "links.housingRent", href: "/guides/find-apartment-munich" },
-      { labelKey: "links.kvrResidence", href: "/guides/residence-permit-students" },
-      { labelKey: "links.universityLife", href: "/guides/student-life-munich" },
-      { labelKey: "links.careerJobs", href: "/guides#find-werkstudent-job" },
-    ],
-  },
   {
     titleKey: "resources",
     links: [
@@ -36,113 +25,88 @@ const linkColumns = [
 
 export function Footer() {
   const t = useTranslations("footer");
+  const tTopics = useTranslations("categories");
+  const columns = [
+    {
+      key: "guides",
+      links: START_TOPICS.map(({ key, href }) => ({ href, name: tTopics(`${key}.title`) })),
+    },
+    ...linkColumns.map(({ titleKey, links }) => ({
+      key: titleKey,
+      links: links.map(({ labelKey, href }) => ({ href, name: t(labelKey) })),
+    })),
+  ];
 
   return (
-    // The bottom padding clears the floating mobile nav controls, which
-    // would otherwise sit on top of the last row of footer links.
-    <footer className="bg-zinc-100/60 pb-20 dark:bg-zinc-900/40 md:pb-0">
-      <div className="mx-auto max-w-[1280px] 2xl:max-w-[96rem] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 2xl:px-12 safe-area-bottom">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:grid-cols-5">
-          {/* Brand */}
-          <div className="col-span-2 lg:col-span-2">
-            <Link
-              href="/"
-              className="group inline-flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-zellige/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <Image
-                src="/logo.png"
-                alt=""
-                width={32}
-                height={32}
-                // See Header.tsx: the optimizer's indexed re-encode of this
-                // transparent PNG renders with a solid white ring in some
-                // browsers, so it's served unoptimized instead.
-                unoptimized
-                className="h-8 w-8 rounded-full transition-transform duration-300 group-hover:scale-105"
-              />
-              <span className="font-display text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                Atlas Munich
-              </span>
-            </Link>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-              {t("description")}
-            </p>
-            <p className="mt-3 flex items-baseline gap-2 text-sm text-terracotta">
-              <span className="font-display text-[10px] font-bold uppercase tracking-[0.3em] [font-stretch:118%]">
-                Servus
-              </span>
-              <span className="h-1 w-1 self-center rounded-full bg-saffron" aria-hidden="true" />
-              <span dir="rtl" lang="ar" className="font-semibold">
-                مرحبا
-              </span>
-            </p>
+    <footer className="page-shell pb-[calc(6rem+env(safe-area-inset-bottom,0px))] md:pb-8">
+      <div className="border-t border-border pt-6 sm:pt-10">
+        <div className="grid gap-0 sm:gap-6 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="mb-4 sm:col-span-3 sm:mb-0 lg:col-span-1">
+            <Brand />
           </div>
-
-          {/* Link columns */}
-          {linkColumns.map((column) => (
-            <div key={column.titleKey}>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-50">
-                {t(column.titleKey)}
-              </h3>
-              <ul className="mt-3 space-y-2">
+          {columns.map((column) => {
+            const label = t(column.key);
+            const links = (
+              <ul className="sm:mt-2">
                 {column.links.map((link) => (
-                  <li key={link.labelKey}>
+                  <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-block py-1 -my-1 text-sm text-zinc-500 transition-colors duration-200 hover:text-zellige dark:text-zinc-400 outline-none focus-visible:text-zellige"
+                      className="inline-flex min-h-11 sm:min-h-10 items-center text-[0.9375rem] text-zinc-600 underline-offset-4 outline-none transition-colors duration-200 hover:text-zinc-900 hover:underline focus-visible:text-zellige"
                     >
-                      {t(link.labelKey)}
+                      {link.name}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
+            );
+            return (
+              <div key={column.key}>
+                <details className="group sm:hidden">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-display font-semibold [&::-webkit-details-marker]:hidden">
+                    {label}
+                    <span
+                      className="text-xl font-normal text-zellige group-open:rotate-45"
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  {links}
+                </details>
+                <div className="hidden sm:block">
+                  <h3 className="font-semibold tracking-tight">{label}</h3>
+                  {links}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        {/* Single bottom row: copyright, legal, socials */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-          <p className="text-xs text-zinc-500 dark:text-zinc-500">
-            © {new Date().getFullYear()} Atlas Munich. {t("rights")}{" "}
-            <Link
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 text-sm text-zinc-600">
+          <p>
+            © {new Date().getFullYear()} Atlas Munich.{" "}
+            <span className="max-sm:hidden">{t("rights")}</span>{" "}
+            <a
               href="https://hamzachaouki.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors duration-200 hover:text-zellige outline-none focus-visible:text-zellige"
+              className="inline-block hover:underline"
             >
               Hamza Chaouki
-            </Link>
+            </a>
           </p>
-
-          <div className="flex items-center gap-4 py-4">
-            <Link
-              href="/privacy"
-              className="py-2 -my-2 text-xs text-zinc-500 transition-colors hover:text-zellige dark:text-zinc-400"
-            >
-              {t("links.privacy")}
-            </Link>
-            <Link
-              href="/terms"
-              className="py-2 -my-2 text-xs text-zinc-500 transition-colors hover:text-zellige dark:text-zinc-400"
-            >
-              {t("links.terms")}
-            </Link>
-            <Link
+          <div className="flex flex-wrap gap-x-5 font-medium [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a:hover]:underline">
+            <Link href="/privacy">{t("links.privacy")}</Link>
+            <Link href="/terms">{t("links.terms")}</Link>
+            <a
               href="https://github.com/HamzaChx/Atlas-Munich"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex p-2 -m-1 text-zinc-500 transition-colors duration-200 hover:text-zellige dark:text-zinc-400 outline-none focus-visible:text-zellige"
             >
-              <Github className="h-4 w-4" />
-              <span className="sr-only">GitHub</span>
-            </Link>
-            <Link
-              href="mailto:hamza.chaouki@tum.de"
-              className="flex p-2 -m-1 text-zinc-500 transition-colors duration-200 hover:text-zellige dark:text-zinc-400 outline-none focus-visible:text-zellige"
-            >
-              <Mail className="h-4 w-4" />
-              <span className="sr-only">Email</span>
-            </Link>
+              GitHub
+            </a>
+            <a href="mailto:hamza.chaouki@tum.de">Email</a>
           </div>
         </div>
       </div>

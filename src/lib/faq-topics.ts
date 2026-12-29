@@ -1,46 +1,19 @@
 // ============================================
 // Atlas Munich – FAQ topics
 //
-// Grouping data for the topic-card view of a hub's questions. `FAQ.categoryKey`
-// already carries this grouping (see src/data/faqs.ts), FaqTopicGrid just
-// wasn't reading it before now — this is the lookup that turns a category key
-// into an icon, plus the "general" catch-all for the handful of questions
-// (first-week newcomer tips, halal food spots) that never had a category at
-// all and still need somewhere to land.
+// Groups questions by the `categoryKey` they carry (see src/data/faqs.ts), with
+// a "general" bucket for the few that have none: first weeks on /faq, halal
+// food on /guides.
 // ============================================
-
-import {
-  Home,
-  FileText,
-  GraduationCap,
-  Briefcase,
-  Smartphone,
-  HelpCircle,
-  type LucideIcon,
-} from "lucide-react";
 
 import type { CategoryKey, FAQ } from "@/types";
 
 export type FaqTopicKey = CategoryKey | "general";
 
-export interface FaqTopic {
-  key: FaqTopicKey;
-  icon: LucideIcon;
-}
-
 export interface FaqTopicGroup {
-  topic: FaqTopic;
+  key: FaqTopicKey;
   faqs: FAQ[];
 }
-
-const CATEGORY_ICONS: Record<CategoryKey, LucideIcon> = {
-  "rent-housing": Home,
-  "kvr-residence": FileText,
-  "university-life": GraduationCap,
-  career: Briefcase,
-  "useful-apps": Smartphone,
-  "halal-food": HelpCircle,
-};
 
 /**
  * Groups preserve first-appearance order, e.g. if a hub's first FAQ is
@@ -64,8 +37,5 @@ export function groupFaqsByTopic(faqs: FAQ[]): FaqTopicGroup[] {
   const sortedKeys: FaqTopicKey[] = order.filter((key) => key !== "general");
   if (buckets.has("general")) sortedKeys.push("general");
 
-  return sortedKeys.map((key) => ({
-    topic: { key, icon: key === "general" ? HelpCircle : CATEGORY_ICONS[key] },
-    faqs: buckets.get(key)!,
-  }));
+  return sortedKeys.map((key) => ({ key, faqs: buckets.get(key)! }));
 }

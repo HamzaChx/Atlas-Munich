@@ -1,69 +1,68 @@
 // ============================================
-// Atlas Munich – geometry of the Lifestyle tree (GuideCanvas)
+// Atlas Munich – geometry of the guide tree (GuideCanvas)
 //
 // Pure functions, no React. `growTree` turns the guides into one tree:
 //
-//   - a trunk with its roots, and one limb per topic, leaving the trunk at
-//     staggered heights (the outermost lowest, the most upright carrying on
-//     as the leader) and thinning as they rise;
-//   - at the end of every limb, a clump of foliage in the topic's colour.
-//     The clumps together make the crown, and they are all the tree shows
-//     until something is opened;
-//   - for every clump, the sprays that can grow out of it: a stem that
-//     forks into one twig per row, each ending in a leaf beside its label.
-//     A topic with several guides has a spray of guides; every guide has a
-//     spray of steps. Only the open one is drawn out, so the tree never
-//     holds more than one list of leaves at a time.
+//   - a card per topic that lists its guides, laid out first, because the
+//     cards are what a reader came for and none may cover another;
+//   - a clump of foliage behind every card, in the topic's colour, sized to
+//     the card so it always shows round the edge;
+//   - a trunk with its roots, and one limb per topic running up to its
+//     clump, the outermost leaving lowest and thinning as they rise.
 //
-// Screen work (the camera) is at the bottom.
+// Three shapes, picked by the width of the stage:
 //
-// World units are CSS pixels at zoom 1, y grows downwards and the trunk
-// stands on (0, 0). An angle `phi` is in degrees from straight up,
-// positive to the right; an SVG `angle` is from +x, clockwise. Everything
-// random is seeded from the data, so the same guides always grow the same
-// tree, on the server and on every device.
+//   wide      a broad crown, the cards on an arc over the trunk
+//   pair      a column of cards either side of the trunk (tablets)
+//   phone     one column of cards, swaying left and right up the trunk
+//
+// Units are CSS pixels, y grows downwards and the trunk stands on (0, 0) in
+// the middle of the stage: there is no zoom, so a label is always the same
+// readable size. An angle `phi` is in degrees from straight up, positive to
+// the right. Everything random is seeded from the data, so the same guides
+// always grow the same tree, on the server and on every device.
 // ============================================
 
 import type { ExplorerTopic } from "@/lib/guide-tree-server";
 import type { CategoryKey } from "@/types";
-
-export interface OpenPath {
-  topic: CategoryKey | null;
-  guide: string | null;
-  step: string | null;
-}
-
-export const CLOSED: OpenPath = { topic: null, guide: null, step: null };
 
 export interface Pt {
   x: number;
   y: number;
 }
 
-export interface Box {
-  minX: number;
-  minY: number;
-  maxX: number;
-  maxY: number;
+export interface Size {
+  w: number;
+  h: number;
 }
 
 type Cubic = readonly [Pt, Pt, Pt, Pt];
 
-/* ---------- the tree's proportions ---------- */
+export type Shape = "phone" | "pair" | "wide";
 
-const TRUNK_H = 190;
-const TRUNK_W0 = 50;
-const TRUNK_W1 = 24;
-/** Clump centres sit on this ellipse round the crown's heart. */
-const HEART: Pt = { x: 0, y: -300 };
-const CROWN_RX = 236;
-const CROWN_RY = 150;
-const SPAN = 64;
-const CLUMP_R = 94;
-/** A spray's rows, and how far out of its clump it reaches. */
-const ROW = 40;
-const REACH = 64;
-const LEAF_LEN = { guide: 34, step: 29 } as const;
+/** Stage widths at which the tree changes shape. The stage's height classes
+    in GuideCanvas are container queries on the same two numbers. */
+export const PAIR_FROM = 560;
+export const WIDE_FROM = 900;
+
+export const shapeFor = (width: number): Shape =>
+  width >= WIDE_FROM ? "wide" : width >= PAIR_FROM ? "pair" : "phone";
+
+/** The card's inner measures. GuideCanvas sets the same ones on the HTML, so
+    the size of every card is known before anything has been measured. */
+export const CARD = {
+  head: 34,
+  pad: 6,
+  /** A guide's row: a comfortable thumb on touch, tighter with a mouse. */
+  row: { phone: 44, pair: 40, wide: 36 },
+} as const;
+
+const CARD_W = 252;
+
+export const cardSize = (topic: ExplorerTopic, shape: Shape, width: number): Size => ({
+  w: shape === "phone" ? Math.min(290, width - 48) : CARD_W,
+  h: CARD.pad * 2 + CARD.head + topic.guides.length * CARD.row[shape],
+});
 
 /* ---------- small maths ---------- */
 
@@ -72,8 +71,6 @@ const toDeg = (r: number) => (r * 180) / Math.PI;
 /** Unit vector for a heading `phi`. */
 const heading = (phi: number): Pt => ({ x: Math.sin(rad(phi)), y: -Math.cos(rad(phi)) });
 const phiOf = (v: Pt) => toDeg(Math.atan2(v.x, -v.y));
-/** SVG rotation that points +x along v. */
-const angleOf = (v: Pt) => Math.round(toDeg(Math.atan2(v.y, v.x)) * 10) / 10;
 const move = (a: Pt, v: Pt, k: number): Pt => ({ x: a.x + v.x * k, y: a.y + v.y * k });
 const sub = (a: Pt, b: Pt): Pt => ({ x: a.x - b.x, y: a.y - b.y });
 const dist = (a: Pt, b: Pt) => Math.hypot(b.x - a.x, b.y - a.y);
@@ -146,28 +143,14 @@ function outline(c: Cubic, w0: number, w1: number, collar = 0.5): string {
   return `M${left.join("L")}A${tip} ${tip} 0 0 0 ${right[steps]}L${right.reverse().slice(1).join("L")}Z`;
 }
 
-/** A curve as a stroke, for shoots that draw themselves along their length. */
-const strokeOf = (c: Cubic) => `M${fmt(c[0])}C${fmt(c[1])} ${fmt(c[2])} ${fmt(c[3])}`;
-
-const emptyBox = (): Box => ({ minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity });
-
-function grow(box: Box, p: Pt, pad = 0) {
-  box.minX = Math.min(box.minX, p.x - pad);
-  box.maxX = Math.max(box.maxX, p.x + pad);
-  box.minY = Math.min(box.minY, p.y - pad);
-  box.maxY = Math.max(box.maxY, p.y + pad);
-}
-
 /* ---------- the model ---------- */
 
-export interface Wood {
-  id: string;
-  topic: CategoryKey | null;
+export interface Limb {
+  topic: CategoryKey;
   d: string;
-  /** Growth pivot: where it leaves its parent. */
+  /** Growth pivot: where it leaves the trunk. */
   base: Pt;
   delay: number;
-  kids: Wood[];
 }
 
 /** One flat tone of a clump: its body, its shadow (lower right, away
@@ -190,14 +173,14 @@ export interface Leaf {
   tone: 0 | 1 | 2;
 }
 
-/** A topic's foliage at the end of its limb. */
+/** A topic: its card, and the foliage the card sits on. */
 export interface Clump {
   topic: CategoryKey;
   index: number;
-  phi: number;
   side: -1 | 1;
+  /** Centre of the card, and of the foliage behind it. */
   center: Pt;
-  radius: number;
+  card: Size;
   /** Where the limb arrives, which the clump sways about. */
   stalk: Pt;
   masses: Mass[];
@@ -207,63 +190,38 @@ export interface Clump {
   phase: number;
 }
 
-export interface Row {
-  id: string;
-  kind: "guide" | "step";
-  topic: CategoryKey;
-  guide: string;
-  step: string | null;
-  index: number;
-  count: number;
-  label: string;
-  /** Twig from the stem to the leaf's stalk, drawn as a stroke. */
-  twig: string;
-  at: Pt;
-  angle: number;
-  len: number;
-  tip: Pt;
-  /** Growth delay within the spray, in seconds. */
-  delay: number;
-}
-
-/** What grows out of a clump when it opens: a stem, and a row per child. */
-export interface Spray {
-  /** `t:<topic>` for a topic's guides, `g:<slug>` for a guide's steps. */
-  key: string;
-  topic: CategoryKey;
-  side: -1 | 1;
-  stem: string;
-  rows: Row[];
-  box: Box;
-}
-
 export interface TreeModel {
-  trunk: Wood;
+  shape: Shape;
+  trunk: string;
+  limbs: Limb[];
   roots: string[];
   grain: string[];
   shade: string;
   ground: { cx: number; cy: number; rx: number; ry: number };
   clumps: Clump[];
-  sprays: Spray[];
-  bounds: Box;
+  /** Stage height that holds the whole tree, and where the ground is in it. */
+  height: number;
+  groundY: number;
   /** When the first growth has settled, in seconds. */
   settled: number;
 }
 
-export const sprayKey = (open: OpenPath) =>
-  open.guide ? `g:${open.guide}` : open.topic ? `t:${open.topic}` : null;
-
-/** A clump of overlapping rounds in three flat tones, with a few leaves
-    breaking its outline. Coordinates are absolute. */
-function foliage(center: Pt, R: number, rand: () => number) {
-  const bodies: { c: Pt; r: number }[] = [{ c: center, r: R * 0.62 }];
-  const turn = rand() * 50;
-  for (let i = 0; i < 7; i++) {
-    const a = rad(turn + i * (360 / 7) + (rand() - 0.5) * 18);
-    const reach = R * (0.46 + rand() * 0.1);
+/** A clump of overlapping rounds in three flat tones filling an ellipse, with
+    leaves breaking its outline. Coordinates are absolute. */
+function foliage(center: Pt, rx: number, ry: number, rand: () => number) {
+  const small = Math.min(rx, ry);
+  const bodies: { c: Pt; r: number }[] = [];
+  const count = Math.max(7, Math.round((Math.PI * (rx + ry)) / (small * 0.95)));
+  const turn = rand() * 40;
+  for (let i = 0; i < count; i++) {
+    const a = rad(turn + i * (360 / count) + (rand() - 0.5) * 14);
+    const r = small * (0.46 + rand() * 0.14);
     bodies.push({
-      c: { x: center.x + Math.cos(a) * reach, y: center.y + Math.sin(a) * reach * 0.86 },
-      r: R * (0.4 + rand() * 0.1),
+      c: {
+        x: center.x + Math.cos(a) * (rx - r * 0.86),
+        y: center.y + Math.sin(a) * (ry - r * 0.86),
+      },
+      r,
     });
   }
   const masses: Mass[] = [];
@@ -272,159 +230,143 @@ function foliage(center: Pt, R: number, rand: () => number) {
   for (const b of bodies) put("shade", { x: b.c.x + 5, y: b.c.y + 7 }, b.r);
   for (const b of bodies) put("base", b.c, b.r);
   for (const b of bodies)
-    if (b.c.y < center.y - R * 0.1 && b.c !== center)
+    if (b.c.y < center.y - ry * 0.1)
       put("light", { x: b.c.x - b.r * 0.22, y: b.c.y - b.r * 0.26 }, b.r * 0.5);
 
   /* Leaves round the upper rim, pointing out, a few hanging below. */
   const leaves: Leaf[] = [];
-  const count = 11;
-  for (let i = 0; i < count; i++) {
-    const a = -200 + (220 * (i + 0.5 + (rand() - 0.5) * 0.5)) / count;
-    const base = {
-      x: center.x + Math.cos(rad(a)) * R * 0.9,
-      y: center.y + Math.sin(rad(a)) * R * 0.8,
-    };
+  const blades = Math.round((rx + ry) / 17);
+  for (let i = 0; i < blades; i++) {
+    const a = -205 + (230 * (i + 0.5 + (rand() - 0.5) * 0.5)) / blades;
     leaves.push({
-      x: r1(base.x),
-      y: r1(base.y),
+      x: r1(center.x + Math.cos(rad(a)) * rx * 0.97),
+      y: r1(center.y + Math.sin(rad(a)) * ry * 0.95),
       angle: r1(a + (rand() - 0.5) * 50),
-      s: r1((13 + rand() * 6) / 2) / 10,
+      s: r1((13 + rand() * 7) / 2) / 10,
       tone: rand() < 0.3 ? 0 : rand() < 0.7 ? 1 : 2,
     });
   }
   return { masses, leaves };
 }
 
-/**
- * The spray a clump grows for these rows: a stem leaving the clump on its
- * outer side and rising a little, then a twig per row, the outer rows
- * forking off first, each ending in a leaf that points out to its label.
- * Upright clumps lift their spray above their neighbours.
- */
-function sprayFor(
-  clump: Clump,
-  key: string,
-  rows: Omit<Row, "twig" | "at" | "angle" | "len" | "tip" | "delay" | "index" | "count">[]
-): Spray {
-  const { center, radius: R, phi, side } = clump;
-  const n = rows.length;
-  const mid = (n - 1) / 2;
-  /* Lifted clear of the neighbouring clumps: most for the upright ones,
-     whose neighbours sit either side of them. */
-  const lift = R * 0.3 + (1 - Math.abs(Math.sin(rad(phi)))) * 56;
-  const col = { x: center.x + side * (R * 0.72 + REACH), y: center.y - lift };
-  const start = { x: center.x + side * R * 0.42, y: center.y - R * 0.18 };
-  const stemEnd = { x: col.x - side * 34, y: col.y };
-  const stem = curve(start, stemEnd, side * 62 - (lift > 60 ? side * 24 : 0), side * 90, 0.4);
-  const box = emptyBox();
-  grow(box, center, R);
+/* ---------- where the cards go ---------- */
 
-  const out: Row[] = rows.map((row, i) => {
-    const u = n > 1 ? (i - mid) / mid : 0;
-    const at = {
-      x: col.x + side * 12 * (1 - u * u),
-      y: col.y + (i - mid) * ROW,
-    };
-    const from = point(stem, clamp(0.5 + 0.5 * (1 - Math.abs(u)), 0.5, 0.96));
-    const twig = curve(from, at, phiOf(tangent(stem, 0.7)), side * (90 - u * 12), 0.42);
-    const dir = { x: side, y: -0.12 };
-    const m = Math.hypot(dir.x, dir.y);
-    const len = LEAF_LEN[row.kind];
-    const unit = { x: dir.x / m, y: dir.y / m };
-    const tip = move(at, unit, len);
-    grow(box, tip, 4);
-    grow(box, at, 4);
-    return {
-      ...row,
-      index: i,
-      count: n,
-      twig: strokeOf(twig),
-      at,
-      angle: angleOf(unit),
-      len,
-      tip,
-      delay: r1((0.22 + i * 0.07) * 100) / 100,
-    };
+/** Clear air between two cards. */
+const GAP = { phone: 26, pair: 28, wide: 18 } as const;
+/** How far the foliage shows past its card. */
+const PEEK = { phone: { x: 14, y: 20 }, pair: { x: 18, y: 24 }, wide: { x: 38, y: 34 } } as const;
+/** Trunk left bare under the lowest card. */
+const BARE = { phone: 84, pair: 84, wide: 96 } as const;
+
+/**
+ * Card centres, in reading order. On a wide stage the cards sit on an arc,
+ * left to right, and are nudged apart where the stage is too narrow for it;
+ * otherwise they stack from the top in one or two columns.
+ */
+function placeCards(cards: Size[], shape: Shape, width: number): Pt[] {
+  const n = cards.length;
+  const gap = GAP[shape];
+
+  if (shape !== "wide") {
+    const columns = shape === "pair" ? 2 : 1;
+    const reach =
+      columns === 2 ? Math.min(width / 4, 190) : Math.max((width - cards[0].w) / 2 - 10, 0);
+    const foot = [0, 0];
+    const spots = cards.map((card, i) => {
+      const col = columns === 2 ? i % 2 : 0;
+      const y = foot[col] + card.h / 2;
+      foot[col] += card.h + gap;
+      return { x: (i % 2 === 0 ? -1 : 1) * reach, y };
+    });
+    /* Down to the bare trunk; the shorter column hangs in the middle. */
+    const tall = Math.max(...foot);
+    return spots.map((p, i) => ({
+      x: p.x,
+      y: p.y - tall + gap - BARE[shape] + (columns === 2 ? (tall - foot[i % 2]) / 2 : 0),
+    }));
+  }
+
+  const rx = Math.min(436, (width - CARD_W) / 2 - PEEK.wide.x - 12);
+  /* Rounder with more room: narrower stages gain height from the nudging. */
+  const ry = 212 + clamp((width - 960) / 256, 0, 1) * 58;
+  const span = Math.min(100, 26 * (n - 1));
+  const spots = cards.map((_, i) => {
+    const phi = n === 1 ? 0 : -span + (2 * span * i) / (n - 1);
+    return { x: Math.sin(rad(phi)) * rx, y: -Math.cos(rad(phi)) * ry };
   });
-  grow(box, start);
-  return { key, topic: clump.topic, side, stem: strokeOf(stem), rows: out, box };
+  const apart = separate(
+    spots.map((at, i) => ({ at, size: cards[i] })),
+    gap
+  );
+  const low = Math.max(...apart.map((p, i) => p.y + cards[i].h / 2));
+  return apart.map((p) => ({ x: p.x, y: p.y - low - BARE.wide }));
 }
 
-/**
- * Grows the whole tree for these topics. Wide stages get a broad crown,
- * the clumps on an arc; narrow ones (`columnar`) a tall tree whose clumps
- * climb a leader, left and right in turn, so each card has a clump of its
- * own at phone width.
- */
-export function growTree(topics: ExplorerTopic[], columnar = false): TreeModel {
-  const rand = seeded(topics.map((t) => t.guides.map((g) => g.slug).join()).join("|"));
-  const bounds = emptyBox();
-  const n = topics.length;
-  const span = Math.min(SPAN, 16 * Math.max(n - 1, 0));
-
-  const place = (index: number) => {
-    if (columnar) {
-      const top = index === n - 1;
-      const side = index % 2 === 0 ? -1 : 1;
-      return {
-        phi: top ? side * 8 : side * 50,
-        center: { x: top ? 0 : side * 64, y: -250 - index * 92 },
-      };
+/** Nudges boxes apart until none covers another: each overlapping pair moves
+    along whichever axis needs the smaller step, half each. */
+function separate(boxes: { at: Pt; size: Size }[], gap: number): Pt[] {
+  const out = boxes.map(({ at }) => ({ ...at }));
+  for (let pass = 0; pass < 60; pass++) {
+    let moved = false;
+    for (let i = 0; i < out.length; i++) {
+      for (let j = i + 1; j < out.length; j++) {
+        const a = out[i];
+        const b = out[j];
+        const overX = (boxes[i].size.w + boxes[j].size.w) / 2 + gap - Math.abs(b.x - a.x);
+        const overY = (boxes[i].size.h + boxes[j].size.h) / 2 + gap - Math.abs(b.y - a.y);
+        if (overX <= 0.5 || overY <= 0.5) continue;
+        moved = true;
+        const axis = overX < overY ? "x" : "y";
+        const step = (Math.min(overX, overY) / 2) * (b[axis] >= a[axis] ? 1 : -1);
+        a[axis] -= step;
+        b[axis] += step;
+      }
     }
-    const phi = n === 1 ? 0 : -span + (2 * span * index) / (n - 1);
-    return {
-      phi,
-      center: {
-        x: HEART.x + Math.sin(rad(phi)) * CROWN_RX,
-        y: HEART.y - Math.cos(rad(phi)) * CROWN_RY,
-      },
-    };
-  };
+    if (!moved) break;
+  }
+  return out;
+}
+
+/* ---------- the tree ---------- */
+
+/** Grows the whole tree for these topics on a stage this wide. */
+export function growTree(topics: ExplorerTopic[], width: number): TreeModel {
+  const shape = shapeFor(width);
+  const rand = seeded(topics.map((t) => t.guides.map((g) => g.slug).join()).join("|"));
+  const cards = topics.map((topic) => cardSize(topic, shape, width));
+  const spots = placeCards(cards, shape, width);
+  const peek = PEEK[shape];
 
   const clumps: Clump[] = topics.map((topic, index) => {
-    const { phi, center } = place(index);
-    const { masses, leaves } = foliage(center, CLUMP_R, rand);
-    for (const m of masses) grow(bounds, { x: m.cx, y: m.cy }, m.r);
-    for (const leaf of leaves) grow(bounds, leaf, 14);
+    const center = spots[index];
+    const card = cards[index];
+    const side = center.x < 0 ? -1 : 1;
     return {
       topic: topic.key,
       index,
-      phi,
-      side: phi < 0 ? -1 : 1,
+      side,
       center,
-      radius: CLUMP_R,
-      stalk: center,
-      masses,
-      leaves,
+      card,
+      /* Into the lower part of the clump, so the foliage hides the tip. */
+      stalk: { x: center.x - side * card.w * 0.2, y: center.y + card.h * 0.4 },
+      ...foliage(center, card.w / 2 + peek.x, card.h / 2 + peek.y, rand),
       delay: 0,
       phase: r1(-rand() * 8),
     };
   });
 
-  /* The order limbs leave the trunk: the outermost lowest, the most
-     upright carrying on as the leader. */
-  const byReach = [...clumps].sort((a, b) => Math.abs(b.phi) - Math.abs(a.phi));
-  const leader = byReach[byReach.length - 1];
-
   /* ---------- trunk ---------- */
 
-  const lean = Math.sin(rad(leader.phi)) * 16;
+  const highest = Math.min(...clumps.map((c) => c.stalk.y));
+  const trunkH = shape === "wide" ? Math.min(200, -highest * 0.62) : -highest + 6;
+  const [w0, w1] = shape === "wide" ? [52, 24] : [44, 12];
   const trunkCurve: Cubic = [
     { x: 0, y: 0 },
-    { x: -8, y: -TRUNK_H * 0.36 },
-    { x: lean * 0.35 + 7, y: -TRUNK_H * 0.7 },
-    { x: lean, y: -TRUNK_H },
+    { x: -8, y: -trunkH * 0.36 },
+    { x: 9, y: -trunkH * 0.7 },
+    { x: 2, y: -trunkH },
   ];
-  const trunkWidth = (t: number) => TRUNK_W0 + (TRUNK_W1 - TRUNK_W0) * t;
-  const trunk: Wood = {
-    id: "trunk",
-    topic: null,
-    d: outline(trunkCurve, TRUNK_W0, TRUNK_W1, 0.42),
-    base: { x: 0, y: 0 },
-    delay: 0,
-    kids: [],
-  };
-  for (let i = 0; i <= 8; i++) grow(bounds, point(trunkCurve, i / 8), TRUNK_W0 * 0.7);
+  const trunkWidth = (t: number) => w0 + (w1 - w0) * t;
 
   /* Bark: a shaded side and a few lines of grain, all following the trunk. */
   const along = (k: number, t0: number, t1: number) => {
@@ -451,162 +393,55 @@ export function growTree(topics: ExplorerTopic[], columnar = false): TreeModel {
       [1, 98, 88, 19],
       [1, 122, 52, 14],
     ] as const
-  ).map(([side, phi, length, width]) => {
+  ).map(([side, phi, length, thick]) => {
     const start = { x: side * 14, y: -16 };
     const end = move(start, heading(side * phi), length);
     end.y = Math.min(end.y, 12);
-    grow(bounds, end, 4);
-    return outline(curve(start, end, side * (phi - 36), side * phi, 0.42), width, 2, 0);
+    return outline(curve(start, end, side * (phi - 36), side * phi, 0.42), thick, 2, 0);
   });
 
   /* ---------- limbs ---------- */
 
-  const others = byReach.filter((c) => c !== leader);
-  clumps.forEach((clump) => {
-    const isLeader = clump === leader;
-    const rank = others.indexOf(clump);
-    const t = isLeader ? 1 : 0.62 + (0.3 * rank) / Math.max(others.length - 1, 1);
-    const trunkAt = point(trunkCurve, t);
-    const start = isLeader
-      ? trunkAt
-      : { x: trunkAt.x + clump.side * trunkWidth(t) * 0.18, y: trunkAt.y };
-    /* Into the lower part of the clump, so the foliage hides the tip. */
-    const end = { x: clump.center.x - clump.side * 6, y: clump.center.y + CLUMP_R * 0.28 };
+  /* Lowest clump first: it leaves the trunk lowest, and grows first. */
+  const rising = [...clumps].sort((a, b) => b.stalk.y - a.stalk.y);
+  const limbs: Limb[] = rising.map((clump, rank) => {
+    const climb = rank / Math.max(rising.length - 1, 1);
+    const end = clump.stalk;
+    const t = shape === "wide" ? 0.56 + 0.4 * climb : clamp((-end.y - 40) / trunkH, 0.12, 0.96);
+    const at = point(trunkCurve, t);
+    const start = { x: at.x + clump.side * trunkWidth(t) * 0.16, y: at.y };
     const chord = phiOf(sub(end, start));
-    const phiA = isLeader
-      ? phiOf(tangent(trunkCurve, 1))
-      : clump.side * clamp(Math.abs(chord) + 24, 30, 84);
-    const limb = curve(start, end, phiA, chord * 0.7, 0.4);
-    const delay = isLeader ? 0.55 : 0.3 + t * 0.3;
-    const steps = topics[clump.index].guides.reduce((sum, g) => sum + g.sections.length, 0);
-    trunk.kids.push({
-      id: `limb:${clump.topic}`,
+    const phiA = clump.side * clamp(Math.abs(chord) + 22, 24, 84);
+    const guides = topics[clump.index].guides.length;
+    const delay = r1((0.2 + climb * 0.3) * 100) / 100;
+    clump.delay = r1((delay + 0.25) * 100) / 100;
+    return {
       topic: clump.topic,
       d: outline(
-        limb,
-        isLeader ? TRUNK_W1 : Math.min(trunkWidth(t) * 0.62, 9 + steps * 0.6),
+        curve(start, end, phiA, chord * 0.7, 0.4),
+        Math.min(trunkWidth(t) * 0.62, 12 + guides * 2.4),
         6,
-        isLeader ? 0 : 0.55
+        0.55
       ),
       base: start,
       delay,
-      kids: [],
-    });
-    clump.stalk = end;
-    clump.delay = delay + 0.55;
+    };
   });
 
-  /* ---------- sprays ---------- */
+  const top = Math.min(...clumps.map((c) => c.center.y - c.card.h / 2 - peek.y));
+  const height = Math.round(-top + 22 + 36);
 
-  const sprays: Spray[] = [];
-  topics.forEach((topic, i) => {
-    const clump = clumps[i];
-    if (topic.guides.length > 1)
-      sprays.push(
-        sprayFor(
-          clump,
-          `t:${topic.key}`,
-          topic.guides.map((g) => ({
-            id: `row:${g.slug}`,
-            kind: "guide" as const,
-            topic: topic.key,
-            guide: g.slug,
-            step: null,
-            label: g.label,
-          }))
-        )
-      );
-    for (const g of topic.guides)
-      sprays.push(
-        sprayFor(
-          clump,
-          `g:${g.slug}`,
-          g.sections.map((s) => ({
-            id: `row:${g.slug}:${s.id}`,
-            kind: "step" as const,
-            topic: topic.key,
-            guide: g.slug,
-            step: s.id,
-            label: s.label,
-          }))
-        )
-      );
-  });
-
-  const ground = { cx: 0, cy: 6, rx: 176, ry: 14 };
-  grow(bounds, { x: ground.cx - ground.rx, y: ground.cy + ground.ry });
-  grow(bounds, { x: ground.cx + ground.rx, y: ground.cy + ground.ry });
-
-  const settled = Math.max(...clumps.map((c) => c.delay + 1.2)) + 0.1;
-
-  return { trunk, roots, grain, shade, ground, clumps, sprays, bounds, settled };
-}
-
-/* ---------- screen: the camera ---------- */
-
-export interface Camera {
-  /** Screen position of world (0, 0), and the zoom. */
-  x: number;
-  y: number;
-  s: number;
-}
-
-export interface Size {
-  w: number;
-  h: number;
-}
-
-export const project = (cam: Camera, p: Pt): Pt => ({
-  x: cam.x + p.x * cam.s,
-  y: cam.y + p.y * cam.s,
-});
-
-/** A world point that must be on screen, with a label hanging off it by
-    so many screen px on each side. */
-export interface Reach {
-  p: Pt;
-  l?: number;
-  r?: number;
-  t?: number;
-  b?: number;
-}
-
-function extent(items: Reach[], s: number) {
-  const e = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
-  for (const { p, l = 0, r = 0, t = 0, b = 0 } of items) {
-    e.minX = Math.min(e.minX, p.x * s - l);
-    e.maxX = Math.max(e.maxX, p.x * s + r);
-    e.minY = Math.min(e.minY, p.y * s - t);
-    e.maxY = Math.max(e.maxY, p.y * s + b);
-  }
-  return e;
-}
-
-/** The largest zoom (up to maxS) at which every item fits the stage. */
-export function fitZoom(items: Reach[], size: Size, pad: number, maxS: number) {
-  const fits = (s: number) => {
-    const e = extent(items, s);
-    return e.maxX - e.minX <= size.w - 2 * pad && e.maxY - e.minY <= size.h - 2 * pad;
+  return {
+    shape,
+    trunk: outline(trunkCurve, w0, w1, 0.42),
+    limbs,
+    roots,
+    grain,
+    shade,
+    ground: { cx: 0, cy: 6, rx: 176, ry: 14 },
+    clumps,
+    height,
+    groundY: height - 36,
+    settled: Math.max(...clumps.map((c) => c.delay)) + 1.1,
   };
-  if (fits(maxS)) return maxS;
-  let lo = 0.1;
-  let hi = maxS;
-  for (let i = 0; i < 22; i++) {
-    const mid = (lo + hi) / 2;
-    if (fits(mid)) lo = mid;
-    else hi = mid;
-  }
-  return lo;
 }
-
-/** The camera that centres these items at zoom s. */
-export function centre(items: Reach[], size: Size, s: number): Camera {
-  const e = extent(items, s);
-  return { s, x: size.w / 2 - (e.minX + e.maxX) / 2, y: size.h / 2 - (e.minY + e.maxY) / 2 };
-}
-
-/** The tree's own outline as points to keep on screen. */
-export const treeReach = (model: TreeModel): Reach[] => [
-  { p: { x: model.bounds.minX, y: model.bounds.minY } },
-  { p: { x: model.bounds.maxX, y: model.bounds.maxY } },
-];

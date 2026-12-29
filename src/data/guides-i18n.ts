@@ -8,6 +8,8 @@
 //
 // The import is dynamic so a locale's translations, ~50KB each, load on the
 // server for the request that needs them and never reach the client bundle.
+// Each import is spelled out rather than built from the locale string, so a
+// missing or broken file fails the build instead of quietly serving English.
 // Anything the overlay is missing falls back to English rather than blanking.
 // ============================================
 
@@ -17,14 +19,9 @@ import { withReadingTime } from "@/lib/reading-time";
 type Overlay = Record<string, GuideTranslation>;
 
 async function loadOverlay(locale: string): Promise<Overlay | null> {
-  if (locale === "en") return null;
-  try {
-    const mod = await import(`./guides.${locale}`);
-    return (mod.guideTranslations as Overlay) ?? null;
-  } catch {
-    // No translation file for this locale: English stands.
-    return null;
-  }
+  if (locale === "fr") return (await import("./guides.fr")).guideTranslations;
+  if (locale === "de") return (await import("./guides.de")).guideTranslations;
+  return null;
 }
 
 function byId<T extends { id: string }>(entries: readonly T[] | undefined): Map<string, T> {
@@ -61,6 +58,7 @@ function applyOverlay(guide: Guide, translation?: GuideTranslation): Guide {
   const sections = byId(translation.sections);
   const faqs = byId(translation.faqs);
   const resources = byId(translation.resources);
+  const updates = byId(translation.updates);
 
   warnOrphans(
     guide.slug,
@@ -74,14 +72,21 @@ function applyOverlay(guide: Guide, translation?: GuideTranslation): Guide {
   return {
     ...guide,
     title: translation.title ?? guide.title,
+    metaTitle: translation.metaTitle ?? translation.title ?? guide.metaTitle,
     summary: translation.summary ?? guide.summary,
+    updates: guide.updates?.map((update) => ({
+      ...update,
+      text: updates.get(update.id)?.text ?? update.text,
+    })),
     sections: guide.sections.map((section) => {
       const t = sections.get(section.id);
       const subs = byId(t?.subsections);
       return {
         ...section,
         title: t?.title ?? section.title,
+        answer: t?.answer ?? section.answer,
         content: t?.content ?? section.content,
+        warning: section.warning && (t?.warning ?? section.warning),
         subsections: section.subsections?.map((sub) => ({
           ...sub,
           title: subs.get(sub.id)?.title ?? sub.title,

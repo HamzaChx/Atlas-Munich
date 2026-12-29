@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#ffffff",
-    theme_color: "#0f172a",
+    background_color: "#fffdf7",
+    theme_color: "#fffdf7",
     categories: ["education", "travel", "lifestyle"],
     icons: [
       // `any` icons are drawn full-bleed; `maskable` ones carry the 40% safe

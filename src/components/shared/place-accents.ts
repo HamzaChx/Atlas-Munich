@@ -1,16 +1,16 @@
+import type { Icon as AppIcon } from "@phosphor-icons/react";
 import {
-  BookOpen,
-  Beef,
-  Coffee,
-  Croissant,
-  Dumbbell,
-  LucideIcon,
-  MoonStar,
-  ShoppingBasket,
-  Trees,
-  Utensils,
-  Music,
-} from "lucide-react";
+  BookOpenIcon,
+  CowIcon,
+  CoffeeIcon,
+  BreadIcon,
+  BarbellIcon,
+  MoonStarsIcon,
+  BasketIcon,
+  TreeIcon,
+  ForkKnifeIcon,
+  MusicNotesIcon,
+} from "@phosphor-icons/react/dist/ssr";
 
 /* The five brand hues, one per place category family */
 export type PlaceAccent = "terra" | "saffron" | "green" | "blue" | "plum";
@@ -82,15 +82,15 @@ export const fallbackAccent: PlaceAccentStyles = {
 };
 
 /* The glyph a category wears, in the browser index and on its map marker */
-export const placeIcons: Record<string, LucideIcon> = {
-  restaurant: Utensils,
-  butcher: Beef,
-  cafe: Coffee,
-  bakery: Croissant,
-  grocery: ShoppingBasket,
-  mosque: MoonStar,
-  "study-spot": BookOpen,
-  sport: Dumbbell,
-  leisure: Music,
-  park: Trees,
+export const placeIcons: Record<string, AppIcon> = {
+  restaurant: ForkKnifeIcon,
+  butcher: CowIcon,
+  cafe: CoffeeIcon,
+  bakery: BreadIcon,
+  grocery: BasketIcon,
+  mosque: MoonStarsIcon,
+  "study-spot": BookOpenIcon,
+  sport: BarbellIcon,
+  leisure: MusicNotesIcon,
+  park: TreeIcon,
 };

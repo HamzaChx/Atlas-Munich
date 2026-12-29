@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { Link } from "@/i18n/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { GithubIcon, MessageCircle, Heart, ArrowRight } from "lucide-react";
 
 import { ShareButton } from "@/components/shared";
-import { JoinOptions } from "@/components/community/JoinOptions";
-import { WHATSAPP_COMMUNITY_URL } from "@/lib/site-config";
-import { alternatesFor, localizedUrl } from "@/lib/urls";
+import { PageHead } from "@/components/shared/PageHead";
+import { JoinPanel } from "@/components/community/JoinPanel";
+import { cn } from "@/lib/utils";
+import { translatedMetadata } from "@/lib/metadata";
+
+/** The one link under each way to help. */
+const ACTION =
+  "inline-flex min-h-11 items-center font-semibold underline decoration-current/30 underline-offset-4 hover:decoration-current";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -14,150 +17,90 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "hubs" });
-
-  const title = `${t("community.title")} ${t("community.titleHighlight")}`;
-  return {
-    title,
-    description: t("community.subtitle"),
-    alternates: alternatesFor(locale, "/community"),
-    openGraph: {
-      title: `${title} | Atlas Munich`,
-      description: t("community.subtitle"),
-      url: localizedUrl(locale, "/community"),
-    },
-  };
+  return translatedMetadata(locale, "community", "/community");
 }
 
 /**
  * The fourth step of the journey, and the one that holds people rather than
  * instructions. It used to be three stacked sections at the bottom of /about,
  * which meant the WhatsApp group, the way to contribute and the way to reach
- * us were each a scroll apart. Here they sit in one grid so the whole offer is
- * visible at once.
+ * us were each a scroll apart. The group comes first and largest: joining it
+ * is what the page is for.
  */
 export default async function CommunityPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   const t = await getTranslations("hubs");
-  const c = await getTranslations("community");
   const a = await getTranslations("about");
 
+  const ways = [
+    {
+      key: "suggestUpdates",
+      action: (
+        <a href="mailto:hamza.chaouki@tum.de" className={cn(ACTION, "text-zellige")}>
+          {a("contribute.contactUs")}
+        </a>
+      ),
+    },
+    {
+      key: "spreadTheWord",
+      action: (
+        <ShareButton
+          variant="ghost"
+          text={a("contribute.share")}
+          showIcon={false}
+          className={cn(ACTION, "rounded-none px-0 text-base text-zellige hover:bg-transparent")}
+        />
+      ),
+    },
+    {
+      key: "github",
+      action: (
+        <a
+          href="https://github.com/HamzaChx/Atlas-Munich"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(ACTION, "text-zellige")}
+        >
+          {a("contributors.contributeOnGithub")}
+        </a>
+      ),
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-background">
-      <section className="mx-auto flex max-w-2xl flex-col items-center px-5 pb-8 pt-14 text-center sm:pb-10 sm:pt-20 2xl:max-w-3xl">
-        <span className="eyebrow">{t("community.badge")}</span>
-        <h1 className="rise rise-1 mt-3 font-display text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl 2xl:text-6xl">
-          {t("community.title")} <span className="text-bloom">{t("community.titleHighlight")}</span>
-        </h1>
-        <p className="rise rise-2 mt-4 max-w-md text-base leading-relaxed text-zinc-500 dark:text-zinc-400 sm:text-lg">
-          {t("community.subtitle")}
-        </p>
-      </section>
+    <div className="min-h-screen bg-ground">
+      <PageHead title={t("community.title")} />
 
-      <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8 2xl:max-w-[96rem] 2xl:px-12">
-        <div className="reveal grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* ========== JOIN THE GROUP ========== */}
-          <section className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-center rounded-[2rem] bg-tint-green p-7 sm:p-9 dark:ring-1 dark:ring-border">
-              <div className="text-center sm:text-left">
-                <span className="eyebrow">{c("badge")}</span>
-                <h2 className="font-display mt-3 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
-                  {c("title")} <span className="text-bloom">{c("titleHighlight")}</span>
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-                  {c("subtitle")}
-                </p>
-                <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
-                  <span className="font-semibold text-zinc-800 dark:text-zinc-50">100+</span>{" "}
-                  {c("stats.members")}
-                </p>
-              </div>
+      {/* ========== JOIN THE GROUP ========== */}
+      <JoinPanel />
 
-              <JoinOptions whatsappUrl={WHATSAPP_COMMUNITY_URL} />
-            </div>
-          </section>
-
-          {/* ========== CONTRIBUTE ========== */}
-          <section id="contribute" className="scroll-mt-24 lg:col-span-5">
-            <div className="h-full rounded-[2rem] bg-card p-7 shadow-[0_2px_20px_rgb(0_0_0/0.06)] sm:p-9 dark:shadow-none dark:ring-1 dark:ring-border">
-              <span className="eyebrow">{a("contribute.badge")}</span>
-              <h2 className="font-display mt-3 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                {a("contribute.title")}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-                {a("contribute.description")}
-              </p>
-
-              <div className="mt-7 space-y-5">
-                <div className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tint-blue">
-                    <MessageCircle className="h-4 w-4 text-acc-blue" />
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                      {a("contribute.suggestUpdates")}
-                    </h3>
-                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                      {a("contribute.suggestUpdatesDesc")}
-                    </p>
-                    <Link
-                      href="mailto:hamza.chaouki@tum.de"
-                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-zellige transition-opacity hover:opacity-80"
-                    >
-                      {a("contribute.contactUs")}
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tint-saffron">
-                    <Heart className="h-4 w-4 text-acc-saffron" />
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                      {a("contribute.spreadTheWord")}
-                    </h3>
-                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                      {a("contribute.spreadTheWordDesc")}
-                    </p>
-                    <ShareButton
-                      variant="ghost"
-                      size="sm"
-                      text={a("contribute.share")}
-                      className="mt-1 -ml-3 h-auto rounded-full px-3 py-1.5 text-sm font-semibold text-zellige hover:bg-transparent hover:text-zellige hover:opacity-80"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tint-green">
-                    <GithubIcon className="h-4 w-4 text-acc-green" />
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                      {a("contribute.github")}
-                    </h3>
-                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                      {a("contribute.githubDesc")}
-                    </p>
-                    <Link
-                      href="https://github.com/HamzaChx/Atlas-Munich"
-                      target="_blank"
-                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-zellige transition-opacity hover:opacity-80"
-                    >
-                      {a("contribute.github")}
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+      {/* ========== CONTRIBUTE ========== */}
+      <section
+        id="contribute"
+        aria-labelledby="contribute-title"
+        className="page-shell grid scroll-mt-20 gap-x-16 gap-y-5 py-10 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+      >
+        <div>
+          <h2 id="contribute-title" className="display-section text-zinc-900">
+            {a("contribute.title")}
+          </h2>
         </div>
-      </div>
+        <ul className="divide-y divide-border">
+          {ways.map((way) => (
+            <li
+              key={way.key}
+              className="flex flex-wrap items-center justify-between gap-x-6 py-4 first:pt-0"
+            >
+              <h3 className="display-wide text-lg font-semibold tracking-tight sm:text-xl">
+                {a(`contribute.${way.key}`)}
+              </h3>
+              {way.action}
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

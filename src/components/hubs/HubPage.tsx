@@ -1,17 +1,19 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { getHub } from "@/data/hubs";
 import { getAssistantsForHub, isLive } from "@/data/assistants";
 import { guides } from "@/data/guides";
 import { localizeGuides } from "@/data/guides-i18n";
 import { getGuideExplorer } from "@/lib/guide-tree-server";
-import { FaqTopicGrid } from "@/components/shared";
+import { PageHead } from "@/components/shared/PageHead";
 import { getFaqsByHub } from "@/data/faqs";
+import { localizeFaqs } from "@/data/faqs-i18n";
 import { faqPageJsonLd } from "@/lib/structured-data";
 import { LifestyleGuides } from "./LifestyleGuides";
+import { QuestionExplorer } from "./QuestionExplorer";
 import type { HubKey } from "@/types";
 
 /**
@@ -35,11 +37,11 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
   const explorerTopics = hubGuides.length > 0 ? await getGuideExplorer(locale, hubKey) : [];
   /* The questions that belong to this stage of the move. They used to live on
      a single /faq page where a reader had to know to look for them. */
-  const hubFaqs = getFaqsByHub(hubKey);
+  const hubFaqs = await localizeFaqs(getFaqsByHub(hubKey), locale);
   const faqSchema = faqPageJsonLd(hubFaqs);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-ground">
       {faqSchema && (
         <script
           type="application/ld+json"
@@ -47,39 +49,27 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
         />
       )}
 
-      <section className="mx-auto flex max-w-2xl flex-col items-center px-5 pb-10 pt-14 text-center sm:pb-14 sm:pt-20 2xl:max-w-3xl">
-        <h1 className="rise rise-1 font-display text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl 2xl:text-6xl">
-          {t(`${hubKey}.title`)} <span className="text-bloom">{t(`${hubKey}.titleHighlight`)}</span>
-        </h1>
-        <p className="rise rise-2 mt-4 max-w-md text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg 2xl:max-w-lg 2xl:text-xl">
-          {t(`${hubKey}.subtitle`)}
-        </p>
-      </section>
+      <PageHead title={t(`${hubKey}.title`)} subtitle={t(`${hubKey}.subtitle`)} />
 
-      {/* The tree needs a wide stage beside its panel. */}
-      <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+      <div className="page-shell pb-20 sm:pb-28">
         {hubGuides.length > 0 && (
-          /* Straight on the page, no tinted panel: each topic brings its own
-             colour to its branch, and a coloured ground would fight all five. */
           <section aria-label={t("guidesTitle")}>
             <LifestyleGuides topics={explorerTopics} />
           </section>
         )}
 
         {helpers.length > 0 && (
-          <section className="reveal mt-14">
-            <h2 className="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
-              {t("helpersTitle")}
-            </h2>
+          <section className="mt-12 sm:mt-16">
+            <h2 className="display-section text-zinc-900">{t("helpersTitle")}</h2>
             <div className="mt-5 flex flex-col gap-2.5">
               {helpers.map((helper) => (
                 <Link
                   key={helper.key}
                   href={helper.chatPath!}
-                  className="group flex items-center gap-4 rounded-xl bg-card px-4 py-3.5 shadow-[0_1px_8px_rgb(0_0_0/0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgb(0_0_0/0.1)] dark:shadow-none dark:ring-1 dark:ring-border dark:hover:bg-zinc-800/60"
+                  className="group flex items-center gap-4 atlas-panel px-4 py-3.5 transition-colors hover:border-zellige"
                 >
                   {helper.avatar && (
-                    <span className="flex h-10 w-10 shrink-0 overflow-hidden rounded-lg shadow-sm">
+                    <span className="flex h-10 w-10 shrink-0 overflow-hidden rounded-lg">
                       <Image
                         src={helper.avatar}
                         alt=""
@@ -91,14 +81,14 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
                   )}
                   <span className="min-w-0 flex-1">
                     {/* Task first, name second. */}
-                    <span className="block truncate text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+                    <span className="block truncate text-sm font-semibold text-zinc-900">
                       {tTools(`tools.${helper.key}.title`)}
                     </span>
-                    <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">
+                    <span className="block truncate text-xs text-zinc-500">
                       {tTools(`tools.${helper.key}.description`)}
                     </span>
                   </span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-zinc-300 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-zinc-500 dark:text-zinc-600 dark:group-hover:text-zinc-300" />
+                  <ArrowRightIcon className="h-4 w-4 shrink-0 text-zellige transition-colors duration-200 group-hover:translate-x-0.5 group-hover:text-zinc-500" />
                 </Link>
               ))}
             </div>
@@ -106,13 +96,17 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
         )}
 
         {hubFaqs.length > 0 && (
-          <section id="questions" className="reveal mt-14 scroll-mt-24">
-            <h2 className="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
-              {t("questionsTitle")}
-            </h2>
-            <div className="mt-5">
-              <FaqTopicGrid faqs={hubFaqs} hub={hub} />
+          <section id="questions" className="mt-12 scroll-mt-24 sm:mt-16">
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <h2 className="display-section text-zinc-900">{t("questionsTitle")}</h2>
+              <Link
+                href="/faq"
+                className="flex min-h-11 shrink-0 items-center gap-1.5 font-semibold text-zellige underline-offset-4 hover:underline"
+              >
+                {t("faqAll")} <ArrowRightIcon size={18} aria-hidden="true" />
+              </Link>
             </div>
+            <QuestionExplorer faqs={hubFaqs} />
           </section>
         )}
       </div>

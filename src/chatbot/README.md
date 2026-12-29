@@ -1,178 +1,74 @@
-# Atlas Munich Chatbot System
+# The assistants
 
-A modular, multi-persona chatbot system integrated into the Atlas Munich website, providing intelligent assistance across different sections.
+Eight personas share one API route, one hook and one set of tools.
 
-## 🤖 Chatbot Personas
+| Persona | Looks after                                | Lives at                              |
+| ------- | ------------------------------------------ | ------------------------------------- |
+| Zellija | The front door, guides and FAQs, hands off | `/chat` and the floating button       |
+| Hamid   | Guides and FAQs                            | Nowhere at present: Zellija covers it |
+| Jmila   | The map                                    | Floating button on `/map`             |
+| Hamza   | The project itself                         | Floating button on `/about`           |
+| Riad    | Housing                                    | `/chat/housing`                       |
+| Dalilah | Registration, residence, work              | `/bureaucracy/chat`                   |
+| Ilham   | University life                            | `/academic/chat`                      |
+| Loubna  | Health and health insurance                | `/healthcare/chat`                    |
 
-### 1. **Zellija** (Home Router)
+## Where the facts come from
 
-- **Avatar**: `zellija.jpeg`
-- **Section**: Home (`/`)
-- **Personality**: Friendly, neutral, approachable
-- **Role**: Router that welcomes users and directs them to specialist chatbots
-- **Features**:
-  - Navigation assistance
-  - Intelligent routing to specialists
-  - 5-second handoff notifications
+**Never write a figure, deadline, address or phone number into a prompt.** Put it in a guide, with its source. It then reaches the assistants in three ways:
 
-### 2. **Hamid Chefnaj** (Guides Specialist)
+- `knowledge.ts` gives each specialist the full text of the guides they own.
+- `retrieval.ts` looks up the passages that match each question before the model is called, and puts them in the prompt with the date they were checked.
+- The `searchGuidesAndFaqs` tool searches all guides and FAQs in the reader's language, with the same ranking as the site search (`src/data/content-search.ts`). When nothing matches well enough it returns nothing, and the prompt tells the assistant to say so. The gap is logged (`src/lib/abstention-log.ts`), which makes the log a list of guides worth writing.
 
-- **Avatar**: `hamidChefnaj.jpeg`
-- **Section**: Guides (`/guides`, `/category`, `/faq`)
-- **Personality**: Funny, witty, easy to talk to
-- **Role**: Expert on all Munich guides (housing, KVR, university, career)
-- **Features**:
-  - Access to all guide content
-  - Step-by-step procedure explanations
-  - Darija phrases for authentic vibes
+When our own pages have no answer, or the question is about something that changes (fees, deadlines), the assistant may search the web, limited to the official sites listed in `models.ts`.
 
-### 3. **Jmila** (Places Specialist)
+## What happens to a question
 
-- **Avatar**: `jmila.png`
-- **Section**: Map (`/map`)
-- **Personality**: Smart, concise, relaxing
-- **Role**: Helpful camel who knows all Munich spots
-- **Features**:
-  - Restaurant and food recommendations
-  - Place search and filtering
-  - Rating and verification info
+1. `validate-request.ts` checks the request, `attachments.ts` the files.
+2. `orchestrator.ts` classifies it: language (including Darija in either script), topic, and whether it is high-stakes.
+3. `retrieval.ts` finds our passages.
+4. The model answers, with more reasoning for high-stakes questions and documents.
+5. `trace-log.ts` logs which model, guides and tools were used. Never the question or the answer.
 
-### 4. **Hamza** (About Specialist)
+## Files
 
-- **Avatar**: `hamza.png`
-- **Section**: About (`/about`)
-- **Personality**: Passionate, technical, community-minded
-- **Role**: Project developer who answers about Atlas Munich
-- **Features**:
-  - Project information and history
-  - Technical stack details
-  - Contribution guidance
+| File                    | What it does                                                          |
+| ----------------------- | --------------------------------------------------------------------- |
+| `types.ts`              | Personas, their tone, and which page belongs to whom                  |
+| `prompt-builder.ts`     | `buildSystemPrompt`: shared rules, persona, today's date, page, facts |
+| `knowledge.ts`          | Guide text for the specialists                                        |
+| `tools.ts`              | What a persona can do besides talk, and who gets which tool           |
+| `orchestrator.ts`       | The steps above                                                       |
+| `retrieval.ts`          | Our passages for one question                                         |
+| `models.ts`             | Model tiers, and the official sites web search may read               |
+| `attachments.ts`        | Checks photos and PDFs on the server                                  |
+| `client-attachments.ts` | Shrinks photos in the browser before sending                          |
+| `trace-log.ts`          | What is logged about an answer                                        |
+| `validate-request.ts`   | Everything the route accepts from the browser                         |
+| `use-chatbot.ts`        | Client state: streaming, history, handoffs, errors                    |
 
-## 🏗️ Architecture
+The UI is in `src/components/chatbot/`, its texts under `chatbot` in `messages/`.
 
-### LLM Facade Pattern
+## The API
 
-The system uses a facade pattern with:
+`POST /api/chat` takes `{ messages, chatbotType, locale, currentPath, declinedHandoffs, userLocation, attachments }` and answers with an AI SDK UI message stream.
 
-- **Shared foundation**: Common principles, Darija phrases, response guidelines
-- **Personality sections**: Per-chatbot personality traits and behavior
-- **Context sections**: Per-chatbot knowledge base and capabilities
-- **Capabilities**: Specific actions each chatbot can perform
+| Status | Meaning                                                  |
+| ------ | -------------------------------------------------------- |
+| 400    | Not a valid request                                      |
+| 429    | Too many messages from one visitor; see `Retry-After`    |
+| 503    | Neither `AI_GATEWAY_API_KEY` nor `OPENAI_API_KEY` is set |
+| 413    | The attached files are too large                         |
 
-```
-src/chatbot/
-├── types.ts           # TypeScript definitions
-├── prompt-builder.ts  # LLM facade pattern implementation
-├── use-chatbot.ts     # React hook for chatbot state
-├── index.ts           # Exports
-└── prompts/
-    └── system-prompt.xml  # XML template reference
+A failure at the model provider arrives inside a 200 stream, as an `error` part.
 
-src/components/chatbot/
-├── Chatbot.tsx        # Main UI component
-├── ChatbotWrapper.tsx # Client-side wrapper
-└── index.ts           # Exports
+`GET /api/chat` says whether a key is configured. `/api/ask` is the same route under another name.
 
-src/app/api/chat/
-└── route.ts           # API endpoint for Gemini
-```
+`POST /api/ask/transcribe` turns a voice note into text (needs `OPENAI_API_KEY`). `POST /api/ask/feedback` reports a wrong answer by its trace id.
 
-## 🔧 Setup
+`scripts/eval-ask.mjs` asks a running server a few real questions and checks the answers.
 
-### 1. Environment Variables
+## Privacy
 
-Create a `.env.local` file:
-
-```env
-OPENAI_API_KEY=your_openai_api_key_here
-```
-
-Get your API key from: https://platform.openai.com/api-keys
-
-### 2. Add Avatar Images
-
-Place your chatbot avatars in `public/chatbot/`:
-
-- `zellija.jpeg` - Moroccan zellij tiles pattern
-- `hamidChefnaj.jpeg` - Hamid character
-- `jmila.png` - Camel character
-- `hamza.png` - Developer character
-
-### 3. Run the App
-
-```bash
-npm run dev
-```
-
-The chatbot will appear as a floating button in the bottom-right corner.
-
-## 🎨 UI Features
-
-- **Expandable/Collapsible**: Click the floating button to toggle
-- **Overlay Design**: Sits above all content, modular and non-intrusive
-- **Chatbot Tabs**: Switch between personas manually
-- **Auto-routing**: Zellija automatically routes to specialists
-- **Handoff Notifications**: Toast notifications during persona switches
-- **Suggested Questions**: Quick-start prompts for each persona
-- **Dark Mode Support**: Matches website theme
-- **Mobile Responsive**: Works on all screen sizes
-
-## 🌍 Internationalization
-
-The chatbot responds in the user's current language:
-
-- English (`en`)
-- French (`fr`)
-- German (`de`)
-
-All responses include natural Moroccan Darija phrases regardless of language.
-
-## 📡 API
-
-### POST `/api/chat`
-
-```typescript
-interface ChatRequest {
-  messages: Array<{
-    role: "user" | "assistant";
-    content: string;
-  }>;
-  chatbotType: "zellija" | "hamid" | "jmila" | "hamza";
-  locale: string;
-  currentPath?: string;
-}
-
-interface ChatResponse {
-  message: string;
-  navigation?: {
-    type: "navigate";
-    path: string;
-    targetChatbot: ChatbotType;
-    message: string;
-  };
-}
-```
-
-### GET `/api/chat`
-
-Health check endpoint returning chatbot status.
-
-## 🎯 UX Principles
-
-Following the project's UX philosophy:
-
-- **Clarity**: Simple, intuitive interface
-- **Speed**: Fast 150-300ms animations
-- **Non-intrusive**: Overlay design, no UI changes
-- **Mobile-first**: Responsive on all devices
-- **Immediate feedback**: Typing indicators, loading states
-- **Easy recovery**: Clear chat, switch personas
-
-## 🔮 Future Enhancements
-
-- [ ] Voice input support
-- [ ] Message persistence (localStorage)
-- [ ] Conversation export
-- [ ] Multi-language Darija phrases
-- [ ] More specialized personas
-- [ ] Analytics and feedback
+Conversations stay in the visitor's `localStorage`. Only the last 20 turns are sent. A location is sent only after the visitor shares it. Photos, PDFs and voice notes are passed on to the model and never stored; the browser keeps only the file names. If any of this changes, the privacy policy has to change with it.

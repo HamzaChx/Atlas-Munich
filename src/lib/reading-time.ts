@@ -1,3 +1,4 @@
+import { sectionBody } from "@/lib/guide-text";
 import type { Guide } from "@/types";
 
 /**
@@ -37,7 +38,7 @@ export function computeReadingTime(guide: Guide): number {
       (sum, sub) => sum + countWords(sub.content) + countWords(sub.title),
       0
     );
-    return total + countWords(section.content) + countWords(section.title) + subs;
+    return total + countWords(sectionBody(section)) + countWords(section.title) + subs;
   }, countWords(guide.summary));
 
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));

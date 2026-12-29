@@ -4,9 +4,8 @@
 // Atlas Munich Chatbot - React Hook
 // ============================================
 
-import { useState, useCallback, useRef, useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useState, useCallback, useRef, useEffect, useLayoutEffect } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { track } from "@vercel/analytics";
 import {
   readUIMessageStream,
@@ -21,20 +20,22 @@ import {
   type UITools,
 } from "ai";
 import {
-  ChatAttachmentInput,
-  ChatBlock,
-  ChatMessage,
-  ChatMessageTrace,
-  ChatbotType,
+  type ChatAttachmentInput,
+  type ChatBlock,
+  type ChatMessage,
+  type ChatMessageTrace,
+  type ChatbotType,
   getChatbotForPath,
   CHATBOT_CONFIG,
-  ChatbotNotification,
 } from "./types";
+// Locale-free on purpose: with the plain Next hooks, /fr/bureaucracy matched no
+// persona and a handoff dropped the reader back into English.
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { setPendingMessage } from "@/components/chatbot/chat-seed";
 import { getDeclinedHandoffs, addDeclinedHandoff } from "./declined-handoffs";
 import type {
+  CitedGuide,
   ProposeHandoffInput,
-  CiteGuideInput,
   RequestLocationInput,
   SuggestFollowUpsInput,
 } from "./tools";
@@ -48,20 +49,17 @@ interface UseChatbotOptions {
 
 interface UseChatbotReturn {
   messages: ChatMessage[];
+  /** False until the thread saved on this device has been read. */
+  restored: boolean;
   isLoading: boolean;
   error: string | null;
   currentChatbot: ChatbotType;
   chatbotConfig: (typeof CHATBOT_CONFIG)[ChatbotType];
-  notification: ChatbotNotification | null;
   isOpen: boolean;
-  showSuccessNotification: boolean;
   sendMessage: (content: string, attachments?: ChatAttachmentInput[]) => Promise<void>;
-  switchChatbot: (chatbot: ChatbotType) => void;
   clearMessages: () => void;
   toggleOpen: () => void;
   setIsOpen: (open: boolean) => void;
-  dismissNotification: () => void;
-  dismissSuccessNotification: () => void;
   confirmHandoff: (messageId: string) => void;
   denyHandoff: (messageId: string) => void;
   confirmLocationRequest: (messageId: string) => void;
@@ -70,7 +68,7 @@ interface UseChatbotReturn {
 
 // Generate unique ID
 function generateId(): string {
-  return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
 }
 
 // Per-bot conversation history, kept across visits on this device so closing
@@ -83,7 +81,16 @@ function loadStoredMessages(chatbot: ChatbotType): ChatMessage[] {
     const raw = window.localStorage.getItem(STORAGE_PREFIX + chatbot);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as Array<Omit<ChatMessage, "timestamp"> & { timestamp: string }>;
-    return parsed.map((msg) => ({ ...msg, timestamp: new Date(msg.timestamp) }));
+    // Leaving mid-answer stores a message that still claims to be streaming.
+    // Nothing will ever finish it, so it comes back as whatever had arrived.
+    return parsed
+      .filter((msg) => msg.blocks.length > 0)
+      .map((msg) => ({
+        ...msg,
+        isStreaming: false,
+        statusLabel: undefined,
+        timestamp: new Date(msg.timestamp),
+      }));
   } catch {
     return [];
   }
@@ -162,20 +169,20 @@ function partsToBlocks(parts: UIMessagePart<UIDataTypes, UITools>[]): ChatBlock[
     }
 
     if (toolName === "citeGuide") {
-      const input = part.input as Partial<CiteGuideInput> | undefined;
-      if (input?.slug && input?.title && input?.summary) {
-        blocks.push({
-          type: "guide-citation",
-          slug: input.slug,
-          title: input.title,
-          summary: input.summary,
-        });
-      }
+      // The title and summary come from our own data, so wait for them.
+      if (part.state !== "output-available") continue;
+      const guide = part.output as Partial<CitedGuide> | undefined;
+      if (!guide?.slug || !guide.title || !guide.summary) continue;
+      const { slug, title, summary } = guide;
+      const cited = blocks.some((block) => block.type === "guide-citation" && block.slug === slug);
+      if (!cited) blocks.push({ type: "guide-citation", slug, title, summary });
       continue;
     }
 
     if (toolName === "showWhatsAppFallback") {
-      blocks.push({ type: "display-whatsapp-qr", reason: "zero-confidence" });
+      if (!blocks.some((block) => block.type === "display-whatsapp-qr")) {
+        blocks.push({ type: "display-whatsapp-qr", reason: "zero-confidence" });
+      }
       continue;
     }
 
@@ -215,21 +222,34 @@ function partsToBlocks(parts: UIMessagePart<UIDataTypes, UITools>[]): ChatBlock[
   return blocks;
 }
 
-/** A short, named status for a tool call that hasn't resolved yet — shown in
-    place of an empty bubble instead of a bare spinner. Only the tools with a
-    real server-side lookup have a meaningful "in progress" phase; the
-    client-resolved ones (proposeHandoff, citeGuide, showWhatsAppFallback)
-    resolve instantly, so they're not covered here. */
-function statusLabelFromParts(parts: UIMessagePart<UIDataTypes, UITools>[]): string | undefined {
+/** Which lookup is still running, so an empty bubble can say what it is waiting
+    for. The tools that only draw a card resolve instantly and have no status. */
+function pendingLookup(
+  parts: UIMessagePart<UIDataTypes, UITools>[]
+): "searchingGuides" | "searchingPlaces" | "searchingOfficial" | undefined {
   for (const part of parts) {
     if (!isToolUIPart(part) || part.state === "output-available") continue;
     const toolName = getToolName(part);
-    if (toolName === "searchGuidesAndFaqs") return "Looking through guides…";
-    if (toolName === "searchPlaces") return "Checking the map with Jmila…";
-    if (toolName === "webSearch") return "Checking official Munich sources…";
+    if (toolName === "searchGuidesAndFaqs") return "searchingGuides";
+    if (toolName === "searchPlaces") return "searchingPlaces";
+    if (toolName === "webSearch") return "searchingOfficial";
   }
   return undefined;
 }
+
+/** What went wrong, as far as the reader can do something about it. */
+function failureKey(
+  status: number | undefined
+): "offline" | "rateLimited" | "unavailable" | "sendFailed" {
+  if (typeof navigator !== "undefined" && !navigator.onLine) return "offline";
+  if (status === 429) return "rateLimited";
+  if (status === 503) return "unavailable";
+  return "sendFailed";
+}
+
+/** The server only reads the last 20 turns and refuses very long requests, so
+    a thread kept for months must not be sent whole. */
+const SENT_HISTORY = 20;
 
 /** Adapts the response body (a JSON event / SSE stream) into the plain
     `ReadableStream<UIMessageChunk>` `readUIMessageStream` expects. */
@@ -256,6 +276,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
   const pathname = usePathname();
   const router = useRouter();
   const locale = useLocale();
+  const t = useTranslations("chatbot.ui");
 
   // Determine chatbot based on current path
   const getPageChatbot = useCallback((): ChatbotType => {
@@ -263,44 +284,41 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
     return getChatbotForPath(pathname);
   }, [pathname, options.initialChatbot]);
 
-  const [messages, setMessages] = useState<ChatMessage[]>(() =>
-    loadStoredMessages(getPageChatbot())
-  );
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [restored, setRestored] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [currentChatbot, setCurrentChatbot] = useState<ChatbotType>(getPageChatbot);
-  const [notification, setNotification] = useState<ChatbotNotification | null>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [showSuccessNotification, setShowSuccessNotification] = useState(false);
   const [declinedHandoffs, setDeclinedHandoffs] = useState<ChatbotType[]>(getDeclinedHandoffs);
   const geolocation = useGeolocation();
 
   // Track the previous path to detect navigation
   const previousPathRef = useRef<string>(pathname);
-  const wasRedirectedRef = useRef<boolean>(false);
 
   const abortControllerRef = useRef<AbortController | null>(null);
-  const notificationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   // Set while waiting on the browser's own permission prompt after the user
   // clicked "Share location" on a request-location card, so the async result
   // (granted, denied, or errored) can be traced back to that specific card.
   const pendingLocationMessageIdRef = useRef<string | null>(null);
 
-  // Show success notification when landing after a confirmed handoff
-  useEffect(() => {
-    if (wasRedirectedRef.current && previousPathRef.current !== pathname) {
-      wasRedirectedRef.current = false;
-      setShowSuccessNotification(true);
-      const timer = setTimeout(() => setShowSuccessNotification(false), 4000);
-      return () => clearTimeout(timer);
-    }
-  }, [pathname]);
-
   // Persist the active bot's thread as it grows, so a page navigation (or a
   // tab reload, or coming back tomorrow) doesn't lose it.
   useEffect(() => {
-    saveStoredMessages(currentChatbot, messages);
-  }, [currentChatbot, messages]);
+    // Before the saved thread is back, `messages` is empty and would erase it.
+    if (restored) saveStoredMessages(currentChatbot, messages);
+  }, [restored, currentChatbot, messages]);
+
+  // The server cannot know the saved thread, so reading it in the initial state
+  // made the first render differ from the page's HTML. A layout effect puts it
+  // back before anything is painted.
+  useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMessages(loadStoredMessages(getPageChatbot()));
+    setRestored(true);
+    // Only on mount: navigation is handled just below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // When path changes, switch to the new page's chatbot and load *that
   // bot's* saved thread instead of wiping it — a confirmed handoff seeds this
@@ -318,20 +336,10 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
     }
   }, [pathname, getPageChatbot]);
 
-  // Cleanup on unmount. Deliberately doesn't abort an in-flight
-  // abortControllerRef request here: React Strict Mode fake-unmounts every
-  // component once on initial mount in dev, and a request kicked off by the
-  // very same mount (e.g. the pending-handoff auto-send below) would get
-  // silently cancelled before it could ever resolve. React 18 already no-ops
-  // state updates on a truly unmounted component, so skipping the abort costs
-  // nothing but an occasional wasted response.
-  useEffect(() => {
-    return () => {
-      if (notificationTimeoutRef.current) {
-        clearTimeout(notificationTimeoutRef.current);
-      }
-    };
-  }, []);
+  // An unmount deliberately does not abort the request in flight. Strict Mode
+  // fake-unmounts every component once in dev, so a request kicked off by that
+  // same mount (the pending-handoff auto-send) would be cancelled before it
+  // could resolve. React ignores state updates after a real unmount.
 
   const sendMessage = useCallback(
     async (content: string, attachments?: ChatAttachmentInput[]) => {
@@ -345,11 +353,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
       }
       abortControllerRef.current = new AbortController();
 
-      const displayText =
-        trimmed ||
-        (attachments && attachments.length === 1
-          ? `Attached ${attachments[0].name || "document"}`
-          : `Attached ${attachments?.length ?? 0} files`);
+      const displayText = trimmed || t("attachedFiles", { count: attachments?.length ?? 0 });
 
       // Add user message (keep only filenames in state/localStorage, never raw bytes)
       const userMessage: ChatMessage = {
@@ -367,9 +371,10 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
 
       // Tracked outside the try so a failed stream can clean up its placeholder
       let assistantId: string | null = null;
+      let failedStatus: number | undefined;
 
       try {
-        const apiMessages = [...messages, userMessage].map((msg) => ({
+        const apiMessages = [...messages, userMessage].slice(-SENT_HISTORY).map((msg) => ({
           role: msg.role,
           content: blocksToText(msg.blocks),
         }));
@@ -392,7 +397,8 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
         });
 
         if (!response.ok || !response.body) {
-          throw new Error("Failed to get response");
+          failedStatus = response.status;
+          throw new Error(`Chat request failed with ${response.status}`);
         }
 
         const traceId = response.headers.get("x-atlas-trace-id");
@@ -426,20 +432,33 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
         setMessages((prev) => [...prev, assistantMessage]);
 
         const chunkStream = toUIMessageChunkStream(response.body);
+        // A provider failure arrives inside a 200 stream. Without a handler it
+        // is swallowed and the reader is left with an empty bubble.
+        let streamError: unknown;
+        let received = false;
 
         let firstUpdate = true;
-        for await (const uiMessage of readUIMessageStream<UIMessage>({ stream: chunkStream })) {
+        const updates = readUIMessageStream<UIMessage>({
+          stream: chunkStream,
+          onError: (cause) => {
+            streamError = cause;
+          },
+        });
+        for await (const uiMessage of updates) {
           if (firstUpdate) {
             firstUpdate = false;
             setIsLoading(false);
           }
           const blocks = partsToBlocks(uiMessage.parts);
-          const statusLabel =
-            blocks.length === 0 ? statusLabelFromParts(uiMessage.parts) : undefined;
+          received = blocks.length > 0;
+          const lookup = received ? undefined : pendingLookup(uiMessage.parts);
+          const statusLabel = lookup && t(lookup);
           setMessages((prev) =>
             prev.map((msg) => (msg.id === id ? { ...msg, blocks, statusLabel } : msg))
           );
         }
+
+        if (streamError || !received) throw streamError ?? new Error("The answer was empty");
 
         setMessages((prev) =>
           prev.map((msg) =>
@@ -460,14 +479,14 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
           );
         }
 
-        if (cancelled) return; // Request was cancelled
-        setError("Failed to send message. Please try again.");
+        if (cancelled) return;
+        setError(t(failureKey(failedStatus)));
         console.error("Chat error:", err);
       } finally {
         setIsLoading(false);
       }
     },
-    [messages, currentChatbot, locale, pathname, isLoading, declinedHandoffs, geolocation.coords]
+    [messages, currentChatbot, locale, pathname, isLoading, declinedHandoffs, geolocation.coords, t]
   );
 
   /** Finds the (single) request-location block in a message and applies an updater to it. */
@@ -521,7 +540,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
 
     if (geolocation.status === "granted") {
       updateLocationBlock(messageId, (block) => ({ ...block, status: "granted" }));
-      sendMessage("Use my current location");
+      sendMessage(t("useMyLocation"));
     } else {
       updateLocationBlock(messageId, (block) => ({ ...block, status: "denied" }));
     }
@@ -564,15 +583,15 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
       updateHandoffBlock(messageId, (block) => ({ ...block, status: "confirmed" }));
       track("chat_handoff", { from: currentChatbot, to: handoff.chatbot });
 
-      setPendingMessage(handoff.chatbot, `(Continuing from Zellija) ${handoff.reason}`);
+      setPendingMessage(handoff.chatbot, t("continuing", { reason: handoff.reason }));
 
       const targetPath = assistants.find((a) => a.chatbot === handoff.chatbot)?.chatPath;
       if (!targetPath) return;
-      wasRedirectedRef.current = true;
-      setCurrentChatbot(handoff.chatbot);
+      // The persona changes with the page, not here: switching it now would save
+      // this thread over the one the reader already has with the specialist.
       router.push(targetPath);
     },
-    [messages, currentChatbot, router, updateHandoffBlock]
+    [messages, currentChatbot, router, updateHandoffBlock, t]
   );
 
   const denyHandoff = useCallback(
@@ -591,23 +610,12 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
     [messages, currentChatbot, updateHandoffBlock]
   );
 
-  // Dismiss success notification
-  const dismissSuccessNotification = useCallback(() => {
-    setShowSuccessNotification(false);
-  }, []);
-
-  const switchChatbot = useCallback((chatbot: ChatbotType) => {
-    setCurrentChatbot(chatbot);
-  }, []);
-
   const clearMessages = useCallback(() => {
+    abortControllerRef.current?.abort();
     saveStoredMessages(currentChatbot, []);
     setMessages([]);
     setError(null);
-    // Reset to current page's chatbot when clearing
-    const pageBot = getChatbotForPath(pathname);
-    setCurrentChatbot(pageBot);
-  }, [pathname, currentChatbot]);
+  }, [currentChatbot]);
 
   const toggleOpen = useCallback(() => {
     setIsOpen((prev) => {
@@ -625,29 +633,18 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
     [currentChatbot]
   );
 
-  const dismissNotification = useCallback(() => {
-    setNotification(null);
-    if (notificationTimeoutRef.current) {
-      clearTimeout(notificationTimeoutRef.current);
-    }
-  }, []);
-
   return {
     messages,
+    restored,
     isLoading,
     error,
     currentChatbot,
     chatbotConfig: CHATBOT_CONFIG[currentChatbot],
-    notification,
     isOpen,
-    showSuccessNotification,
     sendMessage,
-    switchChatbot,
     clearMessages,
     toggleOpen,
     setIsOpen: trackedSetIsOpen,
-    dismissNotification,
-    dismissSuccessNotification,
     confirmHandoff,
     denyHandoff,
     confirmLocationRequest,

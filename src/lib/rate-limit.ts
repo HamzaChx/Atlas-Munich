@@ -1,14 +1,27 @@
 /**
- * Rate limiter for the chat / ask API endpoints.
+ * Rate limiter for our API routes.
  *
- * Uses distributed Upstash Redis REST when `UPSTASH_REDIS_REST_URL` and
- * `UPSTASH_REDIS_REST_TOKEN` are configured (shared state across all Vercel
- * serverless instances), and falls back automatically to an in-memory
- * per-instance limiter for local dev or Fluid Compute without Redis.
+ * The routes that cost money at the model provider use the distributed
+ * version: Upstash Redis REST when `UPSTASH_REDIS_REST_URL` and
+ * `UPSTASH_REDIS_REST_TOKEN` are set (shared state across all Vercel
+ * instances), and otherwise the in-memory, per-instance limiter below, which
+ * catches the common case of a single client hammering an endpoint.
  */
 
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_REQUESTS_PER_WINDOW = 20;
+/**
+ * One allowance per route, so searching never uses up someone's chat turns.
+ * Search is generous because the box asks again after every typing pause, and
+ * a whole student residence can share one address.
+ */
+const LIMITS = {
+  chat: { windowMs: 10 * 60 * 1000, max: 20 },
+  directions: { windowMs: 60 * 1000, max: 30 },
+  search: { windowMs: 60 * 1000, max: 120 },
+  transcribe: { windowMs: 10 * 60 * 1000, max: 20 },
+  feedback: { windowMs: 10 * 60 * 1000, max: 20 },
+} as const;
+
+export type RateLimitedRoute = keyof typeof LIMITS;
 
 type Bucket = { count: number; resetAt: number };
 
@@ -30,30 +43,28 @@ function sweep(now: number) {
 export interface RateLimitResult {
   allowed: boolean;
   remaining: number;
-  resetAt: number;
+  /** Whole seconds until the window resets, never below 1. */
+  retryAfterSeconds: number;
 }
 
-export function checkRateLimit(identifier: string): RateLimitResult {
+export function checkRateLimit(route: RateLimitedRoute, identifier: string): RateLimitResult {
   const now = Date.now();
   sweep(now);
 
-  const existing = buckets.get(identifier);
-
-  if (!existing || existing.resetAt <= now) {
-    const resetAt = now + WINDOW_MS;
-    buckets.set(identifier, { count: 1, resetAt });
-    return { allowed: true, remaining: MAX_REQUESTS_PER_WINDOW - 1, resetAt };
+  const { windowMs, max } = LIMITS[route];
+  const key = `${route}:${identifier}`;
+  let bucket = buckets.get(key);
+  if (!bucket || bucket.resetAt <= now) {
+    bucket = { count: 0, resetAt: now + windowMs };
+    buckets.set(key, bucket);
   }
 
-  if (existing.count >= MAX_REQUESTS_PER_WINDOW) {
-    return { allowed: false, remaining: 0, resetAt: existing.resetAt };
-  }
-
-  existing.count += 1;
+  const allowed = bucket.count < max;
+  if (allowed) bucket.count += 1;
   return {
-    allowed: true,
-    remaining: MAX_REQUESTS_PER_WINDOW - existing.count,
-    resetAt: existing.resetAt,
+    allowed,
+    remaining: max - bucket.count,
+    retryAfterSeconds: Math.max(1, Math.ceil((bucket.resetAt - now) / 1000)),
   };
 }
 
@@ -62,16 +73,19 @@ export function checkRateLimit(identifier: string): RateLimitResult {
  * Falls back cleanly to in-memory `checkRateLimit` when Upstash env vars are
  * absent or if Redis encounters a transient network error.
  */
-export async function checkRateLimitDistributed(identifier: string): Promise<RateLimitResult> {
+export async function checkRateLimitDistributed(
+  route: RateLimitedRoute,
+  identifier: string
+): Promise<RateLimitResult> {
+  const { windowMs, max } = LIMITS[route];
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
 
   if (!url || !token) {
-    return checkRateLimit(identifier);
+    return checkRateLimit(route, identifier);
   }
 
-  const key = `atlas:rl:ask:${identifier}`;
-  const now = Date.now();
+  const key = `atlas:rl:${route}:${identifier}`;
 
   try {
     const res = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
@@ -82,32 +96,27 @@ export async function checkRateLimitDistributed(identifier: string): Promise<Rat
       },
       body: JSON.stringify([
         ["INCR", key],
-        ["PEXPIRE", key, WINDOW_MS, "NX"],
+        ["PEXPIRE", key, windowMs, "NX"],
         ["PTTL", key],
       ]),
       signal: AbortSignal.timeout(1500),
     });
 
     if (!res.ok) {
-      return checkRateLimit(identifier);
+      return checkRateLimit(route, identifier);
     }
 
     const data = (await res.json()) as Array<{ result?: number }>;
     const count = Number(data?.[0]?.result ?? 1);
-    const ttlMs = Number(data?.[2]?.result ?? WINDOW_MS);
-    const resetAt = now + (ttlMs > 0 ? ttlMs : WINDOW_MS);
-
-    if (count > MAX_REQUESTS_PER_WINDOW) {
-      return { allowed: false, remaining: 0, resetAt };
-    }
+    const ttlMs = Number(data?.[2]?.result ?? windowMs);
 
     return {
-      allowed: true,
-      remaining: Math.max(0, MAX_REQUESTS_PER_WINDOW - count),
-      resetAt,
+      allowed: count <= max,
+      remaining: Math.max(0, max - count),
+      retryAfterSeconds: Math.max(1, Math.ceil((ttlMs > 0 ? ttlMs : windowMs) / 1000)),
     };
   } catch {
-    return checkRateLimit(identifier);
+    return checkRateLimit(route, identifier);
   }
 }
 

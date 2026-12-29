@@ -9,6 +9,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { experimental_transcribe as transcribe } from "ai";
 import { openai } from "@ai-sdk/openai";
+import { logFailure } from "@/lib/log-failure";
 import { checkRateLimitDistributed, getClientIdentifier } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
@@ -32,15 +33,14 @@ const MAX_AUDIO_BYTES = 3.5 * 1024 * 1024;
 export async function POST(request: NextRequest) {
   try {
     const clientId = getClientIdentifier(request.headers);
-    const rateLimit = await checkRateLimitDistributed(`transcribe:${clientId}`);
+    const rateLimit = await checkRateLimitDistributed("transcribe", clientId);
     if (!rateLimit.allowed) {
-      const retryAfterSeconds = Math.max(1, Math.ceil((rateLimit.resetAt - Date.now()) / 1000));
       return NextResponse.json(
         { error: "Too many transcription requests. Please slow down." },
         {
           status: 429,
           headers: {
-            "Retry-After": String(retryAfterSeconds),
+            "Retry-After": String(rateLimit.retryAfterSeconds),
             "X-RateLimit-Remaining": "0",
           },
         }
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
     if (!process.env.OPENAI_API_KEY) {
       return NextResponse.json(
         { error: "OPENAI_API_KEY is required for audio transcription." },
-        { status: 500 }
+        { status: 503 }
       );
     }
 
@@ -99,7 +99,7 @@ export async function POST(request: NextRequest) {
       durationInSeconds: result.durationInSeconds ?? null,
     });
   } catch (error) {
-    console.error("Audio transcription error:", error);
+    logFailure("Audio transcription error:", error);
     return NextResponse.json({ error: "Failed to transcribe audio." }, { status: 500 });
   }
 }

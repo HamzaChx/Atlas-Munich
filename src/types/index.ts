@@ -9,6 +9,7 @@ export type CategoryKey =
   | "university-life"
   | "halal-food"
   | "career"
+  | "health-insurance"
   | "useful-apps";
 
 // Tags for filtering content
@@ -30,7 +31,7 @@ export interface Category {
   key: CategoryKey;
   title: string;
   description: string;
-  icon: string; // lucide icon name
+  icon: string; // icon name
   color: string; // tailwind gradient classes
   image?: string;
 }
@@ -49,8 +50,16 @@ export type HubKey = "map" | "lifestyle" | "community" | "guide";
 // ============================================
 export interface GuideSection {
   id: string;
+  /** What the reader does here, verb first: "Register your address". */
   title: string;
+  /**
+   * The section in one or two sentences, set above the detail. A reader who
+   * only skims these should still come away with the right thing to do.
+   */
+  answer: string;
   content: string;
+  /** One mistake that is expensive or cannot be undone, with its consequence. */
+  warning?: string;
   subsections?: {
     id: string;
     title: string;
@@ -91,9 +100,24 @@ export interface GuideDossier {
   action?: { title: string; url: string };
 }
 
+/**
+ * Something that changes on a known date, or is announced but not law yet.
+ * Shown at the top of the guide so a reader sees the new figure before the old
+ * one catches them out. Fold it into the prose and drop it once it is old news.
+ */
+export interface GuideUpdate {
+  id: string;
+  /** ISO date it takes effect. Left out while it is only planned. */
+  from?: string;
+  text: string;
+}
+
 export interface Guide {
   slug: string;
   title: string;
+  /** The title for search engines and shared links, where the page itself does
+      not say which city it is about. Falls back to `title`. */
+  metaTitle?: string;
   summary: string;
   categoryKey: CategoryKey;
   tags: ContentTag[];
@@ -110,6 +134,9 @@ export interface Guide {
   primarySource: { title: string; url: string };
   readingTime: number; // minutes
   featured?: boolean;
+  /** The sections are steps to follow in order, so the page numbers them. */
+  ordered?: boolean;
+  updates?: GuideUpdate[];
   sections: GuideSection[];
   faqs?: FAQ[];
   resources?: ResourceLink[];
@@ -132,6 +159,12 @@ export interface FAQ {
    */
   hub?: HubKey;
   tags?: ContentTag[];
+}
+
+/** The prose of one FAQ in another language, matched to the English by id. */
+export interface FaqTranslation {
+  question: string;
+  answer: string;
 }
 
 // ============================================
@@ -244,7 +277,9 @@ export interface AppRecommendation {
 export interface GuideSectionTranslation {
   id: string;
   title: string;
+  answer: string;
   content: string;
+  warning?: string;
   subsections?: {
     id: string;
     title: string;
@@ -254,7 +289,9 @@ export interface GuideSectionTranslation {
 
 export interface GuideTranslation {
   title: string;
+  metaTitle?: string;
   summary: string;
+  updates?: { id: string; text: string }[];
   sections: GuideSectionTranslation[];
   faqs?: {
     id: string;

@@ -13,14 +13,11 @@
     "askAtlasAi": "Ask Atlas",
     "askAtlasAiDesc": "Get a personal answer from a helper",
     "closeSearch": "Close search",
-    "toggleTheme": "Toggle Theme",
     "tools": "Tools",
     "ask": "Ask",
-    "more": "More",
     "moreTitle": "Menu",
     "closeMenu": "Close menu",
     "language": "Language",
-    "appearance": "Appearance",
     "installApp": "Install Atlas Munich",
     "installDesc": "Add it to your home screen and use it offline.",
     "install": "Install",
@@ -30,108 +27,39 @@
     "installHelpClose": "Close install instructions",
     "notNow": "Not now",
     "map": "Map",
-    "essentials": "Essentials",
-    "lifestyle": "Lifestyle",
-    "settings": "Settings",
-    "aboutAria": "About Atlas Munich"
+    "lifestyle": "Lifestyle"
   },
   "home": {
-    "heroTitle": "Pour the tea.",
-    "heroTitleHighlight": "We'll walk you through Munich.",
-    "heroSubtitle": "Guides, a map, and people who stood exactly where you are standing now. Made by Moroccans in Munich.",
-    "stats": {
-      "guides": "Guides",
-      "places": "Places",
-      "faqsAnswered": "FAQs Answered",
-      "free": "Free"
+    "heroTitle": "New in Munich?",
+    "heroTitleReply": "So were we.",
+    "heroSubtitle": "Guides, halal places and a community, from Moroccans who live here.",
+    "heroCta": "Your first 30 days",
+    "firstMonth": "Your first 30 days",
+    "popular": "Popular",
+    "doorsTitle": "Explore by topic",
+    "allGuides": "All guides",
+    "mapTopic": "City map",
+    "topicHints": {
+      "rent-housing": "Flats, deposits, contracts",
+      "kvr-residence": "Anmeldung, residence permit",
+      "health-insurance": "Insurance, doctors",
+      "university-life": "Enrolment, fees, ticket",
+      "career": "Student jobs, tax return",
+      "map": "Halal food, mosques"
     },
-    "categories": {
-      "badge": "Find your way",
-      "title": "Everything you need,",
-      "titleHighlight": " in one place",
-      "subtitle": "Real guides for the things that actually trip people up, written by those who've done it.",
-      "browseAll": "Browse All Guides"
+    "showcase": {
+      "community": {
+        "label": "Community",
+        "title": "The WhatsApp group"
+      }
     },
-    "toolsSpotlight": {
-      "badge": "Get help",
-      "title": "Help with the hard parts",
-      "subtitle": "Four helpers who know Munich. Paste a listing, describe your situation, ask in your own words.",
-      "cta": "Meet the helpers",
-      "housingTool": "Finding a place to live",
-      "housingToolDesc": "Paste a listing, get a German application that gets replies",
-      "housingToolStatus": "Live",
-      "bureaucracyTool": "Getting registered",
-      "bureaucracyToolDesc": "Anmeldung and the KVR, step by step",
-      "bureaucracyToolStatus": "Live",
-      "academicTool": "Writing and researching",
-      "academicToolDesc": "Structure a paper or thesis at TUM or LMU",
-      "academicToolStatus": "Live"
-    },
-    "community": {
-      "badge": "Our story",
-      "title": "Making Munich Feel",
-      "titleHighlight": " Like Home",
-      "description1": "We know the struggle, navigating German bureaucracy, finding halal food, understanding university systems, and feeling a bit lost in a new city.",
-      "description2": "That's why we built",
-      "atlasName": "Atlas Munich",
-      "description3": ", a collective knowledge base where every tip, every guide, and every hidden gem comes from people who've walked the same path.",
-      "aboutCommunity": "About Our Community",
-      "commonQuestions": "Common Questions"
-    },
-    "cta": {
-      "badge": "Open Source",
-      "title": "Help Us Grow This",
-      "titleHighlight": "Knowledge Hub",
-      "description": "Every correction, every new guide, every shared experience helps the next Moroccan arriving in Munich. Your knowledge is valuable, share it with the community.",
-      "contributeGithub": "Contribute on GitHub",
-      "learnHow": "Learn How",
-      "freeForever": "100% Free Forever",
-      "communityDriven": "Community Driven",
-      "madeWithLove": "Made with Love"
-    },
-    "builtTogether": "Built Together",
-    "byTheCommunity": "By the community, for the community",
-    "moroccanRoots": "Moroccan Roots",
-    "authenticGuidance": "Authentic guidance",
-    "munichLife": "Munich Life",
-    "localExpertise": "Local expertise",
     "featured": {
-      "title": "Start with these",
-      "viewAll": "All guides",
       "minRead": "min read"
-    },
-    "launchPlaceholder": "Paste a WG listing and get a German application…",
-    "intents": {
-      "flat": "A flat",
-      "paperwork": "Paperwork",
-      "paperworkPrompt": "How do I do my Anmeldung in Munich?",
-      "halalFood": "Halal food",
-      "uni": "Uni stuff",
-      "uniPrompt": "How do I get started with my studies in Munich?"
-    },
-    "quick": {
-      "badge": "Where do you want to start?",
-      "map": "Find places",
-      "ask": "Ask questions",
-      "career": "Find work"
-    },
-    "welcome": {
-      "title": "You are welcome here",
-      "subtitle": "Built by Moroccans in Munich, for whoever arrives next."
-    },
-    "heroVideo": {
-      "pause": "Pause the film",
-      "play": "Play the film"
     }
   },
   "places": {
-    "badge": "Verified Places",
-    "title": "Places",
-    "titleHighlight": "Directory",
-    "subtitle": "Halal restaurants, Moroccan groceries, mosques, study spots, and more, all verified by our community.",
-    "searchPlaceholder": "Search places by name, tag, or location...",
+    "searchPlaceholder": "Search a place, dish or street",
     "filters": {
-      "all": "All",
       "restaurants": "Restaurants",
       "cafes": "Cafés",
       "butchers": "Butchers",
@@ -143,28 +71,17 @@
       "leisure": "Leisure",
       "parks": "Parks"
     },
-    "advancedFilters": {
-      "price": "Price",
-      "district": "District",
-      "allDistricts": "All districts",
-      "cuisine": "Cuisine",
-      "allCuisines": "All cuisines"
-    },
     "location": {
       "button": "Near me",
       "locating": "Locating…",
       "consentDescription": "Used in your browser to sort and filter places by distance, which never leaves your device. If you ask for directions, the start and end points are sent through our server to a routing service to draw the road route. They are never stored or linked to you, and you can turn this off any time.",
       "allow": "Allow location",
-      "notNow": "Not now",
-      "turnOff": "Turn off",
-      "radiusLabel": "Within",
-      "radiusAny": "Any distance",
-      "radiusUpTo": "Within {km} km",
       "away": "{distance} away",
       "errorDenied": "Location access was denied. Enable it in your browser's site settings to use this.",
       "errorUnavailable": "Location isn't available on this device or browser.",
       "errorTimeout": "Finding your location took too long. Try again.",
-      "errorGeneric": "Something went wrong finding your location. Try again."
+      "errorGeneric": "Something went wrong finding your location. Try again.",
+      "nearest": "Nearest {count}"
     },
     "cuisines": {
       "turkish": "Turkish",
@@ -187,25 +104,7 @@
     },
     "results": {
       "place": "place",
-      "places": "places",
-      "in": "in",
-      "matching": "matching",
-      "clearFilters": "Clear filters"
-    },
-    "viewMode": {
-      "map": "Map",
-      "browse": "Browse"
-    },
-    "category": {
-      "restaurant": "Restaurant",
-      "cafe": "Café",
-      "grocery": "Grocery Store",
-      "bakery": "Bakery",
-      "butcher": "Butcher",
-      "mosque": "Mosque",
-      "study-spot": "Study Spot",
-      "cowork": "Coworking",
-      "barber": "Barber Shop"
+      "places": "places"
     },
     "map": {
       "legend": "On the map",
@@ -219,17 +118,11 @@
     "noResults": "No places found",
     "noResultsDescription": "Try adjusting your search or filters.",
     "cta": {
-      "icon": "🍽️",
-      "title": "Know a great place?",
-      "description": "Help us grow our directory by suggesting new halal restaurants, groceries, or community spots.",
+      "title": "Know a place we missed?",
       "button": "Suggest a place"
     },
     "card": {
-      "website": "Website",
-      "directions": "Directions",
-      "verified": "Verified",
-      "instagram": "Instagram",
-      "call": "Call"
+      "directions": "Directions"
     },
     "directions": {
       "locationNeeded": "Turn on location to draw the route here.",
@@ -245,7 +138,6 @@
     "trip": {
       "title": "Plan a trip",
       "hint": "Pick up to {max} places and we will put them in a sensible order.",
-      "add": "Add to trip",
       "remove": "Remove from trip",
       "inTrip": "In your trip",
       "clear": "Clear trip",
@@ -253,14 +145,18 @@
       "oneStop": "1 stop",
       "total": "{distance} total",
       "openInMaps": "Open route in Maps",
-      "empty": "No stops yet. Add a place to start planning.",
       "liveRouting": "Distances follow the actual roads.",
       "estimate": "Distances are straight-line estimates, not live routing.",
       "leg": "{distance}"
     },
-    "directory": {
-      "title": "Every place on the map",
-      "subtitle": "All {count} places, grouped by type. Pick a name to find it on the map."
+    "clearSearch": "Clear search",
+    "topicsLabel": "Choose what to see on the map",
+    "topics": {
+      "food": "Halal food",
+      "groceries": "Butchers and groceries",
+      "mosques": "Mosques",
+      "study": "Cafés and study",
+      "leisure": "Free time"
     }
   },
   "guides": {
@@ -268,27 +164,20 @@
     "title": "Your Complete",
     "titleHighlight": "Munich Playbook",
     "subtitle": "From your first day to feeling at home, comprehensive guides written by",
-    "subtitleHighlight": " Moroccans who've been there",
     "searchPlaceholder": "Search for apartment tips, visa info, halal food...",
     "stats": {
-      "categories": "Categories",
-      "totalGuides": "Total Guides",
-      "communityVerified": "Community Verified"
+      "categories": "Categories"
     },
     "categoriesSection": {
       "badge": "Browse by Topic",
-      "title": "Explore Categories",
-      "advancedSearch": "Advanced Search"
+      "title": "Explore Categories"
     },
     "cta": {
       "title": "Can't Find What You Need?",
-      "description": "Our guides are constantly growing. If you have knowledge to share or need help, join our community.",
-      "browseFaqs": "Browse FAQs",
-      "contributeGuide": "Contribute a Guide"
+      "description": "Our guides are constantly growing. If you have knowledge to share or need help, join our community."
     },
     "callout": {
-      "title": "Heads up: info may change",
-      "body": "We work hard to keep these guides fresh, but details can go out of date. Treat them as a starting point, and if you spot something that changed, tell us so we can fix it."
+      "title": "Heads up: info may change"
     },
     "list": {
       "title": "All guides"
@@ -301,14 +190,11 @@
     "noResultsDescription": "Try another search or browse all topics."
   },
   "faq": {
-    "badge": "Questions Answered",
-    "title": "Frequently Asked",
-    "titleHighlight": "Questions",
+    "headline": "Everyone asks this",
+    "title": "Frequently asked questions",
     "subtitle": "Quick answers to common questions about living in Munich as a Moroccan student or professional.",
-    "topics": "Topics",
-    "general": "Getting Started",
-    "generalDescription": "The essentials for your first weeks, plus food and daily life in Munich.",
-    "searchPlaceholder": "Search questions...",
+    "general": "Getting started",
+    "searchPlaceholder": "Search questions",
     "filters": {
       "all": "All"
     },
@@ -318,159 +204,79 @@
       "for": "for",
       "clearFilters": "Clear filters"
     },
-    "cta": {
-      "title": "Can't find what you're looking for?",
-      "description": "Check our detailed guides or reach out to the community.",
-      "browseGuides": "Browse Guides",
-      "contactUs": "Contact Us"
-    },
     "noResults": "No questions found",
-    "noResultsDescription": "Try another search or browse all categories.",
-    "openGuides": "Browse the guides"
+    "noResultsDescription": "Try another word or choose a topic",
+    "openGuides": "Browse the guides",
+    "topics": "Topics"
   },
   "about": {
-    "badge": "Community Project",
-    "title": "About",
-    "titleHighlight": "Atlas Munich",
-    "subtitle": "Atlas Munich is a community guide built to reduce the friction of arriving in Munich, especially for Moroccan students navigating bureaucracy, housing, and daily life.",
-    "howToContribute": "How to Contribute",
-    "getInTouch": "Get in Touch",
-    "manifesto": {
-      "badge": "Built for newcomers",
-      "title": "A guide that feels like a friend",
-      "description": "We focus on practical steps, real experiences, and small details that make Munich easier to navigate.",
-      "items": {
-        "practical": "Practical, step-by-step",
-        "practicalDesc": "No fluff, just what works.",
-        "studentAware": "Student-aware",
-        "studentAwareDesc": "LMU/TUM realities, deadlines, and systems.",
-        "openSource": "Open source",
-        "openSourceDesc": "Anyone can improve it, transparently."
-      }
-    },
+    "howToContribute": "How to contribute",
     "story": {
-      "badge": "Our Story",
-      "title": "Why We Built This",
-      "p1": "Moving to Munich as a Moroccan student or professional can be overwhelming. The bureaucracy is complex, finding housing is challenging, and figuring out where to find halal food takes time.",
-      "p2Start": "Atlas Munich was born from this experience.",
-      "p2End": " We wanted to create a single, trusted resource that answers all the questions newcomers have, the same questions we once had.",
-      "p3": "Today, Atlas Munich is a growing collection of guides, tips, and resources maintained by volunteers who have been through it all and want to help others do the same."
-    },
-    "values": {
-      "badge": "What We Believe",
-      "title": "Our Values",
-      "communityFirst": "Community First",
-      "communityFirstDesc": "Built by Moroccans in Munich, for Moroccans in Munich. Every piece of advice comes from real experience.",
-      "accuracyMatters": "Accuracy Matters",
-      "accuracyMattersDesc": "We verify information regularly and update guides to reflect the latest processes and requirements.",
-      "openAndFree": "Open & Free",
-      "openAndFreeDesc": "All content is free and open source. We believe knowledge should be accessible to everyone."
+      "p1": "Moving to Munich as a Moroccan student means paperwork in German, a hard search for a flat, and not knowing where to find halal food.",
+      "p2": "We wrote down what worked for us. Volunteers keep the guides up to date, and the project is free and open source."
     },
     "contribute": {
-      "badge": "Get Involved",
-      "title": "How to Contribute",
-      "description": "Atlas Munich is open source and community-driven. Here's how you can help:",
-      "suggestUpdates": "Suggest Updates",
-      "suggestUpdatesDesc": "Found outdated info? Know a better way? Reach out to us!",
-      "contactUs": "Contact Us",
-      "spreadTheWord": "Spread the Word",
-      "spreadTheWordDesc": "Share Atlas Munich with other Moroccans coming to Munich. Word of mouth helps!",
-      "github": "GitHub",
-      "githubDesc": "Star the repo, report a bug, or open a pull request.",
+      "title": "How to contribute",
+      "suggestUpdates": "Suggest an update",
+      "contactUs": "Write to us",
+      "spreadTheWord": "Spread the word",
+      "github": "Work on the code",
       "share": "Share"
     },
     "contributors": {
-      "badge": "The Team",
-      "title": "Contributors",
-      "you": "You?",
-      "joinTeam": "Join the team!",
-      "contributeOnGithub": "Contribute on GitHub"
-    }
+      "contributeOnGithub": "Open GitHub",
+      "roles": {
+        "hamza": "Founder & Community Lead",
+        "mohamed": "AI & Technology Lead"
+      },
+      "website": "Website"
+    },
+    "headline": "We were new here too"
   },
   "categories": {
     "rent-housing": {
-      "title": "Rent & Housing",
-      "description": "Find apartments, understand rental contracts, navigate the Munich housing market, and avoid scams."
+      "title": "Housing",
+      "description": "Finding a flat, what a landlord may ask, rental contracts, and how to avoid scams."
     },
     "kvr-residence": {
-      "title": "KVR & Residence Permit",
-      "description": "City registration (Anmeldung), residence permits, visa extensions, and all bureaucratic procedures."
+      "title": "Paperwork",
+      "description": "Your first 30 days, registering your address (Anmeldung), residence permits at the KVR, and changing your studies."
+    },
+    "health-insurance": {
+      "title": "Health",
+      "description": "Student health insurance, finding a doctor, on-call numbers, and mental health support."
     },
     "university-life": {
-      "title": "University Life",
-      "description": "Student ID, semester tickets, course registration, libraries, and campus resources."
+      "title": "Study",
+      "description": "Fees, student card, transport ticket, course registration, libraries, and where to get help."
     },
     "career": {
-      "title": "Career & Jobs",
-      "description": "Job search, internships, Werkstudent positions, CV tips, and networking events."
+      "title": "Work",
+      "description": "Student jobs, staying after graduation, the EU Blue Card, and your first tax return."
     },
     "useful-apps": {
-      "title": "Useful Apps & Tools",
-      "description": "Essential apps for transport, banking, communication, and daily life in Munich."
+      "title": "Daily life",
+      "description": "Letters, contracts and scams, plus the apps for transport, banking and daily life."
     }
   },
   "categoryPage": {
-    "categoryLabel": "Category",
-    "guidesSingular": "Guide",
-    "guidesPlural": "Guides",
-    "featuredGuide": "Featured Guide",
-    "spotlight": "Spotlight",
-    "popularTopics": "Popular Topics",
-    "reading": "Reading",
-    "readingSuffix": "min read",
-    "status": "Status",
-    "startReading": "Start Reading",
-    "allGuides": "All Guides",
-    "browseGuides": "Browse {count} Guides",
-    "noGuidesTitle": "No guides in {category} yet",
-    "noGuidesDescription": "We're working on adding content to this category. Check back soon!",
-    "searchPlaceholder": "Search in {category}...",
-    "sectionDescription": "Comprehensive resources to help you succeed in {category}",
-    "exploreMoreTitle": "Looking for something else?",
-    "exploreMoreDesc": "Explore other categories or browse our complete collection of guides",
-    "searchEverything": "Search Everything"
+    "searchPlaceholder": "Search in {category}..."
   },
   "guidePage": {
-    "quickOverview": "Quick Overview",
-    "sections": "Sections",
-    "readingTime": "Reading time",
     "resources": "Resources",
-    "faqs": "FAQs",
-    "difficulty": "Difficulty",
-    "tableOfContents": "Table of Contents",
-    "frequentlyAsked": "Frequently Asked Questions",
-    "helpfulResources": "Helpful Resources",
-    "continueLearning": "Continue Learning",
-    "relatedGuidesDesc": "Related guides you might find helpful",
-    "bottomCTATitle": "Explore More Guides",
-    "bottomCTADesc": "Discover more resources in this category or browse our full collection",
-    "bottomCTABrowseCategory": "{category}",
-    "bottomCTAAllGuides": "All Guides",
-    "shareGuide": "Share guide",
+    "frequentlyAsked": "Frequently asked questions",
+    "helpfulResources": "Helpful resources",
+    "continueLearning": "Keep reading",
+    "bottomCTAAllGuides": "All guides",
     "shareThisGuide": "Share this guide",
-    "wasHelpful": "Was this helpful?",
-    "helpfulResourceLabel": "Helpful Resource?",
-    "sectionsLabel": "Sections",
-    "readingLabel": "Reading",
-    "updatedLabel": "Updated",
-    "verifiedLabel": "Verified",
-    "communityLabel": "Community",
-    "resourcesCount": "{count} curated links",
-    "resourcesLinks": "{count} links",
-    "faqsAnswered": "{count} common questions answered",
     "minRead": "min read",
-    "by": "by",
     "onThisPage": "On this page",
-    "atlasMunichTeam": "Atlas Munich Team",
     "lastVerified": "Last verified {date}",
     "officialSource": "Official source",
-    "staleTitle": "Last checked {months, plural, one {# month} other {# months}} ago",
-    "staleBody": "Rules, fees, and deadlines in Germany change often, so parts of this guide may be out of date. Confirm anything important before you act on it.",
     "checkSource": "Check the official source",
     "checkedAgo": "Checked {months, plural, one {# month} other {# months}} ago",
     "dossier": {
       "title": "Before you go",
-      "from": "{name}'s checklist",
       "kinds": {
         "deadline": "Deadline",
         "cost": "Cost",
@@ -487,35 +293,35 @@
       "readyPrepare": "Everything's ready. You can apply with confidence.",
       "reset": "Clear ticks",
       "print": "Print checklist",
-      "checked": "Checked against {source} on {date}",
-      "savedHere": "Ticks are saved on this device only."
+      "checked": "Checked against {source} on {date}"
     },
     "stepPrompt": {
       "stuck": "Stuck on this step?",
       "ask": "Ask {name}",
       "question": "I'm reading your guide \"{guide}\" and I'm stuck at this step: {step}. Can you help me?"
-    }
+    },
+    "warning": "Careful",
+    "updates": {
+      "title": "What is changing",
+      "planned": "Planned"
+    },
+    "maintainedBy": "Maintained by <hamza>Hamza Chaouki</hamza> and <mohamed>Mohamed Nejjar</mohamed>",
+    "fromMorocco": "From Morocco"
   },
   "footer": {
-    "description": "Your complete guide to thriving in Munich as a Moroccan student or young professional.",
     "guides": "Guides",
     "resources": "Resources",
     "community": "Community",
     "rights": "All rights reserved.",
     "links": {
-      "housingRent": "Housing & Rent",
-      "kvrResidence": "KVR & Residence",
-      "universityLife": "University Life",
-      "careerJobs": "Career & Jobs",
-      "halalPlaces": "Halal Places",
+      "halalPlaces": "Halal places",
       "faq": "FAQ",
-      "usefulApps": "Useful Apps",
-      "search": "Search",
-      "aboutUs": "About Us",
+      "usefulApps": "Useful apps",
+      "aboutUs": "About us",
       "contribute": "Contribute",
       "contact": "Contact",
-      "privacy": "Privacy Policy",
-      "terms": "Terms & Conditions",
+      "privacy": "Privacy policy",
+      "terms": "Terms and conditions",
       "aiTools": "Get help"
     }
   },
@@ -525,92 +331,27 @@
     "titleHighlight": "Need",
     "subtitle": "Search across guides, places, and FAQs, your complete Munich knowledge base at your fingertips.",
     "placeholder": "Search for guides, places, FAQs...",
-    "resultsFound": "Results found",
     "noResults": "No results found",
     "noResultsDescription": "We couldn't find anything matching",
-    "tryDifferent": "Try different keywords.",
     "tabs": {
       "all": "All Results",
       "guides": "Guides",
-      "places": "Places",
-      "faqs": "FAQs"
-    },
-    "sections": {
-      "guidesFound": "results found",
-      "placesFound": "results found",
-      "faqsFound": "results found",
-      "viewAll": "View all"
+      "places": "Places"
     },
     "discover": {
       "title": "Discover Content",
-      "subtitle": "Start typing above or explore our popular categories and searches below.",
-      "browseCategories": "Browse Categories",
-      "popularSearches": "Popular Searches",
-      "lookingFor": "Looking for something specific?",
-      "lookingForDesc": "Browse our curated guides or check out the community-verified places directory.",
-      "browseGuides": "Browse Guides",
-      "explorePlaces": "Explore Places"
+      "subtitle": "Start typing above or explore our popular categories and searches below."
     },
     "loading": "Loading search..."
   },
   "community": {
-    "badge": "Join Us",
-    "title": "Join Our",
-    "titleHighlight": "WhatsApp Community",
-    "subtitle": "Connect with 100+ Moroccan students and professionals in Munich. Get real-time answers, share experiences, and build lasting friendships.",
-    "stats": {
-      "members": "Active Members",
-      "active": "Support Available",
-      "cultures": "Two Cultures, One Community"
-    },
-    "qrInstructions": "Scan with your phone camera or WhatsApp to join instantly",
+    "title": "Join our WhatsApp community",
+    "subtitle": "Moroccan students and professionals in one group. Ask a question, find the next meetup, or meet someone to drink tea with.",
+    "qrInstructions": "Scan with your phone to join",
     "whatsappOption": "Open WhatsApp",
-    "whatsappOptionSub": "Tap to join instantly",
     "qrOption": "Scan the code",
-    "qrOptionSub": "Same link, no typing",
-    "qrModalTitle": "Scan to join",
     "closeQr": "Close",
-    "or": "or",
-    "joinTitle": "Ready to Join?",
-    "joinDescription": "One scan connects you to a network of people who understand exactly what you're going through. Ask questions, share tips, and make friends.",
-    "joinButton": "Join WhatsApp Community",
-    "joinNote": "Free to join • No spam • Real people helping real people",
-    "verified": {
-      "title": "Official Community",
-      "description": "Verified and moderated by Atlas Munich team"
-    },
-    "benefitsTitle": "Why Join Our Community?",
-    "benefitsSubtitle": "More than just a group chat, it's your support network in Munich.",
-    "benefits": {
-      "support": {
-        "title": "Instant Support",
-        "description": "Get quick answers from people who've been through the same challenges, from Anmeldung to finding apartments."
-      },
-      "realtime": {
-        "title": "Real-Time Updates",
-        "description": "Be the first to know about apartment openings, job opportunities, community events, and urgent announcements."
-      },
-      "friendships": {
-        "title": "Build Friendships",
-        "description": "Connect with fellow Moroccans in Munich. Study together, grab coffee, celebrate Eid, or just chat in Darija."
-      },
-      "events": {
-        "title": "Community Events",
-        "description": "Get invited to meetups, career workshops, cultural events, and group activities organized by the community."
-      }
-    },
-    "guidelinesBadge": "Community Guidelines",
-    "guidelinesTitle": "Let's Keep It Great",
-    "guidelinesSubtitle": "A few simple rules to ensure our community stays helpful, respectful, and valuable for everyone.",
-    "guidelines": {
-      "respectful": "Be respectful and kind. We're all here to help each other succeed in Munich.",
-      "helpful": "Share knowledge generously. Your experience could save someone hours of frustration.",
-      "language": "Feel free to use English, French, Arabic, Darija, or German, we're multilingual!",
-      "spam": "No spam, advertising, or self-promotion without permission from moderators.",
-      "privacy": "Respect privacy. Don't share personal information or screenshots without consent."
-    },
-    "readyTitle": "Ready to Connect?",
-    "readySubtitle": "Join 100+ Moroccans who are navigating Munich together. Your community is waiting."
+    "qrEnlarge": "Click to enlarge"
   },
   "common": {
     "loading": "Loading...",
@@ -626,7 +367,13 @@
     "guide": "guide",
     "guides": "guides",
     "new": "New",
-    "searchAction": "Search"
+    "searchAction": "Search",
+    "linkCopied": "Link copied",
+    "share": "Share",
+    "skipToContent": "Skip to content",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "clearSearch": "Clear search"
   },
   "placesData": {
     "places": {
@@ -820,623 +567,623 @@
       },
       "abant-restaurant": {
         "name": "Abant Restaurant",
-        "description": "Abant Restaurant is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Abant Restaurant is a halal restaurant in Munich. Turkish cuisine."
       },
       "alanya-kebab": {
         "name": "Alanya Kebab",
-        "description": "Alanya Kebab is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Alanya Kebab is a halal restaurant in Munich. Turkish cuisine."
       },
       "ali-baba-restaurant-2": {
         "name": "Ali Baba Restaurant",
-        "description": "Ali Baba Restaurant is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Ali Baba Restaurant is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "alis-superfood": {
         "name": "Alis SUPERFOOD",
-        "description": "Alis SUPERFOOD is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Alis SUPERFOOD is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "altin-dilim-antep-sofrasi": {
         "name": "Altin Dilim Antep Sofrası",
-        "description": "Altin Dilim Antep Sofrası is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Altin Dilim Antep Sofrası is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "amber-restaurant": {
         "name": "Amber Restaurant",
-        "description": "Amber Restaurant is a halal restaurant in Munich — Indian cuisine."
+        "description": "Amber Restaurant is a halal restaurant in Munich. Indian cuisine."
       },
       "annes-haus-mamas-kost": {
         "name": "Anne's house \"mama's\" food",
-        "description": "Anne's house \"mama's\" food is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Anne's house \"mama's\" food is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "antalya-restaurant": {
         "name": "Antalya Restaurant",
-        "description": "Antalya Restaurant is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Antalya Restaurant is a halal restaurant in Munich. Turkish cuisine."
       },
       "antep-kebap-doener": {
         "name": "Antep Kebap Döner",
-        "description": "Antep Kebap Döner is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Antep Kebap Döner is a halal restaurant in Munich. Turkish cuisine."
       },
       "arabesk": {
         "name": "Arabesque",
-        "description": "Arabesque is a halal restaurant in Munich — Lebanese cuisine."
+        "description": "Arabesque is a halal restaurant in Munich. Lebanese cuisine."
       },
       "arkadas-kebap": {
         "name": "Arkadas Kebab",
-        "description": "Arkadas Kebab is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Arkadas Kebab is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "bab-al-yemen": {
         "name": "Bab Al Yemen",
-        "description": "Bab Al Yemen is a halal restaurant in Munich — Mediterranean cuisine, no alcohol served."
+        "description": "Bab Al Yemen is a halal restaurant in Munich. Mediterranean cuisine, no alcohol served."
       },
       "babas-doener-massiv-muenchen": {
         "name": "Baba's Döner By Massiv | Munich",
-        "description": "Baba's Döner By Massiv | Munich is a halal restaurant in Munich — halal-certified, no alcohol served."
+        "description": "Baba's Döner By Massiv | Munich is a halal restaurant in Munich. Halal-certified, no alcohol served."
       },
       "balkan-imbiss-doener": {
         "name": "Balkan Snack Bar - Doner Kebab",
-        "description": "Balkan Snack Bar - Doner Kebab is a halal restaurant in Munich — Balkan cuisine."
+        "description": "Balkan Snack Bar - Doner Kebab is a halal restaurant in Munich. Balkan cuisine."
       },
       "beirutbeirut": {
         "name": "Beirutbeirut",
-        "description": "Beirutbeirut is a halal restaurant in Munich — Lebanese cuisine."
+        "description": "Beirutbeirut is a halal restaurant in Munich. Lebanese cuisine."
       },
       "beste-doener-laim": {
         "name": "Best Doner Kebab Laim",
-        "description": "Best Doner Kebab Laim is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Best Doner Kebab Laim is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "best-doener-harras": {
         "name": "Best Döner Kebab | Harras",
-        "description": "Best Döner Kebab | Harras is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Best Döner Kebab | Harras is a halal restaurant in Munich. Turkish cuisine."
       },
       "best-doener-westend": {
         "name": "Best Döner | Westend",
-        "description": "Best Döner | Westend is a halal restaurant in Munich — Turkish cuisine, halal-certified."
+        "description": "Best Döner | Westend is a halal restaurant in Munich. Turkish cuisine, halal-certified."
       },
       "bistro-isot": {
         "name": "Bistro Isot",
-        "description": "Bistro Isot is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Bistro Isot is a halal restaurant in Munich. Turkish cuisine."
       },
       "bosporus-grill-kebap-haus": {
         "name": "Bosporus Grill & Kebab House",
-        "description": "Bosporus Grill & Kebab House is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Bosporus Grill & Kebab House is a halal restaurant in Munich. Turkish cuisine."
       },
       "burak-gurme": {
         "name": "Burak Gurme",
-        "description": "Burak Gurme is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Burak Gurme is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "burgerbae": {
         "name": "Burgerbae",
-        "description": "Burgerbae is a halal restaurant in Munich — American cuisine, no alcohol served."
+        "description": "Burgerbae is a halal restaurant in Munich. American cuisine, no alcohol served."
       },
       "cafe-factory-muenchen": {
         "name": "Cafe Factory Munich",
-        "description": "Cafe Factory Munich is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Cafe Factory Munich is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "cafe-violin": {
         "name": "Cafe Violin",
-        "description": "Cafe Violin is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Cafe Violin is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "cavusoglu-doener-imbiss": {
         "name": "Cavusoglu Doner Kebab Shop",
-        "description": "Cavusoglu Doner Kebab Shop is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Cavusoglu Doner Kebab Shop is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "cedar-lounge": {
         "name": "Cedar Lounge",
-        "description": "Cedar Lounge is a halal restaurant in Munich — Lebanese cuisine."
+        "description": "Cedar Lounge is a halal restaurant in Munich. Lebanese cuisine."
       },
       "chickyz-fried-chicken": {
         "name": "Chickyz - Fried Chicken",
-        "description": "Chickyz - Fried Chicken is a halal restaurant in Munich — no alcohol served."
+        "description": "Chickyz - Fried Chicken is a halal restaurant in Munich. No alcohol served."
       },
       "cigkoefte-von-efsane-zentrum": {
         "name": "Cigköfte from Efsane Center",
-        "description": "Cigköfte from Efsane Center is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Cigköfte from Efsane Center is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "cigkoeftem-muenchen-pep-einkaufszentrum": {
         "name": "Cigköftem Munich PEP Shopping Center",
-        "description": "Cigköftem Munich PEP Shopping Center is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Cigköftem Munich PEP Shopping Center is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "cinnamood-muenchen": {
         "name": "Cinnamood | Munich",
-        "description": "Cinnamood | Munich is a halal restaurant in Munich — no alcohol served."
+        "description": "Cinnamood | Munich is a halal restaurant in Munich. No alcohol served."
       },
       "crispy-more-pasing": {
         "name": "Crispy & More - Pasing",
-        "description": "Crispy & More - Pasing is a halal restaurant in Munich — no alcohol served."
+        "description": "Crispy & More - Pasing is a halal restaurant in Munich. No alcohol served."
       },
       "crispy-more-theresienwiese": {
         "name": "Crispy & More - Theresienwiese",
-        "description": "Crispy & More - Theresienwiese is a halal restaurant in Munich — no alcohol served."
+        "description": "Crispy & More - Theresienwiese is a halal restaurant in Munich. No alcohol served."
       },
       "crusty-slices-muenchen": {
         "name": "Crusty Slices | Munich",
-        "description": "Crusty Slices | Munich is a halal restaurant in Munich — halal-certified, no alcohol served."
+        "description": "Crusty Slices | Munich is a halal restaurant in Munich. Halal-certified, no alcohol served."
       },
       "dakju-korean-chicken": {
         "name": "Dakju Korean Chicken",
-        "description": "Dakju Korean Chicken is a halal restaurant in Munich — Asian cuisine, halal-certified."
+        "description": "Dakju Korean Chicken is a halal restaurant in Munich. Asian cuisine, halal-certified."
       },
       "deeba": {
         "name": "Deeba",
-        "description": "Deeba is a halal restaurant in Munich — Pakistani cuisine."
+        "description": "Deeba is a halal restaurant in Munich. Pakistani cuisine."
       },
       "dehbaschi": {
         "name": "Dehbashi",
-        "description": "Dehbashi is a halal restaurant in Munich — Persian cuisine."
+        "description": "Dehbashi is a halal restaurant in Munich. Persian cuisine."
       },
       "leckero-imbiss": {
         "name": "Delicious snack",
-        "description": "Delicious snack is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Delicious snack is a halal restaurant in Munich. Turkish cuisine."
       },
       "derya-restaurant": {
         "name": "Derya Restaurant",
-        "description": "Derya Restaurant is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Derya Restaurant is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "dfs-urkebap": {
         "name": "DFS UrKebap",
-        "description": "DFS UrKebap is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "DFS UrKebap is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "djangos-giesing": {
         "name": "Django's Giesing",
-        "description": "Django's Giesing is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Django's Giesing is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "doener-de-luxe": {
         "name": "Doner De Luxe",
-        "description": "Doner De Luxe is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Doner De Luxe is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "doener-liebe": {
         "name": "Doner Love",
-        "description": "Doner Love is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Doner Love is a halal restaurant in Munich. Turkish cuisine."
       },
       "doenerkings": {
         "name": "DönerKings",
-        "description": "DönerKings is a halal restaurant in Munich — Turkish cuisine."
+        "description": "DönerKings is a halal restaurant in Munich. Turkish cuisine."
       },
       "efendy-kebap": {
         "name": "Efendy Kebab",
-        "description": "Efendy Kebab is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Efendy Kebab is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "elit-pide-palast": {
         "name": "Elit Pide Palace",
-        "description": "Elit Pide Palace is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Elit Pide Palace is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "emsa-doener": {
         "name": "Emsa Doner",
-        "description": "Emsa Doner is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Emsa Doner is a halal restaurant in Munich. Turkish cuisine."
       },
       "enfes-grillhouse": {
         "name": "ENFES Grillhouse",
-        "description": "ENFES Grillhouse is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "ENFES Grillhouse is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "esspoint-hasenbergl": {
         "name": "Esspoint Hasenbergl",
-        "description": "Esspoint Hasenbergl is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Esspoint Hasenbergl is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "esspoint-neuaubing": {
         "name": "Esspoint Neuaubing",
-        "description": "Esspoint Neuaubing is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Esspoint Neuaubing is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "estare-restaurant": {
         "name": "Estare Restaurant",
-        "description": "Estare Restaurant is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Estare Restaurant is a halal restaurant in Munich. Turkish cuisine."
       },
       "fat-man-smashburger": {
         "name": "FAT-MAN Smashburger",
-        "description": "FAT-MAN Smashburger is a halal food truck in Munich — American cuisine, no alcohol served."
+        "description": "FAT-MAN Smashburger is a halal food truck in Munich. American cuisine, no alcohol served."
       },
       "foodies-burger-pommes-germering": {
         "name": "Foodies Burger & Fries",
-        "description": "Foodies Burger & Fries is a halal restaurant in Munich — halal-certified, no alcohol served."
+        "description": "Foodies Burger & Fries is a halal restaurant in Munich. Halal-certified, no alcohol served."
       },
       "fresh-cooking": {
         "name": "Fresh Cooking",
-        "description": "Fresh Cooking is a halal restaurant in Munich — Asian cuisine, halal-certified, no alcohol served."
+        "description": "Fresh Cooking is a halal restaurant in Munich. Asian cuisine, halal-certified, no alcohol served."
       },
       "garam-masala": {
         "name": "Garam Masala",
-        "description": "Garam Masala is a halal restaurant in Munich — Indian cuisine."
+        "description": "Garam Masala is a halal restaurant in Munich. Indian cuisine."
       },
       "gourm-et": {
         "name": "GOURMET",
-        "description": "GOURMET is a halal restaurant in Munich — Mediterranean cuisine, halal-certified, no alcohol served."
+        "description": "GOURMET is a halal restaurant in Munich. Mediterranean cuisine, halal-certified, no alcohol served."
       },
       "grandpa-27s-pilav": {
         "name": "Grandpa's Pilaf",
-        "description": "Grandpa's Pilaf is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Grandpa's Pilaf is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "gustosa-berg-am-laim": {
         "name": "Gustosa | Berg am Laim",
-        "description": "Gustosa | Berg am Laim is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Gustosa | Berg am Laim is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "gustosa-mira-einkaufscenter": {
         "name": "Gustosa | Mira Shopping Center",
-        "description": "Gustosa | Mira Shopping Center is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Gustosa | Mira Shopping Center is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "gustosa-pep-neuperlach": {
         "name": "Gustosa | PEP - Neuperlach Shopping Center",
-        "description": "Gustosa | PEP - Neuperlach Shopping Center is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Gustosa | PEP - Neuperlach Shopping Center is a halal restaurant in Munich. Turkish cuisine."
       },
       "gustosa-riem-arcaden": {
         "name": "Gustosa | Riem Arcades",
-        "description": "Gustosa | Riem Arcades is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Gustosa | Riem Arcades is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "guel-doener": {
         "name": "Gül Döner",
-        "description": "Gül Döner is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Gül Döner is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "hans-kebab-2": {
         "name": "Hans Kebab at the Viktualienmarkt",
-        "description": "Hans Kebab at the Viktualienmarkt is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Hans Kebab at the Viktualienmarkt is a halal restaurant in Munich. Turkish cuisine."
       },
       "happy-smash-burger": {
         "name": "Happy Smash Burger",
-        "description": "Happy Smash Burger is a halal restaurant in Munich — halal-certified, no alcohol served."
+        "description": "Happy Smash Burger is a halal restaurant in Munich. Halal-certified, no alcohol served."
       },
       "hatay-durum": {
         "name": "Hatay Dürüm",
-        "description": "Hatay Dürüm is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Hatay Dürüm is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "hindukush": {
         "name": "hindu kush",
-        "description": "hindu kush is a halal restaurant in Munich — Afghan cuisine, no alcohol served."
+        "description": "hindu kush is a halal restaurant in Munich. Afghan cuisine, no alcohol served."
       },
       "kabul-restaurant": {
         "name": "Kabul Restaurant",
-        "description": "Kabul Restaurant is a halal restaurant in Munich — Afghan cuisine."
+        "description": "Kabul Restaurant is a halal restaurant in Munich. Afghan cuisine."
       },
       "kartoffelkoenig-maxvorstadt": {
         "name": "Kartoffelkönig Maxvorstadt",
-        "description": "Kartoffelkönig Maxvorstadt is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Kartoffelkönig Maxvorstadt is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "kartoffelkoenig-riem": {
         "name": "Kartoffelkönig Riem",
-        "description": "Kartoffelkönig Riem is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Kartoffelkönig Riem is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "kebup": {
         "name": "KEB'UP",
-        "description": "KEB'UP is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "KEB'UP is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "kebabi": {
         "name": "Kebab",
-        "description": "Kebab is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Kebab is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "kebab-haus": {
         "name": "Kebab House",
-        "description": "Kebab House is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Kebab House is a halal restaurant in Munich. Turkish cuisine."
       },
       "kebap-kitchen": {
         "name": "Kebap Kitchen",
-        "description": "Kebap Kitchen is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Kebap Kitchen is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "kumpes-kebap-berliner-doener": {
         "name": "Kumpes Kebap (Berlin doner kebab)",
-        "description": "Kumpes Kebap (Berlin doner kebab) is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Kumpes Kebap (Berlin doner kebab) is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "koey-fine-kebab-culture": {
         "name": "KÖY | Fine Kebab Culture",
-        "description": "KÖY | Fine Kebab Culture is a halal food truck in Munich — Turkish cuisine, no alcohol served."
+        "description": "KÖY | Fine Kebab Culture is a halal food truck in Munich. Turkish cuisine, no alcohol served."
       },
       "lal-qila": {
         "name": "Lal Qila",
-        "description": "Lal Qila is a halal restaurant in Munich — Indian cuisine."
+        "description": "Lal Qila is a halal restaurant in Munich. Indian cuisine."
       },
       "lezizel-manti-city": {
         "name": "Lezizel Manti | Munich City",
-        "description": "Lezizel Manti | Munich City is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Lezizel Manti | Munich City is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "lezizel-manti-maxvorstadt": {
         "name": "Lezizel Manti | Munich Maxvorstadt",
-        "description": "Lezizel Manti | Munich Maxvorstadt is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Lezizel Manti | Munich Maxvorstadt is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "lezizel-manti-pasing": {
         "name": "Lezizel Manti | Munich Pasing",
-        "description": "Lezizel Manti | Munich Pasing is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Lezizel Manti | Munich Pasing is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "lezizel-manti-riem-arcaden": {
         "name": "Lezizel Manti | Munich Riem Arcaden",
-        "description": "Lezizel Manti | Munich Riem Arcaden is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Lezizel Manti | Munich Riem Arcaden is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "lokanta-kebap-falafel": {
         "name": "Lokanta Kebab & Falafel",
-        "description": "Lokanta Kebab & Falafel is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Lokanta Kebab & Falafel is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "lokos-doener-hasenbergl": {
         "name": "Loko's Döner Hasenbergl",
-        "description": "Loko's Döner Hasenbergl is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Loko's Döner Hasenbergl is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "mabelle-munich": {
         "name": "MABELLE Munich",
-        "description": "MABELLE Munich is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "MABELLE Munich is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "make-falafel-not-war-halal": {
         "name": "Make Falafel Not War Halal",
-        "description": "Make Falafel Not War Halal is a halal restaurant in Munich — Middle Eastern cuisine, no alcohol served."
+        "description": "Make Falafel Not War Halal is a halal restaurant in Munich. Middle Eastern cuisine, no alcohol served."
       },
       "mamas-kueche-street-food": {
         "name": "Mama's Kitchen Street Food",
-        "description": "Mama's Kitchen Street Food is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Mama's Kitchen Street Food is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "marmaris-restaurant": {
         "name": "Marmaris Restaurant",
-        "description": "Marmaris Restaurant is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Marmaris Restaurant is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "masa-pide-grill": {
         "name": "Masa Pide & Grill",
-        "description": "Masa Pide & Grill is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Masa Pide & Grill is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "mayas-munich": {
         "name": "Maya's Munich",
-        "description": "Maya's Munich is a halal restaurant in Munich — no alcohol served."
+        "description": "Maya's Munich is a halal restaurant in Munich. No alcohol served."
       },
       "mahlzeit-doener-falafel-pide": {
         "name": "Meal Doner Falafel Pide",
-        "description": "Meal Doner Falafel Pide is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Meal Doner Falafel Pide is a halal restaurant in Munich. Turkish cuisine."
       },
       "mahlzeit-doener-kebab": {
         "name": "Meal Doner Kebab",
-        "description": "Meal Doner Kebab is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Meal Doner Kebab is a halal restaurant in Munich. Turkish cuisine."
       },
       "mellos-kebaphaus": {
         "name": "Mello's Kebab House",
-        "description": "Mello's Kebab House is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Mello's Kebab House is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "mamas-broetchen": {
         "name": "Mom's rolls",
-        "description": "Mom's rolls is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Mom's rolls is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "moosacher-imbiss-ii": {
         "name": "Moosacher Imbiss II",
-        "description": "Moosacher Imbiss II is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Moosacher Imbiss II is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "my-bubble-waffle-suma-center": {
         "name": "My Bubble Waffle | SUMA Center",
-        "description": "My Bubble Waffle | SUMA Center is a halal restaurant in Munich — no alcohol served."
+        "description": "My Bubble Waffle | SUMA Center is a halal restaurant in Munich. No alcohol served."
       },
       "my-bubble-waffle-viktualienmarkt": {
         "name": "My Bubble Waffle | Viktualienmarkt",
-        "description": "My Bubble Waffle | Viktualienmarkt is a halal restaurant in Munich — no alcohol served."
+        "description": "My Bubble Waffle | Viktualienmarkt is a halal restaurant in Munich. No alcohol served."
       },
       "my-simit-mira": {
         "name": "My Simit Mira",
-        "description": "My Simit Mira is a halal restaurant in Munich — Turkish cuisine."
+        "description": "My Simit Mira is a halal restaurant in Munich. Turkish cuisine."
       },
       "my-simit-pep": {
         "name": "My Simit Pep",
-        "description": "My Simit Pep is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "My Simit Pep is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "nadir-gullu-baklava": {
         "name": "Nadir Güllü Baklava",
-        "description": "Nadir Güllü Baklava is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Nadir Güllü Baklava is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "nigin": {
         "name": "Nigin",
-        "description": "Nigin is a halal restaurant in Munich — Afghan cuisine."
+        "description": "Nigin is a halal restaurant in Munich. Afghan cuisine."
       },
       "nordgrill": {
         "name": "Nordgrill",
-        "description": "Nordgrill is a halal restaurant in Munich — American cuisine, no alcohol served."
+        "description": "Nordgrill is a halal restaurant in Munich. American cuisine, no alcohol served."
       },
       "oliva-hauptbahnhof": {
         "name": "OLIVA main station",
-        "description": "OLIVA main station is a halal restaurant in Munich — Turkish cuisine."
+        "description": "OLIVA main station is a halal restaurant in Munich. Turkish cuisine."
       },
       "oliva-muenchner-freiheit": {
         "name": "OLIVA Munich Freedom",
-        "description": "OLIVA Munich Freedom is a halal restaurant in Munich — Turkish cuisine."
+        "description": "OLIVA Munich Freedom is a halal restaurant in Munich. Turkish cuisine."
       },
       "oliva-stachus": {
         "name": "OLIVA Stachus",
-        "description": "OLIVA Stachus is a halal restaurant in Munich — Turkish cuisine."
+        "description": "OLIVA Stachus is a halal restaurant in Munich. Turkish cuisine."
       },
       "oliva-zob": {
         "name": "OLIVA ZOB",
-        "description": "OLIVA ZOB is a halal restaurant in Munich — Turkish cuisine."
+        "description": "OLIVA ZOB is a halal restaurant in Munich. Turkish cuisine."
       },
       "oliviva-olympia-einkaufszentrum": {
         "name": "Oliviva in the Olympia Shopping Center",
-        "description": "Oliviva in the Olympia Shopping Center is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Oliviva in the Olympia Shopping Center is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "olympia-pizza-haus": {
         "name": "Olympia Pizza House",
-        "description": "Olympia Pizza House is a halal restaurant in Munich — Italian cuisine."
+        "description": "Olympia Pizza House is a halal restaurant in Munich. Italian cuisine."
       },
       "ora-kebap": {
         "name": "Ora Kebab",
-        "description": "Ora Kebab is a halal restaurant in Munich — Turkish cuisine, halal-certified."
+        "description": "Ora Kebab is a halal restaurant in Munich. Turkish cuisine, halal-certified."
       },
       "oses-cigkofte-muenchen": {
         "name": "Oses Çiğ Köfte Munich",
-        "description": "Oses Çiğ Köfte Munich is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Oses Çiğ Köfte Munich is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "pardi-restaurant": {
         "name": "Pardi Restaurant",
-        "description": "Pardi Restaurant is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Pardi Restaurant is a halal restaurant in Munich. Turkish cuisine."
       },
       "pera-restaurant": {
         "name": "Pear",
-        "description": "Pear is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Pear is a halal restaurant in Munich. Turkish cuisine."
       },
       "pletttoast-by-caygarden": {
         "name": "Plett'toast by CayGarden",
-        "description": "Plett'toast by CayGarden is a halal food truck in Munich — Turkish cuisine, no alcohol served."
+        "description": "Plett'toast by CayGarden is a halal food truck in Munich. Turkish cuisine, no alcohol served."
       },
       "puzzles-game-of-food-im-rewe-markt-kayacan": {
         "name": "PUZZLES - Game of Food | REWE market Kayacan",
-        "description": "PUZZLES - Game of Food | REWE market Kayacan is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "PUZZLES - Game of Food | REWE market Kayacan is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "restaurant-diyar": {
         "name": "Restaurant Diyar",
-        "description": "Restaurant Diyar is a halal restaurant in Munich — Kurdish cuisine."
+        "description": "Restaurant Diyar is a halal restaurant in Munich. Kurdish cuisine."
       },
       "restaurant-persopolis": {
         "name": "Restaurant Persopolis",
-        "description": "Restaurant Persopolis is a halal restaurant in Munich — Persian cuisine."
+        "description": "Restaurant Persopolis is a halal restaurant in Munich. Persian cuisine."
       },
       "restaurant-suhag": {
         "name": "Restaurant Suhag",
-        "description": "Restaurant Suhag is a halal restaurant in Munich — Indian cuisine."
+        "description": "Restaurant Suhag is a halal restaurant in Munich. Indian cuisine."
       },
       "rollo-kebab-burgerhaus": {
         "name": "Rollo Kebab & Burger House",
-        "description": "Rollo Kebab & Burger House is a halal restaurant in Munich — American cuisine."
+        "description": "Rollo Kebab & Burger House is a halal restaurant in Munich. American cuisine."
       },
       "roni-doenerwerk": {
         "name": "Roni Dönerwerk",
-        "description": "Roni Dönerwerk is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Roni Dönerwerk is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "rumeli": {
         "name": "Rumeli Restaurant - Meze & Grill",
-        "description": "Rumeli Restaurant - Meze & Grill is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Rumeli Restaurant - Meze & Grill is a halal restaurant in Munich. Turkish cuisine."
       },
       "sababa-am-viktualienmarkt": {
         "name": "Sababa at the Viktualienmarkt",
-        "description": "Sababa at the Viktualienmarkt is a halal restaurant in Munich — Lebanese cuisine, no alcohol served."
+        "description": "Sababa at the Viktualienmarkt is a halal restaurant in Munich. Lebanese cuisine, no alcohol served."
       },
       "sams-smash-burger": {
         "name": "Sam's Smash Burger",
-        "description": "Sam's Smash Burger is a halal food truck in Munich — American cuisine, halal-certified, no alcohol served."
+        "description": "Sam's Smash Burger is a halal food truck in Munich. American cuisine, halal-certified, no alcohol served."
       },
       "sangam-indisches-restaurant": {
         "name": "Sangam Indian Restaurant",
-        "description": "Sangam Indian Restaurant is a halal restaurant in Munich — Indian cuisine."
+        "description": "Sangam Indian Restaurant is a halal restaurant in Munich. Indian cuisine."
       },
       "sangeet": {
         "name": "Sangeet",
-        "description": "Sangeet is a halal restaurant in Munich — Indian cuisine."
+        "description": "Sangeet is a halal restaurant in Munich. Indian cuisine."
       },
       "sara-restaurant": {
         "name": "Sara Restaurant",
-        "description": "Sara Restaurant is a halal restaurant in Munich — Middle Eastern cuisine, no alcohol served."
+        "description": "Sara Restaurant is a halal restaurant in Munich. Middle Eastern cuisine, no alcohol served."
       },
       "say-cheese-smashburger": {
         "name": "Say Cheese Smashburger",
-        "description": "Say Cheese Smashburger is a halal restaurant in Munich — American cuisine, halal-certified, no alcohol served."
+        "description": "Say Cheese Smashburger is a halal restaurant in Munich. American cuisine, halal-certified, no alcohol served."
       },
       "schnitzery-muenchen": {
         "name": "Schnitzery | Munich",
-        "description": "Schnitzery | Munich is a halal restaurant in Munich — halal-certified, no alcohol served."
+        "description": "Schnitzery | Munich is a halal restaurant in Munich. Halal-certified, no alcohol served."
       },
       "sendlings-spezial-kebap-house": {
         "name": "Sendling's Special Kebab House",
-        "description": "Sendling's Special Kebab House is a halal restaurant in Munich — halal-certified, no alcohol served."
+        "description": "Sendling's Special Kebab House is a halal restaurant in Munich. Halal-certified, no alcohol served."
       },
       "sesam-falafel": {
         "name": "Sesame falafel",
-        "description": "Sesame falafel is a halal restaurant in Munich — Arabic cuisine, no alcohol served."
+        "description": "Sesame falafel is a halal restaurant in Munich. Arabic cuisine, no alcohol served."
       },
       "sesam-falafel-ii": {
         "name": "Sesame Falafel II",
-        "description": "Sesame Falafel II is a halal restaurant in Munich — Arabic cuisine, no alcohol served."
+        "description": "Sesame Falafel II is a halal restaurant in Munich. Arabic cuisine, no alcohol served."
       },
       "sevdas-mediterrane-feinkost": {
         "name": "Sevdas Mediterranean Delicatessen",
-        "description": "Sevdas Mediterranean Delicatessen is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Sevdas Mediterranean Delicatessen is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "shandiz": {
         "name": "Shandiz",
-        "description": "Shandiz is a halal restaurant in Munich — Persian cuisine."
+        "description": "Shandiz is a halal restaurant in Munich. Persian cuisine."
       },
       "shawarmery": {
         "name": "Shawarmery",
-        "description": "Shawarmery is a halal restaurant in Munich — Arabic cuisine, no alcohol served."
+        "description": "Shawarmery is a halal restaurant in Munich. Arabic cuisine, no alcohol served."
       },
       "simitci-cafe-muenchen-milbertshofen": {
         "name": "Simitçi Café Munich Milbertshofen",
-        "description": "Simitçi Café Munich Milbertshofen is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Simitçi Café Munich Milbertshofen is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "simitci-cafe-muenchen-neuperlach": {
         "name": "Simitçi Café Munich Neuperlach",
-        "description": "Simitçi Café Munich Neuperlach is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Simitçi Café Munich Neuperlach is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "sindbad-restaurant": {
         "name": "Sindbad Restaurant",
-        "description": "Sindbad Restaurant is a halal restaurant in Munich — Arabic cuisine, no alcohol served."
+        "description": "Sindbad Restaurant is a halal restaurant in Munich. Arabic cuisine, no alcohol served."
       },
       "slemani-grill": {
         "name": "Slemani Grill",
-        "description": "Slemani Grill is a halal restaurant in Munich — Iraqi cuisine, no alcohol served."
+        "description": "Slemani Grill is a halal restaurant in Munich. Iraqi cuisine, no alcohol served."
       },
       "sollner-kebap-haus": {
         "name": "Sollner Kebab House",
-        "description": "Sollner Kebab House is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Sollner Kebab House is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "springtime-doener": {
         "name": "Springtime Döner",
-        "description": "Springtime Döner is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Springtime Döner is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "sucukeria-muenchen": {
         "name": "Sugar Factory | Munich",
-        "description": "Sugar Factory | Munich is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Sugar Factory | Munich is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "sultan-backparadies-hasenbergl": {
         "name": "Sultan Baking Paradise Hasenbergl",
-        "description": "Sultan Baking Paradise Hasenbergl is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Sultan Baking Paradise Hasenbergl is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "sultan-imbiss": {
         "name": "Sultan Snack Bar",
-        "description": "Sultan Snack Bar is a halal food truck in Munich — Turkish cuisine, no alcohol served."
+        "description": "Sultan Snack Bar is a halal food truck in Munich. Turkish cuisine, no alcohol served."
       },
       "sultan-turkish-cuisine": {
         "name": "Sultan Turkish Cuisine",
-        "description": "Sultan Turkish Cuisine is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Sultan Turkish Cuisine is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "sultanahmet-koftecisi-munich": {
         "name": "Sultanahmet Koftecisi Munich",
-        "description": "Sultanahmet Koftecisi Munich is a halal restaurant in Munich — Turkish cuisine, halal-certified, no alcohol served."
+        "description": "Sultanahmet Koftecisi Munich is a halal restaurant in Munich. Turkish cuisine, halal-certified, no alcohol served."
       },
       "sultanim-doener-imbiss": {
         "name": "Sultanim Doner Snack Bar",
-        "description": "Sultanim Doner Snack Bar is a halal food truck in Munich — Turkish cuisine, no alcohol served."
+        "description": "Sultanim Doner Snack Bar is a halal food truck in Munich. Turkish cuisine, no alcohol served."
       },
       "sweetery-muenchen": {
         "name": "Sweetery Munich",
-        "description": "Sweetery Munich is a halal restaurant in Munich — no alcohol served."
+        "description": "Sweetery Munich is a halal restaurant in Munich. No alcohol served."
       },
       "taklamakan": {
         "name": "Taklamakan Munich",
-        "description": "Taklamakan Munich is a halal restaurant in Munich — Uyghur cuisine, halal-certified."
+        "description": "Taklamakan Munich is a halal restaurant in Munich. Uyghur cuisine, halal-certified."
       },
       "tengri-tagh-uyghur": {
         "name": "Tengri Tagh Uyghur - Munich",
-        "description": "Tengri Tagh Uyghur - Munich is a halal restaurant in Munich — Uyghur cuisine, halal-certified, no alcohol served."
+        "description": "Tengri Tagh Uyghur - Munich is a halal restaurant in Munich. Uyghur cuisine, halal-certified, no alcohol served."
       },
       "turka-kebap": {
         "name": "Turkish Kebab",
-        "description": "Turkish Kebab is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Turkish Kebab is a halal restaurant in Munich. Turkish cuisine."
       },
       "tuerkitch-humboldtstr": {
         "name": "TÜRKITCH Humboldtstr",
-        "description": "TÜRKITCH Humboldtstr is a halal restaurant in Munich — Turkish cuisine."
+        "description": "TÜRKITCH Humboldtstr is a halal restaurant in Munich. Turkish cuisine."
       },
       "tuerkitch-muenchner-freiheit": {
         "name": "TÜRKITCH Munich Freedom",
-        "description": "TÜRKITCH Munich Freedom is a halal restaurant in Munich — Turkish cuisine."
+        "description": "TÜRKITCH Munich Freedom is a halal restaurant in Munich. Turkish cuisine."
       },
       "tuerkitch-smash-burger": {
         "name": "TÜRKITCH Smash Burger",
-        "description": "TÜRKITCH Smash Burger is a halal restaurant in Munich — Turkish cuisine."
+        "description": "TÜRKITCH Smash Burger is a halal restaurant in Munich. Turkish cuisine."
       },
       "tuerkitch-tuerkenstrasse": {
         "name": "TÜRKITCH Türkenstraße",
-        "description": "TÜRKITCH Türkenstraße is a halal restaurant in Munich — Turkish cuisine."
+        "description": "TÜRKITCH Türkenstraße is a halal restaurant in Munich. Turkish cuisine."
       },
       "unique-burger-giesing": {
         "name": "Unique Burger | Munich Giesing",
-        "description": "Unique Burger | Munich Giesing is a halal restaurant in Munich — halal-certified, no alcohol served."
+        "description": "Unique Burger | Munich Giesing is a halal restaurant in Munich. Halal-certified, no alcohol served."
       },
       "unique-burger-laim": {
         "name": "Unique Burger | Munich Laim",
-        "description": "Unique Burger | Munich Laim is a halal restaurant in Munich — American cuisine, halal-certified, no alcohol served."
+        "description": "Unique Burger | Munich Laim is a halal restaurant in Munich. American cuisine, halal-certified, no alcohol served."
       },
       "vatan-imbiss": {
         "name": "Vatan Snack Bar",
-        "description": "Vatan Snack Bar is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Vatan Snack Bar is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "veganland-muenchen": {
         "name": "Veganland Munich",
-        "description": "Veganland Munich is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "Veganland Munich is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "vip-doener-imbiss": {
         "name": "VIP kebab shop",
-        "description": "VIP kebab shop is a halal restaurant in Munich — Turkish cuisine, no alcohol served."
+        "description": "VIP kebab shop is a halal restaurant in Munich. Turkish cuisine, no alcohol served."
       },
       "waffelwerk": {
         "name": "Waffelwerk",
@@ -1444,11 +1191,11 @@
       },
       "westend-doener": {
         "name": "Westend Doner",
-        "description": "Westend Doner is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Westend Doner is a halal restaurant in Munich. Turkish cuisine."
       },
       "wing-nation-schwanthalerhoehe": {
         "name": "Wing Nation | Schwanthalerhöhe",
-        "description": "Wing Nation | Schwanthalerhöhe is a halal restaurant in Munich — American cuisine."
+        "description": "Wing Nation | Schwanthalerhöhe is a halal restaurant in Munich. American cuisine."
       },
       "wonderwaffel-muenchen": {
         "name": "WonderWaffle | Munich",
@@ -1456,7 +1203,7 @@
       },
       "oez-urfa-doener": {
         "name": "Öz Urfa Doner",
-        "description": "Öz Urfa Doner is a halal restaurant in Munich — Turkish cuisine."
+        "description": "Öz Urfa Doner is a halal restaurant in Munich. Turkish cuisine."
       },
       "lmu-hauptbibliothek": {
         "name": "LMU Universitätsbibliothek (Hauptbibliothek)",
@@ -1468,11 +1215,11 @@
       },
       "stadtbibliothek-am-gasteig": {
         "name": "Münchner Stadtbibliothek Am Gasteig",
-        "description": "Munich's central public library — easily accessible, well equipped, and open to everyone."
+        "description": "Munich's central public library. Easily accessible, well equipped, and open to everyone."
       },
       "stadtbibliothek-gasteig-hp8": {
         "name": "Stadtbibliothek im Gasteig HP8",
-        "description": "\"Open library\" concept — accessible 7am to 11pm daily even outside staffed service hours, plus a reading café."
+        "description": "\"Open library\" concept. Accessible 7am to 11pm daily even outside staffed service hours, plus a reading café."
       },
       "mariandl": {
         "name": "Mariandl – Café am Beethovenplatz",
@@ -1488,7 +1235,7 @@
       },
       "tum-magistrale": {
         "name": "TUM Magistrale & Atrium",
-        "description": "TUM's main hallway and atrium areas with informal seating between lectures — busy, but handy for quick sessions between classes."
+        "description": "TUM's main hallway and atrium areas with informal seating between lectures. Busy, but handy for quick sessions between classes."
       },
       "lmu-lernzentrum-geschwister-scholl-platz": {
         "name": "LMU Lernzentrum am Geschwister-Scholl-Platz",
@@ -1500,15 +1247,15 @@
       },
       "pinakothek-der-moderne-cafe": {
         "name": "Café Pinakothek der Moderne",
-        "description": "Quiet winter-garden café inside the modern art museum — calm, bright, and rarely crowded with students."
+        "description": "Quiet winter-garden café inside the modern art museum. Calm, bright, and rarely crowded with students."
       },
       "container-collective": {
         "name": "Container Collective",
-        "description": "Café and creative coworking space built from shipping containers in the Werksviertel — laid-back, good WiFi, off most students' radar."
+        "description": "Café and creative coworking space built from shipping containers in the Werksviertel. Laid-back, good WiFi, off most students' radar."
       },
       "englischer-garten-kleinhesseloher-see": {
         "name": "Englischer Garten (Kleinhesseloher See area)",
-        "description": "On sunny days, the lawns around Kleinhesselohersee become an unofficial outdoor study spot for LMU/TUM students — free, green, and quiet on weekday mornings."
+        "description": "On sunny days, the lawns around Kleinhesselohersee become an unofficial outdoor study spot for LMU/TUM students. Free, green, and quiet on weekday mornings."
       },
       "sitar": {
         "name": "Sitar",
@@ -1720,56 +1467,40 @@
       "loubna": "Your Healthcare Navigator & Medical Translator"
     },
     "welcome": {
-      "zellija": "Salam! 👋 I'm Zellija, your guide to Atlas Munich. How can I help you today?",
-      "hamid": "Labas! 📚 I'm Hamid, your guides specialist. Ask me about housing, KVR, university, or anything Munich!",
+      "zellija": "Salam! I'm Zellija. Ask me anything about Munich, and I'll look it up in our guides or on our map.",
+      "hamid": "Labas! I'm Hamid. Ask me about housing, the KVR, university or anything else in Munich.",
       "jmila": "Hey there! I'm Jmila, and I know all the best spots in Munich. Looking for halal food or a nice café?",
-      "hamza": "Salam! 👨‍💻 I'm Hamza, the developer of Atlas Munich. Want to know about the project?",
-      "riad": "Hey! 🏠 I'm Riad. Paste a WG or apartment listing and I'll write you a ready-to-send application that actually gets replies in Munich.",
-      "dalilah": "Salam! 📋 I'm Dalilah. Ask me anything about German bureaucracy and I'll break it down for you.",
-      "ilham": "Marhba! 📚 I'm Ilham. Share your research, paper, or thesis challenge and I'll help you take it to the next level.",
+      "hamza": "Salam! I'm Hamza, the developer of Atlas Munich. Want to know about the project?",
+      "riad": "Salam! I'm Riad. Paste a WG or apartment listing and I'll write you an application in German, ready to send.",
+      "dalilah": "Salam! I'm Dalilah. Ask me anything about German paperwork and I'll take you through it step by step.",
+      "ilham": "Marhba! I'm Ilham. Share your paper, your thesis or the part where you are stuck.",
       "loubna": "Salam! I'm Loubna. Tell me about your health insurance, symptoms, or medical question and I'll guide you through the German system."
     },
     "suggestions": {
-      "zellija": {
-        "0": "What can you help me with?",
-        "1": "I need housing help",
-        "2": "Find halal food"
-      },
-      "hamid": {
-        "0": "How do I do Anmeldung?",
-        "1": "Tips for finding an apartment",
-        "2": "What apps do I need?"
-      },
-      "jmila": {
-        "0": "Best halal restaurants?",
-        "1": "Where can I study?",
-        "2": "Moroccan food spots"
-      },
-      "hamza": {
-        "0": "About this project",
-        "1": "How can I contribute?",
-        "2": "Tech stack used?"
-      },
-      "riad": {
-        "0": "Write a WG application for me",
-        "1": "Write a formal apartment application",
-        "2": "How do I stand out in Munich?"
-      },
-      "dalilah": {
-        "0": "How do I do Anmeldung?",
-        "1": "When do I need a residence permit?",
-        "2": "What documents for KVR?"
-      },
-      "ilham": {
-        "0": "Help me structure my thesis",
-        "1": "Review my introduction paragraph",
-        "2": "How do I find a research gap?"
-      },
-      "loubna": {
-        "0": "How do I get health insurance?",
-        "1": "Find an English-speaking doctor",
-        "2": "Translate my symptoms to German"
-      }
+      "zellija": ["What can you help me with?", "I need housing help", "Find halal food"],
+      "hamid": ["How do I do Anmeldung?", "Tips for finding an apartment", "What apps do I need?"],
+      "jmila": ["Best halal restaurants?", "Where can I study?", "Moroccan food spots"],
+      "hamza": ["About this project", "How can I contribute?", "Tech stack used?"],
+      "riad": [
+        "Write a WG application for me",
+        "Write a formal apartment application",
+        "How do I stand out in Munich?"
+      ],
+      "dalilah": [
+        "How do I do Anmeldung?",
+        "When do I need a residence permit?",
+        "What documents for KVR?"
+      ],
+      "ilham": [
+        "Help me structure my thesis",
+        "Review my introduction paragraph",
+        "How do I find a research gap?"
+      ],
+      "loubna": [
+        "How do I get health insurance?",
+        "Find an English-speaking doctor",
+        "Translate my symptoms to German"
+      ]
     },
     "description": {
       "zellija": "A warm, efficient connector who routes users to the right expert.",
@@ -1781,7 +1512,6 @@
       "ilham": "An elite academic research and scientific writing companion who helps Munich students develop research questions, structure papers, refine writing, and prepare thesis work with full academic integrity.",
       "loubna": "A reassuring, culturally-sensitive healthcare navigator who helps Moroccan students in Munich understand German health insurance, find doctors, translate symptoms, and access mental health support."
     },
-    "redirecting": "Redirecting you to",
     "typeMessage": "Type your message…",
     "aiBadge": "AI",
     "aiDisclaimer": "Answers are generated and can be wrong. Check anything that matters.",
@@ -1858,12 +1588,70 @@
       "keysPick": "to pick",
       "keysReset": "back to Zellija",
       "browseGuides": "Prefer reading? Browse the guides"
+    },
+    "ui": {
+      "thinking": "Thinking…",
+      "searchingGuides": "Looking through our guides…",
+      "searchingPlaces": "Checking the map…",
+      "sendFailed": "Your message did not go through. Please try again.",
+      "rateLimited": "That was a lot of messages at once. Wait a minute, then try again.",
+      "unavailable": "The assistants are offline right now. The guides and the map still work.",
+      "offline": "You are offline. Send it again once you are connected.",
+      "useMyLocation": "Use my current location",
+      "continuing": "Zellija sent me to you. {reason}",
+      "messageInput": "Your message",
+      "chatMessages": "Chat messages",
+      "latest": "Latest",
+      "scrollToLatest": "Go to the latest message",
+      "copy": "Copy",
+      "copied": "Copied",
+      "clear": "Clear conversation",
+      "expand": "Expand",
+      "minimize": "Minimise",
+      "close": "Close chat",
+      "open": "Open the assistant",
+      "dismiss": "Dismiss",
+      "back": "Back",
+      "about": "About {name}",
+      "enterHint": "<kbd>Enter</kbd> to send, <kbd>Shift + Enter</kbd> for a new line",
+      "readGuide": "Read the full guide",
+      "askCommunity": "Ask the WhatsApp community. Someone there has been through this too.",
+      "qrAlt": "QR code for the WhatsApp community",
+      "handoffTitle": "Talk to {name}?",
+      "handoffConfirm": "Talk to {name}",
+      "handoffDeny": "No thanks",
+      "handoffDeclined": "Continuing without {name}.",
+      "handoffConfirmed": "Connecting you to {name}…",
+      "locationTitle": "Share your location?",
+      "locationConfirm": "Share location",
+      "locationDeny": "Not now",
+      "locationDeclined": "Continuing without your location.",
+      "locationShared": "Location shared.",
+      "searchingOfficial": "Checking official sources…",
+      "attachedFiles": "{count, plural, one {Attached a file} other {Attached # files}}",
+      "attach": "Attach a photo or PDF",
+      "attachHint": "Attach a photo or PDF (up to 2 files, 3 MB)",
+      "removeAttachment": "Remove file",
+      "tooManyFiles": "You can attach up to 2 files per message.",
+      "fileUnreadable": "We could not read this file. Try another one.",
+      "fileTooLarge": "This PDF is too large. The limit is 2.8 MB.",
+      "fileUnsupported": "Attach a JPEG, PNG or WebP image, or a PDF.",
+      "record": "Record a voice note",
+      "recordHint": "Voice note in Darija, English, French or German",
+      "stopRecording": "Stop recording",
+      "transcribing": "Writing down your voice note…",
+      "recordingUnsupported": "This browser cannot record audio.",
+      "transcriptionFailed": "We could not write down your voice note. Try again or type it.",
+      "microphoneDenied": "The microphone is blocked. Allow it in your browser settings.",
+      "report": "Report",
+      "reported": "Reported",
+      "reportLabel": "Report a wrong answer"
     }
   },
   "legal": {
     "privacy": {
-      "title": "Privacy",
-      "titleHighlight": "Policy",
+      "headline": "Your data, plainly",
+      "title": "Privacy policy",
       "subtitle": "What Atlas Munich does with data, in plain language first and in binding detail after. Written to meet the GDPR, the German Federal Data Protection Act and the TDDDG.",
       "ui": {
         "contents": "Contents",
@@ -1976,7 +1764,7 @@
             },
             {
               "t": "p",
-              "x": "To stop a single client from overwhelming the assistant endpoint, the IP address supplied by our hosting proxy is held in volatile server memory together with a request counter for a rolling window of ten minutes and is then discarded. No record of these counters is written to disk."
+              "x": "To stop a single client from overwhelming the assistants, the search or the route planner, the IP address supplied by our hosting proxy is held in volatile server memory together with a request counter for a rolling window of ten minutes and is then discarded. No record of these counters is written to disk."
             },
             {
               "t": "h",
@@ -2030,7 +1818,7 @@
                 ],
                 [
                   "Local storage on your device",
-                  "Remembering your appearance choice, whether the assistant was already opened, your conversations with the assistants, and which handoffs you have declined",
+                  "Saving your conversations with the assistants and remembering which handoffs you have declined",
                   "Section 25(2) no. 2 TDDDG, strictly necessary, and Art. 6(1)(f) GDPR",
                   "Until you clear your browser storage"
                 ],
@@ -2102,28 +1890,40 @@
               "head": ["Name", "Type", "Purpose", "Lifetime"],
               "rows": [
                 [
-                  "theme",
-                  "Local storage",
-                  "Remembers whether you chose the light, dark or system appearance",
-                  "Until you clear it"
-                ],
-                [
-                  "atlas-chatbot-interacted",
-                  "Local storage",
-                  "Stops the assistant from repeating its introduction once you have used it",
-                  "Until you clear it"
-                ],
-                [
                   "atlas-chat:*",
                   "Local storage",
                   "Stores your conversation history with each assistant, and which handoffs to a specialist you have already declined, so they persist between visits",
                   "Until you clear it"
+                ],
+                [
+                  "atlas:dossier:*",
+                  "Local storage",
+                  "Remembers the steps you ticked in the guides' checklists",
+                  "Until you clear it"
+                ],
+                [
+                  "atlas:lifestyle-view",
+                  "Local storage",
+                  "Remembers whether you read the guides as a tree or as an outline",
+                  "Until you clear it"
+                ],
+                [
+                  "atlas-visit-count, atlas-install-dismissed",
+                  "Local storage",
+                  "Counts your visits on this device, so the offer to install the app waits until you return and stays away once you decline it",
+                  "Until you clear it"
+                ],
+                [
+                  "atlas-chat:pending:*",
+                  "Session storage",
+                  "Carries the question you typed into the assistant's chat page",
+                  "Removed as soon as the chat opens"
                 ]
               ]
             },
             {
               "t": "p",
-              "x": "You can delete both at any time through your browser settings for site data, and everything on the site keeps working afterwards. Your browser may also let you block storage for this site entirely."
+              "x": "You can delete them at any time through your browser settings for site data, and everything on the site keeps working afterwards. Your browser may also let you block storage for this site entirely."
             },
             {
               "t": "p",
@@ -2221,7 +2021,7 @@
             },
             {
               "t": "p",
-              "x": "Guides link out to public authorities, universities, housing platforms and similar resources. Once you follow such a link you are on someone else's site under their privacy policy, over which we have no control and for which we accept no responsibility. The QR code shown on the about page is fetched by our server rather than by your browser, so your address is not disclosed to that service."
+              "x": "Guides link out to public authorities, universities, housing platforms and similar resources. Once you follow such a link you are on someone else's site under their privacy policy, over which we have no control and for which we accept no responsibility. The QR code for the WhatsApp group is an image we host ourselves."
             },
             {
               "t": "p",
@@ -2418,8 +2218,8 @@
       ]
     },
     "terms": {
-      "title": "Terms &",
-      "titleHighlight": "Conditions",
+      "headline": "The house rules",
+      "title": "Terms and conditions",
       "subtitle": "The rules for using Atlas Munich, the limits of what a free community project can promise, and the rights you keep as a consumer under German and EU law.",
       "ui": {
         "contents": "Contents",
@@ -2748,154 +2548,54 @@
     "title": "Get help with",
     "titleHighlight": "the hard parts",
     "subtitle": "Four helpers who know Munich, each one for a different part of settling in. Ask in your own words, in any language.",
-    "roster": "Who can help",
-    "liveLabel": "ready",
-    "capabilities": "What it covers",
-    "tryAsking": "Try asking",
     "tools": {
       "housing": {
         "title": "Finding a place to live",
-        "description": "Riad reads a WG or apartment listing and writes you an application that actually gets replies in Munich's brutal rental market.",
-        "status": "Ready",
-        "cta": "Start here",
-        "poweredBy": "Answered by Riad",
-        "tags": ["WG Applications", "Apartment Listings", "Flawless German"]
+        "description": "Riad reads a WG or apartment listing and writes you an application that actually gets replies in Munich's brutal rental market."
       },
       "events": {
         "title": "Finding things to do",
-        "description": "Plan hangouts, study sessions and community events with friends in Munich. Share plans, vote on spots, sort out who is coming.",
-        "status": "Not yet",
-        "cta": "Not yet",
-        "comingSoonNote": "We're building this tool, stay tuned!",
-        "tags": ["Plan Events", "Invite Friends", "Munich Spots"],
-        "prompts": [
-          "Find a spot for a study session",
-          "Plan a weekend hangout",
-          "Invite friends to an iftar"
-        ]
+        "description": "Plan hangouts, study sessions and community events with friends in Munich. Share plans, vote on spots, sort out who is coming."
       },
       "dalilah": {
         "title": "Getting registered",
-        "description": "Dalilah walks you through Anmeldung, residence permits, the KVR and health insurance, one step at a time, so no deadline gets missed.",
-        "status": "Ready",
-        "cta": "Start here",
-        "poweredBy": "Answered by Dalilah",
-        "tags": ["Anmeldung", "Residence Permits", "KVR & Deadlines"]
+        "description": "Dalilah walks you through Anmeldung, residence permits, the KVR and health insurance, one step at a time, so no deadline gets missed."
       },
       "ilham": {
         "title": "Writing and researching",
-        "description": "Ilham helps you shape a research question, structure a paper and sharpen your academic writing at TUM or LMU, without doing the thinking for you.",
-        "status": "Ready",
-        "cta": "Start here",
-        "poweredBy": "Answered by Ilham",
-        "tags": ["Research & Literature", "Academic Writing", "Thesis & LaTeX"]
+        "description": "Ilham helps you shape a research question, structure a paper and sharpen your academic writing at TUM or LMU, without doing the thinking for you."
       },
       "loubna": {
         "title": "Getting health cover",
-        "description": "Loubna explains German health insurance, helps you find an English-speaking doctor, and translates symptoms and prescriptions.",
-        "status": "Ready",
-        "cta": "Start here",
-        "poweredBy": "Answered by Loubna",
-        "tags": ["Health Insurance", "Doctor Search", "Medical Translation"]
+        "description": "Loubna explains German health insurance, helps you find an English-speaking doctor, and translates symptoms and prescriptions."
       }
-    },
-    "moreComing": "More help on the way. Have an idea? Contribute on",
-    "designedBy": "Designed and created by",
-    "howItWorks": "How it works"
+    }
   },
   "academic": {
-    "badge": "Academic Companion",
-    "title": "Academic Research",
-    "titleHighlight": "Companion",
-    "subtitle": "Ilham helps you research, write, and structure academic work at TUM or LMU, step by step.",
-    "intro": "Marhba! I'm Ilham. Share your research challenge and I'll help you structure and elevate your work.",
-    "cta": "Ask Ilham Now",
-    "features": {
-      "title": "How It Works",
-      "step1Title": "Share Your Research",
-      "step1Desc": "Tell Ilham about your paper, thesis, or research question. Paste text, share context, or describe where you're stuck.",
-      "step2Title": "Ilham Elevates Your Work",
-      "step2Desc": "She helps you brainstorm, structure, refine writing, analyze literature, and plan your milestones.",
-      "step3Title": "Publish with Confidence",
-      "step3Desc": "Submit polished, well-structured work that meets academic standards, with your original insight intact."
-    },
-    "tips": {
-      "title": "Academic Success Tips",
-      "tip1Title": "Start with a Clear Research Question",
-      "tip1Desc": "A focused research question is the foundation of any strong paper or thesis. Ask Ilham to help you narrow and sharpen yours.",
-      "tip2Title": "Maintain Academic Integrity",
-      "tip2Desc": "Ilham assists your thinking but never replaces it. Always verify sources, add your own insight, and cite correctly.",
-      "tip3Title": "Plan Milestones Early",
-      "tip3Desc": "Thesis deadlines at TUM and LMU are strict. Break your project into monthly milestones from day one.",
-      "tip4Title": "Use Zotero for Citations",
-      "tip4Desc": "Zotero is the go-to citation manager for Munich students. It integrates with Word, LaTeX, and most academic databases."
-    },
+    "title": "Beat the blank page",
+    "subtitle": "Ilham helps you research, write and structure your work at TUM or LMU.",
     "resources": {
-      "title": "Academic Resources",
+      "title": "Academic resources",
       "subtitle": "Key tools every Munich student should bookmark"
     },
-    "launchPlaceholder": "Ask about your thesis, research, or academic writing…"
+    "launchPlaceholder": "Ask about your thesis",
+    "intro": "Marhba! I'm Ilham. Share your research challenge and I'll help you structure and elevate your work."
   },
   "bureaucracy": {
-    "badge": "Munich Bureaucracy",
-    "title": "German Bureaucracy",
-    "titleHighlight": "Navigator",
-    "subtitle": "Dalilah guides you through Anmeldung, residence permits, KVR and more, step by step.",
-    "intro": "Salam! I'm Dalilah. Tell me about your paperwork situation and I'll guide you through every step.",
-    "cta": "Ask Dalilah Now",
-    "features": {
-      "title": "How It Works",
-      "step1Title": "Describe Your Situation",
-      "step1Desc": "Tell Dalilah where you are in your Munich journey. Just arrived, need a permit extension, or confused by a form.",
-      "step2Title": "Dalilah Builds Your Plan",
-      "step2Desc": "She creates a personalized checklist with exact documents, deadlines, and appointment instructions.",
-      "step3Title": "Complete with Confidence",
-      "step3Desc": "Follow the plan, celebrate each milestone, and never miss a German deadline again."
-    },
-    "tips": {
-      "title": "Munich Bureaucracy Tips",
-      "tip1Title": "14-Day Anmeldung Deadline",
-      "tip1Desc": "Register your address (Anmeldung) within 14 days of moving in. Late registration can result in fines at KVR.",
-      "tip2Title": "Book Appointments Early",
-      "tip2Desc": "KVR and Ausländerbehörde appointments book out 3 to 6 weeks in advance. Book immediately, even if your deadline feels far away.",
-      "tip3Title": "Always Bring Originals and Copies",
-      "tip3Desc": "German offices require original documents and photocopies of everything. Prepare a complete document folder before any appointment.",
-      "tip4Title": "Extend Permits 6 Weeks Early",
-      "tip4Desc": "Start your residence permit extension at least 6 weeks before expiry. Processing takes 4 to 8 weeks and you cannot let it lapse."
-    },
+    "title": "Beat the paperwork",
+    "subtitle": "Dalilah helps with Anmeldung, residence permits and letters from the KVR.",
     "authorities": {
-      "title": "Official Munich Authorities",
+      "title": "Official Munich authorities",
       "subtitle": "Direct links to the offices you'll deal with most"
     },
-    "launchPlaceholder": "Ask about Anmeldung, visas, or any German paperwork…"
+    "launchPlaceholder": "Ask about a document",
+    "intro": "Salam! I'm Dalilah. Tell me about your paperwork situation and I'll guide you through every step."
   },
   "housing": {
     "badge": "Munich Housing",
-    "title": "Munich Housing",
-    "titleHighlight": "Application Assistant",
-    "subtitle": "Paste a WG or apartment listing and Riad will write you a ready-to-send application message that actually gets replies in Munich's competitive rental market.",
+    "title": "Get that flat",
+    "subtitle": "Paste a WG or apartment listing and Riad writes you an application in German, ready to send.",
     "intro": "Hey! I'm Riad. Paste any listing and I'll write you an application that stands out from the crowd.",
-    "cta": "Start Writing Application",
-    "features": {
-      "title": "How It Works",
-      "step1Title": "Paste the Listing",
-      "step1Desc": "Copy any WG or apartment listing from ImmobilienScout24, WG-Gesucht, or other platforms.",
-      "step2Title": "Riad Writes Your Message",
-      "step2Desc": "Riad drafts a personal, high-conversion application in flawless German, ready to send.",
-      "step3Title": "Send & Get Replies",
-      "step3Desc": "Copy the ready-to-send message and paste it directly into the platform. Stand out from hundreds of applicants."
-    },
-    "tips": {
-      "title": "Munich Housing Tips",
-      "tip1Title": "Apply Fast",
-      "tip1Desc": "In Munich, good listings get 200+ applications within hours. Set up alerts on ImmobilienScout24 and WG-Gesucht.",
-      "tip2Title": "Prepare Documents",
-      "tip2Desc": "Have your SCHUFA, Selbstauskunft, proof of income, and ID copies ready in one PDF before you start.",
-      "tip3Title": "Personalize Every Message",
-      "tip3Desc": "Landlords spot copy-paste applications instantly. Riad tailors each message to the specific listing.",
-      "tip4Title": "Avoid Scams",
-      "tip4Desc": "Never pay before viewing. If it sounds too good to be true, it probably is. Only use bank transfers."
-    },
     "platforms": {
       "title": "Where to Search",
       "subtitle": "Top platforms for apartment hunting in Munich"
@@ -2903,48 +2603,23 @@
     "launchPlaceholder": "Paste a WG or apartment listing…"
   },
   "healthcare": {
-    "badge": "Healthcare Navigator",
-    "title": "German Healthcare",
-    "titleHighlight": "Made Simple",
-    "subtitle": "Loubna guides you through health insurance, finding doctors, and understanding medical processes in Munich, in your language.",
-    "intro": "Salam! I'm Loubna. Tell me your healthcare question and I'll guide you through the German medical system step by step.",
-    "cta": "Ask Loubna Now",
-    "features": {
-      "title": "How It Works",
-      "step1Title": "Describe Your Situation",
-      "step1Desc": "Tell Loubna about your symptoms, insurance question, or medical situation. She speaks English, French, and Darija.",
-      "step2Title": "Loubna Navigates for You",
-      "step2Desc": "She explains your insurance coverage, translates medical terms, and tells you exactly which doctor to see and how to book.",
-      "step3Title": "See Your Doctor with Confidence",
-      "step3Desc": "Walk into your appointment with a prepared script, translated symptoms, and the right questions to ask."
-    },
-    "tips": {
-      "title": "Munich Healthcare Tips",
-      "tip1Title": "Register with TK for English Support",
-      "tip1Desc": "Techniker Krankenkasse (TK) is the top choice for international students, English hotline, digital app, and fast registration at tk.de.",
-      "tip2Title": "Always Start with a Hausarzt (GP)",
-      "tip2Desc": "Your GP is your first stop for all non-emergency issues. They issue referrals to specialists and are your main contact for prescriptions.",
-      "tip3Title": "Submit Insurance Card to Your University",
-      "tip3Desc": "After enrolling in health insurance, submit your Versicherungsnachweis to the Immatrikulationsamt promptly to avoid enrollment issues.",
-      "tip4Title": "Mental Health Support is Available",
-      "tip4Desc": "Feeling overwhelmed is normal. TK covers psychotherapy after an initial assessment, ask Loubna how to access it without stigma."
-    },
+    "title": "Get well covered",
+    "subtitle": "Loubna helps with health insurance, finding a doctor and medical appointments, in your language.",
     "resources": {
-      "title": "Health Resources",
+      "title": "Health resources",
       "subtitle": "Official health services and insurers for Munich students"
     },
-    "launchPlaceholder": "Ask about insurance, finding a doctor, or symptoms…"
+    "launchPlaceholder": "Ask about healthcare",
+    "intro": "Salam! I'm Loubna. Tell me your healthcare question and I'll guide you through the German medical system step by step."
   },
   "errors": {
-    "notFoundEyebrow": "404",
-    "notFoundTitle": "This page got lost in translation.",
-    "notFoundDescription": "The page you're looking for doesn't exist, moved, or never made it past the draft stage. Try a search, or jump back into a guide.",
-    "notFoundSearchPlaceholder": "Search guides, places, and FAQs...",
+    "notFoundTitle": "Wrong stop",
+    "notFoundDescription": "It may have moved. Search for it, or start with a guide below.",
+    "notFoundSearchPlaceholder": "Search guides",
     "notFoundPopularGuides": "Popular guides",
     "backHome": "Back to home",
-    "errorEyebrow": "Something broke",
-    "errorTitle": "That wasn't supposed to happen.",
-    "errorDescription": "An unexpected error interrupted this page. It's been logged — try again, or head back to safety.",
+    "errorTitle": "Signal failure",
+    "errorDescription": "Try again, or go back to the homepage.",
     "tryAgain": "Try again",
     "globalErrorTitle": "Atlas Munich hit a snag.",
     "globalErrorDescription": "The app failed to load. Reloading usually fixes it."
@@ -2953,70 +2628,50 @@
     "guidesTitle": "Guides",
     "helpersTitle": "Get help with",
     "questionsTitle": "Common questions",
-    "faqGeneralTopic": "General",
     "faqTopicCount": "{count} questions",
-    "faqSearchPlaceholder": "Search this topic",
-    "faqNoResults": "No questions match your search.",
-    "allGuides": "All guides",
-    "openMap": "Open the map",
     "map": {
-      "badge": "Step one",
-      "title": "Find your way around",
-      "titleHighlight": "Munich",
+      "title": "Find your corner",
       "subtitle": "Where to live, where to eat, where to study. One map, sorted by how far things are from you."
     },
     "essentials": {
-      "badge": "Step two",
       "title": "The essentials,",
       "titleHighlight": "handled",
       "subtitle": "Registration, residence permits, and the parts of daily life nobody explains before you arrive."
     },
     "guide": {
-      "badge": "Ask anything",
       "title": "Ask",
       "titleHighlight": "Zellija",
-      "subtitle": "Guides, FAQs, and the specialists who can help — one place to ask, instead of six pages to search."
+      "subtitle": "Guides, answers and the specialists who can help. One place to ask instead of six pages to search."
     },
     "lifestyle": {
-      "badge": "Step three",
-      "title": "Settle in,",
-      "titleHighlight": "one branch at a time",
-      "subtitle": "Housing, paperwork, studies, work and the apps that hold it all together. Open a topic and go only as deep as you need."
+      "title": "How things work here",
+      "subtitle": "Find the steps, documents and official sources for each task."
     },
     "community": {
-      "badge": "Step four",
-      "title": "You are not doing this",
-      "titleHighlight": "alone",
+      "title": "Come for tea",
       "subtitle": "Moroccan students and professionals already in Munich, one message away."
     },
     "explorer": {
-      "root": "All guides",
       "label": "Lifestyle guides",
-      "hint": "Open a topic, pick a guide, preview any step. One branch at a time, so it never gets crowded.",
-      "search": "Search topics and sections",
+      "search": "Search guides",
       "clear": "Clear search",
-      "topics": "{count, plural, one {# topic} other {# topics}}",
       "guides": "{count, plural, one {# guide} other {# guides}}",
       "minutes": "{count} min",
-      "results": "{count, plural, one {# match} other {# matches}}",
-      "readGuide": "Read the full guide",
-      "readSection": "Read this section",
       "noMatches": "Nothing matches “{query}” yet.",
       "noMatchesHint": "Try another word, or ask Zellija.",
       "askZellija": "Ask Zellija",
       "steps": "{count, plural, one {# step} other {# steps}}",
       "viewLabel": "Choose a view",
       "viewTree": "Tree",
-      "viewOutline": "Outline",
-      "zoomOut": "Zoom out",
-      "tapHint": "Tap a topic and its branch grows its steps.",
-      "stepOf": "Step {n} of {total}",
-      "prevStep": "Previous",
-      "nextStep": "Next",
-      "treeHint": "Every topic is a branch of this tree. Open one and it grows its steps, then pick the step you need.",
-      "indexTitle": "Every guide",
-      "indexHint": "Pick one here or on the tree. Each leaf is a step you can open."
-    }
+      "viewList": "List",
+      "allTopics": "All",
+      "filterLabel": "Filter by topic"
+    },
+    "faqFoodTopic": "Halal food",
+    "faqTopics": "Topics",
+    "faqGuides": "{topic} guides",
+    "faqOpenMap": "Open the map",
+    "faqAll": "All questions"
   },
   "tree": {
     "_heading": "Find it in four words",
@@ -3025,57 +2680,186 @@
     "_collapse": "Hide what is inside {label}",
     "find-apartment-munich": {
       "_": "Finding a flat",
-      "the-munich-market": "The market",
+      "the-munich-market": "Rent and limits",
       "where-to-search": "Where to look",
       "wg-vs-private": "WG or private",
       "your-application": "Your application",
-      "viewing-and-deciding": "Viewings",
-      "your-rental-contract": "The contract"
+      "viewing-and-deciding": "Viewings and scams",
+      "your-rental-contract": "The contract",
+      "problems-and-help": "Problems and help"
+    },
+    "first-30-days-munich": {
+      "_": "Your first 30 days",
+      "before-you-land": "Before you travel",
+      "register-address": "Register your address",
+      "bank-and-sim": "Bank and SIM card",
+      "finish-enrolment": "Finish your enrolment",
+      "apply-permit": "Apply for your permit",
+      "open-letters": "Letters to expect",
+      "free-help": "Free help"
     },
     "anmeldung-city-registration": {
       "_": "Registering your address",
-      "what-is-anmeldung": "What it is",
-      "when-to-register": "When to go",
-      "what-you-need": "What to bring",
-      "the-appointment": "The appointment",
+      "when-to-register": "When to register",
+      "the-appointment": "Booking an appointment",
       "online-option": "Doing it online",
-      "after-registration": "Afterwards"
+      "what-you-need": "What to bring",
+      "landlord-refuses": "Landlord will not sign",
+      "what-is-anmeldung": "At the appointment",
+      "after-registration": "Tax ID and afterwards"
     },
     "residence-permit-students": {
       "_": "Residence permit",
       "do-you-need-one": "Do you need one",
-      "permit-types": "Permit types",
       "documents-needed": "Documents",
+      "proof-of-funds": "Blocked account and funds",
       "application-process": "Applying",
       "working-as-student": "Working limits",
-      "renewing-permit": "Renewing"
+      "travel-while-waiting": "Travelling while waiting",
+      "renewing-permit": "Renewing",
+      "permit-types": "Permit types"
+    },
+    "change-or-leave-studies": {
+      "_": "Changing your studies",
+      "check-your-permit": "Check your permit",
+      "change-course": "Subject or university",
+      "about-to-fail": "About to fail",
+      "after-exmatriculation": "Already disenrolled",
+      "other-permits": "Training or work",
+      "get-advice": "Free advice"
+    },
+    "student-health-insurance": {
+      "_": "Health insurance",
+      "how-it-works": "How it works",
+      "insured-abroad": "Insured abroad",
+      "before-you-enrol": "Before you enrol",
+      "what-it-costs": "What it costs",
+      "public-or-private": "Public or private",
+      "turning-30": "Turning 30",
+      "seeing-a-doctor": "Seeing a doctor",
+      "specialist-appointments": "Finding a specialist",
+      "emergencies": "Emergencies and crises",
+      "mental-health": "Depressed or alone"
     },
     "student-life-munich": {
-      "_": "Student life",
-      "enrollment-and-id": "Enrolment and ID",
-      "semester-ticket": "Semester ticket",
-      "libraries-and-study": "Libraries",
-      "moodle-campus-online": "Moodle and portals",
-      "student-services": "Student services",
-      "academic-culture": "Academic culture"
+      "_": "First semester",
+      "enrollment-and-id": "Enrolment and semester fee",
+      "tuition": "Tuition",
+      "semester-ticket": "Student ticket",
+      "libraries-and-study": "Portals and libraries",
+      "student-services": "Who helps",
+      "academic-culture": "How studying works"
     },
     "find-werkstudent-job": {
-      "_": "Career and jobs",
-      "what-is-werkstudent": "Working student",
+      "_": "Student jobs",
+      "what-is-werkstudent": "Kinds of jobs",
       "where-to-find-jobs": "Job search",
       "german-application": "Applications",
-      "application-tips": "Interview tips",
       "work-hours-rules": "Hours and visa",
-      "taxes-and-insurance": "Tax and insurance"
+      "taxes-and-insurance": "Your payslip",
+      "your-rights": "Your rights"
+    },
+    "stay-after-graduation": {
+      "_": "After graduation",
+      "choose-permit": "Choosing a permit",
+      "job-search-permit": "Job search permit",
+      "blue-card": "EU Blue Card",
+      "before-you-sign": "Your first contract",
+      "change-employer": "Changing employer",
+      "settle": "Staying for good"
+    },
+    "first-tax-return": {
+      "_": "First tax return",
+      "worth-it": "Is it worth it",
+      "must-you-file": "Must you file",
+      "deadlines": "Deadlines",
+      "collect-papers": "Papers to collect",
+      "claim-costs": "Costs you can claim",
+      "file-with-elster": "Filing with ELSTER"
+    },
+    "letters-contracts-scams": {
+      "_": "Letters and contracts",
+      "broadcasting-fee": "Broadcasting fee",
+      "debt-letters": "Demands for money",
+      "contracts": "Cancelling contracts",
+      "liability-insurance": "Liability insurance",
+      "spot-scams": "Spotting scams",
+      "leave-munich": "Leaving Munich"
     },
     "essential-apps-munich": {
       "_": "Everyday apps",
       "transport-apps": "Transport",
-      "banking-apps": "Banking",
-      "food-apps": "Food delivery",
-      "communication-apps": "Calls and internet",
-      "mobile-contracts": "Mobile contracts",
-      "admin-and-study": "Admin and study"
+      "banking-apps": "Bank account",
+      "mobile-contracts": "Mobile plan",
+      "food-apps": "Food and groceries",
+      "admin-and-study": "Paperwork and health"
     }
+  },
+  "meta": {
+    "home": {
+      "title": "Atlas Munich | Settling in Munich, step by step",
+      "description": "Guides, a map and answers for Moroccans and other newcomers in Munich: housing, Anmeldung, university, health insurance, halal food. Built by the community."
+    },
+    "map": {
+      "title": "Halal food and community places in Munich",
+      "description": "Halal restaurants, mosques, Moroccan butchers, cafés and study spots in Munich, on one map."
+    },
+    "chat": {
+      "title": "Chno darrek? Ask Zellija",
+      "description": "Tell Zellija what's bothering you in Munich: rent, paperwork, health or your thesis. The right specialist takes it from there."
+    },
+    "housing": {
+      "title": "Riad, your housing application assistant",
+      "description": "Paste a WG or apartment listing and Riad writes you an application in German, ready to send."
+    },
+    "bureaucracy": {
+      "title": "Dalilah, your guide through Munich's paperwork",
+      "description": "Anmeldung, residence permits, the KVR and the letters nobody explains. Dalilah takes you through them step by step."
+    },
+    "academic": {
+      "title": "Ilham, your companion for academic work",
+      "description": "Research questions, structure, milestones and feedback on your writing for papers and theses at TUM, LMU and HM."
+    },
+    "healthcare": {
+      "title": "Loubna, your guide to German healthcare",
+      "description": "Health insurance, finding a doctor and saying your symptoms in German. Loubna explains how it works in Munich."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "Which data Atlas Munich processes, on what legal basis, who receives it and how to use your GDPR rights."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "description": "The rules for using Atlas Munich, its guides, its map and its AI assistants."
+    },
+    "guides": {
+      "title": "Munich guides",
+      "description": "Find the steps, documents and official sources for each task."
+    },
+    "community": {
+      "title": "Community in Munich",
+      "description": "Moroccan students and professionals already in Munich, one message away."
+    },
+    "about": {
+      "title": "About Atlas Munich",
+      "description": "A free guide to settling in Munich, written by volunteers who have been through it."
+    }
+  },
+  "resourceLinks": {
+    "scout24": "Apartments and WG rooms",
+    "wgGesucht": "Shared flats and sublets",
+    "immowelt": "Apartments across Bavaria",
+    "kleinanzeigen": "Private listings and short lets",
+    "buergerbuero": "City registration (Anmeldung)",
+    "immigration": "Residence permits, formerly the Ausländerbehörde",
+    "bamf": "Federal Office for Migration",
+    "rundfunk": "Broadcasting fee, one per flat",
+    "library": "Research and databases",
+    "scholar": "Finding literature",
+    "zotero": "Citation manager",
+    "tk": "Public health insurer with English pages",
+    "aok": "Bavarian public health insurer",
+    "tumHospital": "TUM university hospital",
+    "lmuHospital": "LMU university hospital"
   }
 }

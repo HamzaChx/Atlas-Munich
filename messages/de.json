@@ -8,19 +8,16 @@
     "about": "Über uns",
     "search": "Suche",
     "searchOrAsk": "Suchen oder fragen",
-    "searchPlaceholder": "Ratgeber, Orte, FAQ durchsuchen",
+    "searchPlaceholder": "Ratgeber, Orte, FAQ",
     "noResultsFor": "Keine Ergebnisse für „{query}“",
     "askAtlasAi": "Atlas fragen",
     "askAtlasAiDesc": "Bekomme eine persönliche Antwort",
     "closeSearch": "Suche schließen",
-    "toggleTheme": "Theme wechseln",
     "tools": "Tools",
     "ask": "Fragen",
-    "more": "Mehr",
     "moreTitle": "Menü",
     "closeMenu": "Menü schließen",
     "language": "Sprache",
-    "appearance": "Darstellung",
     "installApp": "Atlas Munich installieren",
     "installDesc": "Zum Startbildschirm hinzufügen und offline nutzen.",
     "install": "Installieren",
@@ -30,135 +27,39 @@
     "installHelpClose": "Installationsanleitung schließen",
     "notNow": "Später",
     "map": "Karte",
-    "essentials": "Alltag",
-    "lifestyle": "Alltag",
-    "settings": "Einstellungen",
-    "aboutAria": "Über Atlas Munich"
+    "lifestyle": "Alltag"
   },
   "home": {
-    "heroTitle": "Schenk den Tee ein.",
-    "heroTitleHighlight": "Wir zeigen dir München.",
-    "heroSubtitle": "Guides, eine Karte und Leute, die genau da standen, wo du jetzt stehst. Von Marokkanern in München.",
-    "stats": {
-      "guides": "Ratgeber",
-      "places": "Orte",
-      "faqsAnswered": "FAQs beantwortet",
-      "free": "Kostenlos",
-      "browseAll": "Alle Ratgeber durchsuchen"
+    "heroTitle": "Neu in München?",
+    "heroTitleReply": "Waren wir auch.",
+    "heroSubtitle": "Ratgeber, Halal-Orte und eine Community, von Marokkanern, die hier leben.",
+    "heroCta": "Deine ersten 30 Tage",
+    "firstMonth": "Deine ersten 30 Tage",
+    "popular": "Beliebt",
+    "doorsTitle": "Themen entdecken",
+    "allGuides": "Alle Guides",
+    "mapTopic": "Stadtplan",
+    "topicHints": {
+      "rent-housing": "Suche, Kaution, Vertrag",
+      "kvr-residence": "Anmeldung, Aufenthaltstitel",
+      "health-insurance": "Versicherung, Arztsuche",
+      "university-life": "Einschreibung, Gebühren, Ticket",
+      "career": "Studierendenjobs, Steuer",
+      "map": "Halal-Essen, Moscheen"
     },
-    "categories": {
-      "badge": "Finde deinen Weg",
-      "title": "Alles was du brauchst,",
-      "titleHighlight": " an einem Ort",
-      "subtitle": "Echte Leitfäden für genau die Themen, die wirklich schwer sind – geschrieben von denen, die es schon geschafft haben.",
-      "browseAll": "Alle Leitfäden durchsuchen"
-    },
-    "toolsSpotlight": {
-      "badge": "Hilfe erhalten",
-      "title": "Hilfe bei den schwierigen Themen",
-      "subtitle": "Vier Helfer, die München kennen. Füge ein Inserat ein, beschreibe deine Situation, frage in deinen eigenen Worten.",
-      "cta": "Helfer kennenlernen",
-      "housingTool": "Wohnung finden",
-      "housingToolDesc": "Füge ein Inserat ein, erhalte eine deutsche Bewerbung, die Antworten bekommt",
-      "housingToolStatus": "Live",
-      "bureaucracyTool": "Anmeldung & KVR",
-      "bureaucracyToolDesc": "Anmeldung und das KVR, Schritt für Schritt erklärt",
-      "bureaucracyToolStatus": "Live",
-      "academicTool": "Schreiben & Recherchieren",
-      "academicToolDesc": "Strukturiere eine Haus- oder Abschlussarbeit an TUM oder LMU",
-      "academicToolStatus": "Live"
-    },
-    "community": {
-      "badge": "Unsere Geschichte",
-      "title": "München zu einem",
-      "titleHighlight": " Zuhause machen",
-      "description1": "Wir kennen die Herausforderung, deutsche Bürokratie bewältigen, Halal-Essen finden, Universitätssysteme verstehen und sich in einer neuen Stadt ein wenig verloren fühlen.",
-      "description2": "Deshalb haben wir",
-      "atlasName": "Atlas München",
-      "description3": " erstellt, eine kollektive Wissensdatenbank, in der jeder Tipp, jeder Ratgeber und jeder versteckte Schatz von Menschen stammt, die den gleichen Weg gegangen sind.",
-      "aboutCommunity": "Über unsere Community",
-      "commonQuestions": "Häufige Fragen"
-    },
-    "cta": {
-      "badge": "Open Source",
-      "title": "Hilf uns, diesen",
-      "titleHighlight": "Wissens-Hub zu erweitern",
-      "description": "Jede Korrektur, jeder neue Ratgeber, jede geteilte Erfahrung hilft dem nächsten Marokkaner, der in München ankommt. Dein Wissen ist wertvoll, teile es mit der Community.",
-      "contributeGithub": "Auf GitHub beitragen",
-      "learnHow": "Erfahre wie",
-      "freeForever": "100% kostenlos für immer",
-      "communityDriven": "Von der Community getrieben",
-      "madeWithLove": "Mit Liebe gemacht"
-    },
-    "builtTogether": "Gemeinsam gebaut",
-    "byTheCommunity": "Von der Community, für die Community",
-    "moroccanRoots": "Marokkanische Wurzeln",
-    "authenticGuidance": "Authentische Anleitung",
-    "munichLife": "München Leben",
-    "localExpertise": "Lokales Fachwissen",
-    "categories": {
-      "badge": "Finde deinen Weg",
-      "title": "Alles, was du brauchst,",
-      "titleHighlight": " an einem Ort",
-      "subtitle": "Ehrliche Guides zu den Dingen, die wirklich kompliziert sind, geschrieben von Leuten, die es selbst erlebt haben.",
-      "browseAll": "Alle Ratgeber durchsuchen"
-    },
-    "toolsSpotlight": {
-      "badge": "Hilfe holen",
-      "title": "Hilfe bei den schweren Teilen",
-      "subtitle": "Vier Leute, die München kennen. Anzeige einfügen, Situation schildern, in eigenen Worten fragen.",
-      "cta": "Die Helfer kennenlernen",
-      "housingTool": "Eine Wohnung finden",
-      "housingToolDesc": "Anzeige einfügen, deutsche Bewerbung bekommen, die Antworten bringt",
-      "housingToolStatus": "Aktiv",
-      "bureaucracyTool": "Sich anmelden",
-      "bureaucracyToolDesc": "Anmeldung und KVR, Schritt für Schritt",
-      "bureaucracyToolStatus": "Live",
-      "academicTool": "Schreiben und forschen",
-      "academicToolDesc": "Eine Arbeit oder Thesis an TUM oder LMU strukturieren",
-      "academicToolStatus": "Live"
+    "showcase": {
+      "community": {
+        "label": "Community",
+        "title": "Die WhatsApp-Gruppe"
+      }
     },
     "featured": {
-      "title": "Fang mit diesen an",
-      "viewAll": "Alle Guides",
       "minRead": "Min. Lesezeit"
-    },
-    "launchPlaceholder": "WG-Inserat einfügen und eine Bewerbung auf Deutsch erhalten …",
-    "intents": {
-      "flat": "Eine Wohnung",
-      "paperwork": "Papierkram",
-      "paperworkPrompt": "Wie mache ich meine Anmeldung in München?",
-      "halalFood": "Halal-Essen",
-      "uni": "Uni-Kram",
-      "uniPrompt": "Wie starte ich mein Studium in München?"
-    },
-    "quick": {
-      "badge": "Wo möchtest du anfangen?",
-      "map": "Orte finden",
-      "ask": "Fragen stellen",
-      "career": "Arbeit finden"
-    },
-    "welcome": {
-      "title": "Du bist hier willkommen",
-      "subtitle": "Von Marokkanern in München gebaut, für alle, die als Nächstes ankommen."
-    },
-    "heroVideo": {
-      "pause": "Film pausieren",
-      "play": "Film abspielen"
     }
   },
   "places": {
-    "directory": {
-      "title": "Alle Orte auf der Karte",
-      "subtitle": "Alle {count} Orte, nach Art sortiert. Wähle einen Namen, um ihn auf der Karte zu finden."
-    },
-    "badge": "Verifizierte Orte",
-    "title": "Orte",
-    "titleHighlight": "Verzeichnis",
-    "subtitle": "Halal-Restaurants, marokkanische Lebensmittelgeschäfte, Moscheen, Lernorte und mehr, alle von unserer Community verifiziert.",
-    "searchPlaceholder": "Suche Orte nach Name, Tag oder Standort...",
+    "searchPlaceholder": "Ort, Gericht oder Straße",
     "filters": {
-      "all": "Alle",
       "restaurants": "Restaurants",
       "cafes": "Cafés",
       "butchers": "Metzgereien",
@@ -170,28 +71,17 @@
       "leisure": "Freizeit",
       "parks": "Parks"
     },
-    "advancedFilters": {
-      "price": "Preis",
-      "district": "Stadtviertel",
-      "allDistricts": "Alle Stadtviertel",
-      "cuisine": "Küche",
-      "allCuisines": "Alle Küchen"
-    },
     "location": {
       "button": "In meiner Nähe",
       "locating": "Standort wird ermittelt…",
       "consentDescription": "Wird in deinem Browser verwendet, um Orte nach Entfernung zu sortieren und zu filtern, was dein Gerät nie verlässt. Wenn du eine Route anforderst, werden Start- und Zielpunkt über unseren Server an einen Routing-Dienst gesendet, um die Straßenroute zu zeichnen. Sie werden nie gespeichert oder mit dir verknüpft, und du kannst dies jederzeit abschalten.",
       "allow": "Standort erlauben",
-      "notNow": "Nicht jetzt",
-      "turnOff": "Ausschalten",
-      "radiusLabel": "Umkreis",
-      "radiusAny": "Beliebige Entfernung",
-      "radiusUpTo": "Bis zu {km} km",
       "away": "{distance} entfernt",
       "errorDenied": "Standortzugriff wurde verweigert. Aktiviere ihn in den Website-Einstellungen deines Browsers, um diese Funktion zu nutzen.",
       "errorUnavailable": "Standort ist auf diesem Gerät oder Browser nicht verfügbar.",
       "errorTimeout": "Die Standortermittlung hat zu lange gedauert. Versuche es erneut.",
-      "errorGeneric": "Bei der Standortermittlung ist etwas schiefgelaufen. Versuche es erneut."
+      "errorGeneric": "Bei der Standortermittlung ist etwas schiefgelaufen. Versuche es erneut.",
+      "nearest": "{count, plural, one {Der nächste Ort} other {Die # nächsten}}"
     },
     "cuisines": {
       "turkish": "Türkisch",
@@ -214,25 +104,7 @@
     },
     "results": {
       "place": "Ort",
-      "places": "Orte",
-      "in": "in",
-      "matching": "passend zu",
-      "clearFilters": "Filter löschen"
-    },
-    "viewMode": {
-      "map": "Karte",
-      "browse": "Übersicht"
-    },
-    "category": {
-      "restaurant": "Restaurant",
-      "cafe": "Café",
-      "grocery": "Lebensmittelladen",
-      "bakery": "Bäckerei",
-      "butcher": "Metzgerei",
-      "mosque": "Moschee",
-      "study-spot": "Lernort",
-      "cowork": "Coworking",
-      "barber": "Friseur"
+      "places": "Orte"
     },
     "map": {
       "legend": "Auf der Karte",
@@ -246,17 +118,11 @@
     "noResults": "Keine Orte gefunden",
     "noResultsDescription": "Versuche, deine Suche oder Filter anzupassen.",
     "cta": {
-      "icon": "🍽️",
-      "title": "Kennst du einen tollen Ort?",
-      "description": "Hilf uns, unser Verzeichnis zu erweitern, indem du neue Halal-Restaurants, Lebensmittelgeschäfte oder Community-Orte vorschlägst.",
+      "title": "Fehlt ein Ort?",
       "button": "Ort vorschlagen"
     },
     "card": {
-      "website": "Webseite",
-      "directions": "Wegbeschreibung",
-      "verified": "Verifiziert",
-      "instagram": "Instagram",
-      "call": "Anrufen"
+      "directions": "Wegbeschreibung"
     },
     "directions": {
       "locationNeeded": "Aktiviere den Standort, um die Route hier einzuzeichnen.",
@@ -272,7 +138,6 @@
     "trip": {
       "title": "Route planen",
       "hint": "Wähle bis zu {max} Orte, wir bringen sie in eine sinnvolle Reihenfolge.",
-      "add": "Zur Route hinzufügen",
       "remove": "Aus Route entfernen",
       "inTrip": "In deiner Route",
       "clear": "Route löschen",
@@ -280,10 +145,18 @@
       "oneStop": "1 Stopp",
       "total": "{distance} insgesamt",
       "openInMaps": "Route in Maps öffnen",
-      "empty": "Noch keine Stopps. Füge einen Ort hinzu, um zu planen.",
       "liveRouting": "Die Entfernungen folgen den tatsächlichen Straßen.",
       "estimate": "Die Entfernungen sind grobe Luftlinien-Schätzungen, keine Live-Routenberechnung.",
       "leg": "{distance}"
+    },
+    "clearSearch": "Suche löschen",
+    "topicsLabel": "Auswählen, was die Karte zeigt",
+    "topics": {
+      "food": "Halal-Essen",
+      "groceries": "Metzger und Lebensmittel",
+      "mosques": "Moscheen",
+      "study": "Cafés und Lernorte",
+      "leisure": "Freizeit"
     }
   },
   "guides": {
@@ -291,27 +164,20 @@
     "title": "Dein komplettes",
     "titleHighlight": "München Playbook",
     "subtitle": "Vom ersten Tag bis zum Zuhause-Gefühl, umfassende Ratgeber geschrieben von",
-    "subtitleHighlight": " Marokkanern, die dort gewesen sind",
     "searchPlaceholder": "Suche nach Wohnungstipps, Visa-Infos, Halal-Essen...",
     "stats": {
-      "categories": "Kategorien",
-      "totalGuides": "Ratgeber insgesamt",
-      "communityVerified": "Von der Community verifiziert"
+      "categories": "Kategorien"
     },
     "categoriesSection": {
       "badge": "Nach Thema durchsuchen",
-      "title": "Kategorien erkunden",
-      "advancedSearch": "Erweiterte Suche"
+      "title": "Kategorien erkunden"
     },
     "cta": {
       "title": "Findest du nicht, was du brauchst?",
-      "description": "Unsere Ratgeber wachsen ständig. Wenn du Wissen teilen möchtest oder Hilfe benötigst, tritt unserer Community bei.",
-      "browseFaqs": "FAQs durchsuchen",
-      "contributeGuide": "Ratgeber beitragen"
+      "description": "Unsere Ratgeber wachsen ständig. Wenn du Wissen teilen möchtest oder Hilfe benötigst, tritt unserer Community bei."
     },
     "callout": {
-      "title": "Hinweis: Angaben können sich ändern",
-      "body": "Wir halten diese Guides so aktuell wie möglich, aber Details können sich ändern. Nutze sie als Ausgangspunkt, und wenn dir etwas Veraltetes auffällt, sag uns Bescheid, damit wir es korrigieren."
+      "title": "Hinweis: Angaben können sich ändern"
     },
     "list": {
       "title": "Alle Guides"
@@ -324,14 +190,11 @@
     "noResultsDescription": "Versuche eine andere Suche oder stöbere in allen Themen."
   },
   "faq": {
-    "badge": "Fragen beantwortet",
-    "title": "Häufig gestellte",
-    "titleHighlight": "Fragen",
+    "headline": "Das fragen alle",
+    "title": "Häufig gestellte Fragen",
     "subtitle": "Schnelle Antworten auf häufige Fragen über das Leben in München als marokkanischer Student oder Berufstätiger.",
-    "topics": "Themen",
     "general": "Erste Schritte",
-    "generalDescription": "Das Wichtigste für die ersten Wochen, dazu Essen und Alltag in München.",
-    "searchPlaceholder": "Fragen durchsuchen...",
+    "searchPlaceholder": "Fragen durchsuchen",
     "filters": {
       "all": "Alle"
     },
@@ -341,159 +204,79 @@
       "for": "für",
       "clearFilters": "Filter löschen"
     },
-    "cta": {
-      "title": "Findest du nicht, was du suchst?",
-      "description": "Schau dir unsere detaillierten Ratgeber an oder wende dich an die Community.",
-      "browseGuides": "Ratgeber durchsuchen",
-      "contactUs": "Kontaktiere uns"
-    },
     "noResults": "Keine Fragen gefunden",
-    "noResultsDescription": "Versuch eine andere Suche oder stöbere durch alle Kategorien.",
-    "openGuides": "Zu den Guides"
+    "noResultsDescription": "Versuch ein anderes Wort oder wähle ein Thema",
+    "openGuides": "Zu den Guides",
+    "topics": "Themen"
   },
   "about": {
-    "badge": "Community-Projekt",
-    "title": "Über",
-    "titleHighlight": "Atlas München",
-    "subtitle": "Atlas München ist ein Community-Handbuch, der erstellt wurde, um die Reibung bei der Ankunft in München zu reduzieren, insbesondere für marokkanische Studenten, die Bürokratie, Wohnung und Alltag bewältigen.",
-    "howToContribute": "Wie man beiträgt",
-    "getInTouch": "Kontakt aufnehmen",
-    "manifesto": {
-      "badge": "Für Neuankömmlinge gebaut",
-      "title": "Ein Handbuch, der sich wie ein Freund anfühlt",
-      "description": "Wir konzentrieren uns auf praktische Schritte, echte Erfahrungen und kleine Details, die München leichter navigierbar machen.",
-      "items": {
-        "practical": "Praktisch, Schritt für Schritt",
-        "practicalDesc": "Kein Füllstoff, nur was funktioniert.",
-        "studentAware": "Studentenbewusst",
-        "studentAwareDesc": "LMU/TUM-Realitäten, Fristen und Systeme.",
-        "openSource": "Open Source",
-        "openSourceDesc": "Jeder kann es verbessern, transparent."
-      }
-    },
+    "howToContribute": "So kannst du mitmachen",
     "story": {
-      "badge": "Unsere Geschichte",
-      "title": "Warum wir das gebaut haben",
-      "p1": "Der Umzug nach München als marokkanischer Student oder Berufstätiger kann überwältigend sein. Die Bürokratie ist komplex, eine Wohnung zu finden ist herausfordernd, und herauszufinden, wo man Halal-Essen findet, braucht Zeit.",
-      "p2Start": "Atlas München wurde aus dieser Erfahrung geboren.",
-      "p2End": " Wir wollten eine einzige, vertrauenswürdige Ressource schaffen, die alle Fragen von Neuankömmlingen beantwortet, die gleichen Fragen, die wir einst hatten.",
-      "p3": "Heute ist Atlas München eine wachsende Sammlung von Ratgebern, Tipps und Ressourcen, die von Freiwilligen gepflegt wird, die alles durchgemacht haben und anderen helfen wollen, dasselbe zu tun."
-    },
-    "values": {
-      "badge": "Woran wir glauben",
-      "title": "Unsere Werte",
-      "communityFirst": "Community zuerst",
-      "communityFirstDesc": "Von Marokkanern in München gebaut, für Marokkaner in München. Jeder Ratschlag stammt aus echter Erfahrung.",
-      "accuracyMatters": "Genauigkeit zählt",
-      "accuracyMattersDesc": "Wir überprüfen Informationen regelmäßig und aktualisieren Ratgeber, um die neuesten Prozesse und Anforderungen widerzuspiegeln.",
-      "openAndFree": "Offen & Kostenlos",
-      "openAndFreeDesc": "Alle Inhalte sind kostenlos und Open Source. Wir glauben, dass Wissen für alle zugänglich sein sollte."
+      "p1": "Als marokkanische Studierende nach München zu ziehen heißt: Papierkram auf Deutsch, eine schwierige Wohnungssuche und nicht zu wissen, wo es halal gibt.",
+      "p2": "Wir haben aufgeschrieben, was bei uns funktioniert hat. Freiwillige halten die Guides aktuell, und das Projekt ist kostenlos und Open Source."
     },
     "contribute": {
-      "badge": "Mitmachen",
-      "title": "Wie man beiträgt",
-      "description": "Atlas München ist Open Source und von der Community getrieben. So kannst du helfen:",
-      "suggestUpdates": "Aktualisierungen vorschlagen",
-      "suggestUpdatesDesc": "Veraltete Infos gefunden? Einen besseren Weg kennst? Melde dich bei uns!",
-      "contactUs": "Kontaktiere uns",
-      "spreadTheWord": "Verbreite die Nachricht",
-      "spreadTheWordDesc": "Teile Atlas München mit anderen Marokkanern, die nach München kommen. Mundpropaganda hilft!",
-      "github": "GitHub",
-      "githubDesc": "Gib dem Repo einen Stern, melde einen Fehler oder öffne einen Pull Request.",
+      "title": "So kannst du mitmachen",
+      "suggestUpdates": "Eine Korrektur vorschlagen",
+      "contactUs": "Schreib uns",
+      "spreadTheWord": "Weitersagen",
+      "github": "Am Code arbeiten",
       "share": "Teilen"
     },
     "contributors": {
-      "badge": "Das Team",
-      "title": "Mitwirkende",
-      "you": "Du?",
-      "joinTeam": "Tritt dem Team bei!",
-      "contributeOnGithub": "Auf GitHub beitragen"
-    }
+      "contributeOnGithub": "GitHub öffnen",
+      "roles": {
+        "hamza": "Gründung und Community",
+        "mohamed": "KI und Technik"
+      },
+      "website": "Website"
+    },
+    "headline": "Wir waren hier auch mal neu"
   },
   "categories": {
     "rent-housing": {
-      "title": "Miete & Wohnung",
-      "description": "Wohnungen finden, Mietverträge verstehen, den Münchner Wohnungsmarkt navigieren und Betrug vermeiden."
+      "title": "Wohnen",
+      "description": "Wohnung finden, was ein Vermieter fragen darf, Mietvertrag und Schutz vor Betrug."
     },
     "kvr-residence": {
-      "title": "KVR & Aufenthaltstitel",
-      "description": "Stadtanmeldung (Anmeldung), Aufenthaltstitel, Visumsverlängerungen und alle bürokratischen Verfahren."
+      "title": "Papierkram",
+      "description": "Deine ersten 30 Tage, Anmeldung, Aufenthaltstitel beim KVR und Studienwechsel."
+    },
+    "health-insurance": {
+      "title": "Gesundheit",
+      "description": "Studentische Krankenversicherung, Arztsuche, Notrufnummern und Hilfe in seelischen Krisen."
     },
     "university-life": {
-      "title": "Universitätsleben",
-      "description": "Studentenausweis, Semestertickets, Kursanmeldung, Bibliotheken und Campus-Ressourcen."
+      "title": "Studium",
+      "description": "Gebühren, Studierendenausweis, Ticket, Kursanmeldung, Bibliotheken und wo du Hilfe bekommst."
     },
     "career": {
-      "title": "Karriere & Jobs",
-      "description": "Jobsuche, Praktika, Werkstudent-Positionen, Lebenslauf-Tipps und Networking-Events."
+      "title": "Arbeit",
+      "description": "Studierendenjobs, Bleiben nach dem Abschluss, Blaue Karte EU und die erste Steuererklärung."
     },
     "useful-apps": {
-      "title": "Nützliche Apps & Tools",
-      "description": "Unverzichtbare Apps für Transport, Banking, Kommunikation und Alltag in München."
+      "title": "Alltag",
+      "description": "Briefe, Verträge und Betrug, dazu die Apps für Verkehr, Bank und Alltag."
     }
   },
   "categoryPage": {
-    "categoryLabel": "Kategorie",
-    "guidesSingular": "Ratgeber",
-    "guidesPlural": "Ratgeber",
-    "featuredGuide": "Ausgewählter Ratgeber",
-    "spotlight": "Spotlight",
-    "popularTopics": "Beliebte Themen",
-    "reading": "Lesezeit",
-    "readingSuffix": "Min. Lesezeit",
-    "status": "Status",
-    "startReading": "Lesen beginnen",
-    "allGuides": "Alle Ratgeber",
-    "browseGuides": "Entdecke {count} Ratgeber",
-    "noGuidesTitle": "Keine Ratgeber in {category} gefunden",
-    "noGuidesDescription": "Wir arbeiten daran, Inhalte für diese Kategorie hinzuzufügen. Schau bald wieder vorbei!",
-    "searchPlaceholder": "Suchen in {category}...",
-    "sectionDescription": "Hilfreiche Ratgeber und Ressourcen rund um {category}.",
-    "exploreMoreTitle": "Suchst du etwas anderes?",
-    "exploreMoreDesc": "Erkunde andere Kategorien oder durchsuche unsere vollständige Sammlung von Ratgebern",
-    "searchEverything": "Alles durchsuchen"
+    "searchPlaceholder": "Suchen in {category}..."
   },
   "guidePage": {
     "lastVerified": "Zuletzt geprüft am {date}",
     "officialSource": "Offizielle Quelle",
-    "staleTitle": "Zuletzt vor {months, plural, one {# Monat} other {# Monaten}} geprüft",
-    "staleBody": "Regeln, Gebühren und Fristen ändern sich in Deutschland oft, daher können Teile dieses Guides veraltet sein. Prüfe alles Wichtige, bevor du danach handelst.",
     "checkSource": "Offizielle Quelle prüfen",
     "checkedAgo": "Vor {months, plural, one {# Monat} other {# Monaten}} geprüft",
-    "quickOverview": "Schnellübersicht",
-    "sections": "Abschnitte",
-    "readingTime": "Lesezeit",
     "resources": "Ressourcen",
-    "faqs": "FAQs",
-    "difficulty": "Schwierigkeit",
-    "tableOfContents": "Inhaltsverzeichnis",
     "frequentlyAsked": "Häufig gestellte Fragen",
     "helpfulResources": "Hilfreiche Ressourcen",
     "continueLearning": "Weitere Ratgeber",
-    "relatedGuidesDesc": "Andere Ratgeber, die dir weiterhelfen könnten",
-    "bottomCTATitle": "Weitere Ratgeber entdecken",
-    "bottomCTADesc": "Entdecke weitere Ressourcen in dieser Kategorie oder stöbere in unserer vollständigen Sammlung.",
-    "bottomCTABrowseCategory": "{category}",
     "bottomCTAAllGuides": "Alle Ratgeber",
-    "shareGuide": "Ratgeber teilen",
     "shareThisGuide": "Diesen Ratgeber teilen",
-    "wasHelpful": "War das hilfreich?",
-    "helpfulResourceLabel": "Hilfreiche Ressource?",
-    "sectionsLabel": "Abschnitte",
-    "readingLabel": "Lesezeit",
-    "updatedLabel": "Aktualisiert",
-    "verifiedLabel": "Verifiziert",
-    "communityLabel": "Community",
-    "resourcesCount": "{count} kuratierte Links",
-    "resourcesLinks": "{count} Links",
-    "faqsAnswered": "{count} häufig gestellte Fragen beantwortet",
     "minRead": "Min. Lesezeit",
-    "by": "von",
     "onThisPage": "Auf dieser Seite",
-    "atlasMunichTeam": "Atlas München Team",
     "dossier": {
       "title": "Bevor du losgehst",
-      "from": "{name}s Checkliste",
       "kinds": {
         "deadline": "Frist",
         "cost": "Kosten",
@@ -510,30 +293,30 @@
       "readyPrepare": "Alles bereit. Du kannst dich jetzt bewerben.",
       "reset": "Haken entfernen",
       "print": "Checkliste drucken",
-      "checked": "Geprüft anhand von {source} am {date}",
-      "savedHere": "Deine Haken bleiben nur auf diesem Gerät."
+      "checked": "Geprüft anhand von {source} am {date}"
     },
     "stepPrompt": {
       "stuck": "Hängst du bei diesem Schritt?",
       "ask": "{name} fragen",
       "question": "Ich lese deinen Ratgeber „{guide}“ und hänge bei diesem Schritt: {step}. Kannst du mir helfen?"
-    }
+    },
+    "warning": "Achtung",
+    "updates": {
+      "title": "Was sich ändert",
+      "planned": "Geplant"
+    },
+    "maintainedBy": "Gepflegt von <hamza>Hamza Chaouki</hamza> und <mohamed>Mohamed Nejjar</mohamed>",
+    "fromMorocco": "Aus Marokko"
   },
   "footer": {
-    "description": "Dein vollständiger Handbuch zum Leben in München als marokkanischer Student oder junger Berufstätiger.",
     "guides": "Ratgeber",
     "resources": "Ressourcen",
     "community": "Community",
     "rights": "Alle Rechte vorbehalten.",
     "links": {
-      "housingRent": "Wohnung & Miete",
-      "kvrResidence": "KVR & Aufenthalt",
-      "universityLife": "Universitätsleben",
-      "careerJobs": "Karriere & Jobs",
       "halalPlaces": "Halal-Orte",
       "faq": "FAQ",
       "usefulApps": "Nützliche Apps",
-      "search": "Suche",
       "aboutUs": "Über uns",
       "contribute": "Beitragen",
       "contact": "Kontakt",
@@ -548,92 +331,27 @@
     "titleHighlight": "brauchst",
     "subtitle": "Durchsuche Ratgeber, Orte und FAQs, deine vollständige München-Wissensdatenbank zur Hand.",
     "placeholder": "Suche nach Ratgebern, Orten, FAQs...",
-    "resultsFound": "Ergebnisse gefunden",
     "noResults": "Keine Ergebnisse gefunden",
     "noResultsDescription": "Wir konnten nichts finden, das mit",
-    "tryDifferent": "Versuche es mit anderen Suchbegriffen.",
     "tabs": {
       "all": "Alle Ergebnisse",
       "guides": "Ratgeber",
-      "places": "Orte",
-      "faqs": "FAQ"
-    },
-    "sections": {
-      "guidesFound": "Ergebnisse gefunden",
-      "placesFound": "Ergebnisse gefunden",
-      "faqsFound": "Ergebnisse gefunden",
-      "viewAll": "Alle anzeigen"
+      "places": "Orte"
     },
     "discover": {
       "title": "Inhalte entdecken",
-      "subtitle": "Beginne oben zu tippen oder erkunde unsere beliebten Kategorien und Suchanfragen unten.",
-      "browseCategories": "Kategorien durchsuchen",
-      "popularSearches": "Beliebte Suchanfragen",
-      "lookingFor": "Suchst du etwas Bestimmtes?",
-      "lookingForDesc": "Durchsuche unsere kuratierten Ratgeber oder schau dir das von der Community verifizierte Orte-Verzeichnis an.",
-      "browseGuides": "Ratgeber durchsuchen",
-      "explorePlaces": "Orte erkunden"
+      "subtitle": "Beginne oben zu tippen oder erkunde unsere beliebten Kategorien und Suchanfragen unten."
     },
     "loading": "Suche wird geladen..."
   },
   "community": {
-    "badge": "Mach mit",
-    "title": "Tritt unserer",
-    "titleHighlight": "WhatsApp Community bei",
-    "subtitle": "Verbinde dich mit 100+ marokkanischen Studenten und Professionals in München. Erhalte Antworten in Echtzeit, teile Erfahrungen und schließe dauerhafte Freundschaften.",
-    "stats": {
-      "members": "Aktive Mitglieder",
-      "active": "Support verfügbar",
-      "cultures": "Zwei Kulturen, eine Community"
-    },
-    "qrInstructions": "Scanne mit deiner Handykamera oder WhatsApp, um sofort beizutreten",
+    "title": "Tritt unserer WhatsApp Community bei",
+    "subtitle": "Marokkanische Studierende und Berufstätige in einer Gruppe. Stell eine Frage, finde das nächste Treffen oder jemanden zum Teetrinken.",
+    "qrInstructions": "Mit dem Handy scannen und beitreten",
     "whatsappOption": "WhatsApp öffnen",
-    "whatsappOptionSub": "Sofort beitreten",
     "qrOption": "Code scannen",
-    "qrOptionSub": "Gleicher Link, kein Tippen",
-    "qrModalTitle": "Zum Beitreten scannen",
     "closeQr": "Schließen",
-    "or": "oder",
-    "joinTitle": "Bereit beizutreten?",
-    "joinDescription": "Ein Scan verbindet dich mit einem Netzwerk von Menschen, die genau verstehen, was du durchmachst. Stelle Fragen, teile Tipps und schließe Freundschaften.",
-    "joinButton": "WhatsApp Community beitreten",
-    "joinNote": "Kostenlos • Kein Spam • Echte Menschen helfen echten Menschen",
-    "verified": {
-      "title": "Offizielle Community",
-      "description": "Verifiziert und moderiert vom Atlas München Team"
-    },
-    "benefitsTitle": "Warum unserer Community beitreten?",
-    "benefitsSubtitle": "Mehr als nur ein Gruppenchat, es ist dein Support-Netzwerk in München.",
-    "benefits": {
-      "support": {
-        "title": "Sofortiger Support",
-        "description": "Erhalte schnelle Antworten von Menschen, die die gleichen Herausforderungen durchgemacht haben, von Anmeldung bis Wohnungssuche."
-      },
-      "realtime": {
-        "title": "Echtzeit-Updates",
-        "description": "Sei der Erste, der von Wohnungsangeboten, Jobmöglichkeiten, Community-Events und wichtigen Ankündigungen erfährt."
-      },
-      "friendships": {
-        "title": "Freundschaften aufbauen",
-        "description": "Verbinde dich mit anderen Marokkanern in München. Lerne zusammen, trinke Kaffee, feiere Eid oder chatte einfach auf Darija."
-      },
-      "events": {
-        "title": "Community-Events",
-        "description": "Werde zu Treffen, Karriere-Workshops, kulturellen Veranstaltungen und Gruppenaktivitäten eingeladen, die von der Community organisiert werden."
-      }
-    },
-    "guidelinesBadge": "Community-Richtlinien",
-    "guidelinesTitle": "Lasst es großartig bleiben",
-    "guidelinesSubtitle": "Ein paar einfache Regeln, um sicherzustellen, dass unsere Community hilfreich, respektvoll und wertvoll für alle bleibt.",
-    "guidelines": {
-      "respectful": "Sei respektvoll und freundlich. Wir sind alle hier, um uns gegenseitig beim Erfolg in München zu helfen.",
-      "helpful": "Teile Wissen großzügig. Deine Erfahrung könnte jemandem Stunden der Frustration ersparen.",
-      "language": "Fühle dich frei, Englisch, Französisch, Arabisch, Darija oder Deutsch zu verwenden, wir sind mehrsprachig!",
-      "spam": "Kein Spam, Werbung oder Selbstpromotion ohne Erlaubnis der Moderatoren.",
-      "privacy": "Respektiere die Privatsphäre. Teile keine persönlichen Informationen oder Screenshots ohne Zustimmung."
-    },
-    "readyTitle": "Bereit dich zu verbinden?",
-    "readySubtitle": "Tritt 100+ Marokkanern bei, die München gemeinsam navigieren. Deine Community wartet."
+    "qrEnlarge": "Zum Vergrößern klicken"
   },
   "common": {
     "loading": "Lädt...",
@@ -649,7 +367,13 @@
     "guide": "Guide",
     "guides": "Guides",
     "new": "Neu",
-    "searchAction": "Suchen"
+    "searchAction": "Suchen",
+    "linkCopied": "Link kopiert",
+    "share": "Teilen",
+    "skipToContent": "Zum Inhalt springen",
+    "breadcrumb": "Brotkrumen-Navigation",
+    "home": "Startseite",
+    "clearSearch": "Suche löschen"
   },
   "placesData": {
     "places": {
@@ -843,623 +567,623 @@
       },
       "abant-restaurant": {
         "name": "Abant Restaurant",
-        "description": "Abant Restaurant ist ein halal Restaurant in München — türkische Küche."
+        "description": "Abant Restaurant ist ein halal Restaurant in München. Türkische Küche."
       },
       "alanya-kebab": {
         "name": "Alanya Kebab",
-        "description": "Alanya Kebab ist ein halal Restaurant in München — türkische Küche."
+        "description": "Alanya Kebab ist ein halal Restaurant in München. Türkische Küche."
       },
       "ali-baba-restaurant-2": {
         "name": "Ali Baba Restaurant",
-        "description": "Ali Baba Restaurant ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Ali Baba Restaurant ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "alis-superfood": {
         "name": "Alis SUPERFOOD",
-        "description": "Alis SUPERFOOD ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Alis SUPERFOOD ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "altin-dilim-antep-sofrasi": {
         "name": "Altin Dilim Antep Sofrası",
-        "description": "Altin Dilim Antep Sofrası ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Altin Dilim Antep Sofrası ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "amber-restaurant": {
         "name": "Amber Restaurant",
-        "description": "Amber Restaurant ist ein halal Restaurant in München — indische Küche."
+        "description": "Amber Restaurant ist ein halal Restaurant in München. Indische Küche."
       },
       "annes-haus-mamas-kost": {
         "name": "Anne's house \"mama's\" food",
-        "description": "Anne's house \"mama's\" food ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Anne's house \"mama's\" food ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "antalya-restaurant": {
         "name": "Antalya Restaurant",
-        "description": "Antalya Restaurant ist ein halal Restaurant in München — türkische Küche."
+        "description": "Antalya Restaurant ist ein halal Restaurant in München. Türkische Küche."
       },
       "antep-kebap-doener": {
         "name": "Antep Kebap Döner",
-        "description": "Antep Kebap Döner ist ein halal Restaurant in München — türkische Küche."
+        "description": "Antep Kebap Döner ist ein halal Restaurant in München. Türkische Küche."
       },
       "arabesk": {
         "name": "Arabesque",
-        "description": "Arabesque ist ein halal Restaurant in München — libanesische Küche."
+        "description": "Arabesque ist ein halal Restaurant in München. Libanesische Küche."
       },
       "arkadas-kebap": {
         "name": "Arkadas Kebab",
-        "description": "Arkadas Kebab ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Arkadas Kebab ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "bab-al-yemen": {
         "name": "Bab Al Yemen",
-        "description": "Bab Al Yemen ist ein halal Restaurant in München — mediterrane Küche, ohne Alkoholausschank."
+        "description": "Bab Al Yemen ist ein halal Restaurant in München. Mediterrane Küche, ohne Alkoholausschank."
       },
       "babas-doener-massiv-muenchen": {
         "name": "Baba's Döner By Massiv | Munich",
-        "description": "Baba's Döner By Massiv | Munich ist ein halal Restaurant in München — halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Baba's Döner By Massiv | Munich ist ein halal Restaurant in München. Halal-zertifiziert, ohne Alkoholausschank."
       },
       "balkan-imbiss-doener": {
         "name": "Balkan Snack Bar - Doner Kebab",
-        "description": "Balkan Snack Bar - Doner Kebab ist ein halal Restaurant in München — balkanische Küche."
+        "description": "Balkan Snack Bar - Doner Kebab ist ein halal Restaurant in München. Balkanische Küche."
       },
       "beirutbeirut": {
         "name": "Beirutbeirut",
-        "description": "Beirutbeirut ist ein halal Restaurant in München — libanesische Küche."
+        "description": "Beirutbeirut ist ein halal Restaurant in München. Libanesische Küche."
       },
       "beste-doener-laim": {
         "name": "Best Doner Kebab Laim",
-        "description": "Best Doner Kebab Laim ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Best Doner Kebab Laim ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "best-doener-harras": {
         "name": "Best Döner Kebab | Harras",
-        "description": "Best Döner Kebab | Harras ist ein halal Restaurant in München — türkische Küche."
+        "description": "Best Döner Kebab | Harras ist ein halal Restaurant in München. Türkische Küche."
       },
       "best-doener-westend": {
         "name": "Best Döner | Westend",
-        "description": "Best Döner | Westend ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert."
+        "description": "Best Döner | Westend ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert."
       },
       "bistro-isot": {
         "name": "Bistro Isot",
-        "description": "Bistro Isot ist ein halal Restaurant in München — türkische Küche."
+        "description": "Bistro Isot ist ein halal Restaurant in München. Türkische Küche."
       },
       "bosporus-grill-kebap-haus": {
         "name": "Bosporus Grill & Kebab House",
-        "description": "Bosporus Grill & Kebab House ist ein halal Restaurant in München — türkische Küche."
+        "description": "Bosporus Grill & Kebab House ist ein halal Restaurant in München. Türkische Küche."
       },
       "burak-gurme": {
         "name": "Burak Gurme",
-        "description": "Burak Gurme ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Burak Gurme ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "burgerbae": {
         "name": "Burgerbae",
-        "description": "Burgerbae ist ein halal Restaurant in München — amerikanische Küche, ohne Alkoholausschank."
+        "description": "Burgerbae ist ein halal Restaurant in München. Amerikanische Küche, ohne Alkoholausschank."
       },
       "cafe-factory-muenchen": {
         "name": "Cafe Factory Munich",
-        "description": "Cafe Factory Munich ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Cafe Factory Munich ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "cafe-violin": {
         "name": "Cafe Violin",
-        "description": "Cafe Violin ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Cafe Violin ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "cavusoglu-doener-imbiss": {
         "name": "Cavusoglu Doner Kebab Shop",
-        "description": "Cavusoglu Doner Kebab Shop ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Cavusoglu Doner Kebab Shop ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "cedar-lounge": {
         "name": "Cedar Lounge",
-        "description": "Cedar Lounge ist ein halal Restaurant in München — libanesische Küche."
+        "description": "Cedar Lounge ist ein halal Restaurant in München. Libanesische Küche."
       },
       "chickyz-fried-chicken": {
         "name": "Chickyz - Fried Chicken",
-        "description": "Chickyz - Fried Chicken ist ein halal Restaurant in München — ohne Alkoholausschank."
+        "description": "Chickyz - Fried Chicken ist ein halal Restaurant in München. Ohne Alkoholausschank."
       },
       "cigkoefte-von-efsane-zentrum": {
         "name": "Cigköfte from Efsane Center",
-        "description": "Cigköfte from Efsane Center ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Cigköfte from Efsane Center ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "cigkoeftem-muenchen-pep-einkaufszentrum": {
         "name": "Cigköftem Munich PEP Shopping Center",
-        "description": "Cigköftem Munich PEP Shopping Center ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Cigköftem Munich PEP Shopping Center ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "cinnamood-muenchen": {
         "name": "Cinnamood | Munich",
-        "description": "Cinnamood | Munich ist ein halal Restaurant in München — ohne Alkoholausschank."
+        "description": "Cinnamood | Munich ist ein halal Restaurant in München. Ohne Alkoholausschank."
       },
       "crispy-more-pasing": {
         "name": "Crispy & More - Pasing",
-        "description": "Crispy & More - Pasing ist ein halal Restaurant in München — ohne Alkoholausschank."
+        "description": "Crispy & More - Pasing ist ein halal Restaurant in München. Ohne Alkoholausschank."
       },
       "crispy-more-theresienwiese": {
         "name": "Crispy & More - Theresienwiese",
-        "description": "Crispy & More - Theresienwiese ist ein halal Restaurant in München — ohne Alkoholausschank."
+        "description": "Crispy & More - Theresienwiese ist ein halal Restaurant in München. Ohne Alkoholausschank."
       },
       "crusty-slices-muenchen": {
         "name": "Crusty Slices | Munich",
-        "description": "Crusty Slices | Munich ist ein halal Restaurant in München — halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Crusty Slices | Munich ist ein halal Restaurant in München. Halal-zertifiziert, ohne Alkoholausschank."
       },
       "dakju-korean-chicken": {
         "name": "Dakju Korean Chicken",
-        "description": "Dakju Korean Chicken ist ein halal Restaurant in München — asiatische Küche, halal-zertifiziert."
+        "description": "Dakju Korean Chicken ist ein halal Restaurant in München. Asiatische Küche, halal-zertifiziert."
       },
       "deeba": {
         "name": "Deeba",
-        "description": "Deeba ist ein halal Restaurant in München — pakistanische Küche."
+        "description": "Deeba ist ein halal Restaurant in München. Pakistanische Küche."
       },
       "dehbaschi": {
         "name": "Dehbashi",
-        "description": "Dehbashi ist ein halal Restaurant in München — persische Küche."
+        "description": "Dehbashi ist ein halal Restaurant in München. Persische Küche."
       },
       "leckero-imbiss": {
         "name": "Delicious snack",
-        "description": "Delicious snack ist ein halal Restaurant in München — türkische Küche."
+        "description": "Delicious snack ist ein halal Restaurant in München. Türkische Küche."
       },
       "derya-restaurant": {
         "name": "Derya Restaurant",
-        "description": "Derya Restaurant ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Derya Restaurant ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "dfs-urkebap": {
         "name": "DFS UrKebap",
-        "description": "DFS UrKebap ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "DFS UrKebap ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "djangos-giesing": {
         "name": "Django's Giesing",
-        "description": "Django's Giesing ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Django's Giesing ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "doener-de-luxe": {
         "name": "Doner De Luxe",
-        "description": "Doner De Luxe ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Doner De Luxe ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "doener-liebe": {
         "name": "Doner Love",
-        "description": "Doner Love ist ein halal Restaurant in München — türkische Küche."
+        "description": "Doner Love ist ein halal Restaurant in München. Türkische Küche."
       },
       "doenerkings": {
         "name": "DönerKings",
-        "description": "DönerKings ist ein halal Restaurant in München — türkische Küche."
+        "description": "DönerKings ist ein halal Restaurant in München. Türkische Küche."
       },
       "efendy-kebap": {
         "name": "Efendy Kebab",
-        "description": "Efendy Kebab ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Efendy Kebab ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "elit-pide-palast": {
         "name": "Elit Pide Palace",
-        "description": "Elit Pide Palace ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Elit Pide Palace ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "emsa-doener": {
         "name": "Emsa Doner",
-        "description": "Emsa Doner ist ein halal Restaurant in München — türkische Küche."
+        "description": "Emsa Doner ist ein halal Restaurant in München. Türkische Küche."
       },
       "enfes-grillhouse": {
         "name": "ENFES Grillhouse",
-        "description": "ENFES Grillhouse ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "ENFES Grillhouse ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "esspoint-hasenbergl": {
         "name": "Esspoint Hasenbergl",
-        "description": "Esspoint Hasenbergl ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Esspoint Hasenbergl ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "esspoint-neuaubing": {
         "name": "Esspoint Neuaubing",
-        "description": "Esspoint Neuaubing ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Esspoint Neuaubing ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "estare-restaurant": {
         "name": "Estare Restaurant",
-        "description": "Estare Restaurant ist ein halal Restaurant in München — türkische Küche."
+        "description": "Estare Restaurant ist ein halal Restaurant in München. Türkische Küche."
       },
       "fat-man-smashburger": {
         "name": "FAT-MAN Smashburger",
-        "description": "FAT-MAN Smashburger ist ein halal Food Truck in München — amerikanische Küche, ohne Alkoholausschank."
+        "description": "FAT-MAN Smashburger ist ein halal Food Truck in München. Amerikanische Küche, ohne Alkoholausschank."
       },
       "foodies-burger-pommes-germering": {
         "name": "Foodies Burger & Fries",
-        "description": "Foodies Burger & Fries ist ein halal Restaurant in München — halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Foodies Burger & Fries ist ein halal Restaurant in München. Halal-zertifiziert, ohne Alkoholausschank."
       },
       "fresh-cooking": {
         "name": "Fresh Cooking",
-        "description": "Fresh Cooking ist ein halal Restaurant in München — asiatische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Fresh Cooking ist ein halal Restaurant in München. Asiatische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "garam-masala": {
         "name": "Garam Masala",
-        "description": "Garam Masala ist ein halal Restaurant in München — indische Küche."
+        "description": "Garam Masala ist ein halal Restaurant in München. Indische Küche."
       },
       "gourm-et": {
         "name": "GOURMET",
-        "description": "GOURMET ist ein halal Restaurant in München — mediterrane Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "GOURMET ist ein halal Restaurant in München. Mediterrane Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "grandpa-27s-pilav": {
         "name": "Grandpa's Pilaf",
-        "description": "Grandpa's Pilaf ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Grandpa's Pilaf ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "gustosa-berg-am-laim": {
         "name": "Gustosa | Berg am Laim",
-        "description": "Gustosa | Berg am Laim ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Gustosa | Berg am Laim ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "gustosa-mira-einkaufscenter": {
         "name": "Gustosa | Mira Shopping Center",
-        "description": "Gustosa | Mira Shopping Center ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Gustosa | Mira Shopping Center ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "gustosa-pep-neuperlach": {
         "name": "Gustosa | PEP - Neuperlach Shopping Center",
-        "description": "Gustosa | PEP - Neuperlach Shopping Center ist ein halal Restaurant in München — türkische Küche."
+        "description": "Gustosa | PEP - Neuperlach Shopping Center ist ein halal Restaurant in München. Türkische Küche."
       },
       "gustosa-riem-arcaden": {
         "name": "Gustosa | Riem Arcades",
-        "description": "Gustosa | Riem Arcades ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Gustosa | Riem Arcades ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "guel-doener": {
         "name": "Gül Döner",
-        "description": "Gül Döner ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Gül Döner ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "hans-kebab-2": {
         "name": "Hans Kebab at the Viktualienmarkt",
-        "description": "Hans Kebab at the Viktualienmarkt ist ein halal Restaurant in München — türkische Küche."
+        "description": "Hans Kebab at the Viktualienmarkt ist ein halal Restaurant in München. Türkische Küche."
       },
       "happy-smash-burger": {
         "name": "Happy Smash Burger",
-        "description": "Happy Smash Burger ist ein halal Restaurant in München — halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Happy Smash Burger ist ein halal Restaurant in München. Halal-zertifiziert, ohne Alkoholausschank."
       },
       "hatay-durum": {
         "name": "Hatay Dürüm",
-        "description": "Hatay Dürüm ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Hatay Dürüm ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "hindukush": {
         "name": "hindu kush",
-        "description": "hindu kush ist ein halal Restaurant in München — afghanische Küche, ohne Alkoholausschank."
+        "description": "hindu kush ist ein halal Restaurant in München. Afghanische Küche, ohne Alkoholausschank."
       },
       "kabul-restaurant": {
         "name": "Kabul Restaurant",
-        "description": "Kabul Restaurant ist ein halal Restaurant in München — afghanische Küche."
+        "description": "Kabul Restaurant ist ein halal Restaurant in München. Afghanische Küche."
       },
       "kartoffelkoenig-maxvorstadt": {
         "name": "Kartoffelkönig Maxvorstadt",
-        "description": "Kartoffelkönig Maxvorstadt ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Kartoffelkönig Maxvorstadt ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "kartoffelkoenig-riem": {
         "name": "Kartoffelkönig Riem",
-        "description": "Kartoffelkönig Riem ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Kartoffelkönig Riem ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "kebup": {
         "name": "KEB'UP",
-        "description": "KEB'UP ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "KEB'UP ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "kebabi": {
         "name": "Kebab",
-        "description": "Kebab ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Kebab ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "kebab-haus": {
         "name": "Kebab House",
-        "description": "Kebab House ist ein halal Restaurant in München — türkische Küche."
+        "description": "Kebab House ist ein halal Restaurant in München. Türkische Küche."
       },
       "kebap-kitchen": {
         "name": "Kebap Kitchen",
-        "description": "Kebap Kitchen ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Kebap Kitchen ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "kumpes-kebap-berliner-doener": {
         "name": "Kumpes Kebap (Berlin doner kebab)",
-        "description": "Kumpes Kebap (Berlin doner kebab) ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Kumpes Kebap (Berlin doner kebab) ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "koey-fine-kebab-culture": {
         "name": "KÖY | Fine Kebab Culture",
-        "description": "KÖY | Fine Kebab Culture ist ein halal Food Truck in München — türkische Küche, ohne Alkoholausschank."
+        "description": "KÖY | Fine Kebab Culture ist ein halal Food Truck in München. Türkische Küche, ohne Alkoholausschank."
       },
       "lal-qila": {
         "name": "Lal Qila",
-        "description": "Lal Qila ist ein halal Restaurant in München — indische Küche."
+        "description": "Lal Qila ist ein halal Restaurant in München. Indische Küche."
       },
       "lezizel-manti-city": {
         "name": "Lezizel Manti | Munich City",
-        "description": "Lezizel Manti | Munich City ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Lezizel Manti | Munich City ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "lezizel-manti-maxvorstadt": {
         "name": "Lezizel Manti | Munich Maxvorstadt",
-        "description": "Lezizel Manti | Munich Maxvorstadt ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Lezizel Manti | Munich Maxvorstadt ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "lezizel-manti-pasing": {
         "name": "Lezizel Manti | Munich Pasing",
-        "description": "Lezizel Manti | Munich Pasing ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Lezizel Manti | Munich Pasing ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "lezizel-manti-riem-arcaden": {
         "name": "Lezizel Manti | Munich Riem Arcaden",
-        "description": "Lezizel Manti | Munich Riem Arcaden ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Lezizel Manti | Munich Riem Arcaden ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "lokanta-kebap-falafel": {
         "name": "Lokanta Kebab & Falafel",
-        "description": "Lokanta Kebab & Falafel ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Lokanta Kebab & Falafel ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "lokos-doener-hasenbergl": {
         "name": "Loko's Döner Hasenbergl",
-        "description": "Loko's Döner Hasenbergl ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Loko's Döner Hasenbergl ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "mabelle-munich": {
         "name": "MABELLE Munich",
-        "description": "MABELLE Munich ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "MABELLE Munich ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "make-falafel-not-war-halal": {
         "name": "Make Falafel Not War Halal",
-        "description": "Make Falafel Not War Halal ist ein halal Restaurant in München — orientalische Küche, ohne Alkoholausschank."
+        "description": "Make Falafel Not War Halal ist ein halal Restaurant in München. Orientalische Küche, ohne Alkoholausschank."
       },
       "mamas-kueche-street-food": {
         "name": "Mama's Kitchen Street Food",
-        "description": "Mama's Kitchen Street Food ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Mama's Kitchen Street Food ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "marmaris-restaurant": {
         "name": "Marmaris Restaurant",
-        "description": "Marmaris Restaurant ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Marmaris Restaurant ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "masa-pide-grill": {
         "name": "Masa Pide & Grill",
-        "description": "Masa Pide & Grill ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Masa Pide & Grill ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "mayas-munich": {
         "name": "Maya's Munich",
-        "description": "Maya's Munich ist ein halal Restaurant in München — ohne Alkoholausschank."
+        "description": "Maya's Munich ist ein halal Restaurant in München. Ohne Alkoholausschank."
       },
       "mahlzeit-doener-falafel-pide": {
         "name": "Meal Doner Falafel Pide",
-        "description": "Meal Doner Falafel Pide ist ein halal Restaurant in München — türkische Küche."
+        "description": "Meal Doner Falafel Pide ist ein halal Restaurant in München. Türkische Küche."
       },
       "mahlzeit-doener-kebab": {
         "name": "Meal Doner Kebab",
-        "description": "Meal Doner Kebab ist ein halal Restaurant in München — türkische Küche."
+        "description": "Meal Doner Kebab ist ein halal Restaurant in München. Türkische Küche."
       },
       "mellos-kebaphaus": {
         "name": "Mello's Kebab House",
-        "description": "Mello's Kebab House ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Mello's Kebab House ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "mamas-broetchen": {
         "name": "Mom's rolls",
-        "description": "Mom's rolls ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Mom's rolls ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "moosacher-imbiss-ii": {
         "name": "Moosacher Imbiss II",
-        "description": "Moosacher Imbiss II ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Moosacher Imbiss II ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "my-bubble-waffle-suma-center": {
         "name": "My Bubble Waffle | SUMA Center",
-        "description": "My Bubble Waffle | SUMA Center ist ein halal Restaurant in München — ohne Alkoholausschank."
+        "description": "My Bubble Waffle | SUMA Center ist ein halal Restaurant in München. Ohne Alkoholausschank."
       },
       "my-bubble-waffle-viktualienmarkt": {
         "name": "My Bubble Waffle | Viktualienmarkt",
-        "description": "My Bubble Waffle | Viktualienmarkt ist ein halal Restaurant in München — ohne Alkoholausschank."
+        "description": "My Bubble Waffle | Viktualienmarkt ist ein halal Restaurant in München. Ohne Alkoholausschank."
       },
       "my-simit-mira": {
         "name": "My Simit Mira",
-        "description": "My Simit Mira ist ein halal Restaurant in München — türkische Küche."
+        "description": "My Simit Mira ist ein halal Restaurant in München. Türkische Küche."
       },
       "my-simit-pep": {
         "name": "My Simit Pep",
-        "description": "My Simit Pep ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "My Simit Pep ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "nadir-gullu-baklava": {
         "name": "Nadir Güllü Baklava",
-        "description": "Nadir Güllü Baklava ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Nadir Güllü Baklava ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "nigin": {
         "name": "Nigin",
-        "description": "Nigin ist ein halal Restaurant in München — afghanische Küche."
+        "description": "Nigin ist ein halal Restaurant in München. Afghanische Küche."
       },
       "nordgrill": {
         "name": "Nordgrill",
-        "description": "Nordgrill ist ein halal Restaurant in München — amerikanische Küche, ohne Alkoholausschank."
+        "description": "Nordgrill ist ein halal Restaurant in München. Amerikanische Küche, ohne Alkoholausschank."
       },
       "oliva-hauptbahnhof": {
         "name": "OLIVA main station",
-        "description": "OLIVA main station ist ein halal Restaurant in München — türkische Küche."
+        "description": "OLIVA main station ist ein halal Restaurant in München. Türkische Küche."
       },
       "oliva-muenchner-freiheit": {
         "name": "OLIVA Munich Freedom",
-        "description": "OLIVA Munich Freedom ist ein halal Restaurant in München — türkische Küche."
+        "description": "OLIVA Munich Freedom ist ein halal Restaurant in München. Türkische Küche."
       },
       "oliva-stachus": {
         "name": "OLIVA Stachus",
-        "description": "OLIVA Stachus ist ein halal Restaurant in München — türkische Küche."
+        "description": "OLIVA Stachus ist ein halal Restaurant in München. Türkische Küche."
       },
       "oliva-zob": {
         "name": "OLIVA ZOB",
-        "description": "OLIVA ZOB ist ein halal Restaurant in München — türkische Küche."
+        "description": "OLIVA ZOB ist ein halal Restaurant in München. Türkische Küche."
       },
       "oliviva-olympia-einkaufszentrum": {
         "name": "Oliviva in the Olympia Shopping Center",
-        "description": "Oliviva in the Olympia Shopping Center ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Oliviva in the Olympia Shopping Center ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "olympia-pizza-haus": {
         "name": "Olympia Pizza House",
-        "description": "Olympia Pizza House ist ein halal Restaurant in München — italienische Küche."
+        "description": "Olympia Pizza House ist ein halal Restaurant in München. Italienische Küche."
       },
       "ora-kebap": {
         "name": "Ora Kebab",
-        "description": "Ora Kebab ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert."
+        "description": "Ora Kebab ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert."
       },
       "oses-cigkofte-muenchen": {
         "name": "Oses Çiğ Köfte Munich",
-        "description": "Oses Çiğ Köfte Munich ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Oses Çiğ Köfte Munich ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "pardi-restaurant": {
         "name": "Pardi Restaurant",
-        "description": "Pardi Restaurant ist ein halal Restaurant in München — türkische Küche."
+        "description": "Pardi Restaurant ist ein halal Restaurant in München. Türkische Küche."
       },
       "pera-restaurant": {
         "name": "Pear",
-        "description": "Pear ist ein halal Restaurant in München — türkische Küche."
+        "description": "Pear ist ein halal Restaurant in München. Türkische Küche."
       },
       "pletttoast-by-caygarden": {
         "name": "Plett'toast by CayGarden",
-        "description": "Plett'toast by CayGarden ist ein halal Food Truck in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Plett'toast by CayGarden ist ein halal Food Truck in München. Türkische Küche, ohne Alkoholausschank."
       },
       "puzzles-game-of-food-im-rewe-markt-kayacan": {
         "name": "PUZZLES - Game of Food | REWE market Kayacan",
-        "description": "PUZZLES - Game of Food | REWE market Kayacan ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "PUZZLES - Game of Food | REWE market Kayacan ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "restaurant-diyar": {
         "name": "Restaurant Diyar",
-        "description": "Restaurant Diyar ist ein halal Restaurant in München — kurdische Küche."
+        "description": "Restaurant Diyar ist ein halal Restaurant in München. Kurdische Küche."
       },
       "restaurant-persopolis": {
         "name": "Restaurant Persopolis",
-        "description": "Restaurant Persopolis ist ein halal Restaurant in München — persische Küche."
+        "description": "Restaurant Persopolis ist ein halal Restaurant in München. Persische Küche."
       },
       "restaurant-suhag": {
         "name": "Restaurant Suhag",
-        "description": "Restaurant Suhag ist ein halal Restaurant in München — indische Küche."
+        "description": "Restaurant Suhag ist ein halal Restaurant in München. Indische Küche."
       },
       "rollo-kebab-burgerhaus": {
         "name": "Rollo Kebab & Burger House",
-        "description": "Rollo Kebab & Burger House ist ein halal Restaurant in München — amerikanische Küche."
+        "description": "Rollo Kebab & Burger House ist ein halal Restaurant in München. Amerikanische Küche."
       },
       "roni-doenerwerk": {
         "name": "Roni Dönerwerk",
-        "description": "Roni Dönerwerk ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Roni Dönerwerk ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "rumeli": {
         "name": "Rumeli Restaurant - Meze & Grill",
-        "description": "Rumeli Restaurant - Meze & Grill ist ein halal Restaurant in München — türkische Küche."
+        "description": "Rumeli Restaurant - Meze & Grill ist ein halal Restaurant in München. Türkische Küche."
       },
       "sababa-am-viktualienmarkt": {
         "name": "Sababa at the Viktualienmarkt",
-        "description": "Sababa at the Viktualienmarkt ist ein halal Restaurant in München — libanesische Küche, ohne Alkoholausschank."
+        "description": "Sababa at the Viktualienmarkt ist ein halal Restaurant in München. Libanesische Küche, ohne Alkoholausschank."
       },
       "sams-smash-burger": {
         "name": "Sam's Smash Burger",
-        "description": "Sam's Smash Burger ist ein halal Food Truck in München — amerikanische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Sam's Smash Burger ist ein halal Food Truck in München. Amerikanische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "sangam-indisches-restaurant": {
         "name": "Sangam Indian Restaurant",
-        "description": "Sangam Indian Restaurant ist ein halal Restaurant in München — indische Küche."
+        "description": "Sangam Indian Restaurant ist ein halal Restaurant in München. Indische Küche."
       },
       "sangeet": {
         "name": "Sangeet",
-        "description": "Sangeet ist ein halal Restaurant in München — indische Küche."
+        "description": "Sangeet ist ein halal Restaurant in München. Indische Küche."
       },
       "sara-restaurant": {
         "name": "Sara Restaurant",
-        "description": "Sara Restaurant ist ein halal Restaurant in München — orientalische Küche, ohne Alkoholausschank."
+        "description": "Sara Restaurant ist ein halal Restaurant in München. Orientalische Küche, ohne Alkoholausschank."
       },
       "say-cheese-smashburger": {
         "name": "Say Cheese Smashburger",
-        "description": "Say Cheese Smashburger ist ein halal Restaurant in München — amerikanische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Say Cheese Smashburger ist ein halal Restaurant in München. Amerikanische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "schnitzery-muenchen": {
         "name": "Schnitzery | Munich",
-        "description": "Schnitzery | Munich ist ein halal Restaurant in München — halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Schnitzery | Munich ist ein halal Restaurant in München. Halal-zertifiziert, ohne Alkoholausschank."
       },
       "sendlings-spezial-kebap-house": {
         "name": "Sendling's Special Kebab House",
-        "description": "Sendling's Special Kebab House ist ein halal Restaurant in München — halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Sendling's Special Kebab House ist ein halal Restaurant in München. Halal-zertifiziert, ohne Alkoholausschank."
       },
       "sesam-falafel": {
         "name": "Sesame falafel",
-        "description": "Sesame falafel ist ein halal Restaurant in München — arabische Küche, ohne Alkoholausschank."
+        "description": "Sesame falafel ist ein halal Restaurant in München. Arabische Küche, ohne Alkoholausschank."
       },
       "sesam-falafel-ii": {
         "name": "Sesame Falafel II",
-        "description": "Sesame Falafel II ist ein halal Restaurant in München — arabische Küche, ohne Alkoholausschank."
+        "description": "Sesame Falafel II ist ein halal Restaurant in München. Arabische Küche, ohne Alkoholausschank."
       },
       "sevdas-mediterrane-feinkost": {
         "name": "Sevdas Mediterranean Delicatessen",
-        "description": "Sevdas Mediterranean Delicatessen ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Sevdas Mediterranean Delicatessen ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "shandiz": {
         "name": "Shandiz",
-        "description": "Shandiz ist ein halal Restaurant in München — persische Küche."
+        "description": "Shandiz ist ein halal Restaurant in München. Persische Küche."
       },
       "shawarmery": {
         "name": "Shawarmery",
-        "description": "Shawarmery ist ein halal Restaurant in München — arabische Küche, ohne Alkoholausschank."
+        "description": "Shawarmery ist ein halal Restaurant in München. Arabische Küche, ohne Alkoholausschank."
       },
       "simitci-cafe-muenchen-milbertshofen": {
         "name": "Simitçi Café Munich Milbertshofen",
-        "description": "Simitçi Café Munich Milbertshofen ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Simitçi Café Munich Milbertshofen ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "simitci-cafe-muenchen-neuperlach": {
         "name": "Simitçi Café Munich Neuperlach",
-        "description": "Simitçi Café Munich Neuperlach ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Simitçi Café Munich Neuperlach ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "sindbad-restaurant": {
         "name": "Sindbad Restaurant",
-        "description": "Sindbad Restaurant ist ein halal Restaurant in München — arabische Küche, ohne Alkoholausschank."
+        "description": "Sindbad Restaurant ist ein halal Restaurant in München. Arabische Küche, ohne Alkoholausschank."
       },
       "slemani-grill": {
         "name": "Slemani Grill",
-        "description": "Slemani Grill ist ein halal Restaurant in München — irakische Küche, ohne Alkoholausschank."
+        "description": "Slemani Grill ist ein halal Restaurant in München. Irakische Küche, ohne Alkoholausschank."
       },
       "sollner-kebap-haus": {
         "name": "Sollner Kebab House",
-        "description": "Sollner Kebab House ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Sollner Kebab House ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "springtime-doener": {
         "name": "Springtime Döner",
-        "description": "Springtime Döner ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Springtime Döner ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "sucukeria-muenchen": {
         "name": "Sugar Factory | Munich",
-        "description": "Sugar Factory | Munich ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Sugar Factory | Munich ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "sultan-backparadies-hasenbergl": {
         "name": "Sultan Baking Paradise Hasenbergl",
-        "description": "Sultan Baking Paradise Hasenbergl ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Sultan Baking Paradise Hasenbergl ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "sultan-imbiss": {
         "name": "Sultan Snack Bar",
-        "description": "Sultan Snack Bar ist ein halal Food Truck in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Sultan Snack Bar ist ein halal Food Truck in München. Türkische Küche, ohne Alkoholausschank."
       },
       "sultan-turkish-cuisine": {
         "name": "Sultan Turkish Cuisine",
-        "description": "Sultan Turkish Cuisine ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Sultan Turkish Cuisine ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "sultanahmet-koftecisi-munich": {
         "name": "Sultanahmet Koftecisi Munich",
-        "description": "Sultanahmet Koftecisi Munich ist ein halal Restaurant in München — türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Sultanahmet Koftecisi Munich ist ein halal Restaurant in München. Türkische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "sultanim-doener-imbiss": {
         "name": "Sultanim Doner Snack Bar",
-        "description": "Sultanim Doner Snack Bar ist ein halal Food Truck in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Sultanim Doner Snack Bar ist ein halal Food Truck in München. Türkische Küche, ohne Alkoholausschank."
       },
       "sweetery-muenchen": {
         "name": "Sweetery Munich",
-        "description": "Sweetery Munich ist ein halal Restaurant in München — ohne Alkoholausschank."
+        "description": "Sweetery Munich ist ein halal Restaurant in München. Ohne Alkoholausschank."
       },
       "taklamakan": {
         "name": "Taklamakan Munich",
-        "description": "Taklamakan Munich ist ein halal Restaurant in München — Uyghur Küche, halal-zertifiziert."
+        "description": "Taklamakan Munich ist ein halal Restaurant in München. Uyghur Küche, halal-zertifiziert."
       },
       "tengri-tagh-uyghur": {
         "name": "Tengri Tagh Uyghur - Munich",
-        "description": "Tengri Tagh Uyghur - Munich ist ein halal Restaurant in München — Uyghur Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Tengri Tagh Uyghur - Munich ist ein halal Restaurant in München. Uyghur Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "turka-kebap": {
         "name": "Turkish Kebab",
-        "description": "Turkish Kebab ist ein halal Restaurant in München — türkische Küche."
+        "description": "Turkish Kebab ist ein halal Restaurant in München. Türkische Küche."
       },
       "tuerkitch-humboldtstr": {
         "name": "TÜRKITCH Humboldtstr",
-        "description": "TÜRKITCH Humboldtstr ist ein halal Restaurant in München — türkische Küche."
+        "description": "TÜRKITCH Humboldtstr ist ein halal Restaurant in München. Türkische Küche."
       },
       "tuerkitch-muenchner-freiheit": {
         "name": "TÜRKITCH Munich Freedom",
-        "description": "TÜRKITCH Munich Freedom ist ein halal Restaurant in München — türkische Küche."
+        "description": "TÜRKITCH Munich Freedom ist ein halal Restaurant in München. Türkische Küche."
       },
       "tuerkitch-smash-burger": {
         "name": "TÜRKITCH Smash Burger",
-        "description": "TÜRKITCH Smash Burger ist ein halal Restaurant in München — türkische Küche."
+        "description": "TÜRKITCH Smash Burger ist ein halal Restaurant in München. Türkische Küche."
       },
       "tuerkitch-tuerkenstrasse": {
         "name": "TÜRKITCH Türkenstraße",
-        "description": "TÜRKITCH Türkenstraße ist ein halal Restaurant in München — türkische Küche."
+        "description": "TÜRKITCH Türkenstraße ist ein halal Restaurant in München. Türkische Küche."
       },
       "unique-burger-giesing": {
         "name": "Unique Burger | Munich Giesing",
-        "description": "Unique Burger | Munich Giesing ist ein halal Restaurant in München — halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Unique Burger | Munich Giesing ist ein halal Restaurant in München. Halal-zertifiziert, ohne Alkoholausschank."
       },
       "unique-burger-laim": {
         "name": "Unique Burger | Munich Laim",
-        "description": "Unique Burger | Munich Laim ist ein halal Restaurant in München — amerikanische Küche, halal-zertifiziert, ohne Alkoholausschank."
+        "description": "Unique Burger | Munich Laim ist ein halal Restaurant in München. Amerikanische Küche, halal-zertifiziert, ohne Alkoholausschank."
       },
       "vatan-imbiss": {
         "name": "Vatan Snack Bar",
-        "description": "Vatan Snack Bar ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Vatan Snack Bar ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "veganland-muenchen": {
         "name": "Veganland Munich",
-        "description": "Veganland Munich ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "Veganland Munich ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "vip-doener-imbiss": {
         "name": "VIP kebab shop",
-        "description": "VIP kebab shop ist ein halal Restaurant in München — türkische Küche, ohne Alkoholausschank."
+        "description": "VIP kebab shop ist ein halal Restaurant in München. Türkische Küche, ohne Alkoholausschank."
       },
       "waffelwerk": {
         "name": "Waffelwerk",
@@ -1467,11 +1191,11 @@
       },
       "westend-doener": {
         "name": "Westend Doner",
-        "description": "Westend Doner ist ein halal Restaurant in München — türkische Küche."
+        "description": "Westend Doner ist ein halal Restaurant in München. Türkische Küche."
       },
       "wing-nation-schwanthalerhoehe": {
         "name": "Wing Nation | Schwanthalerhöhe",
-        "description": "Wing Nation | Schwanthalerhöhe ist ein halal Restaurant in München — amerikanische Küche."
+        "description": "Wing Nation | Schwanthalerhöhe ist ein halal Restaurant in München. Amerikanische Küche."
       },
       "wonderwaffel-muenchen": {
         "name": "WonderWaffle | Munich",
@@ -1479,7 +1203,7 @@
       },
       "oez-urfa-doener": {
         "name": "Öz Urfa Doner",
-        "description": "Öz Urfa Doner ist ein halal Restaurant in München — türkische Küche."
+        "description": "Öz Urfa Doner ist ein halal Restaurant in München. Türkische Küche."
       },
       "lmu-hauptbibliothek": {
         "name": "LMU Universitätsbibliothek (Hauptbibliothek)",
@@ -1491,11 +1215,11 @@
       },
       "stadtbibliothek-am-gasteig": {
         "name": "Münchner Stadtbibliothek Am Gasteig",
-        "description": "Münchens zentrale Stadtbibliothek — gut erreichbar, gut ausgestattet und für alle offen."
+        "description": "Münchens zentrale Stadtbibliothek. Gut erreichbar, gut ausgestattet und für alle offen."
       },
       "stadtbibliothek-gasteig-hp8": {
         "name": "Stadtbibliothek im Gasteig HP8",
-        "description": "„Offene Bibliothek“-Konzept — täglich von 7 bis 23 Uhr zugänglich, auch außerhalb der besetzten Servicezeiten, plus ein Lesecafé."
+        "description": "„Offene Bibliothek“-Konzept. Täglich von 7 bis 23 Uhr zugänglich, auch außerhalb der besetzten Servicezeiten, plus ein Lesecafé."
       },
       "mariandl": {
         "name": "Mariandl – Café am Beethovenplatz",
@@ -1511,7 +1235,7 @@
       },
       "tum-magistrale": {
         "name": "TUM Magistrale & Atrium",
-        "description": "Der Hauptgang und die Atriumbereiche der TUM mit informellen Sitzgelegenheiten zwischen den Vorlesungen — belebt, aber praktisch für kurze Lernphasen zwischen den Kursen."
+        "description": "Der Hauptgang und die Atriumbereiche der TUM mit informellen Sitzgelegenheiten zwischen den Vorlesungen. Belebt, aber praktisch für kurze Lernphasen zwischen den Kursen."
       },
       "lmu-lernzentrum-geschwister-scholl-platz": {
         "name": "LMU Lernzentrum am Geschwister-Scholl-Platz",
@@ -1523,15 +1247,15 @@
       },
       "pinakothek-der-moderne-cafe": {
         "name": "Café Pinakothek der Moderne",
-        "description": "Ruhiges Wintergarten-Café im Museum für moderne Kunst — ruhig, hell und selten voller Studierender."
+        "description": "Ruhiges Wintergarten-Café im Museum für moderne Kunst. Ruhig, hell und selten voller Studierender."
       },
       "container-collective": {
         "name": "Container Collective",
-        "description": "Café und kreativer Coworking-Space aus Schiffscontainern im Werksviertel — entspannt, gutes WLAN und bei den meisten Studierenden noch ein Geheimtipp."
+        "description": "Café und kreativer Coworking-Space aus Schiffscontainern im Werksviertel. Entspannt, gutes WLAN und bei den meisten Studierenden noch ein Geheimtipp."
       },
       "englischer-garten-kleinhesseloher-see": {
         "name": "Englischer Garten (Kleinhesseloher See area)",
-        "description": "An sonnigen Tagen werden die Wiesen rund um den Kleinhesselohersee zum inoffiziellen Lernplatz im Freien für LMU/TUM-Studierende — kostenlos, grün und an Wochentagvormittagen ruhig."
+        "description": "An sonnigen Tagen werden die Wiesen rund um den Kleinhesselohersee zum inoffiziellen Lernplatz im Freien für LMU/TUM-Studierende. Kostenlos, grün und an Wochentagvormittagen ruhig."
       },
       "sitar": {
         "name": "Sitar",
@@ -1743,56 +1467,48 @@
       "loubna": "Deine Gesundheitsnavigatorin & Medizinische Übersetzerin"
     },
     "welcome": {
-      "zellija": "Salam! 👋 Ich bin Zellija, dein Guide für Atlas München. Wie kann ich dir heute helfen?",
-      "hamid": "Labas! 📚 Ich bin Hamid, dein Ratgeber-Spezialist. Frag mich zu Wohnung, KVR, Uni oder allem anderen!",
-      "jmila": "Hey! 🐪 Ich bin Jmila und kenne die besten Orte in München. Suchst du Halal-Essen oder ein Café?",
-      "hamza": "Salam! 👨‍💻 Ich bin Hamza, der Entwickler von Atlas München. Möchtest du mehr über das Projekt wissen?",
-      "riad": "Hey! 🏠 Ich bin Riad. Füg eine WG- oder Wohnungsanzeige ein und ich schreibe dir eine versandbereite Bewerbung, die in München wirklich Antworten bekommt.",
-      "dalilah": "Salam! 📋 Ich bin Dalilah. Frag mich alles rund um deutsche Behörden und ich erkläre es dir Schritt für Schritt.",
-      "ilham": "Marhba! 📚 Ich bin Ilham. Teile deine Forschung, Paper oder Thesis-Herausforderung und ich helfe dir, das Nächste zu erreichen.",
-      "loubna": "Salam! 🏥 Ich bin Loubna. Erzähl mir von deiner Krankenversicherung, deinen Symptomen oder medizinischen Fragen und ich führe dich durch das deutsche System."
+      "zellija": "Salam! Ich bin Zellija. Frag mich alles über München, ich schaue in unseren Guides oder auf unserer Karte nach.",
+      "hamid": "Labas! Ich bin Hamid. Frag mich zu Wohnung, KVR, Uni oder allem anderen in München.",
+      "jmila": "Hey! Ich bin Jmila und kenne die guten Orte in München. Suchst du Halal-Essen oder ein Café?",
+      "hamza": "Salam! Ich bin Hamza, der Entwickler von Atlas München. Möchtest du mehr über das Projekt wissen?",
+      "riad": "Salam! Ich bin Riad. Füg eine WG- oder Wohnungsanzeige ein und ich schreibe dir eine Bewerbung auf Deutsch, fertig zum Abschicken.",
+      "dalilah": "Salam! Ich bin Dalilah. Frag mich alles rund um deutsche Behörden und ich gehe es Schritt für Schritt mit dir durch.",
+      "ilham": "Marhba! Ich bin Ilham. Zeig mir dein Paper, deine Thesis oder die Stelle, an der du feststeckst.",
+      "loubna": "Salam! Ich bin Loubna. Krankenversicherung, Symptome, medizinische Fragen: Erzähl mir davon und ich führe dich durch das deutsche System."
     },
     "suggestions": {
-      "zellija": {
-        "0": "Wobei kannst du mir helfen?",
-        "1": "Ich brauche Hilfe beim Wohnen",
-        "2": "Halal-Essen finden"
-      },
-      "hamid": {
-        "0": "Wie mache ich die Anmeldung?",
-        "1": "Tipps zur Wohnungssuche",
-        "2": "Welche Apps brauche ich?"
-      },
-      "jmila": {
-        "0": "Beste Halal-Restaurants?",
-        "1": "Wo kann ich lernen?",
-        "2": "Marokkanische Essensplätze"
-      },
-      "hamza": {
-        "0": "Über dieses Projekt",
-        "1": "Wie kann ich beitragen?",
-        "2": "Verwendeter Tech-Stack?"
-      },
-      "riad": {
-        "0": "Schreib eine WG-Bewerbung für mich",
-        "1": "Schreib eine formelle Wohnungsbewerbung",
-        "2": "Wie falle ich in München auf?"
-      },
-      "dalilah": {
-        "0": "Wie mache ich die Anmeldung?",
-        "1": "Wann brauche ich einen Aufenthaltstitel?",
-        "2": "Welche Dokumente für den KVR?"
-      },
-      "ilham": {
-        "0": "Hilf mir meine Thesis zu strukturieren",
-        "1": "Bitte prüfe meine Einleitung",
-        "2": "Wie finde ich eine Forschungslücke?"
-      },
-      "loubna": {
-        "0": "Wie bekomme ich Krankenversicherung?",
-        "1": "Englischsprachigen Arzt finden",
-        "2": "Meine Symptome auf Deutsch übersetzen"
-      }
+      "zellija": [
+        "Wobei kannst du mir helfen?",
+        "Ich brauche Hilfe beim Wohnen",
+        "Halal-Essen finden"
+      ],
+      "hamid": [
+        "Wie mache ich die Anmeldung?",
+        "Tipps zur Wohnungssuche",
+        "Welche Apps brauche ich?"
+      ],
+      "jmila": ["Beste Halal-Restaurants?", "Wo kann ich lernen?", "Marokkanische Essensplätze"],
+      "hamza": ["Über dieses Projekt", "Wie kann ich beitragen?", "Verwendeter Tech-Stack?"],
+      "riad": [
+        "Schreib eine WG-Bewerbung für mich",
+        "Schreib eine formelle Wohnungsbewerbung",
+        "Wie falle ich in München auf?"
+      ],
+      "dalilah": [
+        "Wie mache ich die Anmeldung?",
+        "Wann brauche ich einen Aufenthaltstitel?",
+        "Welche Dokumente für den KVR?"
+      ],
+      "ilham": [
+        "Hilf mir meine Thesis zu strukturieren",
+        "Bitte prüfe meine Einleitung",
+        "Wie finde ich eine Forschungslücke?"
+      ],
+      "loubna": [
+        "Wie bekomme ich Krankenversicherung?",
+        "Englischsprachigen Arzt finden",
+        "Meine Symptome auf Deutsch übersetzen"
+      ]
     },
     "description": {
       "zellija": "Eine warme, effiziente Verbindungsperson, die Nutzer an den richtigen Experten weiterleitet.",
@@ -1804,7 +1520,6 @@
       "ilham": "Eine erstklassige akademische Begleiterin, die Münchner Studierenden hilft, Forschungsfragen zu entwickeln, Paper zu strukturieren, Texte zu verfeinern und Thesis-Arbeiten mit vollständiger akademischer Integrität vorzubereiten.",
       "loubna": "Eine beruhigende, kultursensible Gesundheitsnavigatorin, die marokkanischen Studierenden in München hilft, die deutsche Krankenversicherung zu verstehen, Ärzte zu finden, Symptome zu übersetzen und psychologische Unterstützung zu finden."
     },
-    "redirecting": "Weiterleitung zu",
     "typeMessage": "Nachricht eingeben…",
     "aiBadge": "KI",
     "aiDisclaimer": "Antworten werden generiert und können falsch sein. Prüfe, was wichtig ist.",
@@ -1881,12 +1596,70 @@
       "keysPick": "zum Auswählen",
       "keysReset": "zurück zu Zellija",
       "browseGuides": "Lieber lesen? Zu den Guides"
+    },
+    "ui": {
+      "thinking": "Ich überlege…",
+      "searchingGuides": "Ich schaue in unsere Guides…",
+      "searchingPlaces": "Ich schaue auf die Karte…",
+      "sendFailed": "Deine Nachricht ist nicht angekommen. Versuch es noch einmal.",
+      "rateLimited": "Das waren viele Nachrichten auf einmal. Warte eine Minute und versuch es dann noch einmal.",
+      "unavailable": "Die Assistenten sind gerade nicht erreichbar. Die Guides und die Karte funktionieren weiterhin.",
+      "offline": "Du bist offline. Schick deine Nachricht noch einmal, sobald du wieder verbunden bist.",
+      "useMyLocation": "Nutze meinen aktuellen Standort",
+      "continuing": "Zellija schickt mich zu dir. {reason}",
+      "messageInput": "Deine Nachricht",
+      "chatMessages": "Chatverlauf",
+      "latest": "Neueste",
+      "scrollToLatest": "Zur neuesten Nachricht",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "clear": "Unterhaltung löschen",
+      "expand": "Vergrößern",
+      "minimize": "Verkleinern",
+      "close": "Chat schließen",
+      "open": "Assistenten öffnen",
+      "dismiss": "Schließen",
+      "back": "Zurück",
+      "about": "Über {name}",
+      "enterHint": "<kbd>Enter</kbd> zum Senden, <kbd>Umschalt + Enter</kbd> für eine neue Zeile",
+      "readGuide": "Den ganzen Guide lesen",
+      "askCommunity": "Frag die WhatsApp-Community. Dort hat das schon jemand hinter sich.",
+      "qrAlt": "QR-Code zur WhatsApp-Community",
+      "handoffTitle": "Mit {name} sprechen?",
+      "handoffConfirm": "Mit {name} sprechen",
+      "handoffDeny": "Nein danke",
+      "handoffDeclined": "Wir machen ohne {name} weiter.",
+      "handoffConfirmed": "Ich verbinde dich mit {name}…",
+      "locationTitle": "Standort teilen?",
+      "locationConfirm": "Standort teilen",
+      "locationDeny": "Nicht jetzt",
+      "locationDeclined": "Wir machen ohne deinen Standort weiter.",
+      "locationShared": "Standort geteilt.",
+      "searchingOfficial": "Ich prüfe offizielle Quellen…",
+      "attachedFiles": "{count, plural, one {Eine Datei angehängt} other {# Dateien angehängt}}",
+      "attach": "Foto oder PDF anhängen",
+      "attachHint": "Foto oder PDF anhängen (höchstens 2 Dateien, 3 MB)",
+      "removeAttachment": "Datei entfernen",
+      "tooManyFiles": "Du kannst höchstens 2 Dateien pro Nachricht anhängen.",
+      "fileUnreadable": "Diese Datei lässt sich nicht lesen. Versuch es mit einer anderen.",
+      "fileTooLarge": "Dieses PDF ist zu groß. Die Grenze liegt bei 2,8 MB.",
+      "fileUnsupported": "Häng ein JPEG-, PNG- oder WebP-Bild oder ein PDF an.",
+      "record": "Sprachnachricht aufnehmen",
+      "recordHint": "Sprachnachricht auf Darija, Deutsch, Englisch oder Französisch",
+      "stopRecording": "Aufnahme beenden",
+      "transcribing": "Ich schreibe deine Sprachnachricht auf…",
+      "recordingUnsupported": "Dieser Browser kann keinen Ton aufnehmen.",
+      "transcriptionFailed": "Deine Sprachnachricht konnte nicht aufgeschrieben werden. Versuch es noch einmal oder tippe sie.",
+      "microphoneDenied": "Das Mikrofon ist blockiert. Erlaube es in den Einstellungen deines Browsers.",
+      "report": "Melden",
+      "reported": "Gemeldet",
+      "reportLabel": "Falsche Antwort melden"
     }
   },
   "legal": {
     "privacy": {
-      "title": "Unsere",
-      "titleHighlight": "Datenschutzerklärung",
+      "headline": "Ihre Daten, klar erklärt",
+      "title": "Datenschutzerklärung",
       "subtitle": "Was Atlas Munich mit Daten macht, zuerst verständlich und danach verbindlich im Detail. Erstellt nach DSGVO, Bundesdatenschutzgesetz und TDDDG.",
       "ui": {
         "contents": "Inhalt",
@@ -1900,7 +1673,6 @@
         "version": "Fassung",
         "effective": "Gültig seit",
         "authority": "Aufsichtsbehörde",
-        "addressMissing": "Hier muss noch eine ladungsfähige Anschrift veröffentlicht werden, wie es § 5 DDG und § 18 Abs. 2 MStV verlangen. Bitte postalAddress in src/lib/legal-config.ts setzen.",
         "questionsTitle": "Eine Frage zu Ihren Daten?",
         "questionsBody": "Auskunft, Berichtigung, Löschung, Widerspruch oder alles andere aus dieser Erklärung: Schreiben Sie uns, wir antworten innerhalb eines Monats, kostenlos, auf Deutsch, Englisch oder Französisch.",
         "writeUs": "Schreiben Sie uns"
@@ -2000,7 +1772,7 @@
             },
             {
               "t": "p",
-              "x": "Damit ein einzelner Client den Assistenten-Endpunkt nicht überlastet, wird die von unserem Hosting-Proxy übermittelte IP-Adresse zusammen mit einem Anfragezähler für ein gleitendes Zeitfenster von zehn Minuten im flüchtigen Arbeitsspeicher gehalten und danach verworfen. Diese Zähler werden nicht auf Datenträger geschrieben."
+              "x": "Damit ein einzelner Client die Assistenten, die Suche oder die Routenplanung nicht überlastet, wird die von unserem Hosting-Proxy übermittelte IP-Adresse zusammen mit einem Anfragezähler für ein gleitendes Zeitfenster von zehn Minuten im flüchtigen Arbeitsspeicher gehalten und danach verworfen. Diese Zähler werden nicht auf Datenträger geschrieben."
             },
             {
               "t": "h",
@@ -2054,7 +1826,7 @@
                 ],
                 [
                   "Lokaler Speicher auf Ihrem Gerät",
-                  "Merken der gewählten Darstellung, ob der Assistent bereits geöffnet wurde, Ihrer Gespräche mit den Assistenten und der von Ihnen abgelehnten Vermittlungen",
+                  "Speichern Ihrer Gespräche mit den Assistenten und der von Ihnen abgelehnten Vermittlungen",
                   "§ 25 Abs. 2 Nr. 2 TDDDG, unbedingt erforderlich, und Art. 6 Abs. 1 lit. f DSGVO",
                   "Bis Sie den Browserspeicher leeren"
                 ],
@@ -2126,28 +1898,40 @@
               "head": ["Name", "Art", "Zweck", "Dauer"],
               "rows": [
                 [
-                  "theme",
-                  "Lokaler Speicher",
-                  "Merkt, ob Sie helle, dunkle oder systemabhängige Darstellung gewählt haben",
-                  "Bis Sie ihn löschen"
-                ],
-                [
-                  "atlas-chatbot-interacted",
-                  "Lokaler Speicher",
-                  "Verhindert, dass der Assistent seine Einführung wiederholt, nachdem Sie ihn genutzt haben",
-                  "Bis Sie ihn löschen"
-                ],
-                [
                   "atlas-chat:*",
                   "Lokaler Speicher",
                   "Speichert Ihren Gesprächsverlauf mit jedem Assistenten sowie bereits abgelehnte Vermittlungen an einen Spezialisten, damit sie über Besuche hinweg erhalten bleiben",
                   "Bis Sie ihn löschen"
+                ],
+                [
+                  "atlas:dossier:*",
+                  "Lokaler Speicher",
+                  "Merkt, welche Schritte Sie in den Checklisten der Guides abgehakt haben",
+                  "Bis Sie ihn löschen"
+                ],
+                [
+                  "atlas:lifestyle-view",
+                  "Lokaler Speicher",
+                  "Merkt, ob Sie die Guides als Baum oder als Gliederung lesen",
+                  "Bis Sie ihn löschen"
+                ],
+                [
+                  "atlas-visit-count, atlas-install-dismissed",
+                  "Lokaler Speicher",
+                  "Zählt Ihre Besuche auf diesem Gerät, damit das Angebot zur Installation der App erst bei Ihrer Rückkehr erscheint und nach einer Ablehnung ausbleibt",
+                  "Bis Sie ihn löschen"
+                ],
+                [
+                  "atlas-chat:pending:*",
+                  "Sitzungsspeicher",
+                  "Übergibt die eingetippte Frage an die Chatseite des Assistenten",
+                  "Wird entfernt, sobald der Chat geöffnet ist"
                 ]
               ]
             },
             {
               "t": "p",
-              "x": "Sie können beide jederzeit über die Browsereinstellungen für Websitedaten löschen, danach funktioniert die Seite unverändert weiter. Ihr Browser erlaubt Ihnen gegebenenfalls auch, die Speicherung für diese Seite vollständig zu blockieren."
+              "x": "Sie können sie jederzeit über die Browsereinstellungen für Websitedaten löschen, danach funktioniert die Seite unverändert weiter. Ihr Browser erlaubt Ihnen gegebenenfalls auch, die Speicherung für diese Seite vollständig zu blockieren."
             },
             {
               "t": "p",
@@ -2245,7 +2029,7 @@
             },
             {
               "t": "p",
-              "x": "Unsere Ratgeber verweisen auf Behörden, Hochschulen, Wohnungsportale und ähnliche Angebote. Sobald Sie einem solchen Link folgen, befinden Sie sich auf einer fremden Seite mit eigener Datenschutzerklärung, auf die wir keinen Einfluss haben und für die wir keine Verantwortung übernehmen. Der QR-Code auf der Über-uns-Seite wird von unserem Server abgerufen, nicht von Ihrem Browser, sodass Ihre Adresse jenem Dienst nicht offengelegt wird."
+              "x": "Unsere Ratgeber verweisen auf Behörden, Hochschulen, Wohnungsportale und ähnliche Angebote. Sobald Sie einem solchen Link folgen, befinden Sie sich auf einer fremden Seite mit eigener Datenschutzerklärung, auf die wir keinen Einfluss haben und für die wir keine Verantwortung übernehmen. Der QR-Code zur WhatsApp-Gruppe ist ein Bild, das wir selbst hosten."
             },
             {
               "t": "p",
@@ -2442,8 +2226,8 @@
       ]
     },
     "terms": {
-      "title": "Unsere",
-      "titleHighlight": "Nutzungsbedingungen",
+      "headline": "Die Hausregeln",
+      "title": "Nutzungsbedingungen",
       "subtitle": "Die Regeln für die Nutzung von Atlas Munich, die Grenzen dessen, was ein kostenloses Gemeinschaftsprojekt zusagen kann, und die Rechte, die Ihnen als Verbraucherin oder Verbraucher nach deutschem und europäischem Recht bleiben.",
       "ui": {
         "contents": "Inhalt",
@@ -2772,154 +2556,54 @@
     "title": "Hilfe bei",
     "titleHighlight": "den schweren Teilen",
     "subtitle": "Vier Leute, die München kennen, jeder für einen anderen Teil des Ankommens. Frag in deinen eigenen Worten, in welcher Sprache du willst.",
-    "roster": "Wer helfen kann",
-    "liveLabel": "bereit",
-    "capabilities": "Worum es geht",
-    "tryAsking": "Frag zum Beispiel",
     "tools": {
       "housing": {
         "title": "Eine Wohnung finden",
-        "description": "Riad liest eine WG- oder Wohnungsanzeige und schreibt dir eine Bewerbung, die auf dem Münchner Markt wirklich Antworten bekommt.",
-        "status": "Bereit",
-        "cta": "Hier starten",
-        "poweredBy": "Beantwortet von Riad",
-        "tags": ["WG-Bewerbungen", "Wohnungsinserate", "Perfektes Deutsch"]
+        "description": "Riad liest eine WG- oder Wohnungsanzeige und schreibt dir eine Bewerbung, die auf dem Münchner Markt wirklich Antworten bekommt."
       },
       "events": {
         "title": "Etwas zu tun finden",
-        "description": "Plane Treffen, Lerngruppen und Community-Events mit Freunden in München. Pläne teilen, über Orte abstimmen, klären wer kommt.",
-        "status": "Noch nicht",
-        "cta": "Noch nicht",
-        "comingSoonNote": "Wir bauen dieses Tool, bleib dran!",
-        "tags": ["Events planen", "Freunde einladen", "Münchner Orte"],
-        "prompts": [
-          "Einen Ort für eine Lernsession finden",
-          "Ein Treffen am Wochenende planen",
-          "Freunde zu einem Iftar einladen"
-        ]
+        "description": "Plane Treffen, Lerngruppen und Community-Events mit Freunden in München. Pläne teilen, über Orte abstimmen, klären wer kommt."
       },
       "dalilah": {
         "title": "Sich anmelden",
-        "description": "Dalilah führt dich Schritt für Schritt durch Anmeldung, Aufenthaltstitel, KVR und Krankenversicherung, ohne dass eine Frist verstreicht.",
-        "status": "Bereit",
-        "cta": "Hier starten",
-        "poweredBy": "Beantwortet von Dalilah",
-        "tags": ["Anmeldung", "Aufenthaltstitel", "KVR & Fristen"]
+        "description": "Dalilah führt dich Schritt für Schritt durch Anmeldung, Aufenthaltstitel, KVR und Krankenversicherung, ohne dass eine Frist verstreicht."
       },
       "ilham": {
         "title": "Schreiben und forschen",
-        "description": "Ilham hilft dir, eine Forschungsfrage zu entwickeln, eine Arbeit zu strukturieren und dein wissenschaftliches Schreiben an TUM oder LMU zu schärfen, ohne dir das Denken abzunehmen.",
-        "status": "Bereit",
-        "cta": "Hier starten",
-        "poweredBy": "Beantwortet von Ilham",
-        "tags": ["Forschung & Literatur", "Wissenschaftliches Schreiben", "Thesis & LaTeX"]
+        "description": "Ilham hilft dir, eine Forschungsfrage zu entwickeln, eine Arbeit zu strukturieren und dein wissenschaftliches Schreiben an TUM oder LMU zu schärfen, ohne dir das Denken abzunehmen."
       },
       "loubna": {
         "title": "Krankenversicherung klären",
-        "description": "Loubna erklärt die deutsche Krankenversicherung, hilft dir, eine englischsprachige Praxis zu finden, und übersetzt Symptome und Rezepte.",
-        "status": "Bereit",
-        "cta": "Hier starten",
-        "poweredBy": "Beantwortet von Loubna",
-        "tags": ["Krankenversicherung", "Arztsuche", "Medizinische Übersetzung"]
+        "description": "Loubna erklärt die deutsche Krankenversicherung, hilft dir, eine englischsprachige Praxis zu finden, und übersetzt Symptome und Rezepte."
       }
-    },
-    "moreComing": "Mehr Hilfe kommt. Eine Idee? Trag bei auf",
-    "designedBy": "Entworfen und erstellt von",
-    "howItWorks": "So funktioniert es"
+    }
   },
   "academic": {
-    "badge": "Akademischer Begleiter",
-    "title": "Akademischer",
-    "titleHighlight": "Forschungsbegleiter",
-    "subtitle": "Ilham hilft dir beim Forschen, Schreiben und Strukturieren akademischer Arbeiten an TUM oder LMU, Schritt für Schritt.",
-    "intro": "Marhba! Ich bin Ilham. Teile deine Forschungs-Herausforderung und ich helfe dir, deine Arbeit auf das nächste Level zu bringen.",
-    "cta": "Ilham fragen",
-    "features": {
-      "title": "So funktioniert's",
-      "step1Title": "Deine Forschung teilen",
-      "step1Desc": "Erzähl Ilham von deiner Arbeit, Thesis oder Forschungsfrage. Teile Text oder beschreibe, wo du nicht weiterkommst.",
-      "step2Title": "Ilham verbessert deine Arbeit",
-      "step2Desc": "Sie hilft beim Brainstorming, Strukturieren, Verfeinern von Texten, Literaturanalyse und Meilensteinplanung.",
-      "step3Title": "Sicher veröffentlichen",
-      "step3Desc": "Reiche ausgefeilte, gut strukturierte Arbeiten ein, die akademischen Standards entsprechen, mit deinen eigenen Gedanken."
-    },
-    "tips": {
-      "title": "Tipps für akademischen Erfolg",
-      "tip1Title": "Klare Forschungsfrage zuerst",
-      "tip1Desc": "Eine fokussierte Forschungsfrage ist das Fundament jeder guten Arbeit. Bitte Ilham dir zu helfen, sie zu schärfen.",
-      "tip2Title": "Akademische Integrität wahren",
-      "tip2Desc": "Ilham unterstützt dein Denken, ersetzt es aber nicht. Überprüf Quellen, füg eigene Einsichten hinzu und zitiere korrekt.",
-      "tip3Title": "Meilensteine frühzeitig planen",
-      "tip3Desc": "Thesis-Fristen an TUM und LMU sind streng. Teile dein Projekt vom ersten Tag an in monatliche Meilensteine.",
-      "tip4Title": "Zotero für Zitationen nutzen",
-      "tip4Desc": "Zotero ist das gängigste Literaturverwaltungsprogramm für Münchner Studierende. Es integriert sich mit Word, LaTeX und den meisten Datenbanken."
-    },
+    "title": "Nie mehr leere Seite",
+    "subtitle": "Ilham hilft dir beim Forschen, Schreiben und Gliedern deiner Arbeit an TUM oder LMU.",
     "resources": {
       "title": "Akademische Ressourcen",
       "subtitle": "Wichtige Tools, die jeder Münchner Studierende kennen sollte"
     },
-    "launchPlaceholder": "Frag zu Abschlussarbeit, Forschung oder wissenschaftlichem Schreiben …"
+    "launchPlaceholder": "Frage zur Abschlussarbeit",
+    "intro": "Marhba! Ich bin Ilham. Teile deine Forschungs-Herausforderung und ich helfe dir, deine Arbeit auf das nächste Level zu bringen."
   },
   "bureaucracy": {
-    "badge": "Münchner Behörden",
-    "title": "Behörden-",
-    "titleHighlight": "Navigator München",
-    "subtitle": "Dalilah führt dich durch Anmeldung, Aufenthaltstitel, KVR und mehr, Schritt für Schritt.",
-    "intro": "Salam! Ich bin Dalilah. Erzähl mir von deiner Situation und ich führe dich durch jeden Schritt.",
-    "cta": "Dalilah fragen",
-    "features": {
-      "title": "So funktioniert's",
-      "step1Title": "Situation beschreiben",
-      "step1Desc": "Erzähl Dalilah, wo du in deiner Münchner Reise stehst. Gerade angekommen, Verlängerung nötig oder Formulare unklar.",
-      "step2Title": "Dalilah erstellt deinen Plan",
-      "step2Desc": "Sie erstellt eine persönliche Checkliste mit genauen Dokumenten, Fristen und Terminanweisungen.",
-      "step3Title": "Sicher abschließen",
-      "step3Desc": "Folge dem Plan, feiere jeden Meilenstein und verpasse nie wieder eine behördliche Frist."
-    },
-    "tips": {
-      "title": "Tipps für Münchner Behördengänge",
-      "tip1Title": "14-Tage-Frist für Anmeldung",
-      "tip1Desc": "Melde deine Adresse (Anmeldung) innerhalb von 14 Tagen nach dem Einzug an. Späte Anmeldung kann Bußen nach sich ziehen.",
-      "tip2Title": "Termine frühzeitig buchen",
-      "tip2Desc": "KVR- und Ausländerbehörde-Termine sind 3 bis 6 Wochen im Voraus ausgebucht. Direkt buchen, auch wenn die Frist noch weit entfernt scheint.",
-      "tip3Title": "Originale und Kopien mitbringen",
-      "tip3Desc": "Deutsche Ämter benötigen Originaldokumente und Fotokopien von allem. Eine vollständige Dokumentenmappe vorbereiten.",
-      "tip4Title": "Aufenthaltstitel 6 Wochen früher verlängern",
-      "tip4Desc": "Starte die Verlängerung deines Aufenthaltstitels mindestens 6 Wochen vor Ablauf. Die Bearbeitung dauert 4 bis 8 Wochen."
-    },
+    "title": "Papierkram? Packen wir.",
+    "subtitle": "Dalilah hilft dir bei Anmeldung, Aufenthaltstitel und Briefen vom KVR.",
     "authorities": {
       "title": "Offizielle Münchner Behörden",
       "subtitle": "Direkte Links zu den wichtigsten Ämtern"
     },
-    "launchPlaceholder": "Frag nach Anmeldung, Visum oder anderem Papierkram …"
+    "launchPlaceholder": "Frage zu einem Dokument",
+    "intro": "Salam! Ich bin Dalilah. Erzähl mir von deiner Situation und ich führe dich durch jeden Schritt."
   },
   "housing": {
     "badge": "München Wohnen",
-    "title": "Münchner Wohnungs-",
-    "titleHighlight": "Bewerbungsassistent",
-    "subtitle": "Füge ein WG- oder Wohnungsinserat ein und Riad schreibt dir eine versandfertige Bewerbung, die auf Münchens wettbewerbsintensivem Mietmarkt Antworten bekommt.",
+    "title": "Hol dir die Wohnung",
+    "subtitle": "Füg ein WG- oder Wohnungsinserat ein und Riad schreibt dir eine Bewerbung auf Deutsch, fertig zum Abschicken.",
     "intro": "Salam! Ich bin Riad. Füg ein Inserat ein und ich schreibe dir eine Bewerbung, die auffällt.",
-    "cta": "Bewerbung schreiben",
-    "features": {
-      "title": "So funktioniert's",
-      "step1Title": "Inserat einfügen",
-      "step1Desc": "Kopiere ein WG- oder Wohnungsinserat von ImmobilienScout24, WG-Gesucht oder anderen Plattformen.",
-      "step2Title": "Riad schreibt deine Nachricht",
-      "step2Desc": "Riad schreibt eine persönliche, überzeugende Bewerbung in perfektem Deutsch, fertig zum Absenden.",
-      "step3Title": "Absenden & Antworten erhalten",
-      "step3Desc": "Kopiere die fertige Nachricht und füge sie direkt auf der Plattform ein. Hebe dich von Hunderten von Bewerbern ab."
-    },
-    "tips": {
-      "title": "Münchner Wohnungstipps",
-      "tip1Title": "Schnell bewerben",
-      "tip1Desc": "In München erhalten gute Inserate 200+ Bewerbungen innerhalb von Stunden. Richte Alerts auf ImmobilienScout24 und WG-Gesucht ein.",
-      "tip2Title": "Dokumente vorbereiten",
-      "tip2Desc": "Halte SCHUFA, Selbstauskunft, Einkommensnachweis und Ausweiskopien in einer PDF bereit.",
-      "tip3Title": "Jede Nachricht personalisieren",
-      "tip3Desc": "Vermieter erkennen copy-paste Bewerbungen sofort. Riad passt jede Nachricht an das spezifische Inserat an.",
-      "tip4Title": "Betrug vermeiden",
-      "tip4Desc": "Nie zahlen vor der Besichtigung. Wenn es zu gut klingt, ist es wahrscheinlich Betrug. Nur Banküberweisung nutzen."
-    },
     "platforms": {
       "title": "Wo suchen",
       "subtitle": "Top-Plattformen für die Wohnungssuche in München"
@@ -2927,120 +2611,75 @@
     "launchPlaceholder": "WG- oder Wohnungsinserat einfügen …"
   },
   "healthcare": {
-    "badge": "Gesundheitsnavigatorin",
-    "title": "Deutsches Gesundheitswesen",
-    "titleHighlight": "Einfach Erklärt",
-    "subtitle": "Loubna führt dich durch Krankenversicherung, Arztsuche und medizinische Prozesse in München, in deiner Sprache.",
-    "intro": "Salam! Ich bin Loubna. Stell mir deine Gesundheitsfrage und ich führe dich Schritt für Schritt durch das deutsche Medizinsystem.",
-    "cta": "Loubna fragen",
-    "features": {
-      "title": "So funktioniert's",
-      "step1Title": "Deine Situation beschreiben",
-      "step1Desc": "Erzähl Loubna von deinen Symptomen, deiner Versicherungsfrage oder medizinischen Situation. Sie spricht Englisch, Französisch und Darija.",
-      "step2Title": "Loubna navigiert für dich",
-      "step2Desc": "Sie erklärt deinen Versicherungsschutz, übersetzt Fachbegriffe und sagt dir genau, welchen Arzt du aufsuchen sollst.",
-      "step3Title": "Sicher zum Arzt gehen",
-      "step3Desc": "Geh mit einem vorbereiteten Skript, übersetzten Symptomen und den richtigen Fragen zu deinem Termin."
-    },
-    "tips": {
-      "title": "Gesundheitstipps für München",
-      "tip1Title": "Bei TK für englischen Support anmelden",
-      "tip1Desc": "Die Techniker Krankenkasse (TK) ist die erste Wahl für internationale Studierende, englische Hotline, digitale App und schnelle Anmeldung auf tk.de.",
-      "tip2Title": "Immer beim Hausarzt beginnen",
-      "tip2Desc": "Der Hausarzt ist dein erster Anlaufpunkt für alle nicht-notfallmäßigen Beschwerden. Er stellt Überweisungen aus und ist dein Hauptansprechpartner.",
-      "tip3Title": "Versicherungsnachweis an die Uni",
-      "tip3Desc": "Nach der Krankenversicherungsanmeldung reiche deinen Versicherungsnachweis zeitnah beim Immatrikulationsamt ein.",
-      "tip4Title": "Psychische Gesundheitshilfe vorhanden",
-      "tip4Desc": "Überwältigt zu sein ist normal. TK übernimmt Psychotherapie nach einer Erstbeurteilung, frag Loubna, wie du darauf zugreifen kannst."
-    },
+    "title": "Gut versichert, gut versorgt",
+    "subtitle": "Loubna hilft dir bei Krankenversicherung, Arztsuche und Arztterminen, in deiner Sprache.",
     "resources": {
-      "title": "Gesundheitsressourcen",
+      "title": "Wichtige Anlaufstellen",
       "subtitle": "Offizielle Gesundheitsdienste und Versicherungen für Münchner Studierende"
     },
-    "launchPlaceholder": "Frag zu Versicherung, Arztsuche oder Symptomen …"
+    "launchPlaceholder": "Frage zur Gesundheit",
+    "intro": "Salam! Ich bin Loubna. Stell mir deine Gesundheitsfrage und ich führe dich Schritt für Schritt durch das deutsche Medizinsystem."
   },
   "errors": {
-    "notFoundEyebrow": "404",
-    "notFoundTitle": "Diese Seite ist auf dem Weg verloren gegangen.",
-    "notFoundDescription": "Die gesuchte Seite existiert nicht, wurde verschoben oder hat es nie über den Entwurf hinaus geschafft. Probier eine Suche oder geh zurück zu einem Guide.",
-    "notFoundSearchPlaceholder": "Guides, Orte und FAQs durchsuchen...",
+    "notFoundTitle": "Falsche Haltestelle",
+    "notFoundDescription": "Vielleicht wurde sie verschoben. Such danach oder starte mit einem Guide unten.",
+    "notFoundSearchPlaceholder": "Guides durchsuchen",
     "notFoundPopularGuides": "Beliebte Guides",
     "backHome": "Zurück zur Startseite",
-    "errorEyebrow": "Etwas ist schiefgelaufen",
-    "errorTitle": "Das sollte nicht passieren.",
-    "errorDescription": "Ein unerwarteter Fehler hat diese Seite unterbrochen. Er wurde protokolliert, versuch es erneut oder geh zurück zur Startseite.",
+    "errorTitle": "Signalstörung",
+    "errorDescription": "Versuch es noch einmal oder geh zurück zur Startseite.",
     "tryAgain": "Erneut versuchen",
     "globalErrorTitle": "Atlas Munich hatte ein Problem.",
     "globalErrorDescription": "Die App konnte nicht geladen werden. Ein Neuladen behebt das meist."
   },
   "hubs": {
     "explorer": {
-      "root": "Alle Ratgeber",
       "label": "Alltags-Guides",
-      "hint": "Öffne ein Thema, wähl einen Guide, schau dir einen Schritt an. Immer nur ein Zweig auf einmal, damit es übersichtlich bleibt.",
-      "search": "Themen und Abschnitte durchsuchen",
+      "search": "Guides durchsuchen",
       "clear": "Suche löschen",
-      "topics": "{count, plural, one {# Thema} other {# Themen}}",
       "guides": "{count, plural, one {# Guide} other {# Guides}}",
       "minutes": "{count} Min.",
-      "results": "{count, plural, one {# Treffer} other {# Treffer}}",
-      "readGuide": "Ganzen Guide lesen",
-      "readSection": "Diesen Abschnitt lesen",
       "noMatches": "Zu „{query}“ gibt es noch nichts.",
       "noMatchesHint": "Probier ein anderes Wort oder frag Zellija.",
       "askZellija": "Zellija fragen",
       "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
       "viewLabel": "Ansicht wählen",
       "viewTree": "Baum",
-      "viewOutline": "Gliederung",
-      "zoomOut": "Herauszoomen",
-      "tapHint": "Tippe auf ein Thema und sein Ast lässt seine Schritte wachsen.",
-      "stepOf": "Schritt {n} von {total}",
-      "prevStep": "Zurück",
-      "nextStep": "Weiter",
-      "treeHint": "Jedes Thema ist ein Ast dieses Baums. Öffne eines, es lässt seine Schritte wachsen, dann wähle den Schritt, den du brauchst.",
-      "indexTitle": "Alle Guides",
-      "indexHint": "Wähle hier oder am Baum. Jedes Blatt ist ein Schritt zum Öffnen."
+      "viewList": "Liste",
+      "allTopics": "Alle",
+      "filterLabel": "Nach Thema filtern"
     },
     "guidesTitle": "Guides",
     "helpersTitle": "Hilfe bekommen bei",
     "questionsTitle": "Häufige Fragen",
-    "faqGeneralTopic": "Allgemein",
     "faqTopicCount": "{count} Fragen",
-    "faqSearchPlaceholder": "In diesem Thema suchen",
-    "faqNoResults": "Keine Fragen gefunden.",
-    "allGuides": "Alle Guides",
-    "openMap": "Karte öffnen",
     "map": {
-      "badge": "Schritt eins",
-      "title": "Finde dich zurecht in",
-      "titleHighlight": "München",
+      "title": "Finde deine Ecke",
       "subtitle": "Wo wohnen, wo essen, wo lernen. Eine Karte, sortiert danach, wie weit alles von dir entfernt ist."
     },
     "essentials": {
-      "badge": "Schritt zwei",
       "title": "Alles Wichtige,",
       "titleHighlight": "erledigt",
       "subtitle": "Anmeldung, Aufenthaltstitel und die Seiten des Alltags, die dir vorher niemand erklärt."
     },
     "guide": {
-      "badge": "Frag einfach",
       "title": "Frag",
       "titleHighlight": "Zellija",
-      "subtitle": "Guides, FAQ und die Fachleute, die dir helfen können — ein Ort zum Fragen, statt sechs Seiten zum Suchen."
+      "subtitle": "Guides, Antworten und die Fachleute, die dir helfen können. Ein Ort zum Fragen statt sechs Seiten zum Suchen."
     },
     "lifestyle": {
-      "badge": "Schritt drei",
-      "title": "Ankommen,",
-      "titleHighlight": "Schritt für Schritt",
-      "subtitle": "Wohnen, Behördenkram, Studium, Arbeit und die Apps, die alles zusammenhalten. Öffne ein Thema und geh nur so tief rein, wie du musst."
+      "title": "So läuft das hier",
+      "subtitle": "Hier findest du Schritte, Unterlagen und offizielle Quellen für jede Aufgabe."
     },
     "community": {
-      "badge": "Schritt vier",
-      "title": "Du machst das nicht",
-      "titleHighlight": "allein",
+      "title": "Komm auf einen Tee",
       "subtitle": "Marokkanische Studierende und Berufstätige, die schon in München sind, eine Nachricht entfernt."
-    }
+    },
+    "faqFoodTopic": "Halal-Essen",
+    "faqTopics": "Themen",
+    "faqGuides": "Guides: {topic}",
+    "faqOpenMap": "Karte öffnen",
+    "faqAll": "Alle Fragen"
   },
   "tree": {
     "_heading": "In vier Wörtern finden",
@@ -3049,57 +2688,186 @@
     "_collapse": "Inhalt von {label} ausblenden",
     "find-apartment-munich": {
       "_": "Wohnung finden",
-      "the-munich-market": "Der Markt",
+      "the-munich-market": "Mieten und Grenzen",
       "where-to-search": "Wo suchen",
       "wg-vs-private": "WG oder allein",
       "your-application": "Deine Bewerbung",
-      "viewing-and-deciding": "Besichtigungen",
-      "your-rental-contract": "Der Mietvertrag"
+      "viewing-and-deciding": "Besichtigung und Betrug",
+      "your-rental-contract": "Der Mietvertrag",
+      "problems-and-help": "Probleme und Hilfe"
+    },
+    "first-30-days-munich": {
+      "_": "Deine ersten 30 Tage",
+      "before-you-land": "Vor der Reise",
+      "register-address": "Wohnsitz anmelden",
+      "bank-and-sim": "Konto und SIM-Karte",
+      "finish-enrolment": "Einschreibung abschließen",
+      "apply-permit": "Titel beantragen",
+      "open-letters": "Diese Briefe kommen",
+      "free-help": "Kostenlose Hilfe"
     },
     "anmeldung-city-registration": {
       "_": "Adresse anmelden",
-      "what-is-anmeldung": "Was das ist",
-      "when-to-register": "Wann hingehen",
-      "what-you-need": "Was mitbringen",
-      "the-appointment": "Der Termin",
+      "when-to-register": "Wann anmelden",
+      "the-appointment": "Termin buchen",
       "online-option": "Online erledigen",
-      "after-registration": "Danach"
+      "what-you-need": "Was mitbringen",
+      "landlord-refuses": "Vermieter unterschreibt nicht",
+      "what-is-anmeldung": "Beim Termin",
+      "after-registration": "Steuer-ID und danach"
     },
     "residence-permit-students": {
       "_": "Aufenthaltstitel",
       "do-you-need-one": "Brauchst du einen",
-      "permit-types": "Arten von Titeln",
       "documents-needed": "Unterlagen",
+      "proof-of-funds": "Sperrkonto und Finanzierung",
       "application-process": "Antrag stellen",
       "working-as-student": "Arbeitsgrenzen",
-      "renewing-permit": "Verlängern"
+      "travel-while-waiting": "Reisen beim Warten",
+      "renewing-permit": "Verlängern",
+      "permit-types": "Arten von Titeln"
+    },
+    "change-or-leave-studies": {
+      "_": "Studium wechseln",
+      "check-your-permit": "Titel prüfen",
+      "change-course": "Fach oder Hochschule",
+      "about-to-fail": "Kurz vorm Durchfallen",
+      "after-exmatriculation": "Schon exmatrikuliert",
+      "other-permits": "Ausbildung oder Arbeit",
+      "get-advice": "Kostenlose Beratung"
+    },
+    "student-health-insurance": {
+      "_": "Krankenversicherung",
+      "how-it-works": "So funktioniert es",
+      "insured-abroad": "Im Ausland versichert",
+      "before-you-enrol": "Vor der Einschreibung",
+      "what-it-costs": "Was sie kostet",
+      "public-or-private": "Gesetzlich oder privat",
+      "turning-30": "Ab 30",
+      "seeing-a-doctor": "Beim Arzt",
+      "specialist-appointments": "Facharzt finden",
+      "emergencies": "Notfälle und Krisen",
+      "mental-health": "Depressiv oder allein"
     },
     "student-life-munich": {
-      "_": "Studentenleben",
-      "enrollment-and-id": "Einschreibung und Ausweis",
-      "semester-ticket": "Semesterticket",
-      "libraries-and-study": "Bibliotheken",
-      "moodle-campus-online": "Moodle und Portale",
-      "student-services": "Studierendenwerk",
-      "academic-culture": "Akademische Kultur"
+      "_": "Erstes Semester",
+      "enrollment-and-id": "Einschreibung und Semesterbeitrag",
+      "tuition": "Studiengebühren",
+      "semester-ticket": "Studierendenticket",
+      "libraries-and-study": "Portale und Bibliotheken",
+      "student-services": "Wer dir hilft",
+      "academic-culture": "So läuft das Studium"
     },
     "find-werkstudent-job": {
-      "_": "Karriere und Jobs",
-      "what-is-werkstudent": "Werkstudent",
+      "_": "Studierendenjobs",
+      "what-is-werkstudent": "Arten von Jobs",
       "where-to-find-jobs": "Jobsuche",
       "german-application": "Bewerbungen",
-      "application-tips": "Tipps fürs Gespräch",
       "work-hours-rules": "Stunden und Visum",
-      "taxes-and-insurance": "Steuer und Versicherung"
+      "taxes-and-insurance": "Deine Gehaltsabrechnung",
+      "your-rights": "Deine Rechte"
+    },
+    "stay-after-graduation": {
+      "_": "Nach dem Abschluss",
+      "choose-permit": "Titel wählen",
+      "job-search-permit": "Titel zur Jobsuche",
+      "blue-card": "Blaue Karte EU",
+      "before-you-sign": "Dein erster Vertrag",
+      "change-employer": "Arbeitgeber wechseln",
+      "settle": "Dauerhaft bleiben"
+    },
+    "first-tax-return": {
+      "_": "Erste Steuererklärung",
+      "worth-it": "Lohnt es sich",
+      "must-you-file": "Musst du abgeben",
+      "deadlines": "Fristen",
+      "collect-papers": "Unterlagen sammeln",
+      "claim-costs": "Kosten angeben",
+      "file-with-elster": "Mit ELSTER abgeben"
+    },
+    "letters-contracts-scams": {
+      "_": "Briefe und Verträge",
+      "broadcasting-fee": "Rundfunkbeitrag",
+      "debt-letters": "Zahlungsforderungen",
+      "contracts": "Verträge kündigen",
+      "liability-insurance": "Haftpflichtversicherung",
+      "spot-scams": "Betrug erkennen",
+      "leave-munich": "München verlassen"
     },
     "essential-apps-munich": {
       "_": "Apps für den Alltag",
       "transport-apps": "Verkehr",
-      "banking-apps": "Banking",
-      "food-apps": "Essenslieferung",
-      "communication-apps": "Telefon und Internet",
-      "mobile-contracts": "Mobilfunkverträge",
-      "admin-and-study": "Behörden und Studium"
+      "banking-apps": "Bankkonto",
+      "mobile-contracts": "Handytarif",
+      "food-apps": "Essen und Einkaufen",
+      "admin-and-study": "Papierkram und Gesundheit"
     }
+  },
+  "meta": {
+    "home": {
+      "title": "Atlas Munich | In München ankommen, Schritt für Schritt",
+      "description": "Guides, eine Karte und Antworten für Marokkaner und andere, die neu in München sind: Wohnung, Anmeldung, Uni, Krankenversicherung, Halal-Essen. Von der Community gemacht."
+    },
+    "map": {
+      "title": "Halal-Essen und Orte der Community in München",
+      "description": "Halal-Restaurants, Moscheen, marokkanische Metzgereien, Cafés und Lernorte in München auf einer Karte."
+    },
+    "chat": {
+      "title": "Chno darrek? Frag Zellija",
+      "description": "Erzähl Zellija, was dich in München beschäftigt: Miete, Papierkram, Gesundheit oder deine Thesis. Die richtige Fachperson übernimmt."
+    },
+    "housing": {
+      "title": "Riad, dein Assistent für Wohnungsbewerbungen",
+      "description": "Füg ein WG- oder Wohnungsinserat ein und Riad schreibt dir eine Bewerbung auf Deutsch, fertig zum Abschicken."
+    },
+    "bureaucracy": {
+      "title": "Dalilah, dein Guide durch Münchens Papierkram",
+      "description": "Anmeldung, Aufenthaltstitel, KVR und Briefe, die niemand erklärt. Dalilah geht sie Schritt für Schritt mit dir durch."
+    },
+    "academic": {
+      "title": "Ilham, deine Begleiterin für die Uni",
+      "description": "Forschungsfrage, Aufbau, Zeitplan und Feedback zu deinen Texten, für Hausarbeiten und Thesen an TUM, LMU und HM."
+    },
+    "healthcare": {
+      "title": "Loubna, dein Guide durchs Gesundheitssystem",
+      "description": "Krankenversicherung, Arztsuche und Symptome auf Deutsch beschreiben. Loubna erklärt, wie das in München geht."
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "description": "Welche Daten Atlas Munich verarbeitet, auf welcher Rechtsgrundlage, wer sie erhält und wie du deine DSGVO-Rechte nutzt."
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "description": "Die Regeln für die Nutzung von Atlas Munich, der Guides, der Karte und der KI-Assistenten."
+    },
+    "guides": {
+      "title": "Ratgeber für München",
+      "description": "Hier findest du Schritte, Unterlagen und offizielle Quellen für jede Aufgabe."
+    },
+    "community": {
+      "title": "Community in München",
+      "description": "Marokkanische Studierende und Berufstätige, die schon in München sind, eine Nachricht entfernt."
+    },
+    "about": {
+      "title": "Über Atlas München",
+      "description": "Ein kostenloser Guide zum Ankommen in München, geschrieben von Freiwilligen, die das selbst erlebt haben."
+    }
+  },
+  "resourceLinks": {
+    "scout24": "Wohnungen und WG-Zimmer",
+    "wgGesucht": "WGs und Zwischenmiete",
+    "immowelt": "Wohnungen in ganz Bayern",
+    "kleinanzeigen": "Private Anzeigen und Kurzzeitmiete",
+    "buergerbuero": "Wohnsitz anmelden",
+    "immigration": "Aufenthaltstitel, früher Ausländerbehörde",
+    "bamf": "Bundesamt für Migration und Flüchtlinge",
+    "rundfunk": "Einmal pro Wohnung",
+    "library": "Recherche und Datenbanken",
+    "scholar": "Literatur finden",
+    "zotero": "Literaturverwaltung",
+    "tk": "Gesetzliche Kasse mit englischen Seiten",
+    "aok": "Gesetzliche Kasse in Bayern",
+    "tumHospital": "Uniklinikum der TUM",
+    "lmuHospital": "Uniklinikum der LMU"
   }
 }

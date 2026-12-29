@@ -272,7 +272,7 @@ function PainCard({
             aria-hidden="true"
             className="absolute bottom-0 left-1/2 h-2 w-3/5 -translate-x-1/2 rounded-[50%] bg-zinc-900/10 dark:bg-black/30"
           />
-          <span className={cn("ask-lift block h-full w-full", selected && "ask-hop")}>
+          <span className={cn("ask-lift relative block h-full w-full", selected && "ask-hop")}>
             <Figure specialist={specialist} />
           </span>
         </span>
@@ -346,25 +346,22 @@ export function AskLanding({ specialists }: { specialists: LandingSpecialist[] }
     [router, specialists]
   );
 
-  const submit = useCallback(
-    (text: string) => {
-      const trimmed = text.trim();
-      if (!trimmed || leaving) return;
-      track("ask_landing_send", { chatbot: focus?.chatbot ?? "zellija", source: "composer" });
+  const submit = (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed || leaving) return;
+    track("ask_landing_send", { chatbot: focus?.chatbot ?? "zellija", source: "composer" });
 
-      if (!focus) {
-        send(trimmed);
-        return;
-      }
-      /* The specialist lives on its own page. The text travels through the
+    if (!focus) {
+      send(trimmed);
+      return;
+    }
+    /* The specialist lives on its own page. The text travels through the
          read-once pending slot (a pasted listing outgrows a URL), and the
          route change carries the composer across. */
-      setLeaving(true);
-      setPendingMessage(focus.chatbot, trimmed);
-      router.push(focus.chatPath);
-    },
-    [focus, leaving, router, send]
-  );
+    setLeaving(true);
+    setPendingMessage(focus.chatbot, trimmed);
+    router.push(focus.chatPath);
+  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();

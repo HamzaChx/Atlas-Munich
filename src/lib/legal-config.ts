@@ -20,8 +20,8 @@ export const LEGAL = {
    *
    * REQUIRED BY LAW, PLEASE FILL IN: section 5 DDG and section 18(2) MStV
    * oblige a site with editorial content to publish a summonable postal
-   * address. A P.O. box is not sufficient. Until this is set, the legal pages
-   * show a visible warning instead of an address.
+   * address. A P.O. box is not sufficient. Nothing on the site shows this yet:
+   * once it is set, add it to the legal texts or to the footer.
    */
   postalAddress: null as string[] | null,
 
@@ -32,7 +32,7 @@ export const LEGAL = {
   repo: "https://github.com/HamzaChx/Atlas-Munich",
 
   /** Versioning. Bump both values whenever the text changes materially. */
-  privacy: { version: "2.1", effective: "2026-08-17" },
+  privacy: { version: "2.2", effective: "2026-12-23" },
   terms: { version: "2.1", effective: "2026-08-17" },
 
   /**

@@ -33,3 +33,14 @@ Start with the first three sections. Give tech and neighborhood coverage a rotat
 | isar.jpg       | Rufus46       | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Isar_am_Flaucher_Muenchen-6.jpg)             |
 
 The image files are Wikimedia thumbnail renditions. The page may crop their presentation via CSS. The licenses apply to the individual images.
+
+## Actual website preview and weekly publishing
+
+The English desktop homepage changes the arrival headline and adds the weekly action beside the first-month action. The existing homepage sections, guide routes, and map route are used as before. The actual preview routes offer three layouts each.
+
+- **This week:** editorial edition, city briefing, and weekend front page.
+- **Plans:** magazine feature, story chapters, and neighborhood letters.
+
+The preview draws all news variants from src/data/resident-edition.ts. For a live pilot, collect candidate items on Wednesday, verify the sources Thursday, and publish the issue Thursday afternoon. Give each issue a date and archive it before replacing the current issue. Verify cancellation and transit details before the weekend. One editor can update the content file and publish through the normal deployment workflow. If this becomes a repeated workload, schedule publication of a reviewed issue and automate retrieval only for sources whose access and reuse terms allow it. The preview has no scheduled job or automatic news ingestion.
+
+The editorial layout uses Fentriss's CC0 exterior photograph of the Hildebrandhaus, credited on the page. The Sendling story uses Rufus46's CC BY-SA 3.0 Flaucher photograph with a link to the original, the license and a display crop notice. Other story illustrations come from the Atlas asset library. Review the license and intended use before adding each new photograph, including whether the intended crop or other edit triggers a share-alike obligation for the adapted image.

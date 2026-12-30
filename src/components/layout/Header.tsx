@@ -14,7 +14,6 @@ const pages = [
   ["home", "/"],
   ["guides", "/guides"],
   ["map", "/map"],
-  ["community", "/community"],
 ] as const;
 
 export function Header({ locale }: { locale: Locale }) {

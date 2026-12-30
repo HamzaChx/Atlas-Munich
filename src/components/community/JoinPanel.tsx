@@ -7,7 +7,7 @@ import { JoinQr } from "./JoinQr";
 const button =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-whatsapp-deep";
 
-/** The WhatsApp group, on the home page and at the top of /community. It wears
+/** The WhatsApp group, on the home page. It wears
     WhatsApp's green, so it is recognised before it is read. */
 export async function JoinPanel() {
   const c = await getTranslations("community");

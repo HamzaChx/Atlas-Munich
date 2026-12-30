@@ -136,7 +136,6 @@ Atlas Munich was founded by Hamza Chaouki (developer) and Mohamed Nejjar (AI spe
 - /map - Munich on a map: housing and districts, halal restaurants, mosques, groceries, study spots
 - /guides - Every guide as one searchable topic tree: the first 30 days, housing, KVR and residence permits, changing or leaving studies, health insurance, university life, student jobs, staying after graduation, tax returns, letters and scams, and everyday apps. A subject with several tasks has an overview page; link to the task guide that answers the question, not to the overview
 - /faq - Every short answer on one page
-- /community - The WhatsApp group, how to contribute, and how to reach us
 - /chat/housing - Direct entry to the Housing Application Assistant (Riad)
 - /about - About Atlas Munich project
 - /healthcare - Healthcare Navigator: insurance, doctors, medical translation (Loubna)
@@ -740,7 +739,6 @@ function buildValidRoutesSection(): string {
     "/map",
     "/chat",
     "/chat/housing",
-    "/community",
     "/guides",
     "/bureaucracy",
     "/academic",
@@ -785,9 +783,6 @@ function getCurrentSectionInfo(fullPath: string, chatbotType: ChatbotType): stri
     sectionInfo += "The user is browsing the Map.\n";
   } else if (path === "/about") {
     sectionInfo += "The user is on the About page.\n";
-  } else if (path === "/community") {
-    sectionInfo +=
-      "The user is on the Community hub: the WhatsApp group, contributing, and getting in touch.\n";
   } else if (path === "/healthcare" || path.startsWith("/healthcare/")) {
     sectionInfo +=
       "The user is on the Healthcare Navigator page, looking for help with German health insurance, finding doctors, medical translation, or health-related guidance in Munich.\n";

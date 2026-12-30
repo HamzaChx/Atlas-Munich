@@ -84,7 +84,7 @@ In our experience two to three months of searching is normal. Start before you m
 
 Before you sign for a sublet, ask if you can [register your address](/guides/register-address) there. Your tax ID and your residence permit depend on it.
 
-> Moroccan student groups often have rooms and sublets first. Ask in [our community](/community).`,
+> Moroccan student groups often have rooms and sublets first. Ask in [our community](https://chat.whatsapp.com/BjITbXHnM9Q6xapvC1Q3rX).`,
         subsections: [
           {
             id: "wg-vs-private",

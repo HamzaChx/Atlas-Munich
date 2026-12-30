@@ -46,7 +46,7 @@ D'après notre expérience, deux à trois mois de recherche sont normaux. Commen
 
 Avant de signer une sous-location, demandez si vous pouvez y [déclarer votre adresse](/guides/register-address). Votre numéro fiscal et votre titre de séjour en dépendent.
 
-> Les groupes d'étudiants marocains ont souvent les chambres et sous-locations en premier. Demandez dans [notre communauté](/community).`,
+> Les groupes d'étudiants marocains ont souvent les chambres et sous-locations en premier. Demandez dans [notre communauté](https://chat.whatsapp.com/BjITbXHnM9Q6xapvC1Q3rX).`,
         subsections: [
           {
             id: "wg-vs-private",

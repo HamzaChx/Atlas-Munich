@@ -219,8 +219,6 @@ export function Chatbot() {
     pathname === "/" ||
     pathname === "/faq" ||
     pathname.startsWith("/faq/") ||
-    pathname === "/community" ||
-    pathname.startsWith("/community/") ||
     pathname.startsWith("/chat") ||
     pathname.startsWith("/bureaucracy") ||
     pathname.startsWith("/academic") ||

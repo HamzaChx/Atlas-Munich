@@ -1,6 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
 import type { Metadata } from "next";
-import { Link } from "@/i18n/navigation";
 import { FounderPortrait, type Founder } from "@/components/about/FounderPortrait";
 import { translatedMetadata } from "@/lib/metadata";
 
@@ -58,9 +57,14 @@ export default async function AboutPage({ params }: PageProps) {
             <a href="mailto:hamza.chaouki@tum.de" className={buttonVariants()}>
               hamza.chaouki@tum.de
             </a>
-            <Link href="/community#contribute" className={buttonVariants({ variant: "outline" })}>
+            <a
+              href="https://github.com/HamzaChx/Atlas-Munich"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: "outline" })}
+            >
               {t("howToContribute")}
-            </Link>
+            </a>
           </div>
         </div>
         <ul className="grid grid-cols-2 gap-3 sm:gap-5">

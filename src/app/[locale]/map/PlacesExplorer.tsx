@@ -20,7 +20,6 @@ import { LocationControl, PlacesMap } from "@/components/shared";
 import { useActiveFilterRow } from "@/hooks/useActiveFilterRow";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { useRoadRoute } from "@/hooks/useRoadRoute";
-import { Link } from "@/i18n/navigation";
 import { haversineDistanceKm } from "@/lib/geo";
 import { planItinerary, itineraryPath, MAX_STOPS } from "@/lib/itinerary";
 import { multiStopDirectionsUrl } from "@/lib/maps";
@@ -363,12 +362,12 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
         <p className="text-zinc-700">
           {t("cta.title")}{" "}
-          <Link
-            href="/community#contribute"
+          <a
+            href="mailto:hamza.chaouki@tum.de"
             className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-zellige underline-offset-4 hover:underline"
           >
             {t("cta.button")} <ArrowRightIcon size={16} aria-hidden="true" />
-          </Link>
+          </a>
         </p>
         <p className="max-w-[44rem] text-sm text-zinc-600 [&_a:hover]:text-zellige [&_a]:underline [&_a]:underline-offset-2">
           {t.rich("attribution", {

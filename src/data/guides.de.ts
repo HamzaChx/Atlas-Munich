@@ -46,7 +46,7 @@ Unserer Erfahrung nach sind zwei bis drei Monate Suche normal. Fang vor dem Umzu
 
 Frag vor einer Zwischenmiete, ob du dich dort [anmelden](/guides/register-address) kannst. Steuer-ID und Aufenthaltstitel hängen davon ab.
 
-> Marokkanische Studierendengruppen haben Zimmer und Untermieten oft zuerst. Frag in [unserer Community](/community).`,
+> Marokkanische Studierendengruppen haben Zimmer und Untermieten oft zuerst. Frag in [unserer Community](https://chat.whatsapp.com/BjITbXHnM9Q6xapvC1Q3rX).`,
         subsections: [
           {
             id: "wg-vs-private",

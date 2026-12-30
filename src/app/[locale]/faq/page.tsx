@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { getAllFaqs } from "@/data/faqs";
 import { localizeFaqs } from "@/data/faqs-i18n";
-import { categoryHref, getHub } from "@/data/hubs";
+import { categoryHref } from "@/data/hubs";
 import { groupFaqsByTopic } from "@/lib/faq-topics";
 import { PageHead } from "@/components/shared/PageHead";
 import { pageMetadata } from "@/lib/metadata";
@@ -44,19 +44,17 @@ export default async function FaqPage({ params }: PageProps) {
 
   const t = await getTranslations("faq");
   const tCategories = await getTranslations("categories");
-  const tHome = await getTranslations("home");
 
   const localizedFaqs = await localizeFaqs(getAllFaqs(), locale);
   const topics: FaqTopicView[] = groupFaqsByTopic(localizedFaqs).map(({ key, faqs }) => {
     const isGeneral = key === "general";
     /* A category's questions point at its branch of the guide tree; the
-       uncategorised ones (first week, food) at the community. */
-    const community = getHub("community");
+       uncategorised ones (first week, food) have no page to point at. */
     return {
       key,
       title: isGeneral ? t("general") : tCategories(`${key}.title`),
-      hubHref: isGeneral ? community.route : categoryHref(key as CategoryKey),
-      hubLabel: isGeneral ? tHome("showcase.community.title") : t("openGuides"),
+      hubHref: isGeneral ? undefined : categoryHref(key as CategoryKey),
+      hubLabel: t("openGuides"),
       faqs: faqs.map(({ id, question, answer }) => ({ id, question, answer })),
     };
   });

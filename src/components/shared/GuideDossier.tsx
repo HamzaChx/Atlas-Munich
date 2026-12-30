@@ -35,6 +35,9 @@ interface GuideDossierProps {
   verifiedAt: string;
   source: { title: string; url: string };
   className?: string;
+  /** Keep the full sheet for print when the route has already shown the facts. */
+  checklistOnly?: boolean;
+  onReadyChange?: (ready: boolean) => void;
 }
 
 export function GuideDossier({
@@ -44,8 +47,11 @@ export function GuideDossier({
   verifiedAt,
   source,
   className,
+  checklistOnly = false,
+  onReadyChange,
 }: GuideDossierProps) {
   const t = useTranslations("guidePage.dossier");
+  const readyLabel = useTranslations("guidePage.journey")("ready");
   const locale = useLocale();
   const headingId = `dossier-${slug}`;
 
@@ -99,6 +105,9 @@ export function GuideDossier({
   const total = needed.length;
   const done = needed.filter((id) => ticks.has(id)).length;
   const allDone = total > 0 && done === total;
+  React.useEffect(() => {
+    onReadyChange?.(allDone);
+  }, [allDone, onReadyChange]);
   // Without a paper everyone needs there is nothing to set the others apart from.
   const required = dossier.documents.filter((doc) => needed.includes(doc.id));
   const optional = dossier.documents.filter((doc) => !needed.includes(doc.id));
@@ -165,20 +174,24 @@ export function GuideDossier({
 
       <h2
         id={headingId}
-        className="font-display text-2xl font-semibold tracking-[-0.03em] text-zinc-900"
+        className={cn(
+          "font-display text-2xl font-semibold tracking-[-0.03em] text-zinc-900",
+          checklistOnly && "sr-only print:not-sr-only"
+        )}
       >
         {t("title")}
       </h2>
 
       <div
         className={cn(
-          "mt-4 grid grid-cols-1 gap-x-10 gap-y-7 [overflow-wrap:anywhere]",
-          dossier.facts.length > 0 && total > 0 && "sm:grid-cols-2 lg:grid-cols-1"
+          "grid grid-cols-1 gap-x-10 gap-y-7 [overflow-wrap:anywhere]",
+          !checklistOnly && "mt-4",
+          !checklistOnly && dossier.facts.length > 0 && total > 0 && "sm:grid-cols-2 lg:grid-cols-1"
         )}
       >
         {/* Facts */}
         {(dossier.facts.length > 0 || dossier.action) && (
-          <div>
+          <div className={checklistOnly ? "hidden print:block" : undefined}>
             <dl className="space-y-3">
               {dossier.facts.map((fact) => (
                 <div key={fact.id}>
@@ -236,7 +249,11 @@ export function GuideDossier({
             {allDone && (
               <p className="dossier-screen-only mt-3 flex items-start gap-2 font-semibold leading-snug text-zellige">
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0" weight="bold" aria-hidden="true" />
-                {documentsMode === "bring" ? t("readyBring") : t("readyPrepare")}
+                {checklistOnly
+                  ? readyLabel
+                  : documentsMode === "bring"
+                    ? t("readyBring")
+                    : t("readyPrepare")}
               </p>
             )}
             <div className="dossier-screen-only mt-2 flex flex-wrap items-center gap-x-6 text-[0.9375rem]">

@@ -22,11 +22,12 @@ export function GuideUpdates({
 }) {
   const t = useTranslations("guidePage");
   const locale = useLocale();
+  const headingId = `guide-updates-${updates[0].id}`;
 
   return (
-    <section aria-labelledby="guide-updates" className={cn("max-w-[40rem]", className)}>
+    <section aria-labelledby={headingId} className={cn("max-w-[40rem]", className)}>
       <h2
-        id="guide-updates"
+        id={headingId}
         className="font-display text-xl font-semibold tracking-[-0.02em] text-zinc-900"
       >
         {t("updates.title")}

@@ -17,6 +17,11 @@ export const stories = [
       "https://creativecommons.org/licenses/by-sa/3.0/",
     ],
     time: "2–3 hours · Library free, dinner extra",
+    landmarks: [
+      { place: "Halle E", cue: "Set out" },
+      { place: "Flaucher", cue: "River detour", optional: true },
+      { place: "El Nador", cue: "X marks dinner" },
+    ],
     chapters: [
       [
         "An afternoon that starts indoors",
@@ -46,6 +51,10 @@ export const stories = [
     image: "/illustrations/study.webp",
     alt: "",
     time: "About 2 hours · €1 Pinakothek Sunday admission",
+    landmarks: [
+      { place: "Pinakothek", cue: "Set out" },
+      { place: "NS-Doku", cue: "One more stop", optional: true },
+    ],
     chapters: [
       [
         "Give yourself one place to start",
@@ -76,6 +85,10 @@ export const stories = [
     image: "/illustrations/map.webp",
     alt: "",
     time: "About 3 hours · Film ticket and dinner",
+    landmarks: [
+      { place: "Museum Lichtspiele", cue: "Set out" },
+      { place: "La Fantasia", cue: "X marks dinner" },
+    ],
     chapters: [
       [
         "Let the screening set the evening",
@@ -155,37 +168,5 @@ export function StoryPractical({ story }: { story: (typeof stories)[number] }) {
         Find a stop on the Atlas map
       </Link>
     </details>
-  );
-}
-
-export function LayoutChoices({
-  path,
-  current,
-  choices,
-}: {
-  path: string;
-  current: string;
-  choices: readonly (readonly [string, string])[];
-}) {
-  return (
-    <nav
-      aria-label="Compare desktop layouts"
-      className="mb-8 flex flex-wrap items-center gap-2 rounded-xl border border-border p-3"
-    >
-      {choices.map(([id, name]) => (
-        <Link
-          key={id}
-          href={path + "?layout=" + id}
-          scroll={false}
-          aria-current={current === id ? "page" : undefined}
-          className={
-            "inline-flex min-h-11 items-center rounded-lg px-3 font-semibold " +
-            (current === id ? "bg-zellige-soft text-zellige" : "hover:bg-muted")
-          }
-        >
-          {name}
-        </Link>
-      ))}
-    </nav>
   );
 }

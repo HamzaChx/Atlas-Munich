@@ -1,0 +1,214 @@
+﻿.trail {
+  --ink: #413127;
+  --rust: #9c3d31;
+  --paper: #f7ecd1;
+  --line: #aa8560;
+  margin-top: 1.8rem;
+  scroll-margin-top: 7rem;
+  color: var(--ink);
+}
+
+.chart {
+  margin: 0;
+  overflow: hidden;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #c9ab7f;
+  outline: 1px solid #ddc69b;
+  outline-offset: -7px;
+  background: var(--paper);
+  box-shadow: 0 2px 0 #e1ceaa;
+}
+
+.chartHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.kicker {
+  color: #745238;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.chart h3 {
+  margin-top: 0.2rem;
+  font:
+    700 clamp(1.75rem, 4vw, 2.85rem)/1 Georgia,
+    serif;
+}
+.compass {
+  width: clamp(2.4rem, 7vw, 4.3rem);
+  height: auto;
+  color: #8a5b39;
+}
+.plot {
+  position: relative;
+  aspect-ratio: 640/225;
+  margin: 0.5rem 0 2.1rem;
+}
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.contour {
+  fill: none;
+  stroke: #bc9a67;
+  stroke-width: 1.1;
+  opacity: 0.43;
+}
+.engraving {
+  fill: none;
+  stroke: #a5825a;
+  stroke-width: 1.25;
+  opacity: 0.65;
+}
+.route {
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 3;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+}
+.waypoint {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  text-decoration: none;
+}
+.waypoint:hover .waypointLabel,
+.waypoint:focus-visible .waypointLabel {
+  text-decoration: underline;
+}
+.mark,
+.finishMark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  font-weight: 800;
+}
+.mark {
+  color: #fffaf0;
+  background: #5b4530;
+  border: 2px solid #f6e8c6;
+}
+.finishMark {
+  color: var(--rust);
+  background: #f6e8c6;
+  border: 1px solid #bb8570;
+}
+.waypointLabel {
+  position: absolute;
+  top: calc(100% + 0.26rem);
+  width: max-content;
+  max-width: 9rem;
+  padding: 0 0.23rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  font:
+    700 clamp(0.73rem, 1.5vw, 0.98rem)/1.2 Georgia,
+    serif;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #684e3b;
+  font-size: 0.84rem;
+}
+.legend svg {
+  flex: 0 0 auto;
+}
+
+.log {
+  max-width: 645px;
+  margin: 2.25rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+.entry {
+  position: relative;
+  margin-left: 0.95rem;
+  padding: 0 0 1.8rem 2.15rem;
+  scroll-margin-top: 7rem;
+}
+.entry:not(:last-child) {
+  border-left: 2px dashed #b58369;
+}
+.entry:last-child {
+  padding-left: calc(2.15rem + 2px);
+  padding-bottom: 0.35rem;
+}
+.logMarker,
+.logFinish {
+  position: absolute;
+  top: -0.1rem;
+  left: -0.98rem;
+  display: grid;
+  width: 1.85rem;
+  height: 1.85rem;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.83rem;
+  font-weight: 800;
+}
+.logMarker {
+  background: #694d36;
+  color: #fffaf0;
+}
+.logFinish {
+  left: -0.89rem;
+  border: 1px solid #d5aa89;
+  color: var(--rust);
+  background: var(--paper);
+}
+.entry h4 {
+  margin: 0.25rem 0 0.4rem;
+  font:
+    700 clamp(1.25rem, 2.5vw, 1.75rem)/1.12 Georgia,
+    serif;
+}
+.storyText {
+  font-size: 1.05rem;
+  line-height: 1.68;
+  color: #473c34;
+}
+.source {
+  display: inline-flex;
+  min-height: 2.65rem;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  color: var(--rust);
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+.source svg {
+  flex: 0 0 auto;
+}
+.source:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 450px) {
+  .waypointLabel {
+    max-width: 5rem;
+  }
+  .mark,
+  .finishMark {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+  .plot {
+    min-height: 6rem;
+  }
+}

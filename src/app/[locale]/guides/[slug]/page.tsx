@@ -10,6 +10,7 @@ import {
   ReadingProgress,
 } from "@/components/shared";
 import { GuideFreshness } from "@/components/shared/GuideFreshness";
+import { GuideAskPrompt } from "@/components/shared/GuideAskPrompt";
 import { GuideDossier } from "@/components/shared/GuideDossier";
 import { GuideInlineMarkdown, GuideMarkdown } from "@/components/shared/GuideMarkdown";
 import { GuideUpdates } from "@/components/shared/GuideUpdates";
@@ -258,6 +259,7 @@ export default async function GuidePage({ params }: PageProps) {
             className="hidden size-44 object-contain md:block lg:mr-16 lg:size-52 print:hidden"
           />
         </div>
+        <GuideAskPrompt slug={guide.slug} placement="guide" className="mb-4 max-w-xl" />
         {localizedGuide.dossier && (
           <GuideDossier
             slug={guide.slug}

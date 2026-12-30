@@ -8,6 +8,8 @@
 // ============================================
 
 import { defaultLocale, locales, type Locale } from "@/i18n/routing";
+import { getGuideBySlug } from "@/data/guides";
+import { isGuideAskSlug, type GuideSlipContext } from "@/lib/guide-ask";
 import { CHATBOT_CONFIG, type ChatbotType } from "./types";
 
 /** How many turns of history to carry. Older turns rarely change the answer. */
@@ -27,6 +29,7 @@ export interface ValidChatRequest {
   currentPath: string;
   declinedHandoffs: ChatbotType[];
   userLocation?: { lat: number; lng: number };
+  guideSlip?: GuideSlipContext;
   /** Unchecked: validateAndBuildAttachmentParts reads the files themselves. */
   attachments?: unknown;
 }
@@ -58,6 +61,30 @@ function parseLocation(value: unknown): { lat: number; lng: number } | undefined
   return { lat, lng };
 }
 
+function parseGuideSlip(value: unknown): GuideSlipContext | undefined {
+  if (!isRecord(value)) return undefined;
+  const { slug, documents } = value;
+  if (typeof slug !== "string" || !isGuideAskSlug(slug)) return undefined;
+  if (!Array.isArray(documents) || documents.length > 32) return undefined;
+  const guide = getGuideBySlug(slug);
+  if (!guide) return undefined;
+
+  const submitted = new Map<string, boolean>();
+  for (const entry of documents) {
+    if (!isRecord(entry) || typeof entry.id !== "string" || typeof entry.checked !== "boolean") {
+      return undefined;
+    }
+    if (submitted.has(entry.id)) return undefined;
+    submitted.set(entry.id, entry.checked);
+  }
+  return {
+    slug,
+    documents: (guide.dossier?.documents ?? []).flatMap(({ id }) =>
+      submitted.has(id) ? [{ id, checked: submitted.get(id) === true }] : []
+    ),
+  };
+}
+
 export function parseChatRequest(body: unknown): ChatRequestResult {
   if (!isRecord(body)) return { ok: false, error: "Invalid request body" };
 
@@ -69,6 +96,19 @@ export function parseChatRequest(body: unknown): ChatRequestResult {
     return { ok: false, error: "Too many messages in request" };
   }
   if (!isChatbotType(chatbotType)) return { ok: false, error: "Unknown chatbot type" };
+
+  const guideSlip = parseGuideSlip(body.guideSlip);
+  if (
+    body.guideSlip !== undefined &&
+    (!guideSlip ||
+      chatbotType !== "zellija" ||
+      messages.length !== 1 ||
+      !isRecord(messages[0]) ||
+      messages[0].role !== "user" ||
+      body.attachments != null)
+  ) {
+    return { ok: false, error: "Invalid guide reply slip" };
+  }
 
   const hasAttachments = Array.isArray(body.attachments) && body.attachments.length > 0;
   const last: unknown = messages.at(-1);
@@ -95,11 +135,12 @@ export function parseChatRequest(body: unknown): ChatRequestResult {
       messages: conversation,
       chatbotType,
       locale: locales.find((known) => known === locale) ?? defaultLocale,
-      currentPath: parsePath(body.currentPath),
+      currentPath: guideSlip ? `/guides/${guideSlip.slug}` : parsePath(body.currentPath),
       declinedHandoffs: Array.isArray(body.declinedHandoffs)
         ? [...new Set(body.declinedHandoffs.filter(isChatbotType))]
         : [],
-      userLocation: parseLocation(body.userLocation),
+      userLocation: guideSlip ? undefined : parseLocation(body.userLocation),
+      ...(guideSlip ? { guideSlip } : {}),
       ...(body.attachments != null ? { attachments: body.attachments } : {}),
     },
   };

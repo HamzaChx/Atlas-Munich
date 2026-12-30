@@ -4,6 +4,7 @@ import { categories } from "@/data/categories";
 import { getAllFaqs } from "@/data/faqs";
 import { loadFaqOverlay } from "@/data/faqs-i18n";
 import { guides } from "@/data/guides";
+import { guideAskSlugs } from "@/lib/guide-ask";
 import { guideTranslations as french } from "@/data/guides.fr";
 import { guideTranslations as german } from "@/data/guides.de";
 import en from "../messages/en.json";
@@ -51,6 +52,16 @@ describe("interface messages", () => {
       expect(broken).toEqual([]);
     });
   }
+
+  it("has an Ask Atlas starter for every guide in all three locales", () => {
+    expect([...guideAskSlugs].sort()).toEqual(guides.map(({ slug }) => slug).sort());
+    for (const locale of [en, fr, de]) {
+      expect(Object.keys(locale.guideAsk.prompts).sort()).toEqual([...guideAskSlugs].sort());
+      for (const slug of guideAskSlugs) {
+        expect(locale.guideAsk.prompts[slug].trim(), slug).not.toBe("");
+      }
+    }
+  });
 
   it("names every guide and section in the tree, in four words or fewer", () => {
     for (const tree of [en.tree, fr.tree, de.tree] as unknown as Record<string, Tree>[]) {

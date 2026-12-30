@@ -10,6 +10,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { track } from "@vercel/analytics";
 import { useTranslations } from "next-intl";
 import { Check, X, BookOpen, MapPin, Loader2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -53,6 +54,7 @@ function GuideCitationBlock({
           </p>
           <Link
             href={`/guides/${block.slug}`}
+            onClick={() => track("ask_guide_citation_open", { guide: block.slug })}
             className={cn("mt-4 inline-flex items-center gap-1 text-sm font-semibold", accent.acc)}
           >
             {t("readGuide")}

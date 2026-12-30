@@ -41,3 +41,23 @@ export function takePendingMessage(chatbot: ChatbotType): string | null {
     return null;
   }
 }
+
+const SEARCH_DRAFT = "atlas-chat:guide-search-draft";
+
+export function setGuideSearchDraft(text: string): void {
+  try {
+    window.sessionStorage.setItem(SEARCH_DRAFT, text.trim().slice(0, 8000));
+  } catch {
+    // The composer still opens if storage is unavailable.
+  }
+}
+
+export function takeGuideSearchDraft(): string | null {
+  try {
+    const draft = window.sessionStorage.getItem(SEARCH_DRAFT);
+    window.sessionStorage.removeItem(SEARCH_DRAFT);
+    return draft;
+  } catch {
+    return null;
+  }
+}

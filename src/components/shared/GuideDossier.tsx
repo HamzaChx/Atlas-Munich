@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import { fmtLongDate } from "@/lib/date";
 import type { GuideDossier as Dossier } from "@/types";
 import { neededPapers } from "@/lib/guide-text";
-import { readTicks, writeTicks } from "@/lib/checklist";
+import { useGuideChecklist } from "@/lib/checklist";
 
 interface GuideDossierProps {
   slug: string;
@@ -48,28 +48,10 @@ export function GuideDossier({
   const locale = useLocale();
   const headingId = `dossier-${slug}`;
 
-  const docIds = React.useMemo(() => dossier.documents.map((d) => d.id), [dossier.documents]);
-  const [ticks, setTicks] = React.useState<Set<string>>(() => new Set());
-
-  React.useEffect(() => {
-    setTicks(readTicks(slug, docIds));
-  }, [slug, docIds]);
-
-  const toggle = (id: string) => {
-    setTicks((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      writeTicks(slug, next);
-      return next;
-    });
-  };
-
-  const clear = () => {
-    const empty = new Set<string>();
-    writeTicks(slug, empty);
-    setTicks(empty);
-  };
+  const { ticks, toggle, clear } = useGuideChecklist(
+    slug,
+    dossier.documents.map(({ id }) => id)
+  );
 
   /* The card is cloned into a top-level print root and everything else is
      hidden, so the sheet prints on one page instead of trailing blank pages

@@ -1,6 +1,7 @@
 import { buttonVariants } from "@/components/ui/button";
 import type { Metadata } from "next";
 import { FounderPortrait, type Founder } from "@/components/about/FounderPortrait";
+import { HelpModeSwitch } from "@/components/shared/HelpModeSwitch";
 import { translatedMetadata } from "@/lib/metadata";
 
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -45,39 +46,48 @@ export default async function AboutPage({ params }: PageProps) {
 
   return (
     <div className="bg-ground">
-      <div className="page-shell grid items-center gap-x-16 gap-y-10 pb-12 pt-6 sm:py-10 lg:grid-cols-2 lg:py-16">
-        <div>
-          <h1 className="display-title">{t("headline")}</h1>
-          <div className="mt-5 max-w-[34rem] space-y-4 text-pretty text-lg leading-relaxed text-zinc-700">
-            <p>{t("story.p1")}</p>
-            <p>{t("story.p2")}</p>
+      <div className="page-shell pb-12 pt-4 sm:py-10 lg:py-16">
+        <HelpModeSwitch active="about" />
+        <div className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-2">
+          <div>
+            <h1 className="display-title">{t("headline")}</h1>
+            <div className="mt-4 max-w-[34rem] space-y-4 text-pretty text-base leading-relaxed text-zinc-700 sm:mt-5 sm:text-lg">
+              <p>{t("story.p1")}</p>
+              <p>{t("story.p2")}</p>
+            </div>
+            {/* The footer's "Contact" link lands here. */}
+            <div id="contact" className="mt-6 flex scroll-mt-40 flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
+              <a
+                href="mailto:hamza.chaouki@tum.de"
+                className={buttonVariants({ className: "max-sm:min-h-12 max-sm:flex-1" })}
+              >
+                hamza.chaouki@tum.de
+              </a>
+              <a
+                href="https://github.com/HamzaChx/Atlas-Munich"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({
+                  variant: "outline",
+                  className: "max-sm:min-h-12 max-sm:flex-1",
+                })}
+              >
+                {t("howToContribute")}
+              </a>
+            </div>
           </div>
-          {/* The footer's "Contact" link lands here. */}
-          <div id="contact" className="mt-8 flex scroll-mt-40 flex-wrap gap-3">
-            <a href="mailto:hamza.chaouki@tum.de" className={buttonVariants()}>
-              hamza.chaouki@tum.de
-            </a>
-            <a
-              href="https://github.com/HamzaChx/Atlas-Munich"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: "outline" })}
-            >
-              {t("howToContribute")}
-            </a>
-          </div>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-5">
+            {founders.map((founder) => (
+              <li key={founder.name}>
+                <FounderPortrait
+                  {...founder}
+                  role={t(`contributors.roles.${founder.role}`)}
+                  websiteLabel={t("contributors.website")}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="grid grid-cols-2 gap-3 sm:gap-5">
-          {founders.map((founder) => (
-            <li key={founder.name}>
-              <FounderPortrait
-                {...founder}
-                role={t(`contributors.roles.${founder.role}`)}
-                websiteLabel={t("contributors.website")}
-              />
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );

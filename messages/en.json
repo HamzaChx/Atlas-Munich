@@ -3317,5 +3317,25 @@
     "aok": "Bavarian public health insurer",
     "tumHospital": "TUM university hospital",
     "lmuHospital": "LMU university hospital"
+  },
+  "mobile": {
+    "askPlaceholder": "Ask Atlas anything...",
+    "openFullChat": "Open full chat",
+    "switchHelper": "Switch helper",
+    "sheetExpand": "Expand panel",
+    "sheetCollapse": "Show more map",
+    "stepProgress": "Step {current} of {total}",
+    "previousStep": "Back",
+    "allSteps": "All steps",
+    "cardView": "Card view",
+    "questionsTab": "Quick answers",
+    "aboutTab": "About us",
+    "placesCount": "{count} places",
+    "showPlaces": "Search & places",
+    "quickPrompts": {
+      "anmeldung": "14-day address papers?",
+      "housing": "Spot a rental scam?",
+      "permit": "Student permit timeline?"
+    }
   }
 }

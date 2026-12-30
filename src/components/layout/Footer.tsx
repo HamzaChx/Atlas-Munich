@@ -18,7 +18,7 @@ export function Footer() {
   const nav = useTranslations("nav");
 
   return (
-    <footer className="page-shell pb-[calc(6rem+env(safe-area-inset-bottom,0px))] md:pb-8">
+    <footer className="page-shell pb-[calc(8.75rem+env(safe-area-inset-bottom,0px))] md:pb-8">
       <div className="border-t border-border pt-5">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
           <Brand />

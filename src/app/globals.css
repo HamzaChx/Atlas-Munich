@@ -200,7 +200,7 @@
        runs under the status bar, so the header grows by the top inset and
        anything positioned below it has to grow by the same amount — hence one
        variable rather than a hardcoded 3.5rem repeated across the app. */
-    --header-h: calc(4.5rem + env(safe-area-inset-top, 0px));
+    --header-h: calc(3.75rem + env(safe-area-inset-top, 0px));
   }
   @media (min-width: 48rem) {
     html {
@@ -355,17 +355,6 @@
 }
 
 @layer utilities {
-  /* Ask keeps the tabs up to the moment a conversation opens. */
-  body:has(.ask-landing) .chat-menu,
-  body:not(:has(.ask-landing)) .ask-tabs {
-    display: none;
-  }
-  @media (width < 48rem) {
-    .ask-landing {
-      margin-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
-    }
-  }
-
   /* The site's one container: header, footer and every page share its edges. */
   .page-shell {
     @apply mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12;

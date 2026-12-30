@@ -7,6 +7,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
   type ComponentProps,
+  type TouchEvent,
 } from "react";
 import {
   ArrowLeft,
@@ -55,6 +56,7 @@ interface Props {
  * browser has read the fragment. Print and no-JS readers get the full guide. */
 export function GuideNavigator({ slug, mode, steps, priority }: Props) {
   const t = useTranslations("guidePage.journey");
+  const tm = useTranslations("mobile");
   const route = mode === "route";
   const directory = mode === "directory";
   const progressKey = `${slug}-steps`;
@@ -72,7 +74,9 @@ export function GuideNavigator({ slug, mode, steps, priority }: Props) {
     )
   );
   const [packed, setPacked] = useState(false);
+  const [showAllMobile, setShowAllMobile] = useState(false);
   const menu = useRef<HTMLDetailsElement>(null);
+  const swipeOrigin = useRef<{ x: number; y: number } | null>(null);
   const done = (step: Step) =>
     hash !== null && (step.checklist && !step.confirmation ? packed : checked.has(step.id));
 
@@ -82,6 +86,30 @@ export function GuideNavigator({ slug, mode, steps, priority }: Props) {
     else next.add(id);
     setChecked(next);
     writeTicks(progressKey, next);
+  }
+
+  function jumpToStep(index: number) {
+    const target = steps[index];
+    if (!target) return;
+    window.location.hash = target.id;
+  }
+
+  function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
+    if (directory || showAllMobile || steps.length < 2 || event.touches.length !== 1) return;
+    swipeOrigin.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }
+
+  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    const start = swipeOrigin.current;
+    swipeOrigin.current = null;
+    if (!start || directory || showAllMobile || steps.length < 2) return;
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0 && current + 1 < steps.length) jumpToStep(current + 1);
+    else if (dx > 0 && current > 0) jumpToStep(current - 1);
   }
 
   useLayoutEffect(() => {
@@ -162,9 +190,58 @@ export function GuideNavigator({ slug, mode, steps, priority }: Props) {
   const stackTopics =
     steps.length === 3 &&
     steps.some(({ label }) => label.split(/\s+/).some((word) => word.length > 10));
+  const useMobileCards = !directory && steps.length > 1;
+
   return (
     <div id="topics" tabIndex={-1} className="scroll-mt-28 focus-visible:ring-0">
-      <nav aria-label={t(route ? "steps" : "all")} className="mb-5 print:hidden">
+      {/* 4B on mobile: Step Progress Bars + Card/All-Steps switcher */}
+      {useMobileCards && (
+        <div className="mb-3 space-y-2 md:hidden print:hidden">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold tabular-nums text-[var(--building)]">
+              {tm("stepProgress", { current: current + 1, total: steps.length })}
+              {steps[current] ? ` · ${steps[current].label}` : ""}
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowAllMobile((v) => !v)}
+              className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-3 text-xs font-semibold text-zinc-700"
+            >
+              {showAllMobile ? tm("cardView") : tm("allSteps")}
+            </button>
+          </div>
+          {!showAllMobile && (
+            <div
+              className="grid gap-1.5"
+              style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
+              role="tablist"
+              aria-label={t(route ? "steps" : "all")}
+            >
+              {steps.map((step, index) => (
+                <a
+                  key={step.id}
+                  href={`#${step.id}`}
+                  aria-label={`${index + 1}. ${step.label}`}
+                  aria-current={index === current ? "step" : undefined}
+                  className="flex min-h-6 items-center"
+                >
+                  <span
+                    className={cn(
+                      "block h-1.5 w-full rounded-full transition-colors",
+                      index <= current ? "bg-[var(--building)]" : "bg-border"
+                    )}
+                  />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      <nav
+        aria-label={t(route ? "steps" : "all")}
+        className={cn("mb-5 print:hidden", useMobileCards && "hidden md:block")}
+      >
         {directory && urgent && selected !== steps.indexOf(urgent) && (
           <a
             className="mb-3 flex min-h-11 items-center justify-between gap-4 rounded-xl bg-tint-saffron px-4 py-2 font-semibold hover:underline"
@@ -234,67 +311,114 @@ export function GuideNavigator({ slug, mode, steps, priority }: Props) {
           </ul>
         )}
       </nav>
-      {steps.map((step, index) => (
-        <section
-          key={step.id}
-          id={step.id}
-          tabIndex={-1}
-          aria-labelledby={`heading-${step.id}`}
-          className={cn(
-            "scroll-mt-[30rem] border-y border-border py-6 focus-visible:ring-0 print:block",
-            hash !== null && index !== current && "hidden"
-          )}
-        >
-          {step.intro}
-          {step.detailsFirst && step.details}
-          {step.checklist && <GuideDossier {...step.checklist} onReadyChange={setPacked} />}
-          {!step.more && !step.detailsFirst && step.details}
-          {route && (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 print:hidden">
-              {step.confirmation && hash !== null && (
-                <label className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
-                  <input
-                    type="checkbox"
-                    className="size-5 shrink-0 accent-zellige"
-                    checked={done(step)}
-                    onChange={() => toggle(step.id)}
-                  />
-                  {step.confirmation}
-                </label>
-              )}
-              {steps[index + 1] && (
-                <a
-                  href={`#${steps[index + 1].id}`}
-                  className={buttonVariants({
-                    variant: index === 0 ? "default" : "secondary",
-                    className: "max-w-full text-center",
-                  })}
-                >
-                  {t("next", { step: steps[index + 1].label })} <ArrowRight size={18} aria-hidden />
-                </a>
-              )}
-            </div>
-          )}
-          {step.more && (
-            <details className="group mt-3 print:[&::details-content]:[content-visibility:visible]">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold text-zellige hover:underline print:hidden">
-                {step.more}
-                <ChevronDown className="size-4 shrink-0 group-open:rotate-180" aria-hidden />
-              </summary>
-              {step.details}
-            </details>
-          )}
-          {directory && (
-            <a
-              href="#topics"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-zellige hover:underline print:hidden"
-            >
-              <ArrowLeft size={18} aria-hidden />
-              {t("all")}
-            </a>
-          )}
-        </section>
-      ))}
+
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className={cn(showAllMobile && "max-md:space-y-4")}
+      >
+        {steps.map((step, index) => (
+          <section
+            key={step.id}
+            id={step.id}
+            tabIndex={-1}
+            aria-labelledby={`heading-${step.id}`}
+            className={cn(
+              "scroll-mt-[30rem] border-y border-border py-6 focus-visible:ring-0 print:block",
+              useMobileCards &&
+                "max-md:rounded-2xl max-md:border max-md:bg-card max-md:p-4 max-md:shadow-[0_6px_20px_-14px_rgb(17_36_69/18%)]",
+              hash !== null && index !== current && (showAllMobile ? "md:hidden" : "hidden")
+            )}
+          >
+            {step.intro}
+            {step.detailsFirst && step.details}
+            {step.checklist && <GuideDossier {...step.checklist} onReadyChange={setPacked} />}
+            {!step.more && !step.detailsFirst && step.details}
+            {route && (
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 print:hidden">
+                {step.confirmation && hash !== null && (
+                  <label className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
+                    <input
+                      type="checkbox"
+                      className="size-5 shrink-0 accent-zellige"
+                      checked={done(step)}
+                      onChange={() => toggle(step.id)}
+                    />
+                    {step.confirmation}
+                  </label>
+                )}
+                <div className="flex w-full items-center gap-2 md:w-auto">
+                  {steps[index - 1] && !showAllMobile && (
+                    <a
+                      href={`#${steps[index - 1].id}`}
+                      className={buttonVariants({
+                        variant: "outline",
+                        className: "min-h-12 md:hidden",
+                      })}
+                    >
+                      <ArrowLeft size={16} aria-hidden />
+                      {tm("previousStep")}
+                    </a>
+                  )}
+                  {steps[index + 1] && (
+                    <a
+                      href={`#${steps[index + 1].id}`}
+                      className={buttonVariants({
+                        variant: index === 0 ? "default" : "secondary",
+                        className:
+                          "min-h-12 max-w-full flex-1 text-center md:min-h-11 md:flex-none",
+                      })}
+                    >
+                      {t("next", { step: steps[index + 1].label })}{" "}
+                      <ArrowRight size={18} aria-hidden />
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
+            {!route && !directory && !showAllMobile && steps.length > 1 && (
+              <div className="mt-5 flex items-center gap-2 border-t border-border pt-4 md:hidden print:hidden">
+                {steps[index - 1] && (
+                  <a
+                    href={`#${steps[index - 1].id}`}
+                    className={buttonVariants({ variant: "outline", className: "min-h-12" })}
+                  >
+                    <ArrowLeft size={16} aria-hidden />
+                    {tm("previousStep")}
+                  </a>
+                )}
+                {steps[index + 1] && (
+                  <a
+                    href={`#${steps[index + 1].id}`}
+                    className={buttonVariants({ className: "min-h-12 flex-1 justify-center" })}
+                  >
+                    {t("next", { step: steps[index + 1].label })}
+                    <ArrowRight size={18} aria-hidden />
+                  </a>
+                )}
+              </div>
+            )}
+            {step.more && (
+              <details className="group mt-3 print:[&::details-content]:[content-visibility:visible]">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold text-zellige hover:underline print:hidden">
+                  {step.more}
+                  <ChevronDown className="size-4 shrink-0 group-open:rotate-180" aria-hidden />
+                </summary>
+                {step.details}
+              </details>
+            )}
+            {directory && (
+              <a
+                href="#topics"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-zellige hover:underline print:hidden"
+              >
+                <ArrowLeft size={18} aria-hidden />
+                {t("all")}
+              </a>
+            )}
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

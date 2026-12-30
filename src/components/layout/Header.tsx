@@ -23,7 +23,7 @@ export function Header({ locale }: { locale: Locale }) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] sm:px-7 md:pt-[calc(1rem+env(safe-area-inset-top,0px))] lg:px-12">
-      <div className="floating-bar mx-auto flex h-14 max-w-[1224px] items-center justify-between gap-1 pl-3 pr-1.5 md:h-16 md:pl-5 md:pr-2">
+      <div className="floating-bar mx-auto flex h-12 max-w-[1224px] items-center justify-between gap-1 pl-3 pr-1.5 md:h-16 md:pl-5 md:pr-2">
         <Brand />
         <nav className="hidden items-center md:flex lg:gap-1">
           {pages.map(([key, href]) => {

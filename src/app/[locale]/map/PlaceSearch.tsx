@@ -17,12 +17,14 @@ export function PlaceSearch({
   categoryLabels,
   onQuery,
   onPick,
+  openUpwardOnMobile = false,
 }: {
   query: string;
   matches: Place[];
   categoryLabels: Record<string, string>;
   onQuery: (query: string) => void;
   onPick: (place: Place) => void;
+  openUpwardOnMobile?: boolean;
 }) {
   const t = useTranslations("places");
   const listId = useId();
@@ -114,7 +116,10 @@ export function PlaceSearch({
         hidden={!expanded}
         // Keep the field focused, so choosing with a mouse does not close the list first.
         onMouseDown={(event) => event.preventDefault()}
-        className="absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-border bg-card p-1 shadow-[0_8px_24px_-8px_rgb(17_36_69/18%)]"
+        className={cn(
+          "absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-border bg-card p-1 shadow-[0_8px_24px_-8px_rgb(17_36_69/18%)]",
+          openUpwardOnMobile && "max-sm:bottom-full max-sm:top-auto max-sm:mb-2 max-sm:mt-0"
+        )}
       >
         {suggestions.map((place, index) => (
           <li

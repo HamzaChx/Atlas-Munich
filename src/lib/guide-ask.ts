@@ -16,6 +16,11 @@ export const guideAskSlugs = [
 export type GuideAskSlug = (typeof guideAskSlugs)[number];
 export type GuideAskPlacement = "guide" | "map" | "route";
 
+export interface GuideSlipContext {
+  slug: GuideAskSlug;
+  documents: { id: string; checked: boolean }[];
+}
+
 export function isGuideAskSlug(value: string | null): value is GuideAskSlug {
   return guideAskSlugs.some((slug) => slug === value);
 }

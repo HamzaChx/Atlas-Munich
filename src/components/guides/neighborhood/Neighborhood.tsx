@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
+import { track } from "@vercel/analytics";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -9,20 +10,22 @@ import {
   ClipboardList,
   FileText,
   List,
+  MessageSquareText,
   Route,
   Signpost,
 } from "lucide-react";
 
-import { GuideAskPrompt } from "@/components/shared/GuideAskPrompt";
 import { GuideFreshness } from "@/components/shared/GuideFreshness";
 import { Link } from "@/i18n/navigation";
 import type { GuideTarget } from "@/components/hubs/LifestyleGuides";
 import { useChecklistOverview, useGuideChecklist } from "@/lib/checklist";
+import { isGuideAskSlug } from "@/lib/guide-ask";
 import { neededPapers } from "@/lib/guide-text";
 import type { ExplorerGuide, ExplorerTopic } from "@/lib/guide-tree-server";
 import type { GuideDocument } from "@/types";
 
 import { arrivalStops, buildings, objectIcons } from "./catalog";
+import { GuideReplySlip } from "./GuideReplySlip";
 import { Stage, type NeighborhoodPin } from "./Stage";
 import styles from "./neighborhood.module.css";
 
@@ -87,18 +90,41 @@ function BackButton({ label, onClick }: { label: string; onClick: () => void }) 
 function Papers({
   guide,
   items = guide.documents,
+  placement,
+  theme,
 }: {
   guide: ExplorerGuide;
   items?: GuideDocument[];
+  placement: "map" | "route";
+  theme: Theme["theme"];
 }) {
   const t = useTranslations("neighborhood");
   const ask = useTranslations("guideAsk");
   const headingId = useId();
+  const [slipOpen, setSlipOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
   const { ticks, toggle } = useGuideChecklist(
     guide.slug,
     guide.documents.map(({ id }) => id)
   );
-  if (!items.length) return null;
+  const slug = guide.slug;
+  if (slipOpen && isGuideAskSlug(slug)) {
+    return (
+      <GuideReplySlip
+        guide={guide}
+        slug={slug}
+        items={items}
+        ticks={ticks}
+        placement={placement}
+        title={t(`slip.forms.${theme}`)}
+        close={() => {
+          setSlipOpen(false);
+          requestAnimationFrame(() => opener.current?.focus());
+        }}
+      />
+    );
+  }
+  if (!items.length && !isGuideAskSlug(slug)) return null;
   const counted = neededPapers({ dossier: { documents: items } });
   const done = counted.filter((id) => ticks.has(id)).length;
 
@@ -106,7 +132,9 @@ function Papers({
     <section className={styles.papers} data-preparation tabIndex={-1} aria-labelledby={headingId}>
       <div className={styles.paperHeading}>
         <h3 id={headingId}>{t("prepare")}</h3>
-        <span aria-live="polite">{ask("progress", { done, total: counted.length })}</span>
+        {items.length > 0 && (
+          <span aria-live="polite">{ask("progress", { done, total: counted.length })}</span>
+        )}
       </div>
       <ul>
         {items.map((item) => (
@@ -126,6 +154,19 @@ function Papers({
           </li>
         ))}
       </ul>
+      {isGuideAskSlug(slug) && (
+        <button
+          ref={opener}
+          type="button"
+          className={styles.slipTab}
+          onClick={() => {
+            track("guide_ask_open", { guide: slug, placement });
+            setSlipOpen(true);
+          }}
+        >
+          <MessageSquareText aria-hidden="true" /> {t("slip.open")}
+        </button>
+      )}
     </section>
   );
 }
@@ -378,8 +419,7 @@ export function Neighborhood({
                   {t("open")} <ArrowUpRight aria-hidden="true" />
                 </Link>
               </header>
-              <GuideAskPrompt slug={guide.slug} placement="map" className="mt-3" />
-              <Papers guide={guide} />
+              <Papers key={guide.slug} guide={guide} placement="map" theme={district.theme} />
               <h3 className={styles.collection}>{t("sections")}</h3>
               <ul className={styles.sections}>
                 {guide.sections.map((entry) => (
@@ -426,9 +466,11 @@ export function Neighborhood({
                 <h2 tabIndex={-1}>{t(`stops.${stop.id}.title`)}</h2>
                 <p>{t(`stops.${stop.id}.action`)}</p>
               </header>
-              <GuideAskPrompt slug={stop.article.slug} placement="route" className="mt-3" />
               <Papers
+                key={stop.id}
                 guide={stop.article}
+                placement="route"
+                theme={district.theme}
                 items={stop.article.documents.filter(({ id }) =>
                   stop.documents.some((item) => item === id)
                 )}

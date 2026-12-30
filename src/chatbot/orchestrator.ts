@@ -27,6 +27,8 @@ import {
   type ToolSet,
 } from "ai";
 import type { Locale } from "@/i18n/routing";
+import { getGuideBySlug } from "@/data/guides";
+import type { GuideSlipContext } from "@/lib/guide-ask";
 import { logFailure } from "@/lib/log-failure";
 import { buildSystemPrompt, PROMPT_VERSION } from "./prompt-builder";
 import { toolsForChatbot } from "./tools";
@@ -35,6 +37,7 @@ import {
   retrieveGroundedContext,
   formatRetrievedContextForPrompt,
   formatOpenGuideContext,
+  formatGuideSlipContext,
   type RetrievalResult,
 } from "./retrieval";
 import { generateTraceId, logAskTrace, extractDomains, type GroundingMode } from "./trace-log";
@@ -206,6 +209,7 @@ export interface OrchestrateChatParams {
   currentPath: string;
   declinedHandoffs?: ChatbotType[];
   userLocation?: { lat: number; lng: number };
+  guideSlip?: GuideSlipContext;
   attachmentMediaTypes?: string[];
   abortSignal?: AbortSignal;
 }
@@ -230,6 +234,7 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
     currentPath,
     declinedHandoffs,
     userLocation,
+    guideSlip,
     attachmentMediaTypes = [],
     abortSignal,
   } = params;
@@ -244,13 +249,16 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
   const classification = await classifyTurn(latestUserMessage, locale, abortSignal);
 
   // Step 2: Deterministic hybrid retrieval over localized guides + FAQs.
-  const [retrieval, guideContext] = await Promise.all([
-    retrieveGroundedContext(latestUserMessage, locale, {
+  const activeGuide = guideSlip && getGuideBySlug(guideSlip.slug);
+  const searchQuery = activeGuide ? `${latestUserMessage} ${activeGuide.title}` : latestUserMessage;
+  const [retrieval, guideContext, slipContext] = await Promise.all([
+    retrieveGroundedContext(searchQuery, locale, {
       maxChunks: 5,
       maxFaqs: 3,
       extraSearchQuery: classification.searchQuery,
     }),
-    formatOpenGuideContext(currentPath, latestUserMessage, locale),
+    formatOpenGuideContext(currentPath, searchQuery, locale),
+    guideSlip ? formatGuideSlipContext(guideSlip, locale) : "",
   ]);
 
   // Skip web search for pure site-about queries or place-map queries.
@@ -265,7 +273,7 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
   let resolved: ResolvedModel = resolveModel(targetTier);
   let fallbackUsed = false;
 
-  const retrievedContext = [formatRetrievedContextForPrompt(retrieval), guideContext]
+  const retrievedContext = [formatRetrievedContextForPrompt(retrieval), guideContext, slipContext]
     .filter(Boolean)
     .join("\n\n");
   const systemPrompt = buildSystemPrompt(chatbotType, locale, currentPath, declinedHandoffs, {
@@ -276,9 +284,15 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
     hasAttachments,
   });
 
-  const tools = toolsForChatbot(chatbotType, locale, userLocation, {
+  const availableTools = toolsForChatbot(chatbotType, locale, userLocation, {
     enableWebSearch: webSearchEnabled,
   });
+  const tools = guideSlip
+    ? {
+        searchGuidesAndFaqs: availableTools.searchGuidesAndFaqs,
+        ...(availableTools.webSearch ? { webSearch: availableTools.webSearch } : {}),
+      }
+    : availableTools;
 
   const startStream = (modelChoice: ResolvedModel) =>
     streamText({
@@ -349,6 +363,13 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
   }
 
   const sourcesHeader = buildSourceHeaderValue(retrieval);
+  const guideSection =
+    activeGuide &&
+    retrieval.chunks
+      .map(({ docId }) =>
+        activeGuide.sections.find(({ id }) => docId === `${activeGuide.slug}#${id}`)
+      )
+      .find(Boolean);
 
   return result.toUIMessageStreamResponse({
     headers: {
@@ -362,6 +383,7 @@ export async function orchestrateChatResponse(params: OrchestrateChatParams): Pr
       "x-atlas-grounding": groundingMode,
       ...(hasAttachments ? { "x-atlas-multimodal": "true" } : {}),
       ...(sourcesHeader ? { "x-atlas-sources": sourcesHeader } : {}),
+      ...(guideSection ? { "x-atlas-guide-section": guideSection.id } : {}),
     },
   });
 }

@@ -196,14 +196,16 @@
     font-size: 16px;
     line-height: 1.5;
 
-    /* The fixed header's real occupied height. Installed as a PWA the page
-       runs under the status bar, so the header grows by the top inset and
-       anything positioned below it has to grow by the same amount — hence one
-       variable rather than a hardcoded 3.5rem repeated across the app. */
+    /* On phones there is no fixed top bar outside full-screen chat routes, so
+       pages start directly below the safe-area inset. */
+    --header-h: env(safe-area-inset-top, 0px);
+  }
+  html:has(.chat-top-header) {
     --header-h: calc(3.75rem + env(safe-area-inset-top, 0px));
   }
   @media (min-width: 48rem) {
-    html {
+    html,
+    html:has(.chat-top-header) {
       --header-h: calc(5.5rem + env(safe-area-inset-top, 0px));
     }
   }

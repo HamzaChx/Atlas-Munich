@@ -19,12 +19,14 @@ interface LanguageSwitcherProps {
   currentLocale: Locale;
   className?: string;
   variant?: "dropdown" | "inline";
+  openUpward?: boolean;
 }
 
 export function LanguageSwitcher({
   currentLocale,
   className,
   variant = "dropdown",
+  openUpward = false,
 }: LanguageSwitcherProps) {
   const router = useRouter();
   /* The locale-aware pathname: locale prefix stripped, so it can be re-added
@@ -136,13 +138,16 @@ export function LanguageSwitcher({
       {/* Dropdown Menu */}
       <div
         className={cn(
-          // Mobile: fixed panel near top with horizontal padding
-          // Desktop (sm and up): absolute dropdown positioned to the right
-          "fixed left-3 right-3 top-(--header-h) z-50 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg shadow-zinc-200/50 transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
-          "sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:min-w-[160px] sm:fixed-none sm:absolute",
+          "z-50 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg shadow-zinc-200/50 transition-all duration-150",
+          openUpward
+            ? "absolute bottom-full right-0 mb-2 min-w-[152px]"
+            : "fixed left-3 right-3 top-(--header-h) sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:min-w-[160px]",
           isOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "invisible opacity-0 -translate-y-2 pointer-events-none"
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : cn(
+                "pointer-events-none invisible opacity-0",
+                openUpward ? "translate-y-2" : "-translate-y-2"
+              )
         )}
         role="listbox"
         aria-label={common("language")}

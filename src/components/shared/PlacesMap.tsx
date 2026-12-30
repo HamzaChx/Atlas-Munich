@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 
@@ -54,6 +55,8 @@ interface PlacesMapProps {
   onClearTrip?: () => void;
   /** Real road total distance, paired with `tripLegDistanceKm`. */
   totalRoadKm?: number | null;
+  /** Shifts top map controls below floating mobile pills and hides the duplicate bottom legend bar on `< sm`. */
+  mobileSheetLayout?: boolean;
   className?: string;
 }
 
@@ -77,7 +80,7 @@ const PlacesMapCanvas = dynamic(() => import("./PlacesMapCanvas"), {
   loading: () => <MapSkeleton className="h-[60vh] min-h-[26rem] sm:h-[38rem]" />,
 });
 
-export function PlacesMap({
+export const PlacesMap = memo(function PlacesMap({
   places,
   categoryLabels,
   categoryNames,
@@ -100,6 +103,7 @@ export function PlacesMap({
   onRemoveTripStop,
   onClearTrip,
   totalRoadKm,
+  mobileSheetLayout = false,
   className,
 }: PlacesMapProps) {
   return (
@@ -126,7 +130,8 @@ export function PlacesMap({
       onRemoveTripStop={onRemoveTripStop}
       onClearTrip={onClearTrip}
       totalRoadKm={totalRoadKm}
+      mobileSheetLayout={mobileSheetLayout}
       className={cn("h-[60vh] min-h-[26rem] sm:h-[38rem]", className)}
     />
   );
-}
+});

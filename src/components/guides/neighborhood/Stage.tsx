@@ -29,24 +29,61 @@ const offsets = [0, -26, 26, -54, 54, -82, 82, -111, 111]
   .flatMap((x) => [0, -23, 23, -47, 47, -71, 71, -96, 96, -123, 123].map((y) => ({ x, y })))
   .sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
 
-function placePins(root: HTMLElement, points: (ScenePoint | null)[]) {
-  const { clientWidth: width, clientHeight: height } = root;
-  const bottomMargin = width <= 650 ? 94 : 58;
-  const pins = Array.from(root.querySelectorAll<HTMLButtonElement>("button"));
-  const visible = pins.flatMap((pin, index) => {
+interface PinLayoutCache {
+  width: number;
+  height: number;
+  compact: boolean;
+  buttons: HTMLButtonElement[];
+  sizes: Map<HTMLButtonElement, { halfWidth: number; pinHeight: number }>;
+}
+
+function placePins(root: HTMLElement, cache: PinLayoutCache, points: (ScenePoint | null)[]) {
+  if (!cache.width || !cache.height) {
+    cache.width = root.clientWidth;
+    cache.height = root.clientHeight;
+    cache.compact = cache.width <= 650;
+  }
+  const { width, height } = cache;
+  if (!width || !height) return;
+  const bottomMargin = cache.compact ? 94 : 58;
+  const pins = cache.buttons.length
+    ? cache.buttons
+    : (cache.buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("button")));
+
+  const visible: { pin: HTMLButtonElement; point: ScenePoint }[] = [];
+  const unmeasured: HTMLButtonElement[] = [];
+
+  for (let index = 0; index < pins.length; index++) {
+    const pin = pins[index];
     const point = points[index];
     const offscreen =
       !point || point.x < -24 || point.x > width + 24 || point.y < -15 || point.y > height + 38;
-    pin.toggleAttribute("hidden", offscreen);
-    if (offscreen) pin.removeAttribute("data-positioned");
-    return point && !offscreen ? [{ pin, point }] : [];
+    if (pin.hidden !== offscreen) pin.hidden = offscreen;
+    if (offscreen) {
+      if (pin.hasAttribute("data-positioned")) pin.removeAttribute("data-positioned");
+      continue;
+    }
+    visible.push({ pin, point });
+    if (!cache.sizes.has(pin)) unmeasured.push(pin);
+  }
+
+  for (const pin of unmeasured) {
+    const w = pin.offsetWidth;
+    const h = pin.offsetHeight;
+    if (w > 0 && h > 0) {
+      cache.sizes.set(pin, { halfWidth: w / 2, pinHeight: h });
+    }
+  }
+
+  const sizes = visible.map(({ pin, point }) => {
+    const cached = cache.sizes.get(pin);
+    return {
+      pin,
+      point,
+      halfWidth: cached ? cached.halfWidth : 56,
+      pinHeight: cached ? cached.pinHeight : 44,
+    };
   });
-  const sizes = visible.map(({ pin, point }) => ({
-    pin,
-    point,
-    halfWidth: pin.offsetWidth / 2,
-    pinHeight: pin.offsetHeight,
-  }));
   sizes.sort((a, b) => b.halfWidth - a.halfWidth);
   const placed: { x: number; y: number; halfWidth: number; pinHeight: number }[] = [];
   for (const { pin, point, halfWidth, pinHeight } of sizes) {
@@ -72,11 +109,11 @@ function placePins(root: HTMLElement, points: (ScenePoint | null)[]) {
     placed.push({ x, y, halfWidth, pinHeight });
     const deltaX = point.x - x;
     const deltaY = point.y + 11 - y;
-    pin.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -100%)`;
+    pin.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0) translate(-50%, -100%)`;
     pin.style.zIndex = String(Math.round((1 - point.depth) * 100));
     pin.style.setProperty("--stem-length", `${Math.hypot(deltaX, deltaY)}px`);
     pin.style.setProperty("--stem-angle", `${Math.atan2(-deltaX, deltaY)}rad`);
-    pin.setAttribute("data-positioned", "");
+    if (!pin.hasAttribute("data-positioned")) pin.setAttribute("data-positioned", "");
   }
 }
 
@@ -127,6 +164,13 @@ export function Stage({
   const section = useRef<HTMLElement>(null);
   const meshHost = useRef<HTMLDivElement>(null);
   const pinHost = useRef<HTMLDivElement>(null);
+  const pinCache = useRef<PinLayoutCache>({
+    width: 0,
+    height: 0,
+    compact: false,
+    buttons: [],
+    sizes: new Map(),
+  });
   const loading = useRef<HTMLParagraphElement>(null);
   const controls = useRef<SceneControls | null>(null);
   const pendingResponse = useRef<number | null>(null);
@@ -135,6 +179,44 @@ export function Stage({
   const unavailable = useEffectEvent(onUnavailable);
   const guideFocus = useEffectEvent(() => focus);
   const initialization = useEffectEvent(() => ({ active, selected }));
+
+  useLayoutEffect(() => {
+    const root = pinHost.current;
+    if (!root) return;
+    const cache = pinCache.current;
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("button"));
+    const sizes = new Map<HTMLButtonElement, { halfWidth: number; pinHeight: number }>();
+    for (const pin of buttons) {
+      if (!pin.hidden) {
+        const w = pin.offsetWidth;
+        const h = pin.offsetHeight;
+        if (w > 0 && h > 0) sizes.set(pin, { halfWidth: w / 2, pinHeight: h });
+      }
+    }
+    cache.buttons = buttons;
+    cache.sizes = sizes;
+  }, [pins]);
+
+  useEffect(() => {
+    const root = pinHost.current;
+    if (!root) return;
+    const updateSize = () => {
+      const cache = pinCache.current;
+      const nextWidth = root.clientWidth;
+      const nextHeight = root.clientHeight;
+      const nextCompact = nextWidth <= 650;
+      if (nextCompact !== cache.compact) {
+        cache.sizes.clear();
+      }
+      cache.width = nextWidth;
+      cache.height = nextHeight;
+      cache.compact = nextCompact;
+    };
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const host = meshHost.current;
@@ -149,8 +231,8 @@ export function Stage({
             hover,
             unavailable,
             project(points) {
-              if (pinHost.current) placePins(pinHost.current, points);
-              if (loading.current) loading.current.hidden = true;
+              if (pinHost.current) placePins(pinHost.current, pinCache.current, points);
+              if (loading.current && !loading.current.hidden) loading.current.hidden = true;
               viewer.highlight(guideFocus());
               if (points.length && pendingResponse.current !== null) {
                 viewer.respond(pendingResponse.current);

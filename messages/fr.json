@@ -3329,5 +3329,25 @@
     "aok": "Assurance publique de Bavière",
     "tumHospital": "Hôpital universitaire de la TUM",
     "lmuHospital": "Hôpital universitaire de la LMU"
+  },
+  "mobile": {
+    "askPlaceholder": "Posez une question à Atlas...",
+    "openFullChat": "Ouvrir le chat complet",
+    "switchHelper": "Changer d’aide",
+    "sheetExpand": "Agrandir le panneau",
+    "sheetCollapse": "Voir plus de carte",
+    "stepProgress": "Étape {current} sur {total}",
+    "previousStep": "Retour",
+    "allSteps": "Toutes les étapes",
+    "cardView": "Vue cartes",
+    "questionsTab": "Réponses rapides",
+    "aboutTab": "À propos",
+    "placesCount": "{count} lieux",
+    "showPlaces": "Recherche et lieux",
+    "quickPrompts": {
+      "anmeldung": "Papiers Anmeldung ?",
+      "housing": "Repérer une arnaque ?",
+      "permit": "Délai titre de séjour ?"
+    }
   }
 }

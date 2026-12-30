@@ -20,10 +20,10 @@ export function Doors() {
 
   return (
     <section aria-labelledby="topics" className="page-shell">
-      <div className="mb-2 flex items-center justify-between gap-3 sm:mb-5">
+      <div className="mb-2.5 flex items-center justify-between gap-3 sm:mb-5">
         <h2
           id="topics"
-          className="text-[1.375rem] max-[359px]:text-xl font-semibold leading-tight tracking-[-0.04em] sm:text-[2rem]"
+          className="text-[1.25rem] max-[359px]:text-lg font-semibold leading-tight tracking-[-0.035em] sm:text-[2rem]"
         >
           {t("doorsTitle")}
         </h2>
@@ -34,31 +34,36 @@ export function Doors() {
           {t("allGuides")} <ArrowRightIcon size={18} aria-hidden="true" />
         </Link>
       </div>
-      <ul className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6 lg:gap-4">
+      {/* 2D on phones: 2x3 wide thumb-friendly cards with visible 3-word topic hints */}
+      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6 lg:gap-4">
         {doors.map(({ key, href, art, name }) => (
           <li key={key}>
             <Link
               href={href}
-              className="group atlas-panel flex h-full flex-col items-center gap-1 px-1 py-3 transition-colors hover:border-zellige sm:items-stretch sm:gap-3 sm:p-4 lg:pt-5"
+              className="group atlas-panel flex h-full flex-col items-start gap-2 p-3 transition-colors hover:border-zellige sm:items-stretch sm:gap-3 sm:p-4 lg:pt-5"
             >
-              <Image
-                src={art}
-                alt=""
-                width={256}
-                height={256}
-                sizes="(min-width: 1024px) 100px, 72px"
-                className="size-14 object-contain sm:mx-auto sm:size-[4.5rem] lg:size-[6.25rem]"
-              />
-              <span className="flex w-full items-center justify-center gap-1 text-[0.875rem] max-[359px]:text-[0.8125rem] sm:justify-between font-semibold lg:text-base xl:text-lg leading-tight tracking-tight group-hover:text-zellige sm:text-lg">
+              <div className="flex w-full items-center justify-between gap-2 sm:flex-col sm:items-stretch sm:gap-3">
+                <Image
+                  src={art}
+                  alt=""
+                  width={256}
+                  height={256}
+                  sizes="(min-width: 1024px) 100px, 56px"
+                  className="size-11 shrink-0 object-contain sm:mx-auto sm:size-[4.5rem] lg:size-[6.25rem]"
+                />
+                <ArrowUpRightIcon
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-zinc-400 transition-colors group-hover:text-zellige sm:hidden"
+                />
+              </div>
+              <span className="flex w-full items-center justify-between gap-1 text-[0.9375rem] font-semibold leading-tight tracking-tight group-hover:text-zellige sm:text-lg lg:text-base xl:text-lg">
                 {name}
                 <ArrowUpRightIcon
                   aria-hidden="true"
                   className="hidden size-[18px] shrink-0 sm:block"
                 />
               </span>
-              {/* What is inside, in the words a newcomer will meet. Left out on
-                  phones, where three narrow columns have no room for it. */}
-              <span className="hidden text-pretty text-sm leading-snug text-zinc-600 sm:-mt-2 sm:block">
+              <span className="-mt-1 text-pretty text-xs leading-snug text-zinc-600 sm:-mt-2 sm:text-sm">
                 {t(`topicHints.${key}`)}
               </span>
             </Link>

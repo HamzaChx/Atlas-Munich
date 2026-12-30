@@ -267,7 +267,7 @@ function PainCard({
           {index + 1}
         </kbd>
 
-        <span className="ask-figure relative mx-auto mb-2 block h-16 w-16 sm:mb-3 sm:h-24 sm:w-24 lg:h-28 lg:w-28">
+        <span className="ask-figure relative mx-auto mb-1.5 block h-12 w-12 sm:mb-3 sm:h-24 sm:w-24 lg:h-28 lg:w-28">
           <span
             aria-hidden="true"
             className="absolute bottom-0 left-1/2 h-2 w-3/5 -translate-x-1/2 rounded-[50%] bg-zinc-900/10 dark:bg-black/30"
@@ -405,10 +405,10 @@ export function AskLanding({ specialists }: { specialists: LandingSpecialist[] }
   }, [select, specialists]);
 
   return (
-    <section className="relative mx-auto flex min-h-full w-full max-w-6xl flex-col items-center px-4 pt-8 sm:px-6 sm:pt-12 lg:pt-14">
+    <section className="relative mx-auto flex min-h-full w-full max-w-6xl flex-col items-center px-4 pt-3 max-sm:min-h-[calc(100dvh-var(--header-h)-0.5rem)] max-sm:justify-end sm:px-6 sm:pt-12 lg:pt-14">
       {/* ---- The question ---- */}
       <h1
-        className="text-center font-display text-[clamp(2.75rem,12.5vw,8.5rem)] font-extrabold leading-[0.92] tracking-[-0.035em] text-zinc-900 sm:[font-stretch:112%] dark:text-zinc-50"
+        className="text-center font-display text-[clamp(2.35rem,11vw,3.25rem)] font-extrabold leading-[0.94] tracking-[-0.035em] text-zinc-900 max-sm:mt-auto sm:text-[clamp(2.75rem,12.5vw,8.5rem)] sm:leading-[0.92] sm:[font-stretch:112%] dark:text-zinc-50"
         aria-label={`${DARIJA.title.join(" ")}? ${subtitle}`}
       >
         <span lang="ary-Latn" aria-hidden="true">
@@ -427,17 +427,17 @@ export function AskLanding({ specialists }: { specialists: LandingSpecialist[] }
         </span>
       </h1>
 
-      <p className="rise rise-2 mt-3 text-center text-base font-medium text-zinc-500 sm:mt-4 sm:text-xl dark:text-zinc-400">
+      <p className="rise rise-2 mt-2 text-center text-sm font-medium text-zinc-500 sm:mt-4 sm:text-xl dark:text-zinc-400">
         <span ref={decodeRef} aria-hidden="true">
           {subtitle}
         </span>
       </p>
 
-      {/* ---- Pains ---- */}
+      {/* ---- Pains (5A: anchored in the lower thumb zone on phones) ---- */}
       <div
         role="group"
         aria-label={tl("cardsLabel")}
-        className="mt-7 grid w-full grid-cols-2 gap-2.5 sm:mt-10 sm:gap-3 lg:grid-cols-4 lg:gap-4"
+        className="mt-5 grid w-full grid-cols-2 gap-2 sm:mt-10 sm:gap-3 lg:grid-cols-4 lg:gap-4"
       >
         {specialists.map((specialist, i) => (
           <PainCard
@@ -453,10 +453,30 @@ export function AskLanding({ specialists }: { specialists: LandingSpecialist[] }
         ))}
       </div>
 
-      {/* ---- Composer ---- sticky on phones so it stays under the thumb */}
+      {/* Mobile specialist starter chips right above the composer */}
+      {focus && phrases.length > 0 && (
+        <div className="mt-3 flex w-full max-w-2xl gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] sm:hidden [&::-webkit-scrollbar]:hidden">
+          {phrases.slice(0, 2).map((phrase) => (
+            <button
+              key={phrase}
+              type="button"
+              onClick={() => submit(phrase)}
+              className={cn(
+                "min-h-10 shrink-0 rounded-full border border-current/25 px-3 text-xs font-semibold",
+                accent.tint,
+                accent.acc
+              )}
+            >
+              {phrase}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* ---- Composer ---- sticky on phones so it hugs the bottom / keyboard cleanly */}
       <form
         onSubmit={handleSubmit}
-        className="rise rise-6 sticky bottom-0 z-10 mt-5 w-full max-w-2xl bg-card pt-2 sm:static sm:mt-8 sm:bg-transparent sm:pt-0"
+        className="rise rise-6 sticky bottom-0 z-10 mt-3.5 w-full max-w-2xl bg-ground pt-2 sm:static sm:mt-8 sm:bg-transparent sm:pt-0"
         style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       >
         <ViewTransition name="chat-composer">

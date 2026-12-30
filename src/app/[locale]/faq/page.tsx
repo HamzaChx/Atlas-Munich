@@ -6,6 +6,7 @@ import { localizeFaqs } from "@/data/faqs-i18n";
 import { categoryHref } from "@/data/hubs";
 import { groupFaqsByTopic } from "@/lib/faq-topics";
 import { PageHead } from "@/components/shared/PageHead";
+import { HelpModeSwitch } from "@/components/shared/HelpModeSwitch";
 import { pageMetadata } from "@/lib/metadata";
 import type { CategoryKey } from "@/types";
 import { FaqDirectory, type FaqTopicView } from "./FaqDirectory";
@@ -61,8 +62,9 @@ export default async function FaqPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-ground">
-      <PageHead title={t("headline")} />
+      <PageHead title={t("headline")} className="max-sm:py-4" />
       <div className="page-shell pb-24 sm:pb-32">
+        <HelpModeSwitch active="faq" />
         <FaqDirectory topics={topics} />
       </div>
     </div>

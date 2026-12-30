@@ -52,6 +52,7 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
 
       {hubKey === "lifestyle" ? (
         <PageHead
+          className="max-sm:py-3 [&_p]:max-sm:mt-1.5 [&_p]:max-sm:text-sm"
           title={
             <>
               {tMap("lead")} <span className="text-zellige">{tMap("accent")}</span>

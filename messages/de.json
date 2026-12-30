@@ -3325,5 +3325,25 @@
     "aok": "Gesetzliche Kasse in Bayern",
     "tumHospital": "Uniklinikum der TUM",
     "lmuHospital": "Uniklinikum der LMU"
+  },
+  "mobile": {
+    "askPlaceholder": "Frag Atlas einfach...",
+    "openFullChat": "Ganzen Chat öffnen",
+    "switchHelper": "Helfer wechseln",
+    "sheetExpand": "Bereich vergrößern",
+    "sheetCollapse": "Mehr Karte zeigen",
+    "stepProgress": "Schritt {current} von {total}",
+    "previousStep": "Zurück",
+    "allSteps": "Alle Schritte",
+    "cardView": "Kartenansicht",
+    "questionsTab": "Kurze Antworten",
+    "aboutTab": "Über uns",
+    "placesCount": "{count} Orte",
+    "showPlaces": "Suche & Orte",
+    "quickPrompts": {
+      "anmeldung": "Unterlagen Anmeldung?",
+      "housing": "Wohnungsbetrug erkennen?",
+      "permit": "Dauer Aufenthaltstitel?"
+    }
   }
 }

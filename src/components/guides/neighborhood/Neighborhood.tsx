@@ -186,6 +186,7 @@ export function Neighborhood({
   toolbar: React.ReactNode;
 }) {
   const t = useTranslations("neighborhood");
+  const tm = useTranslations("mobile");
   const category = useTranslations("categories");
   const ask = useTranslations("guideAsk");
   const fmt = useFormatter();
@@ -193,6 +194,8 @@ export function Neighborhood({
   const [route, setRoute] = useState(false);
   const [stopIndex, setStopIndex] = useState<number | null>(null);
   const [hoverIndex, setHoverIndex] = useState<number>();
+  const [sheetState, setSheetState] = useState<"peek" | "half" | "full">("half");
+  const sheetDragStart = useRef<number | null>(null);
   const drawer = useRef<HTMLDivElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
   const focusDrawer = useRef<"drawer" | "checklist" | false>(false);
@@ -336,6 +339,7 @@ export function Neighborhood({
   function openBuilding(index: number, fromScene: boolean) {
     const entry = districts[index];
     if (!entry?.stations.length) return;
+    if (sheetState === "peek") setSheetState("half");
     const first = route ? plan.findIndex((point) => point.building.key === entry.key) : -1;
     if (first >= 0) {
       showStop(first);
@@ -348,8 +352,15 @@ export function Neighborhood({
   function openStation(index: number) {
     const entry = district?.stations[index];
     if (!entry) return;
+    if (sheetState === "peek") setSheetState("half");
     const slug = entry.guides.length === 1 ? entry.guides[0].slug : entry.id;
     choose({ topic: district.key, guide: slug });
+  }
+
+  function cycleSheet() {
+    setSheetState((current) =>
+      current === "peek" ? "half" : current === "half" ? "full" : "peek"
+    );
   }
 
   useEffect(() => {
@@ -469,8 +480,31 @@ export function Neighborhood({
         className={styles.cabinet}
         style={palette(district)}
         data-theme={district?.theme ?? "street"}
+        data-sheet={sheetState}
         aria-label={t("directory")}
       >
+        <button
+          type="button"
+          className={styles.sheetHandle}
+          aria-label={sheetState === "full" ? tm("sheetCollapse") : tm("sheetExpand")}
+          onClick={cycleSheet}
+          onPointerDown={(event) => {
+            sheetDragStart.current = event.clientY;
+          }}
+          onPointerUp={(event) => {
+            const startY = sheetDragStart.current;
+            sheetDragStart.current = null;
+            if (startY === null) return;
+            const deltaY = event.clientY - startY;
+            if (deltaY < -30) {
+              setSheetState((current) => (current === "peek" ? "half" : "full"));
+            } else if (deltaY > 30) {
+              setSheetState((current) => (current === "full" ? "half" : "peek"));
+            }
+          }}
+        >
+          <span className={styles.sheetPill} aria-hidden="true" />
+        </button>
         <div className={styles.sign}>
           <Signpost aria-hidden="true" />
           {district ? t(`buildings.${district.theme}.station`) : t(route ? "arrival" : "directory")}

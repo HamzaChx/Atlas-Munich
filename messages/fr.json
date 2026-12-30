@@ -342,94 +342,148 @@
     "viewLabel": "Choisir une vue des guides",
     "buildingLabel": "{topic} · {building}",
     "routeBuildingLabel": "{topic} · {building} · Étapes {stops}",
-    "guideItems": "Objets des guides",
+    "guideItems": "Scènes des guides",
     "buildings": {
       "flat": {
         "name": "La colocation",
-        "station": "Panneau de l’entrée",
-        "hint": "Regardez l’annonce près des clés",
+        "station": "Dans la colocation",
+        "hint": "Choisissez une scène dans l’appartement",
         "collection": "Notes de la colocation"
       },
       "civic": {
         "name": "L’hôtel de ville",
-        "station": "Mur des dossiers",
-        "hint": "Choisissez un casier",
+        "station": "Guichets de la mairie",
+        "hint": "Choisissez un guichet ou une scène",
         "collection": "Dossiers administratifs"
       },
       "clinic": {
         "name": "Le centre de santé",
-        "station": "Coin brochures",
-        "hint": "Prenez une brochure sur le présentoir",
+        "station": "Salle d’attente",
+        "hint": "Sélectionnez la scène en salle d’attente",
         "collection": "Informations aux patients"
       },
       "lecture": {
         "name": "L’université",
-        "station": "Planning du semestre",
-        "hint": "Ouvrez le planning au tableau",
+        "station": "Amphithéâtre",
+        "hint": "Choisissez une scène sur le campus",
         "collection": "Livret étudiant"
       },
       "loft": {
         "name": "L’atelier des carrières",
-        "station": "Annuaire de l’atelier",
-        "hint": "Choisissez un objet dans l’atelier",
+        "station": "Atelier des carrières",
+        "hint": "Choisissez une station dans l’atelier",
         "collection": "Ressources pour l’emploi"
       },
       "market": {
         "name": "Le marché",
-        "station": "Repères du marché",
-        "hint": "Essayez la boîte aux lettres ou le distributeur",
+        "station": "Stands du marché",
+        "hint": "Choisissez un stand ou une borne",
         "collection": "Guides de poche"
       }
     },
     "objects": {
-      "find-apartment-munich": {
+      "find-a-room": {
         "label": "Trouver un logement",
-        "name": "Annonce de location"
+        "name": "Canapé et plan de ville"
+      },
+      "rental-application": {
+        "label": "Dossier locatif",
+        "name": "Table du dossier"
+      },
+      "rental-viewing-and-scams": {
+        "label": "Visites et arnaques",
+        "name": "Panneau de l’entrée"
+      },
+      "rental-contract": {
+        "label": "Contrat et clés",
+        "name": "Table et remise de clés"
       },
       "first-30-days-munich": {
         "label": "30 premiers jours",
-        "name": "Enveloppe de bienvenue"
+        "name": "Valise et tableau d’arrivée"
       },
-      "anmeldung-city-registration": {
-        "label": "Anmeldung",
-        "name": "Formulaires d’inscription"
+      "anmeldung-registration": {
+        "label": "Inscription d’adresse",
+        "name": "Guichet d’inscription"
       },
-      "residence-permit-students": {
+      "registration-documents-and-tax-id": {
+        "label": "Attestations et n° fiscal",
+        "name": "Casiers et lettre fiscale"
+      },
+      "student-permit-application": {
         "label": "Titre de séjour",
-        "name": "Livret du permis"
+        "name": "Guichet et carte biométrique"
+      },
+      "permit-travel-and-next": {
+        "label": "Voyage et suite",
+        "name": "Porte de départ et récépissé"
       },
       "change-or-leave-studies": {
         "label": "Changer d’études",
-        "name": "Classeurs"
+        "name": "Bureau de conseil"
       },
       "student-health-insurance": {
-        "label": "Assurance maladie",
-        "name": "Brochure pour les patients"
+        "label": "Santé et médecins",
+        "name": "Salle d’attente et appel"
       },
-      "student-life-munich": {
-        "label": "Vie étudiante",
-        "name": "Planning au tableau"
+      "university-enrollment": {
+        "label": "Immatriculation",
+        "name": "Bureau d’inscription"
       },
-      "find-werkstudent-job": {
+      "university-courses-and-exams": {
+        "label": "Cours et examens",
+        "name": "Tableau et cours"
+      },
+      "student-deutschlandticket": {
+        "label": "Abonnement transport",
+        "name": "Borne d’abonnement"
+      },
+      "university-campus-services": {
+        "label": "Campus et bibliothèques",
+        "name": "Table d’étude et plateau"
+      },
+      "werkstudent-application": {
         "label": "Jobs étudiants",
-        "name": "Panneau d’offres"
+        "name": "Grille d’offres et CV"
+      },
+      "student-work-rules": {
+        "label": "Règles horaires",
+        "name": "Pointeuse et fiches"
+      },
+      "pay-and-taxes": {
+        "label": "Paie et impôts",
+        "name": "Bureau fiscal et classeur"
       },
       "stay-after-graduation": {
         "label": "Après le diplôme",
-        "name": "Porte-documents"
-      },
-      "first-tax-return": {
-        "label": "Déclaration fiscale",
-        "name": "Armoire à dossiers"
+        "name": "Diplômé et porte-documents"
       },
       "letters-contracts-scams": {
-        "label": "Courriers et contrats",
-        "name": "Boîte aux lettres"
+        "label": "Courrier et contrats",
+        "name": "Boîte aux lettres et courrier"
       },
-      "essential-apps-munich": {
-        "label": "Applis utiles",
+      "public-transport-apps": {
+        "label": "Transports publics",
         "name": "Distributeur de billets"
+      },
+      "daily-life-apps": {
+        "label": "Vie quotidienne",
+        "name": "Étal du marché"
+      },
+      "mobile-and-communication": {
+        "label": "SIM et mobile",
+        "name": "Kiosque carte SIM"
+      },
+      "banking-and-transfers": {
+        "label": "Banque et virements",
+        "name": "Guichet bancaire"
       }
+    },
+    "groups": {
+      "anmeldung-registration": "L’inscription classique de votre adresse et les solutions en cas de blocage.",
+      "student-permit-application": "Demander votre premier titre de séjour étudiant ou renouveler votre carte.",
+      "permit-travel-and-next": "Voyager pendant le traitement du dossier et préparer la suite de votre séjour.",
+      "pay-and-taxes": "Comprendre votre fiche de paie et déposer votre première déclaration d’impôts."
     },
     "stops": {
       "housing": {

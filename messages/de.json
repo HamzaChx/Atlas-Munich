@@ -342,94 +342,148 @@
     "viewLabel": "Ratgeberansicht wählen",
     "buildingLabel": "{topic} · {building}",
     "routeBuildingLabel": "{topic} · {building} · Stopps {stops}",
-    "guideItems": "Objekte der Ratgeber",
+    "guideItems": "Szenen der Ratgeber",
     "buildings": {
       "flat": {
         "name": "Die WG",
-        "station": "Schwarzes Brett im Flur",
-        "hint": "Schau dir den Aushang bei den Schlüsseln an",
+        "station": "In der WG",
+        "hint": "Wähle eine Szene in der Wohnung",
         "collection": "Notizen aus der WG"
       },
       "civic": {
         "name": "Das Rathaus",
-        "station": "Aktenwand",
-        "hint": "Wähle ein Aktenfach",
+        "station": "Schalter im Rathaus",
+        "hint": "Wähle einen Schalter oder eine Szene",
         "collection": "Unterlagen"
       },
       "clinic": {
         "name": "Das Gesundheitszentrum",
-        "station": "Broschüren im Wartezimmer",
-        "hint": "Wähle eine Broschüre aus dem Ständer",
+        "station": "Wartezimmer",
+        "hint": "Wähle die Szene im Wartezimmer",
         "collection": "Patienteninformationen"
       },
       "lecture": {
         "name": "Die Universität",
-        "station": "Semesterplanung",
-        "hint": "Öffne den Plan an der Tafel",
+        "station": "Hörsaal",
+        "hint": "Wähle eine Szene auf dem Campus",
         "collection": "Studienhandbuch"
       },
       "loft": {
         "name": "Die Karrierewerkstatt",
-        "station": "Verzeichnis der Werkstatt",
-        "hint": "Wähle einen Gegenstand in der Werkstatt",
+        "station": "Karrierewerkstatt",
+        "hint": "Wähle eine Station in der Werkstatt",
         "collection": "Infos zu Arbeit und Karriere"
       },
       "market": {
         "name": "Der Markt",
-        "station": "Wegweiser am Markt",
-        "hint": "Probiere den Briefkasten oder den Automaten",
+        "station": "Marktstände",
+        "hint": "Wähle einen Stand oder Automaten",
         "collection": "Ratgeber für unterwegs"
       }
     },
     "objects": {
-      "find-apartment-munich": {
-        "label": "Wohnung finden",
-        "name": "Wohnungsaushang"
+      "find-a-room": {
+        "label": "Zimmer finden",
+        "name": "Sofa und Stadtplan"
+      },
+      "rental-application": {
+        "label": "Wohnungsbewerbung",
+        "name": "Bewerbungstisch"
+      },
+      "rental-viewing-and-scams": {
+        "label": "Besichtigung & Schutz",
+        "name": "Flur-Pinnwand"
+      },
+      "rental-contract": {
+        "label": "Mietvertrag & Schlüssel",
+        "name": "Küchentisch und Schlüssel"
       },
       "first-30-days-munich": {
         "label": "Erste 30 Tage",
-        "name": "Willkommensbrief"
+        "name": "Koffer und Starttafel"
       },
-      "anmeldung-city-registration": {
-        "label": "Anmeldung",
-        "name": "Anmeldeformulare"
+      "anmeldung-registration": {
+        "label": "Wohnsitz anmelden",
+        "name": "Meldeschalter"
       },
-      "residence-permit-students": {
+      "registration-documents-and-tax-id": {
+        "label": "Nachweise & Steuer-ID",
+        "name": "Postfächer und Steuerbrief"
+      },
+      "student-permit-application": {
         "label": "Aufenthaltstitel",
-        "name": "Merkheft zum Aufenthalt"
+        "name": "Schalter und Chipkarte"
+      },
+      "permit-travel-and-next": {
+        "label": "Reisen & nächste Schritte",
+        "name": "Abflugschalter und Bescheinigung"
       },
       "change-or-leave-studies": {
         "label": "Studium wechseln",
-        "name": "Aktenordner"
+        "name": "Beratungstisch"
       },
       "student-health-insurance": {
         "label": "Krankenversicherung",
-        "name": "Patientenbroschüre"
+        "name": "Wartezimmer und Arztanruf"
       },
-      "student-life-munich": {
-        "label": "Studierendenleben",
-        "name": "Semesterplan an der Tafel"
+      "university-enrollment": {
+        "label": "Immatrikulation",
+        "name": "Einschreibetisch und Ausweis"
       },
-      "find-werkstudent-job": {
+      "university-courses-and-exams": {
+        "label": "Kurse & Prüfungen",
+        "name": "Tafel und Hörsaal"
+      },
+      "student-deutschlandticket": {
+        "label": "Studierenden-Ticket",
+        "name": "Ticket-Terminal"
+      },
+      "university-campus-services": {
+        "label": "Campus & Lernen",
+        "name": "Lerntisch und Mensatablett"
+      },
+      "werkstudent-application": {
         "label": "Studierendenjobs",
-        "name": "Stellenwand"
+        "name": "Stellenwand und Lebenslauf"
+      },
+      "student-work-rules": {
+        "label": "Arbeitszeitregeln",
+        "name": "Stempeluhr und Zeitkarten"
+      },
+      "pay-and-taxes": {
+        "label": "Gehalt & Steuern",
+        "name": "Steuertisch und Aktenschrank"
       },
       "stay-after-graduation": {
         "label": "Nach dem Abschluss",
-        "name": "Bewerbungsmappe"
-      },
-      "first-tax-return": {
-        "label": "Steuererklärung",
-        "name": "Aktenschrank"
+        "name": "Abschluss und Aktenkoffer"
       },
       "letters-contracts-scams": {
-        "label": "Briefe und Verträge",
-        "name": "Briefkasten"
+        "label": "Briefe & Verträge",
+        "name": "Briefkasten und Behördenpost"
       },
-      "essential-apps-munich": {
-        "label": "Nützliche Apps",
+      "public-transport-apps": {
+        "label": "Nahverkehr",
         "name": "Fahrkartenautomat"
+      },
+      "daily-life-apps": {
+        "label": "Alltag & Einkauf",
+        "name": "Marktstand"
+      },
+      "mobile-and-communication": {
+        "label": "SIM & Mobilfunk",
+        "name": "SIM-Kiosk"
+      },
+      "banking-and-transfers": {
+        "label": "Konto & Überweisung",
+        "name": "Bankautomat"
       }
+    },
+    "groups": {
+      "anmeldung-registration": "Die reguläre Anmeldung deiner Adresse und Lösungen für Ausnahmefälle.",
+      "student-permit-application": "Den ersten Aufenthaltstitel fürs Studium beantragen oder rechtzeitig verlängern.",
+      "permit-travel-and-next": "Während der Wartezeit reisen und die nächsten Schritte rund um den Aufenthalt planen.",
+      "pay-and-taxes": "Deine Gehaltsabrechnung verstehen und deine erste Steuererklärung einreichen."
     },
     "stops": {
       "housing": {

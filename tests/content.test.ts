@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { arrivalStops } from "@/data/arrival-stops";
+import { buildings } from "@/components/guides/neighborhood/catalog";
 import { categories } from "@/data/categories";
 import { getAllFaqs } from "@/data/faqs";
 import { loadFaqOverlay } from "@/data/faqs-i18n";
@@ -344,6 +345,43 @@ describe("house style", () => {
     for (const texts of [guides, french, german, getAllFaqs()]) {
       const hits = [...flatten(texts).values()].filter((text) => dead.test(text));
       expect(hits).toEqual([]);
+    }
+  });
+});
+
+describe("neighborhood map", () => {
+  it("places every readable guide in a building station with scene geometry and labels", () => {
+    const readable = guides.filter((guide) => !isOverview(guide)).map((guide) => guide.slug);
+    const mapped = buildings.flatMap((building) =>
+      building.stations.flatMap((station) => station.guides)
+    );
+    expect([...mapped].sort()).toEqual([...readable].sort());
+    expect(new Set(mapped).size).toBe(mapped.length);
+
+    const sceneSource = readFileSync("src/components/guides/neighborhood/scene.js", "utf8");
+    const sceneIds = [...sceneSource.matchAll(/guideObject\(\s*targets,\s*"([^"]+)"/g)].map(
+      (match) => match[1]
+    );
+    const catalogIds = buildings.flatMap((building) =>
+      building.stations.map((station) => station.id)
+    );
+    expect([...sceneIds].sort()).toEqual([...catalogIds].sort());
+
+    for (const locale of [en, fr, de]) {
+      const objects = locale.neighborhood.objects as Record<
+        string,
+        { label: string; name: string }
+      >;
+      const groups = locale.neighborhood.groups as Record<string, string>;
+      for (const building of buildings) {
+        for (const station of building.stations) {
+          expect(objects[station.id]?.label.trim(), station.id).toBeTruthy();
+          expect(objects[station.id]?.name.trim(), station.id).toBeTruthy();
+          if (station.guides.length > 1) {
+            expect(groups[station.id]?.trim(), station.id).toBeTruthy();
+          }
+        }
+      }
     }
   });
 });

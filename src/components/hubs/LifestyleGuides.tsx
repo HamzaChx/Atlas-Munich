@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Box, TreeDeciduous } from "lucide-react";
 
 import { Neighborhood } from "@/components/guides/neighborhood/Neighborhood";
+import { findStationTopic } from "@/components/guides/neighborhood/catalog";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -34,8 +35,16 @@ function readHash(topics: ExplorerTopic[]): GuideTarget {
   }
   for (const topic of topics) {
     if (topic.key === key) return { topic: topic.key, guide: null };
-    if (topic.guides.some((guide) => guide.slug === key)) return { topic: topic.key, guide: key };
+    if (
+      topic.guides.some(
+        (guide) => guide.slug === key || guide.children.some((child) => child.slug === key)
+      )
+    ) {
+      return { topic: topic.key, guide: key };
+    }
   }
+  const stationTopic = findStationTopic(key);
+  if (stationTopic) return { topic: stationTopic, guide: key };
   return NOWHERE;
 }
 
@@ -78,10 +87,9 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
   React.useEffect(() => {
     if (isNeighborhood || !target.topic) return;
     const frame = requestAnimationFrame(() => {
-      const key = target.guide
-        ? `[data-guide="${target.guide}"]`
-        : `[data-topic="${target.topic}"]`;
-      const mark = viewRef.current?.querySelector(key);
+      const mark =
+        (target.guide ? viewRef.current?.querySelector(`[data-guide="${target.guide}"]`) : null) ??
+        viewRef.current?.querySelector(`[data-topic="${target.topic}"]`);
       mark?.scrollIntoView({ block: "nearest", inline: "center" });
     });
     return () => cancelAnimationFrame(frame);

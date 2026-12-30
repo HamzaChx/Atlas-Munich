@@ -10,20 +10,27 @@
 // reach the browser.
 // ============================================
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { track } from "@vercel/analytics";
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  ListIcon,
+  MapPinIcon,
+  MapTrifoldIcon,
+} from "@phosphor-icons/react/dist/ssr";
 
 import { LocationControl, PlacesMap } from "@/components/shared";
+import { fallbackAccent, placeAccents } from "@/components/shared/place-accents";
 import { cn } from "@/lib/utils";
 import { useActiveFilterRow } from "@/hooks/useActiveFilterRow";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { useRoadRoute } from "@/hooks/useRoadRoute";
-import { haversineDistanceKm } from "@/lib/geo";
+import { formatDistanceKm, haversineDistanceKm } from "@/lib/geo";
 import { planItinerary, itineraryPath, MAX_STOPS } from "@/lib/itinerary";
-import { multiStopDirectionsUrl } from "@/lib/maps";
+import { multiStopDirectionsUrl, placeDirectionsUrl } from "@/lib/maps";
 import type { Place, PlaceCategory } from "@/types";
 import { PlaceSearch } from "./PlaceSearch";
 import {
@@ -78,30 +85,26 @@ function UrlFilters({ onChange }: { onChange: (category: string | null, query: s
 export function PlacesExplorer({ places, title }: { places: Place[]; title: string }) {
   const t = useTranslations("places");
   const tm = useTranslations("mobile");
+  const locale = useLocale();
   const [topic, setTopic] = useState<TopicKey>(DEFAULT_TOPIC);
   const [query, setQuery] = useState("");
   /** One place chosen from the suggestions, or named exactly by a link. */
   const [pickedSlug, setPickedSlug] = useState<string | null>(null);
-  const [sheetExpanded, setSheetExpanded] = useState(false);
-  const sheetRef = useRef<HTMLElement>(null);
-  const sheetDrag = useRef<{
-    pointerId: number;
-    startY: number;
-    startOffset: number;
-    lastY: number;
-    lastTime: number;
-    velocityY: number;
-    collapsedOffset: number;
-    currentOffset: number;
-    moved: boolean;
-  } | null>(null);
-  const suppressSheetClickUntil = useRef(0);
+  // M1 on phones: clean full-screen flip between unobstructed Map and native-scrolling List.
+  const [mobileView, setMobileView] = useState<"map" | "list">("map");
+  const [focusRequest, setFocusRequest] = useState<{ slug: string; seq: number } | null>(null);
   const searching = query.trim().length > 0;
   const topicRow = useActiveFilterRow(searching ? null : topic);
 
   const search = useCallback((next: string) => {
     setQuery(next);
     setPickedSlug(null);
+    setFocusRequest(null);
+  }, []);
+
+  const focusPlaceOnMap = useCallback((slug: string) => {
+    setFocusRequest((prev) => ({ slug, seq: (prev?.seq ?? 0) + 1 }));
+    setMobileView("map");
   }, []);
 
   const applyUrlFilters = useCallback(
@@ -188,77 +191,6 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
   const clearTrip = useCallback(() => {
     setTripSlugs([]);
   }, []);
-
-  const startSheetDrag = (event: React.PointerEvent<HTMLButtonElement>) => {
-    if (!event.isPrimary || event.button !== 0) return;
-    const sheet = sheetRef.current;
-    if (!sheet) return;
-    const height = sheet.offsetHeight;
-    if (height <= 0) return;
-    const collapsedOffset = Math.max(0, height - 156);
-    const startOffset = sheetExpanded ? 0 : collapsedOffset;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    sheet.style.transition = "none";
-    sheet.style.transform = `translate3d(0, ${startOffset}px, 0)`;
-    sheetDrag.current = {
-      pointerId: event.pointerId,
-      startY: event.clientY,
-      startOffset,
-      lastY: event.clientY,
-      lastTime: performance.now(),
-      velocityY: 0,
-      collapsedOffset,
-      currentOffset: startOffset,
-      moved: false,
-    };
-  };
-
-  const moveSheetDrag = (event: React.PointerEvent<HTMLButtonElement>) => {
-    const drag = sheetDrag.current;
-    const sheet = sheetRef.current;
-    if (!drag || !sheet || event.pointerId !== drag.pointerId) return;
-    const now = performance.now();
-    const dt = now - drag.lastTime;
-    if (dt > 0) {
-      drag.velocityY = (event.clientY - drag.lastY) / dt;
-      drag.lastY = event.clientY;
-      drag.lastTime = now;
-    }
-    const deltaY = event.clientY - drag.startY;
-    if (Math.abs(deltaY) > 6) drag.moved = true;
-    const nextOffset = Math.max(0, Math.min(drag.collapsedOffset, drag.startOffset + deltaY));
-    drag.currentOffset = nextOffset;
-    sheet.style.transform = `translate3d(0, ${nextOffset}px, 0)`;
-  };
-
-  const endSheetDrag = (event: React.PointerEvent<HTMLButtonElement>, cancelled = false) => {
-    const drag = sheetDrag.current;
-    const sheet = sheetRef.current;
-    if (!drag || !sheet || event.pointerId !== drag.pointerId) return;
-    sheetDrag.current = null;
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-    sheet.style.transition = "";
-    sheet.style.transform = "";
-    suppressSheetClickUntil.current = performance.now() + 380;
-
-    if (cancelled) return;
-    if (!drag.moved) {
-      setSheetExpanded((open) => !open);
-      return;
-    }
-
-    const vy = drag.velocityY;
-    if (vy < -0.35) {
-      setSheetExpanded(true);
-    } else if (vy > 0.35) {
-      setSheetExpanded(false);
-    } else {
-      const projected = drag.currentOffset + vy * 120;
-      setSheetExpanded(projected < drag.collapsedOffset * 0.5);
-    }
-  };
 
   /* Tapping "Directions" is now what builds the trip: it should never remove
      a stop that is already there, only ever add one, and do nothing (rather
@@ -426,29 +358,57 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
         ))}
       </div>
 
-      {/* 6A on phones: Edge-to-edge isolated map canvas + floating Near me + GPU-composited bottom search sheet */}
-      <div className="relative isolate max-sm:overflow-hidden max-sm:[overflow:clip] sm:mt-4">
-        <h1 className="sr-only sm:hidden">{title}</h1>
-
-        {/* Mobile floating map badges at top corners */}
-        <div className="pointer-events-none absolute inset-x-3 top-3 z-[1050] flex items-center justify-between gap-2 sm:hidden">
-          <span className="pointer-events-auto inline-flex min-h-10 items-center rounded-full border border-foreground/12 bg-card px-3.5 text-xs font-bold text-foreground shadow-sm">
-            {title} · {tm("placesCount", { count: shownPlaces.length })}
-          </span>
-          <div className="pointer-events-auto">
-            <LocationControl
-              active={showNearest}
-              count={shownPlaces.length}
-              status={geolocation.status}
-              isSupported={geolocation.isSupported}
-              open={consentOpen && !geolocation.coords}
-              onOpenChange={handleConsentOpenChange}
-              onRequest={requestNearMe}
-              onTurnOff={turnOffNearMe}
-            />
-          </div>
+      {/* M1 on phones: clean docked top Search + Near me + 5 topic pills (zero overlap with map controls) */}
+      <div className="relative z-20 border-b border-border bg-ground px-3 pb-2.5 pt-3 sm:hidden">
+        <h1 className="sr-only">{title}</h1>
+        <div className="flex items-center gap-2">
+          <PlaceSearch
+            query={query}
+            matches={matches}
+            categoryLabels={categoryLabels}
+            onQuery={search}
+            onPick={(place) => {
+              setQuery(place.name);
+              setPickedSlug(place.slug);
+              focusPlaceOnMap(place.slug);
+            }}
+          />
+          <LocationControl
+            active={showNearest}
+            count={shownPlaces.length}
+            status={geolocation.status}
+            isSupported={geolocation.isSupported}
+            open={consentOpen && !geolocation.coords}
+            onOpenChange={handleConsentOpenChange}
+            onRequest={requestNearMe}
+            onTurnOff={turnOffNearMe}
+          />
         </div>
+        <div
+          role="group"
+          aria-label={t("topicsLabel")}
+          className="-mx-3 mt-2.5 flex gap-1.5 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {TOPICS.map(({ key, icon: Icon }) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={!searching && topic === key}
+              onClick={() => {
+                setTopic(key);
+                search("");
+              }}
+              className="atlas-filter min-h-10 px-3.5 text-xs whitespace-nowrap"
+            >
+              <Icon size={16} aria-hidden="true" />
+              {t(`topics.${key}`)}
+            </button>
+          ))}
+        </div>
+      </div>
 
+      {/* Map canvas (full-bleed unobstructed on phones in Map view; hidden in List view) */}
+      <div className={cn("relative isolate sm:mt-4", mobileView === "list" && "max-sm:hidden")}>
         <PlacesMap
           places={shownPlaces}
           categoryLabels={categoryLabels}
@@ -471,104 +431,94 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
           onRemoveTripStop={removeTripStop}
           onClearTrip={clearTrip}
           totalRoadKm={totalRoadKm}
-          mobileSheetLayout
-          className="max-sm:h-[calc(100dvh-var(--header-h)-7.75rem)] max-sm:min-h-[31rem] max-sm:rounded-none"
+          focusRequest={focusRequest}
+          hideMobileLegend
+          className="max-sm:h-[calc(100dvh-var(--header-h)-14.5rem)] max-sm:min-h-[24rem] max-sm:rounded-none"
         />
 
-        {/* Mobile Apple Maps bottom search & topic sheet (fixed height + pure GPU translate3d) */}
-        <section
-          ref={sheetRef}
-          aria-label={tm("showPlaces")}
-          className={cn(
-            "absolute inset-x-0 bottom-0 z-[1100] flex h-[70%] flex-col rounded-t-[1.5rem] border-t border-border bg-ground px-3.5 pb-3 pt-0 shadow-[0_-10px_28px_-10px_rgb(17_36_69/22%)] will-change-transform transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:hidden",
-            sheetExpanded
-              ? "[transform:translate3d(0,0,0)]"
-              : "[transform:translate3d(0,calc(100%-156px),0)]"
-          )}
+        {/* M1 Airbnb-style floating List toggle pill */}
+        <button
+          type="button"
+          onClick={() => setMobileView("list")}
+          className="absolute bottom-4 left-1/2 z-[1050] inline-flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full bg-foreground px-5 py-2 text-sm font-bold text-background shadow-[0_10px_24px_-6px_rgb(17_36_69/45%)] transition-transform active:scale-95 sm:hidden"
         >
+          <ListIcon size={18} aria-hidden="true" />
+          {tm("listToggle", { count: shownPlaces.length })}
+        </button>
+      </div>
+
+      {/* M1 Mobile List View: 100% native page scroll + floating Map flip pill */}
+      {mobileView === "list" && (
+        <section aria-label={tm("showPlaces")} className="px-3 pb-28 pt-3 sm:hidden">
+          {shownPlaces.length === 0 ? (
+            <div className="atlas-panel px-5 py-8 text-center">
+              <p className="font-display text-base font-semibold text-foreground">
+                {t("noResults")}
+              </p>
+              <p className="mt-1 text-sm text-zinc-600">{t("noResultsDescription")}</p>
+            </div>
+          ) : (
+            <ul className="space-y-2.5">
+              {shownPlaces.map((place) => {
+                const accent = placeAccents[place.category] ?? fallbackAccent;
+                return (
+                  <li key={place.slug} className="atlas-panel p-3.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-600">
+                          <span
+                            aria-hidden="true"
+                            className={cn("size-2 shrink-0 rounded-full", accent.dot)}
+                          />
+                          <span className="font-semibold">{categoryLabels[place.category]}</span>
+                          {place.price && <span>· {place.price}</span>}
+                          {typeof place.distanceKm === "number" && (
+                            <span className="font-semibold text-zellige">
+                              · {formatDistanceKm(place.distanceKm, locale)}
+                            </span>
+                          )}
+                        </div>
+                        <h2 className="mt-1 truncate text-base font-bold text-foreground">
+                          {place.name}
+                        </h2>
+                        <p className="mt-0.5 truncate text-xs text-zinc-600">{place.address}</p>
+                      </div>
+                    </div>
+                    <div className="mt-3 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => focusPlaceOnMap(place.slug)}
+                        className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-ground px-3 text-xs font-bold text-foreground transition-colors active:border-zellige active:text-zellige"
+                      >
+                        <MapPinIcon size={15} aria-hidden="true" />
+                        {tm("showOnMap")}
+                      </button>
+                      <a
+                        href={placeDirectionsUrl(place)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-foreground px-3 text-xs font-bold text-background transition-opacity active:opacity-85"
+                      >
+                        {tm("directions")}
+                        <ArrowUpRightIcon size={15} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
           <button
             type="button"
-            aria-label={sheetExpanded ? tm("sheetCollapse") : tm("sheetExpand")}
-            aria-expanded={sheetExpanded}
-            onClick={() => {
-              if (performance.now() < suppressSheetClickUntil.current) return;
-              setSheetExpanded((open) => !open);
-            }}
-            onPointerDown={startSheetDrag}
-            onPointerMove={moveSheetDrag}
-            onPointerUp={(event) => endSheetDrag(event, false)}
-            onPointerCancel={(event) => endSheetDrag(event, true)}
-            className="flex h-9 w-full shrink-0 cursor-grab touch-none select-none items-center justify-center active:cursor-grabbing"
+            onClick={() => setMobileView("map")}
+            className="fixed bottom-[calc(7.65rem+env(safe-area-inset-bottom,0px))] left-1/2 z-50 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full bg-foreground px-5 py-2 text-sm font-bold text-background shadow-[0_10px_24px_-6px_rgb(17_36_69/45%)] transition-transform active:scale-95 sm:hidden"
           >
-            <span className="h-1 w-11 rounded-full bg-zinc-300" aria-hidden="true" />
+            <MapTrifoldIcon size={18} aria-hidden="true" />
+            {tm("mapToggle")}
           </button>
-
-          <PlaceSearch
-            query={query}
-            matches={matches}
-            categoryLabels={categoryLabels}
-            openUpwardOnMobile
-            onQuery={search}
-            onPick={(place) => {
-              setQuery(place.name);
-              setPickedSlug(place.slug);
-              setSheetExpanded(false);
-            }}
-          />
-
-          <div
-            role="group"
-            aria-label={t("topicsLabel")}
-            className="-mx-3.5 mt-2.5 flex shrink-0 gap-1.5 overflow-x-auto px-3.5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {TOPICS.map(({ key, icon: Icon }) => (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={!searching && topic === key}
-                onClick={() => {
-                  setTopic(key);
-                  search("");
-                }}
-                className="atlas-filter min-h-10 px-3.5 text-xs whitespace-nowrap"
-              >
-                <Icon size={16} aria-hidden="true" />
-                {t(`topics.${key}`)}
-              </button>
-            ))}
-          </div>
-
-          <ul
-            aria-hidden={!sheetExpanded}
-            inert={!sheetExpanded ? true : undefined}
-            className="mt-2 min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain pb-2"
-          >
-            {shownPlaces.slice(0, 16).map((place) => (
-              <li key={place.slug}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuery(place.name);
-                    setPickedSlug(place.slug);
-                    setSheetExpanded(false);
-                  }}
-                  className="atlas-panel flex min-h-12 w-full items-center justify-between gap-3 px-3 py-2 text-left transition-colors active:border-zellige"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-foreground">
-                      {place.name}
-                    </span>
-                    <span className="block truncate text-xs text-zinc-600">
-                      {categoryLabels[place.category]} · {place.address.split(",")[0]}
-                    </span>
-                  </span>
-                  <ArrowRightIcon size={15} className="shrink-0 text-zellige" aria-hidden />
-                </button>
-              </li>
-            ))}
-          </ul>
         </section>
-      </div>
+      )}
 
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 max-sm:px-5">
         <p className="text-zinc-700">

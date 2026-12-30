@@ -144,6 +144,7 @@ export function Stage({
   onHover,
   onTown,
   onUnavailable,
+  mobileFooter,
 }: {
   districts: readonly SceneDistrict[];
   active: number | null;
@@ -157,6 +158,7 @@ export function Stage({
   onHover(index?: number): void;
   onTown(): void;
   onUnavailable(): void;
+  mobileFooter?: React.ReactNode;
 }) {
   const t = useTranslations("neighborhood");
   const format = useFormatter();
@@ -204,6 +206,7 @@ export function Stage({
       const cache = pinCache.current;
       const nextWidth = root.clientWidth;
       const nextHeight = root.clientHeight;
+      if (!nextWidth || !nextHeight) return;
       const nextCompact = nextWidth <= 650;
       if (nextCompact !== cache.compact) {
         cache.sizes.clear();
@@ -222,35 +225,55 @@ export function Stage({
     const host = meshHost.current;
     if (!host) return;
     let removed = false;
-    const frame = requestAnimationFrame(() => {
-      import("./scene")
-        .then(({ startScene }) => {
-          if (removed) return;
-          const viewer = startScene(host, districts, {
-            select,
-            hover,
-            unavailable,
-            project(points) {
-              if (pinHost.current) placePins(pinHost.current, pinCache.current, points);
-              if (loading.current && !loading.current.hidden) loading.current.hidden = true;
-              viewer.highlight(guideFocus());
-              if (points.length && pendingResponse.current !== null) {
-                viewer.respond(pendingResponse.current);
-                pendingResponse.current = null;
-              }
-            },
+    let started = false;
+    let frame = 0;
+    let waitObserver: ResizeObserver | null = null;
+
+    const boot = () => {
+      if (removed || started) return;
+      if (!host.clientWidth || !host.clientHeight) return;
+      started = true;
+      waitObserver?.disconnect();
+      waitObserver = null;
+      frame = requestAnimationFrame(() => {
+        import("./scene")
+          .then(({ startScene }) => {
+            if (removed) return;
+            const viewer = startScene(host, districts, {
+              select,
+              hover,
+              unavailable,
+              project(points) {
+                if (pinHost.current) placePins(pinHost.current, pinCache.current, points);
+                if (loading.current && !loading.current.hidden) loading.current.hidden = true;
+                viewer.highlight(guideFocus());
+                if (points.length && pendingResponse.current !== null) {
+                  viewer.respond(pendingResponse.current);
+                  pendingResponse.current = null;
+                }
+              },
+            });
+            controls.current = viewer;
+            const initial = initialization();
+            pendingResponse.current = initial.selected >= 0 ? initial.selected : null;
+            viewer.setDistrict(initial.active);
+          })
+          .catch(() => {
+            if (!removed) unavailable();
           });
-          controls.current = viewer;
-          const initial = initialization();
-          pendingResponse.current = initial.selected >= 0 ? initial.selected : null;
-          viewer.setDistrict(initial.active);
-        })
-        .catch(() => {
-          if (!removed) unavailable();
-        });
-    });
+      });
+    };
+
+    if (host.clientWidth > 0 && host.clientHeight > 0) {
+      boot();
+    } else {
+      waitObserver = new ResizeObserver(boot);
+      waitObserver.observe(host);
+    }
+
     return () => {
       removed = true;
+      waitObserver?.disconnect();
       cancelAnimationFrame(frame);
       controls.current?.dispose();
       controls.current = null;
@@ -399,6 +422,7 @@ export function Stage({
         </span>
         <span className={styles.illustrated}>{t("illustrated")}</span>
       </div>
+      {mobileFooter}
     </section>
   );
 }

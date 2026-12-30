@@ -55,8 +55,10 @@ interface PlacesMapProps {
   onClearTrip?: () => void;
   /** Real road total distance, paired with `tripLegDistanceKm`. */
   totalRoadKm?: number | null;
-  /** Shifts top map controls below floating mobile pills and hides the duplicate bottom legend bar on `< sm`. */
-  mobileSheetLayout?: boolean;
+  /** Centers the map on a specific place and opens its popup when requested from a list view. */
+  focusRequest?: { slug: string; seq: number } | null;
+  /** Hides the duplicate bottom legend bar on `< sm`. */
+  hideMobileLegend?: boolean;
   className?: string;
 }
 
@@ -103,7 +105,8 @@ export const PlacesMap = memo(function PlacesMap({
   onRemoveTripStop,
   onClearTrip,
   totalRoadKm,
-  mobileSheetLayout = false,
+  focusRequest = null,
+  hideMobileLegend = false,
   className,
 }: PlacesMapProps) {
   return (
@@ -130,7 +133,8 @@ export const PlacesMap = memo(function PlacesMap({
       onRemoveTripStop={onRemoveTripStop}
       onClearTrip={onClearTrip}
       totalRoadKm={totalRoadKm}
-      mobileSheetLayout={mobileSheetLayout}
+      focusRequest={focusRequest}
+      hideMobileLegend={hideMobileLegend}
       className={cn("h-[60vh] min-h-[26rem] sm:h-[38rem]", className)}
     />
   );

@@ -137,7 +137,10 @@ export function LifestyleGuides({ topics }: { topics: ExplorerTopic[] }) {
         ref={switchRef}
         role="group"
         aria-label={mapCopy("viewLabel")}
-        className="flex flex-wrap gap-1 self-start rounded-xl bg-ground/70 p-1"
+        className={cn(
+          "flex flex-wrap gap-1 self-start rounded-xl bg-ground/70 p-1",
+          isNeighborhood && "max-[860px]:hidden"
+        )}
       >
         {views.map((option) => {
           const Icon = icons[option];

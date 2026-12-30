@@ -26,6 +26,20 @@ export function Header({ locale }: { locale: Locale }) {
       <div className="floating-bar mx-auto flex h-14 max-w-[1224px] items-center justify-between gap-1 pl-3 pr-1.5 md:h-16 md:pl-5 md:pr-2">
         <Brand />
         <nav className="hidden items-center md:flex lg:gap-1">
+          {locale === "en" && (
+            <Link
+              href="/this-week"
+              aria-current={pathname === "/this-week" ? "page" : undefined}
+              className={cn(
+                "inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-sm font-semibold max-lg:hidden lg:text-base",
+                pathname === "/this-week"
+                  ? "bg-zellige-soft text-zellige"
+                  : "text-zinc-700 hover:bg-muted"
+              )}
+            >
+              This week
+            </Link>
+          )}
           {pages.map(([key, href]) => {
             const active = pathname === href || pathname.startsWith(href + "/");
             return (

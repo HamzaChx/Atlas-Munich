@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowUp, HelpCircle } from "lucide-react";
-import { BookOpenIcon, HouseIcon, MapTrifoldIcon, ListIcon } from "@phosphor-icons/react/dist/ssr";
+import { BookOpenIcon, MapTrifoldIcon, ListIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { getChatbotForPath } from "@/chatbot/types";
 import { AtlasSun } from "@/components/shared/AtlasSun";
+import { LanguageSwitcher } from "@/components/shared";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -14,14 +16,14 @@ import { MobileMenu } from "./MobileMenu";
 import { MobileQuickAsk } from "./MobileQuickAsk";
 
 const tabs = [
-  ["home", "/", HouseIcon],
+  ["home", "/", "logo"],
   ["guides", "/guides", BookOpenIcon],
   ["map", "/map", MapTrifoldIcon],
-  ["faq", "/faq", null],
+  ["faq", "/faq", "faq"],
 ] as const;
 
 const tabClass =
-  "flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-full py-1 text-[11px] leading-tight font-semibold transition-all duration-200";
+  "flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-full py-1 text-[11px] leading-tight font-semibold transition-colors duration-150";
 
 export function MenuButton({ locale, tab = false }: { locale: Locale; tab?: boolean }) {
   const t = useTranslations("nav");
@@ -105,34 +107,43 @@ export function MobileNav({ locale }: { locale: Locale }) {
         />
       )}
 
-      {/* 1D: Bottom Inline Composer Bar + 4 Quick-Hop Pills in the thumb zone */}
+      {/* 1D: Floating solid warm-paper thumb dock (no blur over WebGL/maps, no top bar needed) */}
       <nav
         aria-label={t("moreTitle")}
         data-compact={compact ? "" : undefined}
         className={cn(
-          "fixed inset-x-3 bottom-[calc(0.6rem+env(safe-area-inset-bottom,0px))] z-[60] mx-auto max-w-md rounded-[1.625rem] border border-foreground/10 bg-card/95 p-1.5 backdrop-blur-md transition-all duration-200 ease-out md:hidden",
-          "shadow-[0_12px_32px_-12px_rgb(17_36_69/26%),0_1px_0_rgb(255_255_255/85%)_inset]",
-          askOpen && "pointer-events-none translate-y-4 opacity-0"
+          "fixed inset-x-3 bottom-[calc(0.6rem+env(safe-area-inset-bottom,0px))] z-[60] mx-auto max-w-md rounded-[1.625rem] border border-foreground/12 bg-card p-1.5 transition-transform duration-200 ease-out md:hidden",
+          "shadow-[0_12px_28px_-12px_rgb(17_36_69/26%),0_2px_6px_rgb(17_36_69/6%)]",
+          askOpen && "pointer-events-none translate-y-6 opacity-0"
         )}
       >
-        <button
-          type="button"
-          onClick={() => setAskOpen(true)}
-          className="flex min-h-11 w-full items-center gap-2.5 rounded-full border border-border bg-ground px-3 py-1.5 text-left text-sm font-medium text-zinc-600 transition-colors active:border-zellige"
-        >
-          <AtlasSun size={19} />
-          <span className="min-w-0 flex-1 truncate">{tm("askPlaceholder")}</span>
-          <span
-            aria-hidden="true"
-            className="grid size-8 shrink-0 place-items-center rounded-full bg-zellige text-white"
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setAskOpen(true)}
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-border bg-ground px-3 py-1.5 text-left text-sm font-medium text-zinc-600 transition-colors active:border-zellige"
           >
-            <ArrowUp className="size-4" />
-          </span>
-        </button>
+            <span className="text-zellige">
+              <AtlasSun size={20} />
+            </span>
+            <span className="min-w-0 flex-1 truncate">{tm("askPlaceholder")}</span>
+            <span
+              aria-hidden="true"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-zellige text-white"
+            >
+              <ArrowUp className="size-4" />
+            </span>
+          </button>
+          <LanguageSwitcher
+            currentLocale={locale}
+            openUpward
+            className="shrink-0 [&>button]:h-11 [&>button]:border [&>button]:border-border [&>button]:bg-ground [&>button]:px-2.5 [&>button]:text-xs"
+          />
+        </div>
 
         <div
           className={cn(
-            "grid grid-cols-4 gap-0.5 text-zinc-600 transition-all duration-200",
+            "grid grid-cols-4 gap-0.5 text-zinc-600 transition-all duration-150",
             compact ? "mt-0.5" : "mt-1"
           )}
         >
@@ -150,18 +161,30 @@ export function MobileNav({ locale }: { locale: Locale }) {
                 aria-current={current ? "page" : undefined}
                 className={cn(tabClass, current && "bg-zellige-soft text-zellige")}
               >
-                {Icon ? (
-                  <Icon size={20} weight={current ? "fill" : "regular"} aria-hidden="true" />
-                ) : (
+                {Icon === "logo" ? (
+                  <Image
+                    src="/logo.png"
+                    width={24}
+                    height={24}
+                    unoptimized
+                    alt=""
+                    className={cn(
+                      "size-[22px] rounded-full object-cover",
+                      current && "ring-2 ring-zellige/70"
+                    )}
+                  />
+                ) : Icon === "faq" ? (
                   <HelpCircle
                     className="size-[19px]"
                     strokeWidth={current ? 2.4 : 1.9}
                     aria-hidden="true"
                   />
+                ) : (
+                  <Icon size={20} weight={current ? "fill" : "regular"} aria-hidden="true" />
                 )}
                 <span
                   className={cn(
-                    "transition-all duration-200",
+                    "transition-all duration-150",
                     compact && "max-h-0 overflow-hidden opacity-0"
                   )}
                 >

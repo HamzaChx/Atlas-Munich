@@ -83,7 +83,19 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
   /** One place chosen from the suggestions, or named exactly by a link. */
   const [pickedSlug, setPickedSlug] = useState<string | null>(null);
   const [sheetExpanded, setSheetExpanded] = useState(false);
-  const sheetDragStart = useRef<number | null>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  const sheetDrag = useRef<{
+    pointerId: number;
+    startY: number;
+    startOffset: number;
+    lastY: number;
+    lastTime: number;
+    velocityY: number;
+    collapsedOffset: number;
+    currentOffset: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressSheetClickUntil = useRef(0);
   const searching = query.trim().length > 0;
   const topicRow = useActiveFilterRow(searching ? null : topic);
 
@@ -108,17 +120,18 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
   const [nearMe, setNearMe] = useState(false);
   const showNearest = nearMe && geolocation.coords !== null;
 
-  const requestLocation = () => {
+  const requestGeo = geolocation.request;
+  const requestLocation = useCallback(() => {
     track("places_location_request");
-    geolocation.request();
-  };
+    requestGeo();
+  }, [requestGeo]);
 
   /* From a pin's popup, wait until the click is over. Asking at once swaps out
      the button mid-click, which Leaflet then reads as a click on the empty map:
      it closed the popup and the route was never drawn. */
-  const requestLocationFromPin = () => {
+  const requestLocationFromPin = useCallback(() => {
     window.setTimeout(requestLocation, 0);
-  };
+  }, [requestLocation]);
 
   const requestNearMe = () => {
     setNearMe(true);
@@ -171,6 +184,81 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
   const removeTripStop = useCallback((slug: string) => {
     setTripSlugs((current) => current.filter((s) => s !== slug));
   }, []);
+
+  const clearTrip = useCallback(() => {
+    setTripSlugs([]);
+  }, []);
+
+  const startSheetDrag = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const sheet = sheetRef.current;
+    if (!sheet) return;
+    const height = sheet.offsetHeight;
+    if (height <= 0) return;
+    const collapsedOffset = Math.max(0, height - 156);
+    const startOffset = sheetExpanded ? 0 : collapsedOffset;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    sheet.style.transition = "none";
+    sheet.style.transform = `translate3d(0, ${startOffset}px, 0)`;
+    sheetDrag.current = {
+      pointerId: event.pointerId,
+      startY: event.clientY,
+      startOffset,
+      lastY: event.clientY,
+      lastTime: performance.now(),
+      velocityY: 0,
+      collapsedOffset,
+      currentOffset: startOffset,
+      moved: false,
+    };
+  };
+
+  const moveSheetDrag = (event: React.PointerEvent<HTMLButtonElement>) => {
+    const drag = sheetDrag.current;
+    const sheet = sheetRef.current;
+    if (!drag || !sheet || event.pointerId !== drag.pointerId) return;
+    const now = performance.now();
+    const dt = now - drag.lastTime;
+    if (dt > 0) {
+      drag.velocityY = (event.clientY - drag.lastY) / dt;
+      drag.lastY = event.clientY;
+      drag.lastTime = now;
+    }
+    const deltaY = event.clientY - drag.startY;
+    if (Math.abs(deltaY) > 6) drag.moved = true;
+    const nextOffset = Math.max(0, Math.min(drag.collapsedOffset, drag.startOffset + deltaY));
+    drag.currentOffset = nextOffset;
+    sheet.style.transform = `translate3d(0, ${nextOffset}px, 0)`;
+  };
+
+  const endSheetDrag = (event: React.PointerEvent<HTMLButtonElement>, cancelled = false) => {
+    const drag = sheetDrag.current;
+    const sheet = sheetRef.current;
+    if (!drag || !sheet || event.pointerId !== drag.pointerId) return;
+    sheetDrag.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    sheet.style.transition = "";
+    sheet.style.transform = "";
+    suppressSheetClickUntil.current = performance.now() + 380;
+
+    if (cancelled) return;
+    if (!drag.moved) {
+      setSheetExpanded((open) => !open);
+      return;
+    }
+
+    const vy = drag.velocityY;
+    if (vy < -0.35) {
+      setSheetExpanded(true);
+    } else if (vy > 0.35) {
+      setSheetExpanded(false);
+    } else {
+      const projected = drag.currentOffset + vy * 120;
+      setSheetExpanded(projected < drag.collapsedOffset * 0.5);
+    }
+  };
 
   /* Tapping "Directions" is now what builds the trip: it should never remove
      a stop that is already there, only ever add one, and do nothing (rather
@@ -338,13 +426,13 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
         ))}
       </div>
 
-      {/* 6A on phones: Edge-to-edge isolated map canvas + floating Near me + Apple Maps bottom search sheet */}
-      <div className="relative isolate sm:mt-4">
+      {/* 6A on phones: Edge-to-edge isolated map canvas + floating Near me + GPU-composited bottom search sheet */}
+      <div className="relative isolate max-sm:overflow-hidden max-sm:[overflow:clip] sm:mt-4">
         <h1 className="sr-only sm:hidden">{title}</h1>
 
         {/* Mobile floating map badges at top corners */}
         <div className="pointer-events-none absolute inset-x-3 top-3 z-[1050] flex items-center justify-between gap-2 sm:hidden">
-          <span className="pointer-events-auto inline-flex min-h-10 items-center rounded-full border border-foreground/10 bg-card/95 px-3.5 text-xs font-bold text-foreground shadow-sm backdrop-blur-md">
+          <span className="pointer-events-auto inline-flex min-h-10 items-center rounded-full border border-foreground/12 bg-card px-3.5 text-xs font-bold text-foreground shadow-sm">
             {title} · {tm("placesCount", { count: shownPlaces.length })}
           </span>
           <div className="pointer-events-auto">
@@ -381,38 +469,38 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
           onRequestLocation={requestLocationFromPin}
           tripItinerary={tripItinerary}
           onRemoveTripStop={removeTripStop}
-          onClearTrip={() => setTripSlugs([])}
+          onClearTrip={clearTrip}
           totalRoadKm={totalRoadKm}
-          className="max-sm:h-[calc(100dvh-var(--header-h)-8.75rem)] max-sm:min-h-[30rem] max-sm:rounded-none"
+          mobileSheetLayout
+          className="max-sm:h-[calc(100dvh-var(--header-h)-7.75rem)] max-sm:min-h-[31rem] max-sm:rounded-none"
         />
 
-        {/* Mobile Apple Maps bottom search & topic sheet */}
+        {/* Mobile Apple Maps bottom search & topic sheet (fixed height + pure GPU translate3d) */}
         <section
+          ref={sheetRef}
           aria-label={tm("showPlaces")}
           className={cn(
-            "absolute inset-x-0 bottom-0 z-[1100] flex flex-col rounded-t-[1.5rem] border-t border-border bg-ground/98 px-3.5 pb-3 pt-1.5 shadow-[0_-12px_30px_-10px_rgb(17_36_69/24%)] backdrop-blur-md transition-[max-height] duration-300 ease-out sm:hidden",
-            sheetExpanded ? "max-h-[68%]" : "max-h-[10.5rem]"
+            "absolute inset-x-0 bottom-0 z-[1100] flex h-[70%] flex-col rounded-t-[1.5rem] border-t border-border bg-ground px-3.5 pb-3 pt-0 shadow-[0_-10px_28px_-10px_rgb(17_36_69/22%)] will-change-transform transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:hidden",
+            sheetExpanded
+              ? "[transform:translate3d(0,0,0)]"
+              : "[transform:translate3d(0,calc(100%-156px),0)]"
           )}
         >
           <button
             type="button"
             aria-label={sheetExpanded ? tm("sheetCollapse") : tm("sheetExpand")}
             aria-expanded={sheetExpanded}
-            onClick={() => setSheetExpanded((open) => !open)}
-            onPointerDown={(event) => {
-              sheetDragStart.current = event.clientY;
+            onClick={() => {
+              if (performance.now() < suppressSheetClickUntil.current) return;
+              setSheetExpanded((open) => !open);
             }}
-            onPointerUp={(event) => {
-              const startY = sheetDragStart.current;
-              sheetDragStart.current = null;
-              if (startY === null) return;
-              const delta = event.clientY - startY;
-              if (delta < -28) setSheetExpanded(true);
-              else if (delta > 28) setSheetExpanded(false);
-            }}
-            className="mx-auto flex h-6 w-24 shrink-0 touch-none items-center justify-center"
+            onPointerDown={startSheetDrag}
+            onPointerMove={moveSheetDrag}
+            onPointerUp={(event) => endSheetDrag(event, false)}
+            onPointerCancel={(event) => endSheetDrag(event, true)}
+            className="flex h-9 w-full shrink-0 cursor-grab touch-none select-none items-center justify-center active:cursor-grabbing"
           >
-            <span className="h-1 w-10 rounded-full bg-zinc-300" aria-hidden="true" />
+            <span className="h-1 w-11 rounded-full bg-zinc-300" aria-hidden="true" />
           </button>
 
           <PlaceSearch
@@ -450,33 +538,35 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
             ))}
           </div>
 
-          {sheetExpanded && (
-            <ul className="mt-2 min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain pb-1">
-              {shownPlaces.slice(0, 8).map((place) => (
-                <li key={place.slug}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuery(place.name);
-                      setPickedSlug(place.slug);
-                      setSheetExpanded(false);
-                    }}
-                    className="atlas-panel flex min-h-12 w-full items-center justify-between gap-3 px-3 py-2 text-left transition-colors active:border-zellige"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-foreground">
-                        {place.name}
-                      </span>
-                      <span className="block truncate text-xs text-zinc-600">
-                        {categoryLabels[place.category]} · {place.address.split(",")[0]}
-                      </span>
+          <ul
+            aria-hidden={!sheetExpanded}
+            inert={!sheetExpanded ? true : undefined}
+            className="mt-2 min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain pb-2"
+          >
+            {shownPlaces.slice(0, 16).map((place) => (
+              <li key={place.slug}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery(place.name);
+                    setPickedSlug(place.slug);
+                    setSheetExpanded(false);
+                  }}
+                  className="atlas-panel flex min-h-12 w-full items-center justify-between gap-3 px-3 py-2 text-left transition-colors active:border-zellige"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-foreground">
+                      {place.name}
                     </span>
-                    <ArrowRightIcon size={15} className="shrink-0 text-zellige" aria-hidden />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+                    <span className="block truncate text-xs text-zinc-600">
+                      {categoryLabels[place.category]} · {place.address.split(",")[0]}
+                    </span>
+                  </span>
+                  <ArrowRightIcon size={15} className="shrink-0 text-zellige" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
 

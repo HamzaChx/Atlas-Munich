@@ -15,7 +15,7 @@
 
 import "leaflet/dist/leaflet.css";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import L from "leaflet";
 import {
@@ -240,15 +240,23 @@ function destinationIcon(order: number, active: boolean) {
   return icon;
 }
 
+const clusterIconCache = new Map<string, L.DivIcon>();
+
 function clusterIcon(count: number, color: string | null) {
+  const key = `${count}:${color ?? "mixed"}`;
+  const cached = clusterIconCache.get(key);
+  if (cached) return cached;
+
   const size = count < 10 ? 34 : count < 50 ? 40 : 46;
   const style = color ? `--pin:${color}` : "";
-  return L.divIcon({
+  const icon = L.divIcon({
     className: "atlas-marker",
     html: `<div class="atlas-cluster${color ? "" : " atlas-cluster--mixed"}" style="${style};width:${size}px;height:${size}px">${count}</div>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
   });
+  clusterIconCache.set(key, icon);
+  return icon;
 }
 
 /* --------------------------------------------------------------- clusters */
@@ -308,7 +316,7 @@ interface MarkerLayerProps {
   onSelect: (place: Place | null) => void;
 }
 
-function MarkerLayer({ places, selected, onSelect }: MarkerLayerProps) {
+const MarkerLayer = memo(function MarkerLayer({ places, selected, onSelect }: MarkerLayerProps) {
   const map = useMap();
   const locale = useLocale();
   const [zoom, setZoom] = useState(() => map.getZoom());
@@ -383,7 +391,7 @@ function MarkerLayer({ places, selected, onSelect }: MarkerLayerProps) {
       })}
     </>
   );
-}
+});
 
 /* ------------------------------------------------------------------ popup */
 
@@ -729,6 +737,8 @@ export interface PlacesMapCanvasProps {
   onClearTrip?: () => void;
   /** Real road total distance, paired with `tripLegDistanceKm`. */
   totalRoadKm?: number | null;
+  /** Offsets top overlay stacks below mobile floating badges and hides duplicate mobile legend bar. */
+  mobileSheetLayout?: boolean;
   className?: string;
 }
 
@@ -766,6 +776,7 @@ export default function PlacesMapCanvas({
   onRemoveTripStop,
   onClearTrip,
   totalRoadKm = null,
+  mobileSheetLayout = false,
   className,
 }: PlacesMapCanvasProps) {
   const t = useTranslations("places");
@@ -1112,7 +1123,11 @@ export default function PlacesMapCanvas({
           <div
             className={cn(
               "pointer-events-none absolute left-4 z-10 flex max-h-[calc(100%-2rem)] flex-col items-start gap-3",
-              isFullscreen ? "top-[max(1rem,env(safe-area-inset-top))]" : "top-4"
+              isFullscreen
+                ? "top-[max(1rem,env(safe-area-inset-top))]"
+                : mobileSheetLayout
+                  ? "top-4 max-sm:left-3 max-sm:top-[4.25rem]"
+                  : "top-4"
             )}
           >
             {legendRows.length > 0 && (
@@ -1140,7 +1155,11 @@ export default function PlacesMapCanvas({
         <div
           className={cn(
             "absolute right-4 z-10 flex flex-col gap-1 rounded-2xl bg-card p-1 shadow-[0_8px_30px_rgb(0_0_0/0.10)]",
-            isFullscreen ? "top-[max(1rem,env(safe-area-inset-top))]" : "top-4"
+            isFullscreen
+              ? "top-[max(1rem,env(safe-area-inset-top))]"
+              : mobileSheetLayout
+                ? "top-4 max-sm:right-3 max-sm:top-[4.25rem]"
+                : "top-4"
           )}
         >
           <button
@@ -1219,6 +1238,7 @@ export default function PlacesMapCanvas({
         <div
           className={cn(
             "shrink-0 px-5 py-4 md:hidden",
+            mobileSheetLayout && !isFullscreen && "max-sm:hidden",
             isFullscreen && "pb-[max(1rem,env(safe-area-inset-bottom))]"
           )}
         >

@@ -22,7 +22,14 @@ export function Header({ locale }: { locale: Locale }) {
   const inChat = pathname.split("/").includes("chat");
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] sm:px-7 md:pt-[calc(1rem+env(safe-area-inset-top,0px))] lg:px-12">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 px-3 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] sm:px-7 md:pt-[calc(1rem+env(safe-area-inset-top,0px))] lg:px-12",
+        // Remove the top bar completely on phones outside full-screen chat routes
+        // (Home logo, Ask, Language, Guides, Map and FAQ all live in the bottom dock).
+        inChat ? "chat-top-header" : "hidden md:block"
+      )}
+    >
       <div className="floating-bar mx-auto flex h-12 max-w-[1224px] items-center justify-between gap-1 pl-3 pr-1.5 md:h-16 md:pl-5 md:pr-2">
         <Brand />
         <nav className="hidden items-center md:flex lg:gap-1">
@@ -50,7 +57,7 @@ export function Header({ locale }: { locale: Locale }) {
             aria-label={t("about")}
             aria-current={pathname === "/about" ? "page" : undefined}
             className={cn(
-              "grid size-10 place-items-center rounded-full max-[359px]:size-8",
+              "hidden size-10 place-items-center rounded-full md:grid",
               pathname === "/about" ? "bg-zellige-soft text-zellige" : "hover:bg-muted"
             )}
           >

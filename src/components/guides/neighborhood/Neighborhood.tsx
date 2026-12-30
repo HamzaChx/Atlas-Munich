@@ -195,7 +195,19 @@ export function Neighborhood({
   const [stopIndex, setStopIndex] = useState<number | null>(null);
   const [hoverIndex, setHoverIndex] = useState<number>();
   const [sheetState, setSheetState] = useState<"peek" | "half" | "full">("half");
-  const sheetDragStart = useRef<number | null>(null);
+  const cabinetRef = useRef<HTMLElement>(null);
+  const sheetDrag = useRef<{
+    pointerId: number;
+    startY: number;
+    startOffset: number;
+    lastY: number;
+    lastTime: number;
+    velocityY: number;
+    offsets: { full: number; half: number; peek: number };
+    currentOffset: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressSheetClickUntil = useRef(0);
   const drawer = useRef<HTMLDivElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
   const focusDrawer = useRef<"drawer" | "checklist" | false>(false);
@@ -363,6 +375,102 @@ export function Neighborhood({
     );
   }
 
+  function startSheetDrag(event: React.PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return;
+    if (!window.matchMedia("(max-width: 860px)").matches) return;
+    const cabinet = cabinetRef.current;
+    if (!cabinet) return;
+    const height = cabinet.offsetHeight;
+    if (height <= 0) return;
+    const offsets = {
+      full: 0,
+      half: Math.round(height * 0.46),
+      peek: Math.max(0, height - 76),
+    };
+    const startOffset = offsets[sheetState];
+    event.currentTarget.setPointerCapture(event.pointerId);
+    cabinet.style.transition = "none";
+    cabinet.style.transform = `translate3d(0, ${startOffset}px, 0)`;
+    sheetDrag.current = {
+      pointerId: event.pointerId,
+      startY: event.clientY,
+      startOffset,
+      lastY: event.clientY,
+      lastTime: performance.now(),
+      velocityY: 0,
+      offsets,
+      currentOffset: startOffset,
+      moved: false,
+    };
+  }
+
+  function moveSheetDrag(event: React.PointerEvent<HTMLDivElement>) {
+    const drag = sheetDrag.current;
+    const cabinet = cabinetRef.current;
+    if (!drag || !cabinet || event.pointerId !== drag.pointerId) return;
+    const now = performance.now();
+    const dt = now - drag.lastTime;
+    if (dt > 0) {
+      drag.velocityY = (event.clientY - drag.lastY) / dt;
+      drag.lastY = event.clientY;
+      drag.lastTime = now;
+    }
+    const deltaY = event.clientY - drag.startY;
+    if (Math.abs(deltaY) > 6) drag.moved = true;
+    const nextOffset = Math.max(0, Math.min(drag.offsets.peek, drag.startOffset + deltaY));
+    drag.currentOffset = nextOffset;
+    cabinet.style.transform = `translate3d(0, ${nextOffset}px, 0)`;
+  }
+
+  function endSheetDrag(event: React.PointerEvent<HTMLDivElement>, cancelled = false) {
+    const drag = sheetDrag.current;
+    const cabinet = cabinetRef.current;
+    if (!drag || !cabinet || event.pointerId !== drag.pointerId) return;
+    sheetDrag.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    cabinet.style.transition = "";
+    cabinet.style.transform = "";
+    suppressSheetClickUntil.current = performance.now() + 380;
+
+    if (cancelled) return;
+    if (!drag.moved) {
+      cycleSheet();
+      return;
+    }
+
+    const { full, half, peek } = drag.offsets;
+    const vy = drag.velocityY;
+    let next: "peek" | "half" | "full" = sheetState;
+    if (vy < -0.35) {
+      next =
+        vy < -1.1 || drag.currentOffset < half * 0.85
+          ? "full"
+          : sheetState === "peek"
+            ? "half"
+            : "full";
+    } else if (vy > 0.35) {
+      next =
+        vy > 1.1 || drag.currentOffset > (half + peek) * 0.5
+          ? "peek"
+          : sheetState === "full"
+            ? "half"
+            : "peek";
+    } else {
+      const projected = drag.currentOffset + vy * 120;
+      const candidates: Array<["full" | "half" | "peek", number]> = [
+        ["full", full],
+        ["half", half],
+        ["peek", peek],
+      ];
+      next = candidates.reduce((best, item) =>
+        Math.abs(projected - item[1]) < Math.abs(projected - best[1]) ? item : best
+      )[0];
+    }
+    setSheetState(next);
+  }
+
   useEffect(() => {
     const requested = focusDrawer.current;
     if (!requested) return;
@@ -372,14 +480,14 @@ export function Neighborhood({
       const checklist = drawer.current?.querySelector<HTMLElement>("[data-preparation]");
       if (checklist) {
         checklist.focus({ preventScroll: true });
-        checklist.scrollIntoView({ block: "nearest", behavior: "instant" });
+        if (!window.matchMedia("(max-width: 860px)").matches) {
+          checklist.scrollIntoView({ block: "nearest", behavior: "instant" });
+        }
         return;
       }
     }
     const heading = drawer.current?.querySelector("h2");
     heading?.focus({ preventScroll: true });
-    if (window.matchMedia("(max-width: 860px)").matches)
-      heading?.scrollIntoView({ block: "nearest", behavior: "instant" });
   }, [target, stopIndex]);
 
   const pins: NeighborhoodPin[] = district
@@ -477,37 +585,37 @@ export function Neighborhood({
         onUnavailable={onUnavailable}
       />
       <aside
+        ref={cabinetRef}
         className={styles.cabinet}
         style={palette(district)}
         data-theme={district?.theme ?? "street"}
         data-sheet={sheetState}
         aria-label={t("directory")}
       >
-        <button
-          type="button"
-          className={styles.sheetHandle}
-          aria-label={sheetState === "full" ? tm("sheetCollapse") : tm("sheetExpand")}
-          onClick={cycleSheet}
-          onPointerDown={(event) => {
-            sheetDragStart.current = event.clientY;
-          }}
-          onPointerUp={(event) => {
-            const startY = sheetDragStart.current;
-            sheetDragStart.current = null;
-            if (startY === null) return;
-            const deltaY = event.clientY - startY;
-            if (deltaY < -30) {
-              setSheetState((current) => (current === "peek" ? "half" : "full"));
-            } else if (deltaY > 30) {
-              setSheetState((current) => (current === "full" ? "half" : "peek"));
-            }
-          }}
+        <div
+          className={styles.sheetCap}
+          onPointerDown={startSheetDrag}
+          onPointerMove={moveSheetDrag}
+          onPointerUp={(event) => endSheetDrag(event, false)}
+          onPointerCancel={(event) => endSheetDrag(event, true)}
         >
-          <span className={styles.sheetPill} aria-hidden="true" />
-        </button>
-        <div className={styles.sign}>
-          <Signpost aria-hidden="true" />
-          {district ? t(`buildings.${district.theme}.station`) : t(route ? "arrival" : "directory")}
+          <button
+            type="button"
+            className={styles.sheetHandle}
+            aria-label={sheetState === "full" ? tm("sheetCollapse") : tm("sheetExpand")}
+            onClick={() => {
+              if (performance.now() < suppressSheetClickUntil.current) return;
+              cycleSheet();
+            }}
+          >
+            <span className={styles.sheetPill} aria-hidden="true" />
+          </button>
+          <div className={styles.sign}>
+            <Signpost aria-hidden="true" />
+            {district
+              ? t(`buildings.${district.theme}.station`)
+              : t(route ? "arrival" : "directory")}
+          </div>
         </div>
         <div className={styles.toolbar}>{toolbar}</div>
         <div className={styles.drawer} ref={drawer}>

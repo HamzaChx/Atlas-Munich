@@ -1884,8 +1884,9 @@ export function startScene(host, districts, events) {
   const scene = new T.Scene();
   scene.background = new T.Color("#e9eee2");
   const camera = new T.OrthographicCamera(-16, 16, 10, -10, 0.1, 150);
+  const compact = host.clientWidth < 768 || window.matchMedia("(pointer: coarse)").matches;
   const renderer = new T.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.25 : 1.65));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -1909,7 +1910,8 @@ export function startScene(host, districts, events) {
   const sun = new T.DirectionalLight("#fff1d8", 2.65);
   sun.position.set(-12, 24, 9);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  const shadowSize = compact ? 1024 : 2048;
+  sun.shadow.mapSize.set(shadowSize, shadowSize);
   Object.assign(sun.shadow.camera, {
     left: -23,
     right: 23,
@@ -2077,7 +2079,7 @@ export function startScene(host, districts, events) {
     if (index === null) return;
     openings[index].roof.position.y = 0.02 + amount * 1.75;
     openings[index].roof.position.z = districts[index].position[1] - amount * 0.44;
-    renderer.shadowMap.needsUpdate = true;
+    if (!compact || amount === 0) renderer.shadowMap.needsUpdate = true;
   }
 
   function finishJourney() {

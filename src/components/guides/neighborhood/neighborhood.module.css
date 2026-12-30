@@ -76,6 +76,7 @@
     0 10px 24px #5366462c;
   white-space: nowrap;
   pointer-events: auto;
+  will-change: transform;
   font-size: 0.875rem;
   font-weight: 760;
 }
@@ -257,6 +258,9 @@
   --frame: #4a6550;
   --rail: #e1e7d9;
   --insert: #fbf6e8;
+}
+.sheetCap {
+  flex: none;
 }
 .sheetHandle {
   display: none;
@@ -517,12 +521,13 @@
 }
 
 @media (max-width: 860px) {
-  /* 3A on phones/tablets: edge-to-edge 3D diorama with Apple HIG multi-detent bottom sheet */
+  /* 3A on phones/tablets: edge-to-edge 3D diorama with GPU-composited multi-detent bottom sheet */
   .workspace {
     position: relative;
     display: block;
-    height: clamp(540px, calc(100dvh - var(--header-h) - 9.25rem), 700px);
+    height: clamp(560px, calc(100dvh - var(--header-h) - 8.75rem), 760px);
     overflow: hidden;
+    overflow: clip;
     border-radius: 18px;
   }
   .stage {
@@ -531,48 +536,69 @@
     border-radius: 18px;
   }
   .stageBottom {
-    bottom: 118px;
+    bottom: 88px;
   }
   .cabinet {
     position: absolute;
     inset-inline: 0;
     bottom: 0;
     z-index: 12;
-    height: 54%;
+    height: 88%;
     border-radius: 22px 22px 0 0;
     box-shadow:
       0 -12px 32px -10px rgb(17 36 69 / 26%),
       inset 0 0 0 4px var(--rail);
-    transition: height 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate3d(0, 46%, 0);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    contain: layout style;
     overflow: hidden;
   }
   .cabinet[data-sheet="peek"] {
-    height: 110px;
+    transform: translate3d(0, calc(100% - 76px), 0);
   }
   .cabinet[data-sheet="half"] {
-    height: 54%;
+    transform: translate3d(0, 46%, 0);
   }
   .cabinet[data-sheet="full"] {
-    height: 91%;
+    transform: translate3d(0, 0%, 0);
+  }
+  .sheetCap {
+    background: var(--frame);
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+  .sheetCap:active {
+    cursor: grabbing;
   }
   .sheetHandle {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 24px;
+    height: 26px;
     flex: none;
-    background: var(--frame);
+    background: transparent;
     touch-action: none;
   }
   .sign {
-    min-height: 34px;
-    padding: 2px 24px 7px;
+    min-height: 44px;
+    padding: 0 24px 10px;
     border-radius: 0;
+    background: transparent;
   }
   .drawer {
     flex: 1;
     min-height: 0;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cabinet[data-sheet="half"] .drawer {
+    padding-bottom: clamp(220px, 38dvh, 320px);
+  }
+  .cabinet[data-sheet="full"] .drawer {
+    padding-bottom: 24px;
   }
 }
 @media (max-width: 650px) {

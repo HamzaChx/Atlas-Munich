@@ -118,7 +118,8 @@ export function PlaceSearch({
         onMouseDown={(event) => event.preventDefault()}
         className={cn(
           "absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-border bg-card p-1 shadow-[0_8px_24px_-8px_rgb(17_36_69/18%)]",
-          openUpwardOnMobile && "max-sm:bottom-full max-sm:top-auto max-sm:mb-2 max-sm:mt-0"
+          openUpwardOnMobile &&
+            "max-sm:bottom-full max-sm:top-auto max-sm:mb-2 max-sm:mt-0 max-sm:max-h-56 max-sm:overflow-y-auto"
         )}
       >
         {suggestions.map((place, index) => (

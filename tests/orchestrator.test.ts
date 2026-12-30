@@ -86,6 +86,24 @@ it("grounds an answer, cites the guide, and stops once the follow-ups are out", 
   expect(trace).not.toMatch(/What documents|Bring your passport/);
 });
 
+it("gives a contextual guide question the exact localized checklist and official source", async () => {
+  vi.spyOn(console, "log").mockImplementation(() => {});
+  const model = play([text("Voici les documents.")]);
+  const response = await orchestrateChatResponse({
+    conversation: [{ role: "user", content: "Quels documents dois-je apporter ?" }],
+    chatbotType: "zellija",
+    locale: "fr",
+    currentPath: "/guides/anmeldung-city-registration",
+  });
+  await response.text();
+
+  const prompt = JSON.stringify(model.doStreamCalls[0].prompt);
+  expect(prompt).toContain("<open-guide-reference>");
+  expect(prompt).toContain("/guides/anmeldung-city-registration");
+  expect(prompt).toContain("Wohnungsgeberbestätigung");
+  expect(prompt).toContain("https://stadt.muenchen.de/");
+});
+
 it("keeps the last step for the answer when the cards came first", async () => {
   vi.spyOn(console, "log").mockImplementation(() => {});
   const cite = [call("citeGuide", { slug: "register-address" })];
@@ -97,6 +115,29 @@ it("keeps the last step for the answer when the cards came first", async () => {
     "auto",
     "none",
   ]);
+});
+
+it("writes a slip from explicitly shared statuses and surfaces a real guide section", async () => {
+  const log = vi.spyOn(console, "log").mockImplementation(() => {});
+  const model = play([text("Here are the papers to check.")]);
+  const slug = "register-address";
+  const response = await orchestrateChatResponse({
+    conversation: [{ role: "user", content: "What documents do I need for the Anmeldung?" }],
+    chatbotType: "zellija",
+    locale: "en",
+    currentPath: `/guides/${slug}`,
+    guideSlip: { slug, documents: [{ id: "valid-id", checked: true }] },
+  });
+
+  expect(await response.text()).toContain("Here are the papers to check.");
+  expect(response.headers.get("x-atlas-guide-section")).toBe("what-is-anmeldung");
+  const turn = model.doStreamCalls[0];
+  const prompt = JSON.stringify(turn.prompt);
+  const slip = prompt.split("<guide-checklist-slip>")[1]?.split("</guide-checklist-slip>")[0];
+  expect(slip).toContain("Valid passport or ID card: marked on the checklist");
+  expect(slip).not.toContain("Wohnungsgeberbestätigung");
+  expect(turn.tools?.map(({ name }) => name)).not.toContain("suggestFollowUps");
+  expect(JSON.stringify(log.mock.calls)).not.toContain("marked on the checklist");
 });
 
 it("does not write the conversation to the log when the provider fails", async () => {

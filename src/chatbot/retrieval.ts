@@ -11,9 +11,16 @@
 // ============================================
 
 import { createHash } from "node:crypto";
-import { relevantExcerpt, searchContent, type SearchHit } from "@/data/content-search";
+import {
+  getGuideOverviewPassage,
+  relevantExcerpt,
+  searchContent,
+  type SearchHit,
+} from "@/data/content-search";
 import { getGuideBySlug } from "@/data/guides";
+import { localizeGuide } from "@/data/guides-i18n";
 import type { Locale } from "@/i18n/routing";
+import type { GuideSlipContext } from "@/lib/guide-ask";
 
 export interface RetrievedChunk {
   /** `<slug>` for a guide's summary, `<slug>#<sectionId>` for a section. */
@@ -118,6 +125,53 @@ export async function retrieveGroundedContext(
     // searchContent already drops passages that only share a word by accident.
     lowConfidence: chunks.length + faqs.length === 0,
   };
+}
+
+/** Trusted guide context can help with short follow-ups without asserting a retrieval match. */
+export async function formatOpenGuideContext(
+  path: string,
+  query: string,
+  locale: Locale
+): Promise<string> {
+  const slug = /^\/(?:en\/|fr\/|de\/)?guides\/([a-z0-9-]+)$/.exec(path)?.[1];
+  if (!slug) return "";
+  const guide = getGuideBySlug(slug);
+  if (!guide) return "";
+  const passage = await getGuideOverviewPassage(slug, locale);
+  if (!passage) return "";
+  return `<open-guide-reference>
+The reader opened ${passage.href}. Only use these details if they answer the question.
+Checked: ${guide.lastVerified}
+Official source: ${guide.primarySource.url}
+${relevantExcerpt(passage.body, query)}
+</open-guide-reference>`;
+}
+
+export async function formatGuideSlipContext(
+  slip: GuideSlipContext,
+  locale: Locale
+): Promise<string> {
+  const guide = getGuideBySlug(slip.slug);
+  if (!guide) return "";
+  const localized = await localizeGuide(guide, locale);
+  const statuses = new Map(slip.documents.map(({ id, checked }) => [id, checked]));
+  const shared = (localized.dossier?.documents ?? []).flatMap(({ id, label, optional }) => {
+    const checked = statuses.get(id);
+    if (checked === undefined) return [];
+    return [
+      `- ${label}${optional ? " (optional where applicable)" : ""}: ${checked ? "marked on the checklist" : "unmarked on the checklist"}`,
+    ];
+  });
+  return `<guide-checklist-slip>
+The student is writing from the guide “${localized.title}”. Read their question in that context.
+Return a short written reply with practical next steps in plain Markdown. Omit widgets, cards, and handoffs for this reply.
+Use Markdown links for citations. If an official detail cannot be verified, say so in the reply.
+Keep checklist statuses and personal details out of any search queries.
+These statuses are self-reported. An unmarked item might already be ready, and omitted items have unknown status.
+Use documented conditions, keep optional items optional, and do not certify readiness or eligibility.
+The student's shared checklist statuses:
+${shared.length ? shared.join("\n") : "No checklist statuses shared."}
+</guide-checklist-slip>`;
 }
 
 /** Formats retrieved passages into a compact XML block for prompt injection. */

@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 import { GuideFaqEntry, ReadingProgress, ShareButton } from "@/components/shared";
 import { GuideExperience } from "@/components/guides/detail/GuideExperience";
 import { MovedSections } from "@/components/shared/MovedSections";
-import { GuideAsk } from "@/components/shared/GuideAsk";
-import { personaForCategory } from "@/lib/guide-personas";
+import { GuideAskPrompt } from "@/components/shared/GuideAskPrompt";
 import { firstSentence } from "@/lib/text";
 import {
   guides,
@@ -111,7 +110,6 @@ export default async function GuidePage({ params }: PageProps) {
 
   const category = getCategoryByKey(guide.categoryKey);
   // The assistant who owns this topic takes the questions left at the end.
-  const persona = personaForCategory(guide.categoryKey);
 
   const localizedGuide = await localizeGuide(guide, locale);
   // The related-guide cards at the foot of the page need the overlay too.
@@ -203,15 +201,7 @@ export default async function GuidePage({ params }: PageProps) {
       <div className="page-shell max-w-[54rem]! pb-12 pt-5 sm:pb-16 sm:pt-8">
         <article className="min-w-0">
           <GuideExperience guide={localizedGuide} tasks={tasks} />
-          {persona && localizedGuide.sections.length > 0 && (
-            <GuideAsk
-              className="mt-10 sm:mt-12"
-              persona={persona}
-              title={t("ask.title")}
-              label={t("ask.action", { name: persona.name })}
-              question={t("ask.question", { guide: localizedGuide.title })}
-            />
-          )}
+          <GuideAskPrompt slug={guide.slug} placement="guide" className="mt-10 sm:mt-12" />
 
           {faqs.length > 0 && (
             <section className="mt-12 sm:mt-16">

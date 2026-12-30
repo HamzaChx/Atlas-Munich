@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
+import { track } from "@vercel/analytics";
 import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   FileText,
   List,
+  MessageSquareText,
   Route,
   Signpost,
 } from "lucide-react";
@@ -16,10 +19,14 @@ import { GuideFreshness } from "@/components/shared/GuideFreshness";
 import { arrivalStops } from "@/data/arrival-stops";
 import { Link } from "@/i18n/navigation";
 import type { GuideTarget } from "@/components/hubs/LifestyleGuides";
-import type { ExplorerTopic } from "@/lib/guide-tree-server";
+import { useChecklistOverview, useGuideChecklist } from "@/lib/checklist";
+import { isGuideAskSlug } from "@/lib/guide-ask";
+import { neededPapers } from "@/lib/guide-text";
+import type { ExplorerGuide, ExplorerTopic } from "@/lib/guide-tree-server";
 import type { GuideDocument } from "@/types";
 
 import { buildings, objectIcons } from "./catalog";
+import { GuideReplySlip } from "./GuideReplySlip";
 import { Stage, type NeighborhoodPin } from "./Stage";
 import styles from "./neighborhood.module.css";
 
@@ -81,23 +88,86 @@ function BackButton({ label, onClick }: { label: string; onClick: () => void }) 
   );
 }
 
-function Papers({ items }: { items: GuideDocument[] }) {
+function Papers({
+  guide,
+  items = guide.documents,
+  placement,
+  theme,
+}: {
+  guide: ExplorerGuide;
+  items?: GuideDocument[];
+  placement: "map" | "route";
+  theme: Theme["theme"];
+}) {
   const t = useTranslations("neighborhood");
-  if (!items.length) return null;
+  const ask = useTranslations("guideAsk");
+  const headingId = useId();
+  const [slipOpen, setSlipOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
+  const { ticks, toggle } = useGuideChecklist(
+    guide.slug,
+    guide.documents.map(({ id }) => id)
+  );
+  const slug = guide.slug;
+  if (slipOpen && isGuideAskSlug(slug)) {
+    return (
+      <GuideReplySlip
+        guide={guide}
+        slug={slug}
+        items={items}
+        ticks={ticks}
+        placement={placement}
+        title={t(`slip.forms.${theme}`)}
+        close={() => {
+          setSlipOpen(false);
+          requestAnimationFrame(() => opener.current?.focus());
+        }}
+      />
+    );
+  }
+  if (!items.length && !isGuideAskSlug(slug)) return null;
+  const counted = neededPapers({ dossier: { documents: items } });
+  const done = counted.filter((id) => ticks.has(id)).length;
+
   return (
-    <section className={styles.papers}>
-      <h3>{t("prepare")}</h3>
+    <section className={styles.papers} data-preparation tabIndex={-1} aria-labelledby={headingId}>
+      <div className={styles.paperHeading}>
+        <h3 id={headingId}>{t("prepare")}</h3>
+        {items.length > 0 && (
+          <span aria-live="polite">{ask("progress", { done, total: counted.length })}</span>
+        )}
+      </div>
       <ul>
         {items.map((item) => (
           <li key={item.id}>
-            <FileText aria-hidden="true" />
-            <span>
-              {item.label}
-              {item.optional && <small> · {t("optional")}</small>}
-            </span>
+            <label>
+              <input
+                type="checkbox"
+                checked={ticks.has(item.id)}
+                onChange={() => toggle(item.id)}
+              />
+              <span>
+                {item.label}
+                {item.optional && <small> · {t("optional")}</small>}
+                {item.note && <small className={styles.paperNote}>{item.note}</small>}
+              </span>
+            </label>
           </li>
         ))}
       </ul>
+      {isGuideAskSlug(slug) && (
+        <button
+          ref={opener}
+          type="button"
+          className={styles.slipTab}
+          onClick={() => {
+            track("guide_ask_open", { guide: slug, placement });
+            setSlipOpen(true);
+          }}
+        >
+          <MessageSquareText aria-hidden="true" /> {t("slip.open")}
+        </button>
+      )}
     </section>
   );
 }
@@ -117,6 +187,7 @@ export function Neighborhood({
 }) {
   const t = useTranslations("neighborhood");
   const category = useTranslations("categories");
+  const ask = useTranslations("guideAsk");
   const fmt = useFormatter();
   const guidesCopy = useTranslations("hubs.explorer");
   const [route, setRoute] = useState(false);
@@ -124,7 +195,7 @@ export function Neighborhood({
   const [hoverIndex, setHoverIndex] = useState<number>();
   const drawer = useRef<HTMLDivElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
-  const focusDrawer = useRef(false);
+  const focusDrawer = useRef<"drawer" | "checklist" | false>(false);
   const districts = useMemo(
     () =>
       buildings.map((building) => ({
@@ -134,17 +205,42 @@ export function Neighborhood({
     [topics]
   );
 
+  const allGuides = useMemo(
+    () => districts.flatMap(({ guides }) => guides.flatMap((entry) => [entry, ...entry.children])),
+    [districts]
+  );
+  const { progress, resume } = useChecklistOverview(allGuides);
+  const nextGuide = allGuides.find(({ slug }) => slug === resume);
+  /* A task has no drawer of its own: resuming one opens the overview above it. */
+  const nextParent =
+    nextGuide &&
+    districts
+      .flatMap((building) => building.guides.map((entry) => ({ building, entry })))
+      .find(({ entry }) => entry === nextGuide || entry.children.includes(nextGuide));
+  const progressLabel = (slug: string) => {
+    const value = progress[slug];
+    return value ? ask("progress", { done: value.done, total: value.total }) : null;
+  };
+
   const districtIndex = districts.findIndex(({ key }) => key === target.topic);
   const district = districts[districtIndex];
   const guideIndex = district?.guides.findIndex(({ slug }) => slug === target.guide) ?? -1;
   const guide = district?.guides[guideIndex];
+  const related =
+    guide?.relatedSlugs.flatMap((slug) => {
+      const building = districts.find((entry) =>
+        entry.guides.some((article) => article.slug === slug)
+      );
+      const article = building?.guides.find((entry) => entry.slug === slug);
+      return building && article ? [{ building, article }] : [];
+    }) ?? [];
   const plan = arrivalStops.flatMap((stop) => {
     const building = districts.find((entry) => entry.guides.some(({ slug }) => slug === stop.slug));
     const article = building?.guides.find(({ slug }) => slug === stop.slug);
     if (!building || !article) return [];
-    const source = stop.task ? article.children.find(({ slug }) => slug === stop.task) : article;
-    const papers = source?.documents.filter(({ id }) => stop.documents.includes(id)) ?? [];
-    return [{ ...stop, building, article, papers }];
+    const source = article.children.find(({ slug }) => slug === stop.task) ?? article;
+    const papers = source.documents.filter(({ id }) => stop.documents.includes(id));
+    return [{ ...stop, building, article, source, papers }];
   });
   const chosenStop = stopIndex === null ? undefined : plan[stopIndex];
   const stop = route && chosenStop?.building.key === target.topic ? chosenStop : undefined;
@@ -157,9 +253,12 @@ export function Neighborhood({
   const linked = district
     ? (hoverIndex ?? (guideIndex >= 0 ? guideIndex : plannedIndex))
     : hoverIndex;
-  const choose = (next: GuideTarget, focus: "drawer" | "scene" | "stay" = "drawer") => {
+  const choose = (
+    next: GuideTarget,
+    focus: "drawer" | "checklist" | "scene" | "stay" = "drawer"
+  ) => {
     setHoverIndex(undefined);
-    focusDrawer.current = focus === "drawer";
+    focusDrawer.current = focus === "drawer" || focus === "checklist" ? focus : false;
     onTarget(next);
     if (focus === "scene") {
       const stage = workspace.current?.querySelector<HTMLElement>("section[tabindex]");
@@ -202,9 +301,18 @@ export function Neighborhood({
   }
 
   useEffect(() => {
-    if (!focusDrawer.current) return;
+    const requested = focusDrawer.current;
+    if (!requested) return;
     focusDrawer.current = false;
     drawer.current?.scrollTo({ top: 0 });
+    if (requested === "checklist") {
+      const checklist = drawer.current?.querySelector<HTMLElement>("[data-preparation]");
+      if (checklist) {
+        checklist.focus({ preventScroll: true });
+        checklist.scrollIntoView({ block: "nearest", behavior: "instant" });
+        return;
+      }
+    }
     const heading = drawer.current?.querySelector("h2");
     heading?.focus({ preventScroll: true });
     if (window.matchMedia("(max-width: 860px)").matches)
@@ -222,6 +330,8 @@ export function Neighborhood({
           color: district.color,
           tint: district.tint,
           planned: index === plannedIndex,
+          progress: progress[article.slug],
+          progressLabel: progressLabel(article.slug) ?? undefined,
         };
       })
     : districts.map((building) => {
@@ -248,6 +358,19 @@ export function Neighborhood({
         };
       });
 
+  const resumeLabel = nextGuide && (
+    <>
+      <ClipboardList aria-hidden="true" />
+      <span>
+        <strong>{t("resume")}</strong>
+        <small>
+          {nextGuide.title} · {progressLabel(nextGuide.slug)}
+        </small>
+      </span>
+      <ChevronRight aria-hidden="true" />
+    </>
+  );
+
   const guideRow = (
     article: (typeof districts)[number]["guides"][number],
     index: number,
@@ -256,15 +379,17 @@ export function Neighborhood({
     <DrawerRow
       key={article.slug}
       title={article.title}
-      detail={
-        showCount
-          ? `${objectName(article.slug)} · ${
-              article.children.length
-                ? guidesCopy("guides", { count: article.children.length })
-                : guidesCopy("minutes", { count: article.readingTime })
-            }`
-          : objectName(article.slug)
-      }
+      detail={[
+        objectName(article.slug),
+        progressLabel(article.slug) ??
+          (!showCount
+            ? null
+            : article.children.length
+              ? guidesCopy("guides", { count: article.children.length })
+              : guidesCopy("minutes", { count: article.readingTime })),
+      ]
+        .filter(Boolean)
+        .join(" · ")}
       Icon={objectIcons.get(article.slug) ?? FileText}
       theme={district}
       linked={linked === index}
@@ -323,7 +448,7 @@ export function Neighborhood({
                   {t("open")} <ArrowUpRight aria-hidden="true" />
                 </Link>
               </header>
-              <Papers items={guide.documents} />
+              <Papers key={guide.slug} guide={guide} placement="map" theme={district.theme} />
               <h3 className={styles.collection}>{t("sections")}</h3>
               <ul className={styles.sections}>
                 {guide.children.map((task) => (
@@ -344,6 +469,23 @@ export function Neighborhood({
                   initial={guide.freshness}
                 />
               </div>
+              {related.length > 0 && (
+                <section>
+                  <h3 className={styles.collection}>{ask("related")}</h3>
+                  <div className={styles.rows}>
+                    {related.map(({ building, article }) => (
+                      <DrawerRow
+                        key={article.slug}
+                        title={article.title}
+                        detail={buildingName(building)}
+                        Icon={objectIcons.get(article.slug) ?? FileText}
+                        theme={building}
+                        pick={() => choose({ topic: building.key, guide: article.slug })}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
             </>
           ) : stop && district && stopIndex !== null ? (
             <>
@@ -359,7 +501,13 @@ export function Neighborhood({
                 <h2 tabIndex={-1}>{t(`stops.${stop.id}.title`)}</h2>
                 <p>{t(`stops.${stop.id}.action`)}</p>
               </header>
-              <Papers items={stop.papers} />
+              <Papers
+                key={stop.id}
+                guide={stop.source}
+                placement="route"
+                theme={district.theme}
+                items={stop.papers}
+              />
               <div className={styles.rows}>
                 {guideRow(stop.article, district.guides.indexOf(stop.article), false)}
               </div>
@@ -424,6 +572,23 @@ export function Neighborhood({
             <>
               <h2 tabIndex={-1}>{t("where")}</h2>
               <p>{t("choose")}</p>
+              {nextGuide &&
+                nextParent &&
+                (nextParent.entry === nextGuide ? (
+                  <button
+                    type="button"
+                    className={styles.resumeGuide}
+                    onClick={() =>
+                      choose({ topic: nextParent.building.key, guide: nextGuide.slug }, "checklist")
+                    }
+                  >
+                    {resumeLabel}
+                  </button>
+                ) : (
+                  <Link className={styles.resumeGuide} href={nextGuide.href}>
+                    {resumeLabel}
+                  </Link>
+                ))}
               <button
                 type="button"
                 className={styles.startRoute}

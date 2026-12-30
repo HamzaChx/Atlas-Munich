@@ -51,6 +51,7 @@ export interface ExplorerGuide {
   lastVerified: string;
   freshness: Freshness;
   documents: GuideDocument[];
+  relatedSlugs: string[];
   primarySource: Guide["primarySource"];
   sections: ExplorerSection[];
   /** The task guides under an overview; empty for a guide that stands alone. */
@@ -91,6 +92,7 @@ export async function getGuideExplorer(locale: string, hubKey: HubKey): Promise<
     lastVerified: guide.lastVerified,
     freshness: freshnessAt(guide.lastVerified),
     documents: guide.dossier?.documents ?? [],
+    relatedSlugs: guide.relatedSlugs ?? [],
     primarySource: guide.primarySource,
     sections: guide.sections.map((section) => ({
       id: section.id,

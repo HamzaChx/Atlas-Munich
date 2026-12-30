@@ -76,6 +76,50 @@ describe("parseChatRequest", () => {
     expect(at({ lat: 480, lng: 11.5 })).toBeUndefined();
     expect(at({ lat: "48", lng: 11.5 })).toBeUndefined();
   });
+
+  it("uses only recognized checklist items and scopes the slip to its guide", () => {
+    const slug = "register-address";
+    const result = parseChatRequest({
+      ...valid,
+      currentPath: "/guides/student-health-insurance",
+      userLocation: { lat: 48.1, lng: 11.5 },
+      guideSlip: {
+        slug,
+        documents: [
+          { id: "valid-id", checked: true },
+          { id: "unknown-item", checked: true },
+          { id: "registration-form", checked: false, note: "ignored" },
+        ],
+      },
+    });
+    expect(result).toMatchObject({
+      ok: true,
+      request: {
+        currentPath: `/guides/${slug}`,
+        userLocation: undefined,
+        guideSlip: {
+          slug,
+          documents: [
+            { id: "valid-id", checked: true },
+            { id: "registration-form", checked: false },
+          ],
+        },
+      },
+    });
+  });
+
+  it("refuses ambiguous checklist statuses", () => {
+    const slug = "anmeldung-city-registration";
+    for (const documents of [
+      [{ id: "valid-id", checked: "true" }],
+      [
+        { id: "valid-id", checked: true },
+        { id: "valid-id", checked: false },
+      ],
+    ]) {
+      expect(parseChatRequest({ ...valid, guideSlip: { slug, documents } }).ok).toBe(false);
+    }
+  });
 });
 
 describe("tools", () => {

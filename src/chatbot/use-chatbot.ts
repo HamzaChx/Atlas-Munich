@@ -7,14 +7,12 @@
 import { useState, useCallback, useRef, useEffect, useLayoutEffect } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { track } from "@vercel/analytics";
+import { toUIMessageChunkStream } from "./response-stream";
 import {
   readUIMessageStream,
-  parseJsonEventStream,
-  uiMessageChunkSchema,
   isToolUIPart,
   getToolName,
   type UIMessage,
-  type UIMessageChunk,
   type UIMessagePart,
   type UIDataTypes,
   type UITools,
@@ -56,7 +54,11 @@ interface UseChatbotReturn {
   currentChatbot: ChatbotType;
   chatbotConfig: (typeof CHATBOT_CONFIG)[ChatbotType];
   isOpen: boolean;
-  sendMessage: (content: string, attachments?: ChatAttachmentInput[]) => Promise<void>;
+  sendMessage: (
+    content: string,
+    attachments?: ChatAttachmentInput[],
+    contextPath?: string
+  ) => Promise<void>;
   clearMessages: () => void;
   toggleOpen: () => void;
   setIsOpen: (open: boolean) => void;
@@ -251,27 +253,6 @@ function failureKey(
     a thread kept for months must not be sent whole. */
 const SENT_HISTORY = 20;
 
-/** Adapts the response body (a JSON event / SSE stream) into the plain
-    `ReadableStream<UIMessageChunk>` `readUIMessageStream` expects. */
-function toUIMessageChunkStream(body: ReadableStream<Uint8Array>): ReadableStream<UIMessageChunk> {
-  const parsed = parseJsonEventStream({ stream: body, schema: uiMessageChunkSchema });
-  const reader = parsed.getReader();
-  return new ReadableStream<UIMessageChunk>({
-    async pull(controller) {
-      const { done, value } = await reader.read();
-      if (done) {
-        controller.close();
-        return;
-      }
-      if (value.success) controller.enqueue(value.value);
-      else controller.error(value.error);
-    },
-    cancel() {
-      reader.releaseLock();
-    },
-  });
-}
-
 export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
   const pathname = usePathname();
   const router = useRouter();
@@ -342,7 +323,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
   // could resolve. React ignores state updates after a real unmount.
 
   const sendMessage = useCallback(
-    async (content: string, attachments?: ChatAttachmentInput[]) => {
+    async (content: string, attachments?: ChatAttachmentInput[], contextPath?: string) => {
       const trimmed = content.trim();
       const hasFiles = Boolean(attachments && attachments.length > 0);
       if ((!trimmed && !hasFiles) || isLoading) return;
@@ -388,7 +369,7 @@ export function useChatbot(options: UseChatbotOptions = {}): UseChatbotReturn {
             messages: apiMessages,
             chatbotType: currentChatbot,
             locale,
-            currentPath: pathname,
+            currentPath: contextPath ?? pathname,
             declinedHandoffs,
             userLocation: geolocation.coords ?? undefined,
             ...(hasFiles ? { attachments } : {}),

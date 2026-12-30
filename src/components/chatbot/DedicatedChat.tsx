@@ -24,6 +24,7 @@ import {
   type ReactNode,
 } from "react";
 import Image from "next/image";
+import { track } from "@vercel/analytics";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -31,7 +32,8 @@ import { useChatbot, blocksToText } from "@/chatbot/use-chatbot";
 import type { ChatAttachmentInput, ChatBlock, ChatMessageTrace } from "@/chatbot/types";
 import { attachmentErrorKey, prepareChatAttachment } from "@/chatbot/client-attachments";
 import { cn } from "@/lib/utils";
-import { takePendingMessage } from "./chat-seed";
+import { guideAskPlacement, isGuideAskSlug } from "@/lib/guide-ask";
+import { takeGuideSearchDraft, takePendingMessage } from "./chat-seed";
 import { LandingContext, type LandingBridge } from "./landing-context";
 import {
   Send,
@@ -424,6 +426,23 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const tGuideAsk = useTranslations("guideAsk");
+  const guideParam = searchParams.get("guide");
+  const from = searchParams.get("from");
+  const guide = theme.chatbotType === "zellija" && isGuideAskSlug(guideParam) ? guideParam : null;
+  const placement = guideAskPlacement(from);
+  const searchDraft = theme.chatbotType === "zellija" && from === "search" && !guide;
+  const guidePath = guide ? `/guides/${guide}` : undefined;
+  const guideQuestion =
+    guide && searchParams.get("draft") !== "0" ? tGuideAsk(`prompts.${guide}`) : null;
+  const isContextDraft = Boolean(guideQuestion || searchDraft);
+  const backHref = guide
+    ? placement === "guide"
+      ? `/guides/${guide}`
+      : `/guides#${guide}`
+    : searchDraft
+      ? "/guides"
+      : backPath;
 
   // Undefined for assistants with no outbound-resources entry (Zellija, and
   // anyone not yet live) — that absence is exactly what hides the "?" button.
@@ -502,6 +521,14 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
     ta.style.height = `${ta.scrollHeight}px`;
   }, [input]);
 
+  useEffect(() => {
+    if (guideQuestion) setInput(guideQuestion);
+    else if (searchDraft) {
+      const draft = takeGuideSearchDraft();
+      if (draft) setInput(draft);
+    }
+  }, [guideQuestion, searchDraft]);
+
   /* Arriving with something already to say, so the visitor sees a real answer
      without typing. The latch (plus the read-once slot) keeps strict mode's
      double mount from sending twice.
@@ -510,7 +537,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
   const autoSentRef = useRef(false);
   useEffect(() => {
     // Wait for the saved thread: the message continues it, or stands down for it.
-    if (!restored || autoSentRef.current) return;
+    if (!restored || autoSentRef.current || isContextDraft) return;
 
     /* A paste handed over by a launch box is an explicit request made a
        moment ago. It sends even when a previous thread was restored — it
@@ -533,7 +560,16 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
     autoSentRef.current = true;
     router.replace(pathname, { scroll: false });
     sendMessage(seed);
-  }, [restored, messages.length, searchParams, pathname, router, sendMessage, theme.chatbotType]);
+  }, [
+    restored,
+    messages.length,
+    searchParams,
+    pathname,
+    router,
+    sendMessage,
+    theme.chatbotType,
+    isContextDraft,
+  ]);
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
@@ -618,7 +654,16 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if ((input.trim() || attachments.length > 0) && !isLoading) {
-      sendMessage(input.trim(), attachments.length > 0 ? attachments : undefined);
+      if (isContextDraft) autoSentRef.current = true;
+      if (guide && guideQuestion) track("guide_ask_send", { guide, placement });
+      if (searchDraft) track("guide_ask_send", { placement: "search" });
+      sendMessage(input.trim(), attachments.length > 0 ? attachments : undefined, guidePath);
+      if (guide && guideQuestion) {
+        router.replace(
+          { pathname, query: { guide, from: placement, draft: "0" } },
+          { scroll: false }
+        );
+      } else if (searchDraft) router.replace(pathname, { scroll: false });
       setInput("");
       setAttachments([]);
       setUploadError(null);
@@ -664,7 +709,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
     }),
     [sendMessage]
   );
-  const showLanding = Boolean(landing) && !hasMessages;
+  const showLanding = Boolean(landing) && !hasMessages && !guide && !searchDraft;
 
   // The landing's textarea is gone once the thread opens, so hand focus on.
   const wasLanding = useRef(showLanding);
@@ -697,7 +742,15 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
               )}
             >
               <div className="mx-auto w-full max-w-3xl flex flex-shrink-0 items-center gap-3 px-4 py-3">
-                <Link href={backPath} className={quietButton} aria-label={t("ui.back")}>
+                <Link
+                  href={backHref}
+                  className={quietButton}
+                  aria-label={
+                    guide
+                      ? tGuideAsk(placement === "guide" ? "backGuide" : "backMap")
+                      : t("ui.back")
+                  }
+                >
                   <ArrowLeft className="h-[18px] w-[18px]" />
                 </Link>
 
@@ -840,7 +893,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                   hasMessages ? "space-y-5" : "flex min-h-full flex-col"
                 )}
               >
-                {!hasMessages && (
+                {!hasMessages && !isContextDraft && (
                   <WelcomeScreen
                     avatar={chatbotConfig.avatar}
                     name={chatbotConfig.name}
@@ -873,7 +926,7 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
                     onDenyHandoff={denyHandoff}
                     onConfirmLocationRequest={confirmLocationRequest}
                     onDenyLocationRequest={denyLocationRequest}
-                    onSelectSuggestion={sendMessage}
+                    onSelectSuggestion={(text) => sendMessage(text, undefined, guidePath)}
                   />
                 ))}
 
@@ -918,6 +971,15 @@ function DedicatedChatInner({ theme, backPath, landing }: DedicatedChatProps) {
             >
               <ViewTransition name="chat-composer">
                 <div className="mx-auto max-w-3xl pointer-events-auto">
+                  {guide && (
+                    <Link
+                      href={`/guides/${guide}`}
+                      className="mb-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs font-semibold text-zellige hover:underline"
+                    >
+                      <BookOpen className="size-3.5" aria-hidden="true" />
+                      {tGuideAsk("context")}
+                    </Link>
+                  )}
                   {attachments.length > 0 && (
                     <div className="mb-2 flex flex-wrap gap-1.5 px-1">
                       {attachments.map((att, idx) => (

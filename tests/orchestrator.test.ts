@@ -69,14 +69,14 @@ afterEach(() => {
 it("grounds an answer, cites the guide, and stops once the follow-ups are out", async () => {
   const log = vi.spyOn(console, "log").mockImplementation(() => {});
   const model = play([
-    [call("citeGuide", { slug: "anmeldung-city-registration" })],
+    [call("citeGuide", { slug: "register-address" })],
     [...text("Bring your passport."), call("suggestFollowUps", { suggestions: ["And after?"] })],
     text("Said twice."),
   ]);
   const response = await ask("What documents do I need for the Anmeldung?");
   const body = await response.text();
 
-  expect(response.headers.get("x-atlas-sources")).toContain("anmeldung-city-registration@20");
+  expect(response.headers.get("x-atlas-sources")).toContain("register-address@20");
   expect(body).toContain("Bring your passport.");
   expect(body).not.toContain("Said twice.");
   expect(JSON.stringify(model.doStreamCalls[0].prompt)).toContain("retrieved-grounding");
@@ -106,7 +106,7 @@ it("gives a contextual guide question the exact localized checklist and official
 
 it("keeps the last step for the answer when the cards came first", async () => {
   vi.spyOn(console, "log").mockImplementation(() => {});
-  const cite = [call("citeGuide", { slug: "anmeldung-city-registration" })];
+  const cite = [call("citeGuide", { slug: "register-address" })];
   const model = play([cite, cite, cite, text("Bring your passport.")]);
   expect(await (await ask("Anmeldung?")).text()).toContain("Bring your passport.");
   expect(model.doStreamCalls.map((step) => step.toolChoice?.type)).toEqual([
@@ -120,7 +120,7 @@ it("keeps the last step for the answer when the cards came first", async () => {
 it("writes a slip from explicitly shared statuses and surfaces a real guide section", async () => {
   const log = vi.spyOn(console, "log").mockImplementation(() => {});
   const model = play([text("Here are the papers to check.")]);
-  const slug = "anmeldung-city-registration";
+  const slug = "register-address";
   const response = await orchestrateChatResponse({
     conversation: [{ role: "user", content: "What documents do I need for the Anmeldung?" }],
     chatbotType: "zellija",
@@ -130,7 +130,7 @@ it("writes a slip from explicitly shared statuses and surfaces a real guide sect
   });
 
   expect(await response.text()).toContain("Here are the papers to check.");
-  expect(response.headers.get("x-atlas-guide-section")).toBe("what-you-need");
+  expect(response.headers.get("x-atlas-guide-section")).toBe("what-is-anmeldung");
   const turn = model.doStreamCalls[0];
   const prompt = JSON.stringify(turn.prompt);
   const slip = prompt.split("<guide-checklist-slip>")[1]?.split("</guide-checklist-slip>")[0];

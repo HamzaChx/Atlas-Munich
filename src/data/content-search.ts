@@ -22,7 +22,7 @@ import { sectionBody } from "@/lib/guide-text";
 import type { CategoryKey, FAQ, Guide } from "@/types";
 import { faqs } from "./faqs";
 import { localizeFaqs } from "./faqs-i18n";
-import { guides } from "./guides";
+import { getChildGuides, guides } from "./guides";
 import { localizeGuides } from "./guides-i18n";
 
 export interface Passage {
@@ -38,6 +38,8 @@ export interface Passage {
   categoryKey?: CategoryKey;
   /** When the guide's facts were last checked. */
   lastVerified?: string;
+  /** Only names the guides that hold the answer, so those come first. */
+  overview?: boolean;
 }
 
 export interface SearchHit extends Passage {
@@ -48,7 +50,7 @@ export interface SearchHit extends Passage {
 /** Below this share of the question, a passage is a coincidence, not a match. */
 export const MIN_COVERAGE = 0.42;
 
-function passagesOfGuide(guide: Guide): Passage[] {
+function passagesOfGuide(guide: Guide, tasks: Guide[]): Passage[] {
   const base = {
     kind: "guide" as const,
     slug: guide.slug,
@@ -69,8 +71,15 @@ function passagesOfGuide(guide: Guide): Passage[] {
     ...base,
     id: guide.slug,
     heading: guide.title,
-    body: [guide.summary, ...updates, ...facts, ...documents].join("\n"),
+    body: [
+      guide.summary,
+      ...tasks.map((task) => `- [${task.title}](/guides/${task.slug})`),
+      ...updates,
+      ...facts,
+      ...documents,
+    ].join("\n"),
     href: path,
+    ...(tasks.length > 0 && { overview: true }),
   });
 
   for (const section of guide.sections) {
@@ -136,7 +145,15 @@ async function buildCorpus(locale: Locale): Promise<Corpus> {
     localizeGuides(guides, locale),
     localizeFaqs(faqs, locale),
   ]);
-  const passages = [...localGuides.flatMap(passagesOfGuide), ...localFaqs.map(passageOfFaq)];
+  /* An overview has no text of its own, so its passage names its task guides. */
+  const tasksOf = (guide: Guide) => {
+    const slugs = getChildGuides(guide.slug).map((child) => child.slug);
+    return localGuides.filter(({ slug }) => slugs.includes(slug));
+  };
+  const passages = [
+    ...localGuides.flatMap((guide) => passagesOfGuide(guide, tasksOf(guide))),
+    ...localFaqs.map(passageOfFaq),
+  ];
   return {
     passages: new Map(passages.map((passage) => [passage.id, passage])),
     index: buildIndex(passages.map(toDocument)),
@@ -180,7 +197,8 @@ export async function searchContent(
   const best = new Map<string, { score: number; coverage: number }>();
 
   for (const language of locales) {
-    for (const { id, score, coverage } of rank(all[language].index, query, { typing })) {
+    for (const { id, score: raw, coverage } of rank(all[language].index, query, { typing })) {
+      const score = all[locale].passages.get(id)?.overview ? raw / 2 : raw;
       const known = best.get(id);
       if (!known || score * coverage > known.score * known.coverage) {
         best.set(id, { score, coverage });

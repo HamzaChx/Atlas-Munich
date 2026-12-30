@@ -22,16 +22,17 @@ export function GuideUpdates({
 }) {
   const t = useTranslations("guidePage");
   const locale = useLocale();
+  const headingId = `guide-updates-${updates[0].id}`;
 
   return (
-    <section aria-labelledby="guide-updates" className={cn("max-w-[42.5rem]", className)}>
+    <section aria-labelledby={headingId} className={cn("max-w-[40rem]", className)}>
       <h2
-        id="guide-updates"
-        className="font-display text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl"
+        id={headingId}
+        className="font-display text-xl font-semibold tracking-[-0.02em] text-zinc-900"
       >
         {t("updates.title")}
       </h2>
-      <dl className="mt-4 divide-y divide-zinc-200">
+      <dl className="mt-2 divide-y divide-border">
         {updates.map((update) => (
           <div key={update.id} className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[9.5rem_1fr]">
             <dt

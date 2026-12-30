@@ -253,7 +253,29 @@
       "stay-after-graduation": "Que dois-je prévoir pour travailler en Allemagne après mon diplôme ?",
       "first-tax-return": "Que dois-je rassembler pour ma première déclaration de revenus en Allemagne ?",
       "letters-contracts-scams": "Comment vérifier qu’un courrier qui me réclame de l’argent est authentique ?",
-      "essential-apps-munich": "Par quoi commencer pour les transports, la banque et le forfait mobile ?"
+      "essential-apps-munich": "Par quoi commencer pour les transports, la banque et le forfait mobile ?",
+      "find-a-room": "Où chercher une chambre à Munich, et à quel prix ?",
+      "rental-application": "Aide-moi à rédiger une courte candidature en allemand pour une chambre.",
+      "rental-viewing-and-scams": "Que vérifier pendant une visite pour éviter une arnaque ?",
+      "rental-contract": "Que vérifier avant de signer un bail ?",
+      "register-address": "Que dois-je apporter pour mon Anmeldung ?",
+      "registration-exceptions": "Que faire si mon propriétaire refuse de signer l’attestation de logement ?",
+      "registration-documents-and-tax-id": "Que faire si mon identifiant fiscal n’est pas arrivé ?",
+      "student-permit-first-application": "Comment préparer ma première demande de titre de séjour étudiant ?",
+      "student-permit-renewal": "Quand renouveler mon titre de séjour étudiant, et avec quels documents ?",
+      "permit-pending-travel": "Puis-je voyager en attendant mon nouveau titre de séjour ?",
+      "student-visa-and-next-steps": "Quel titre de séjour correspond à ma situation, et quelle est la suite ?",
+      "university-enrollment": "Que me faut-il pour terminer mon inscription ?",
+      "student-deutschlandticket": "Comment commander le Deutschlandticket étudiant ?",
+      "university-courses-and-exams": "Comment m’inscrire à mes cours et à mes examens ?",
+      "university-campus-services": "Qui peut m’aider à l’université pour les examens, l’argent ou le stress ?",
+      "werkstudent-application": "Aide-moi à préparer ma candidature à un job de Werkstudent.",
+      "student-work-rules": "Combien d’heures puis-je travailler pendant mes études ?",
+      "student-pay-and-taxes": "Quelles retenues sont faites sur mon salaire étudiant, et pourquoi ?",
+      "public-transport-apps": "Quel billet est le moins cher selon la fréquence de mes trajets ?",
+      "banking-and-transfers": "Que comparer avant d’ouvrir un compte bancaire ?",
+      "mobile-and-communication": "Avec quel forfait mobile commencer ?",
+      "daily-life-apps": "Quelles applications aident pour les courses, les médecins et le courrier en allemand ?"
     }
   },
   "neighborhood": {
@@ -470,11 +492,97 @@
     "searchPlaceholder": "Rechercher dans {category}..."
   },
   "guidePage": {
-    "resources": "Ressources",
+    "journey": {
+      "papers": "Liste des documents",
+      "facts": "L’essentiel",
+      "steps": "Étapes",
+      "done": "Terminé",
+      "confirm": {
+        "register-address": "J’ai déclaré mon adresse",
+        "bank-and-sim": "J’ai un compte bancaire et une carte SIM",
+        "finish-enrolment": "Mon inscription est terminée ou je ne suis pas concerné·e",
+        "apply-permit": "J’ai fait ma demande ou je n’ai pas besoin de titre de séjour",
+        "open-letters": "J’ai vérifié les échéances dans mon courrier",
+        "free-help": "Je sais où demander de l’aide",
+        "do-you-need-one": "Je sais si j’ai besoin d’un titre de séjour",
+        "which-office": "J’ai trouvé le service dont je dépends",
+        "application-process": "J’ai envoyé ma demande",
+        "renewing-permit": "Je sais quand demander le renouvellement",
+        "renewal-papers": "J’ai envoyé ma demande de renouvellement",
+        "while-you-wait": "Je sais quel justificatif utiliser en attendant",
+        "semester-ticket": "J’ai vérifié si j’ai droit à la réduction",
+        "order-ticket": "J’ai commandé mon billet",
+        "keep-discount": "Je sais quand renouveler mon justificatif étudiant",
+        "what-is-werkstudent": "J’ai choisi le type de poste que je cherche",
+        "where-to-find-jobs": "J’ai trouvé des offres qui m’intéressent",
+        "german-application": "J’ai envoyé ma candidature",
+        "job-interview": "J’ai préparé mon entretien",
+        "your-rights": "J’ai vérifié mon contrat",
+        "worth-it": "J’ai vérifié si la déclaration vaut la peine",
+        "must-you-file": "Je sais si je dois faire une déclaration",
+        "deadlines": "J’ai noté ma date limite",
+        "claim-costs": "J’ai indiqué mes frais déductibles",
+        "file-with-elster": "J’ai envoyé ma déclaration"
+      },
+      "next": "Suite · {step}",
+      "question": "De quoi avez-vous besoin ?",
+      "situations": "Toutes les situations",
+      "copy": "Copier l’exemple",
+      "copied": "Exemple copié",
+      "copyFailed": "Sélectionnez l’exemple pour le copier manuellement.",
+      "all": "Tous les sujets",
+      "details": "En savoir plus",
+      "ready": "Documents requis cochés",
+      "find": "Je cherche une chambre ou un appartement",
+      "apply": "Je veux répondre à une annonce",
+      "view": "J’ai une visite prévue",
+      "scam": "On me demande de l’argent ou une pièce d’identité",
+      "lease": "Je vais signer un bail",
+      "keys": "Je vais récupérer les clés",
+      "first": "Je demande mon premier titre de séjour étudiant",
+      "renew": "Je dois renouveler mon titre",
+      "waiting": "J’attends une décision et j’ai besoin d’un justificatif",
+      "travel": "Je dois voyager de toute urgence",
+      "visa": "Je ne sais pas quel titre me concerne",
+      "enrol": "Je suis admis et je dois m’inscrire",
+      "fees": "Je veux vérifier mes frais de scolarité",
+      "ticket": "Je veux le tarif étudiant pour les transports",
+      "courses": "Je dois m’inscrire aux cours ou aux examens",
+      "campus": "Je cherche des conseils ou un endroit pour étudier",
+      "jobs": "Je cherche un emploi étudiant",
+      "cv": "Je prépare ma candidature",
+      "interview": "J’ai un entretien",
+      "hours": "Je veux vérifier mes heures de travail",
+      "pay": "Je veux comprendre ma fiche de paie",
+      "transport": "Je cherche un trajet ou un billet",
+      "bank": "Je veux ouvrir un compte bancaire",
+      "transfer": "J’envoie de l’argent au Maroc",
+      "phone": "Je cherche une carte SIM ou un forfait",
+      "daily": "Je cherche des applis pour les courses, les démarches ou les études"
+    },
+    "anmeldung": {
+      "confirm": {
+        "when-to-register": "J’ai vérifié mon délai",
+        "the-appointment": "J’ai pris rendez-vous",
+        "what-is-anmeldung": "J’ai déclaré mon adresse"
+      },
+      "more": {
+        "when-to-register": "Qui est concerné ?",
+        "what-you-need": "Formulaires et cas particuliers"
+      },
+      "moved": "Je viens d’emménager",
+      "booked": "J’ai un rendez-vous. Que dois-je apporter ?",
+      "missing": "Mon propriétaire n’a pas signé l’attestation",
+      "temporary": "Je suis en logement temporaire",
+      "registered": "J’ai déclaré mon adresse et je cherche mon attestation ou mon numéro fiscal",
+      "when-to-register": "Délai",
+      "the-appointment": "Réserver",
+      "what-you-need": "Papiers",
+      "what-is-anmeldung": "Sur place"
+    },
     "frequentlyAsked": "Questions fréquemment posées",
     "helpfulResources": "Ressources utiles",
     "continueLearning": "Continuer la lecture",
-    "bottomCTAAllGuides": "Tous les guides",
     "shareThisGuide": "Partager ce guide",
     "minRead": "min de lecture",
     "onThisPage": "Sur cette page",
@@ -502,11 +610,6 @@
       "print": "Imprimer la liste",
       "checked": "Vérifié auprès de {source} le {date}"
     },
-    "stepPrompt": {
-      "stuck": "Bloqué à cette étape ?",
-      "ask": "Demander à {name}",
-      "question": "Je lis votre guide « {guide} » et je bloque à cette étape : {step}. Pouvez-vous m'aider ?"
-    },
     "warning": "Attention",
     "updates": {
       "title": "Ce qui change",
@@ -516,20 +619,9 @@
     "fromMorocco": "Depuis le Maroc"
   },
   "footer": {
-    "guides": "Guides",
-    "resources": "Ressources",
-    "community": "Communauté",
-    "rights": "Tous droits réservés.",
     "links": {
-      "halalPlaces": "Lieux halal",
-      "faq": "FAQ",
-      "usefulApps": "Applications utiles",
-      "aboutUs": "À propos",
-      "contribute": "Contribuer",
-      "contact": "Contact",
       "privacy": "Politique de confidentialité",
-      "terms": "Conditions d'utilisation",
-      "aiTools": "Se faire aider"
+      "terms": "Conditions d'utilisation"
     }
   },
   "search": {
@@ -2898,14 +2990,34 @@
     "_expand": "Afficher le contenu de {label}",
     "_collapse": "Masquer le contenu de {label}",
     "find-apartment-munich": {
-      "_": "Trouver un logement",
-      "the-munich-market": "Loyers et limites",
+      "_": "Trouver un logement"
+    },
+    "find-a-room": {
+      "_": "Trouver une chambre",
+      "the-munich-market": "Ce qui est normal",
       "where-to-search": "Où chercher",
-      "wg-vs-private": "WG ou seul",
-      "your-application": "Votre dossier",
-      "viewing-and-deciding": "Visites et arnaques",
-      "your-rental-contract": "Le contrat",
-      "problems-and-help": "Problèmes et aide"
+      "wg-vs-private": "Colocation ou seul",
+      "student-residences": "Résidences étudiantes"
+    },
+    "rental-application": {
+      "_": "Postuler à un logement",
+      "first-message": "Votre premier message",
+      "your-application": "Ce qui est permis",
+      "no-schufa": "Sans dossier SCHUFA"
+    },
+    "rental-viewing-and-scams": {
+      "_": "Visites et arnaques",
+      "viewing-and-deciding": "Pendant la visite",
+      "rental-scam-signs": "Signes d'une arnaque",
+      "when-to-pay": "Quand payer"
+    },
+    "rental-contract": {
+      "_": "Contrat et emménagement",
+      "your-rental-contract": "Lire le contrat",
+      "giving-notice": "Résilier",
+      "rent-brake": "Plafonnement des loyers",
+      "moving-in": "Jour de l'emménagement",
+      "problems-and-help": "Trouver de l'aide"
     },
     "first-30-days-munich": {
       "_": "Vos 30 premiers jours",
@@ -2918,25 +3030,57 @@
       "free-help": "Aide gratuite"
     },
     "anmeldung-city-registration": {
+      "_": "Déclarer son adresse"
+    },
+    "register-address": {
       "_": "Déclarer son adresse",
       "when-to-register": "Quand se déclarer",
       "the-appointment": "Réserver un rendez-vous",
-      "online-option": "Le faire en ligne",
-      "what-you-need": "Quoi apporter",
-      "landlord-refuses": "Propriétaire refuse de signer",
-      "what-is-anmeldung": "Au rendez-vous",
-      "after-registration": "Numéro fiscal et suite"
+      "online-option": "Se déclarer en ligne",
+      "what-you-need": "Documents à apporter",
+      "what-is-anmeldung": "Au rendez-vous"
+    },
+    "registration-exceptions": {
+      "_": "Problèmes d'Anmeldung",
+      "landlord-refuses": "Propriétaire qui refuse",
+      "temporary-housing": "Logement temporaire",
+      "real-address": "Une vraie adresse"
+    },
+    "registration-documents-and-tax-id": {
+      "_": "Certificats, numéro fiscal",
+      "which-document": "Quel papier pour quoi",
+      "meldebescheinigung": "Commander la Meldebescheinigung",
+      "after-registration": "Votre numéro fiscal"
     },
     "residence-permit-students": {
-      "_": "Titre de séjour",
-      "do-you-need-one": "En avez-vous besoin",
+      "_": "Titre de séjour"
+    },
+    "student-permit-first-application": {
+      "_": "Premier titre",
+      "do-you-need-one": "Qui en a besoin",
+      "which-office": "Quel office",
       "documents-needed": "Documents",
-      "proof-of-funds": "Compte bloqué, ressources",
-      "application-process": "La demande",
-      "working-as-student": "Limites de travail",
-      "travel-while-waiting": "Voyager en attendant",
-      "renewing-permit": "Renouveler",
-      "permit-types": "Types de titres"
+      "proof-of-funds": "Preuve de ressources",
+      "application-process": "Demande en ligne"
+    },
+    "student-permit-renewal": {
+      "_": "Renouveler le titre",
+      "renewing-permit": "Quand demander",
+      "renewal-papers": "Documents à jour",
+      "while-you-wait": "Pendant l'attente"
+    },
+    "permit-pending-travel": {
+      "_": "Voyager en attendant",
+      "travel-while-waiting": "Avant de réserver",
+      "which-proof": "Quel papier suffit",
+      "get-fiktionsbescheinigung": "Demander le papier",
+      "urgent-travel": "En cas d'urgence"
+    },
+    "student-visa-and-next-steps": {
+      "_": "Types de titres",
+      "permit-types": "Quel titre",
+      "permit-length": "Combien de temps",
+      "after-your-degree": "Après le diplôme"
     },
     "change-or-leave-studies": {
       "_": "Changer ses études",
@@ -2961,22 +3105,56 @@
       "mental-health": "Déprimé ou seul"
     },
     "student-life-munich": {
-      "_": "Premier semestre",
-      "enrollment-and-id": "Inscription et frais",
-      "tuition": "Frais de scolarité",
-      "semester-ticket": "Abonnement étudiant",
-      "libraries-and-study": "Portails et bibliothèques",
-      "student-services": "Qui vous aide",
-      "academic-culture": "Les études ici"
+      "_": "Premier semestre"
+    },
+    "university-enrollment": {
+      "_": "S'inscrire et payer",
+      "enrol-steps": "Comment s'inscrire",
+      "enrol-tum": "À la TUM",
+      "enrol-lmu": "À la LMU",
+      "enrollment-and-id": "Frais de semestre",
+      "tuition": "Frais de scolarité"
+    },
+    "student-deutschlandticket": {
+      "_": "Abonnement étudiant",
+      "semester-ticket": "Qui y a droit",
+      "order-ticket": "Commander",
+      "keep-discount": "Garder la réduction"
+    },
+    "university-courses-and-exams": {
+      "_": "Cours et examens",
+      "course-portals": "Activer le portail",
+      "exam-registration": "S'inscrire aux examens",
+      "academic-culture": "Comment étudier ici"
+    },
+    "university-campus-services": {
+      "_": "Aide sur le campus",
+      "student-services": "Qui aide pour quoi",
+      "libraries-and-study": "Où étudier",
+      "office-hours": "Écrire aux professeurs"
     },
     "find-werkstudent-job": {
-      "_": "Emplois étudiants",
-      "what-is-werkstudent": "Types d'emplois",
-      "where-to-find-jobs": "Recherche d'emploi",
-      "german-application": "Candidatures",
-      "work-hours-rules": "Heures et visa",
-      "taxes-and-insurance": "Votre fiche de paie",
-      "your-rights": "Vos droits"
+      "_": "Emplois étudiants"
+    },
+    "werkstudent-application": {
+      "_": "Postuler à un emploi",
+      "what-is-werkstudent": "Types d'emploi",
+      "where-to-find-jobs": "Où chercher",
+      "german-application": "Écrire la candidature",
+      "job-interview": "L'entretien",
+      "your-rights": "Contrat et droits"
+    },
+    "student-work-rules": {
+      "_": "Combien travailler",
+      "work-hours-rules": "Deux limites",
+      "working-as-student": "Compter vos jours",
+      "ask-first": "Demander avant"
+    },
+    "student-pay-and-taxes": {
+      "_": "Salaire et impôts",
+      "taxes-and-insurance": "Lire la fiche",
+      "mini-job-or-werkstudent": "Mini-job ou Werkstudent",
+      "tax-refund": "Récupérer l'impôt"
     },
     "stay-after-graduation": {
       "_": "Après le diplôme",
@@ -3006,12 +3184,29 @@
       "leave-munich": "Quitter Munich"
     },
     "essential-apps-munich": {
-      "_": "Applications du quotidien",
-      "transport-apps": "Transports",
-      "banking-apps": "Compte bancaire",
-      "mobile-contracts": "Forfait mobile",
+      "_": "Applications du quotidien"
+    },
+    "public-transport-apps": {
+      "_": "Tickets et transports",
+      "transport-apps": "Quelle appli",
+      "which-ticket": "Quel ticket"
+    },
+    "banking-and-transfers": {
+      "_": "Banque et transferts",
+      "banking-apps": "Choisir une banque",
+      "basic-account": "Si la banque refuse",
+      "send-money-home": "Argent au Maroc"
+    },
+    "mobile-and-communication": {
+      "_": "Téléphone et messages",
+      "mobile-contracts": "Choisir un forfait",
+      "coverage-check": "Vérifier le réseau",
+      "right-channel": "Message, e-mail, lettre"
+    },
+    "daily-life-apps": {
+      "_": "Courses et papiers",
       "food-apps": "Repas et courses",
-      "admin-and-study": "Démarches et santé"
+      "admin-and-study": "Papiers et médecins"
     }
   },
   "meta": {

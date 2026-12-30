@@ -1,4 +1,7 @@
 import { Guide } from "@/types";
+import { figuresIn } from "./facts";
+
+const f = figuresIn("en");
 
 /* How a guide is written, so the next one reads the same:
    - Section titles are tasks and start with a verb.
@@ -15,139 +18,93 @@ export const guides: Guide[] = [
     title: "How to find an apartment",
     metaTitle: "How to find an apartment in Munich",
     summary:
-      "Munich has more people looking than flats to rent. Here is where to search, what to send, what a landlord may ask, and how to avoid losing money to a scam.",
+      "Search, apply, view, sign. Four short guides take you from the first message to the keys, and show you what a scam looks like on the way.",
     categoryKey: "rent-housing",
     tags: ["newcomer", "urgent", "tips"],
     author: "Atlas Munich Team",
-    lastUpdated: "2026-12-23",
+    lastUpdated: "2026-12-29",
     lastVerified: "2026-12-23",
     primarySource: {
       title: "Mietspiegel für München (Landeshauptstadt München)",
       url: "https://stadt.muenchen.de/infos/mietspiegel.html",
     },
-    readingTime: 6,
+    readingTime: 8,
     featured: true,
+    sections: [],
+    relatedSlugs: [
+      "anmeldung-city-registration",
+      "first-30-days-munich",
+      "letters-contracts-scams",
+    ],
+  },
+
+  {
+    slug: "find-a-room",
+    parent: "find-apartment-munich",
+    title: "Find a room or flat",
+    metaTitle: "Find a room or flat in Munich",
+    summary:
+      "What rent costs in Munich, where to look for a room, and why you should apply for a student residence on the same day.",
+    categoryKey: "rent-housing",
+    tags: ["newcomer", "urgent", "tips"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Mietspiegel für München (Landeshauptstadt München)",
+      url: "https://stadt.muenchen.de/infos/mietspiegel.html",
+    },
+    readingTime: 2,
     updates: [
       {
         id: "rent-index-2027",
         text: "The city renews its rent index every two years. The current one is from March 2025, so a new average rent is due in 2027.",
       },
-      {
-        id: "rent-reform",
-        text: "Parliament passed new rules for furnished flats, short-term lets and index rents on 17 December 2026. The Bundesrat still has to vote, and the rules would only cover new contracts.",
-      },
     ],
     sections: [
       {
         id: "the-munich-market",
-        title: "Know what is normal here",
+        title: "Know what rent costs here",
         answer:
-          "The average cold rent is 15.38 euros per square metre, and new listings often ask for more. Start looking two to three months before you move.",
-        content: `**Cold rent (Kaltmiete)** is the rent for the flat alone. **Warm rent (Warmmiete)** adds the running costs (Nebenkosten), such as heating and water. Electricity and internet usually come on top. Compare flats by warm rent.
+          "LMU estimates 700 to 1,000 euros a month for a private room or flat, and 400 to 600 euros for a student residence, running costs included.",
+        content: `**Cold rent (Kaltmiete)** pays for the flat alone. **Warm rent (Warmmiete)** adds the running costs (Nebenkosten), such as heating and water. Electricity and internet usually come on top. Compare places by warm rent.
 
-**The rent brake (Mietpreisbremse)** limits new rents until 31 December 2029. The starting rent may be at most 10 percent above the local reference rent, which you can look up with the city's [free calculator](https://stadt.muenchen.de/infos/mietspiegel.html).
+The average cold rent in Munich is ${f.averageRent} euros per square metre. That figure comes from contracts signed or changed between February 2018 and January 2024, so new listings often ask for more.
 
-The rent brake does not cover:
-
-- flats first rented out after 1 October 2014
-- the first letting after a full modernisation
-- lets for temporary use, and rooms in student residences
-
-If the landlord relies on an exception, they must tell you before you sign.`,
+In our experience two to three months of searching is normal. Start before you move.`,
       },
       {
         id: "where-to-search",
         title: "Search in several places at once",
-        answer:
-          "Set alerts on two or three portals and reply within hours. Apply for a student residence at the same time, because the wait is long.",
+        answer: "Set alerts on two or three portals and answer new listings within hours.",
         content: `- **WG-Gesucht:** the first place to look for a room in a shared flat (WG).
 - **ImmobilienScout24:** the largest portal, for whole flats and furnished lets.
-- **Immowelt and Kleinanzeigen:** more private landlords. On Kleinanzeigen be extra careful.
-- **Notice boards:** university boards often have rooms and sublets first.
-- **Student residences:** the Studierendenwerk has more than 9,000 places at about 400.60 euros a month on average. In your first year you can apply from 15 May for the winter semester and from 15 November for the summer semester.
+- **Immowelt and Kleinanzeigen:** more private landlords. Be extra careful on Kleinanzeigen.
+- **University notice boards** and the Studierendenwerk's own list of private rooms.
 
-**Brokers (Makler):** you only pay if you hired the broker yourself and they took on the flat because of your order. Otherwise the landlord pays. A broker may never ask for money in advance.
+Before you sign for a sublet, ask if you can [register your address](/guides/register-address) there. Your tax ID and your residence permit depend on it.
 
-> Moroccan student groups often have rooms and sublets first. Ask in [our community](/community).`,
+> Moroccan student groups often have rooms and sublets first. Ask in [our community](https://chat.whatsapp.com/BjITbXHnM9Q6xapvC1Q3rX).`,
         subsections: [
           {
             id: "wg-vs-private",
             title: "Shared flat or your own?",
             content: `For most newcomers a **WG** is the easier start. It costs less, many rooms are furnished, and the flatmates choose you, not a company that wants three payslips.
 
-Your **own flat** is easier to get once you have a steady income. A sublet (Zwischenmiete) for a few months is a good first step too, as long as you can register your address there.`,
+Your **own flat** is easier to get once you have a steady income. A sublet (Zwischenmiete) for a few months is a good first step too.`,
           },
         ],
       },
       {
-        id: "your-application",
-        title: "Send a complete application",
-        answer:
-          "Write a short, personal message in German and keep your papers ready as one PDF. Hand over sensitive papers only once the landlord has chosen you.",
-        content: `**In your first message,** say who you are, what you study or work, when you want to move in, how many people will live there, and why this flat. A few German sentences help, even if the rest is in English.
+        id: "student-residences",
+        title: "Apply for a student residence",
+        answer: "Apply as soon as you can and keep searching. The wait is one to seven semesters.",
+        content: `The Studierendenwerk has more than 9,000 places, at about ${f.residenceRent} euros a month on average.
 
-**What a landlord may ask, and when:**
+In your first year you can apply early:
 
-| Paper | When |
-| --- | --- |
-| Self-disclosure form (Selbstauskunft) | When you want the flat |
-| Proof of income | Once they have chosen you |
-| Credit report made for landlords | Once they have chosen you |
-| Your ID | To look at, not to copy |
-
-You can leave out questions about nationality, pregnancy, criminal record or your previous landlord. Answer the allowed questions truthfully.
-
-**No SCHUFA record yet?** SCHUFA is a private credit agency, and it knows nothing about you when you arrive. Say so, and show a bank statement, a payslip or a scholarship letter instead. Black out what the landlord does not need. They may not demand your free SCHUFA data copy.`,
-        warning:
-          "Do not send a copy of your passport to someone you have not met. Scammers use copies to steal identities.",
-      },
-      {
-        id: "viewing-and-deciding",
-        title: "View the flat before you pay",
-        answer:
-          "Pay nothing until you have seen the flat in person and signed the contract. The deposit is only due when the tenancy starts.",
-        content: `**At the viewing, check:**
-
-- windows, heating, water pressure, damp or mould
-- which furniture and appliances stay
-- the warm rent, the deposit, and what the running costs include
-- whether you can register your address there
-
-**Signs of a scam:**
-
-- the owner is "abroad" and will post you the keys
-- the rent is far too low for the area
-- you are asked for a deposit, a "reservation fee" or a passport copy before a viewing
-- someone pushes you to pay today
-
-If you are still abroad, a video call is a good first look, but it is not a viewing. Book a temporary place first and decide when you are here.`,
-        warning:
-          "If you have already paid a scammer, call your bank at once, tell the portal, and [report it to the police online](https://portal.onlinewache.polizei.de/de/by/).",
-      },
-      {
-        id: "your-rental-contract",
-        title: "Read the contract before you sign",
-        answer:
-          "Check four things: the warm rent, the deposit, the notice period, and whether the contract ends on a fixed date.",
-        content: `- **Deposit (Kaution):** at most three months of cold rent. You can pay it in three monthly instalments, the first when the tenancy starts. You get it back after you move out, minus justified claims.
-- **Notice period:** about three months for an open-ended contract. Your letter must arrive by the third working day of a month to count for that month.
-- **How to give notice:** on paper, with your signature. Email and WhatsApp do not count.
-- **Fixed-term contract:** you usually cannot leave early, so ask what happens if you have to.
-
-When you get the keys, write down every scratch in a handover record (Übergabeprotokoll) and take photos. In our experience this is what saves your deposit later.
-
-Ask for the landlord's move-in confirmation (Wohnungsgeberbestätigung) on the same day. You need it to [register your address](/guides/anmeldung-city-registration) within two weeks.`,
-      },
-      {
-        id: "problems-and-help",
-        title: "Get help if something goes wrong",
-        answer:
-          "The city's rental advice service is free. Ask there before you pay a claim you do not understand or give up your deposit.",
-        content: `- **City rental advice (Mietberatung):** free, for flats in Munich. Franziskanerstraße 8, phone 089 233-40200.
-- **Tenants' association (Mieterverein München):** 120 euros a year for at least two years, including legal advice.
-- **Studierendenwerk legal advice:** free for students, by phone.
-
-**The yearly bill for running costs** must reach you within 12 months of the end of the billing period. After that the landlord usually cannot ask for more money. You then have 12 months to object.`,
+- from 15 May for the winter semester
+- from 15 November for the summer semester`,
       },
     ],
     resources: [
@@ -173,11 +130,113 @@ Ask for the landlord's move-in confirmation (Wohnungsgeberbestätigung) on the s
         description: "Prices, waiting times and the application",
       },
       {
-        id: "res-apartment-5",
-        title: "City rental advice (Mietberatung)",
-        url: "https://stadt.muenchen.de/service/info/mietberatung/1074551/n0/",
+        id: "res-room-private",
+        title: "Studierendenwerk private rooms",
+        url: "https://www.studierendenwerk-muenchen-oberbayern.de/en/accommodation/private-accommodation-service/search-for-a-room-flat/",
         type: "official",
-        description: "Free advice for tenants in Munich, in German",
+        description: "Rooms and flats from private landlords, for students",
+      },
+    ],
+    /* Read on 2026-12-29: the city's Mietspiegel page, the Studierendenwerk's
+       accommodation pages (places, average rent, waiting time, application
+       dates), LMU's page on living costs (undated).
+       From 2026-12-23: WoVermittG § 2. */
+    dossier: {
+      facts: [
+        {
+          id: "average-rent",
+          kind: "money",
+          value: `The average cold rent is ${f.averageRent} euros per square metre. New listings often ask for more.`,
+        },
+        {
+          id: "residence-wait",
+          kind: "duration",
+          value: "One to seven semesters for a place in a student residence.",
+        },
+        {
+          id: "can-register",
+          kind: "rule",
+          value: "Ask before you sign if you can register your address there.",
+        },
+      ],
+      documents: [],
+      action: {
+        title: "Apply for a student residence",
+        url: "https://www.studierendenwerk-muenchen-oberbayern.de/en/accommodation/application/",
+      },
+    },
+    relatedSlugs: ["rental-application", "rental-viewing-and-scams", "first-30-days-munich"],
+  },
+
+  {
+    slug: "rental-application",
+    parent: "find-apartment-munich",
+    title: "Apply for a room or flat",
+    metaTitle: "Apply for a room or flat in Munich",
+    summary:
+      "A first message you can adapt, the papers to keep ready, and what a landlord may ask for at each stage.",
+    categoryKey: "rent-housing",
+    tags: ["newcomer", "documents", "tips"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Orientierungshilfe Selbstauskünfte (Datenschutzkonferenz)",
+      url: "https://datenschutzkonferenz-online.de/media/oh/OH_Einholung_von_Selbstauskuenften_Mietinteressenten_V2.pdf",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "first-message",
+        title: "Write a short first message",
+        answer:
+          "Five or six sentences in German are enough: who you are, what you do, when you want to move in, for how long, and why this place.",
+        content: `Here is an example for a room in a shared flat:
+
+*Hallo Lena, ich bin Salma, 22, und beginne im April mein Informatikstudium an der TUM. Ich suche ab dem 1. April ein Zimmer für mindestens ein Jahr. Dass ihr sonntags zusammen kocht, klingt nach der WG, die ich suche. Ich rauche nicht und kann jederzeit zur Besichtigung oder zu einem Videoanruf kommen. Viele Grüße, Salma*
+
+Salma gives her course, her date and how long she wants to stay, and she picks up one detail from the ad. That detail shows she read it. For a whole flat, add how many people will move in.
+
+Our housing assistant [Riad](/chat/housing) can help you write your own.`,
+      },
+      {
+        id: "your-application",
+        title: "Send papers only when they are due",
+        answer:
+          "Keep your papers ready as one PDF, but hand over proof of income only once the landlord has chosen you.",
+        content: `Germany's data protection authorities split it into three stages:
+
+| Stage | What a landlord may ask for |
+| --- | --- |
+| At the viewing | Your name and contact details. They may look at your ID but not copy it. |
+| You say you want the flat | How many people will move in, your job and employer, your net income, an open insolvency |
+| They have chosen you | Proof of income, and a credit report made for landlords |
+
+You can leave out questions about nationality, religion, pregnancy, marriage plans, your criminal record or your previous landlord. Answer the allowed questions truthfully.
+
+In our experience many landlords ask for everything at once. You can reply that you will gladly send proof of income as soon as they decide for you.`,
+        warning:
+          "Do not send a copy of your passport to someone you have not met. Scammers use copies to steal identities.",
+      },
+      {
+        id: "no-schufa",
+        title: "Explain a missing SCHUFA record",
+        answer:
+          "Say that you are new in Germany, and offer a bank statement, a payslip or a scholarship letter instead.",
+        content: `SCHUFA is a private credit agency. When you arrive it knows nothing about you, and that is normal.
+
+Black out what the landlord does not need, for example your other payments on a bank statement.
+
+SCHUFA must give you a free copy of your data (Datenkopie). It is meant for you and contains more than a landlord should see, so they may not demand it.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-application-dsk",
+        title: "What landlords may ask (DSK)",
+        url: "https://datenschutzkonferenz-online.de/media/oh/OH_Einholung_von_Selbstauskuenften_Mietinteressenten_V2.pdf",
+        type: "official",
+        description: "Guidance by the data protection authorities, in German",
       },
       {
         id: "res-apartment-4",
@@ -187,34 +246,18 @@ Ask for the landlord's move-in confirmation (Wohnungsgeberbestätigung) on the s
         description: "See what SCHUFA has stored about you (Art. 15 GDPR)",
       },
     ],
-    /* Checked on 2026-12-23: the city's Mietspiegel and Mietberatung pages,
-       BGB §§ 549, 551, 556, 556d-556g, 573c, WoVermittG § 2, Studierendenwerk
-       (places, average rent, application dates), Mieterverein München. The
-       list of what a landlord may ask follows the DSK guidance on tenant
-       self-disclosure (V2.0, Jan 2026), read on 2026-11-21. */
+    /* Read on 2026-12-29: the data protection authorities' guidance on tenant
+       self-disclosure (DSK, version 2.0, January 2026), which sets the three
+       stages in the table. The message is our own example. */
     dossier: {
       documentsMode: "prepare",
       facts: [
         {
-          id: "no-prepayment",
+          id: "stages",
           kind: "rule",
-          value: "Pay nothing before you have seen the flat in person and signed the contract.",
+          value: "Proof of income is due only once the landlord has chosen you.",
         },
-        {
-          id: "deposit",
-          kind: "money",
-          value: "The deposit is at most three months of cold rent, payable in three instalments.",
-        },
-        {
-          id: "broker-fee",
-          kind: "rule",
-          value: "You only pay a broker if you hired them yourself.",
-        },
-        {
-          id: "registration",
-          kind: "deadline",
-          value: "Register your address within two weeks of moving in.",
-        },
+        { id: "id-copy", kind: "rule", value: "A landlord may look at your ID but not copy it." },
       ],
       documents: [
         {
@@ -250,11 +293,257 @@ Ask for the landlord's move-in confirmation (Wohnungsgeberbestätigung) on the s
         },
       ],
     },
-    relatedSlugs: [
-      "anmeldung-city-registration",
-      "first-30-days-munich",
-      "letters-contracts-scams",
+    relatedSlugs: ["rental-viewing-and-scams", "rental-contract"],
+  },
+
+  {
+    slug: "rental-viewing-and-scams",
+    parent: "find-apartment-munich",
+    title: "View a flat and avoid scams",
+    metaTitle: "View a flat in Munich and avoid scams",
+    summary:
+      "What to check at the viewing, when you have to pay, and the signs that a listing is fake.",
+    categoryKey: "rent-housing",
+    tags: ["newcomer", "urgent", "tips"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "§ 551 BGB, the deposit (Federal Ministry of Justice)",
+      url: "https://www.gesetze-im-internet.de/bgb/__551.html",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "viewing-and-deciding",
+        title: "Check the flat in person",
+        answer:
+          "See the flat before you decide. A video call is a good first look, but it does not replace a viewing.",
+        content: `**Check:**
+
+- windows, heating, water pressure, damp or mould
+- which furniture and appliances stay
+- the warm rent, the deposit, and what the running costs include
+- if you can register your address there
+
+If you are still abroad, book a temporary place first and decide when you are here.`,
+      },
+      {
+        id: "rental-scam-signs",
+        title: "Know the signs of a scam",
+        answer:
+          "Stop as soon as someone wants money or a copy of your passport before you have seen the flat.",
+        content: `- The owner is "abroad" and will post you the keys.
+- The rent is far too low for the area.
+- You are asked for a deposit or a "reservation fee" before a viewing.
+- Someone pushes you to pay today.
+
+Look the address up on a map and search for the photos online. Fake listings often copy both from somewhere else.`,
+        warning:
+          "If you have already paid a scammer, call your bank at once, tell the portal, and [report it to the police online](https://portal.onlinewache.polizei.de/de/by/).",
+      },
+      {
+        id: "when-to-pay",
+        title: "Know when money is due",
+        answer:
+          "Pay nothing until you have seen the flat and signed the contract. The deposit is only due when the tenancy starts.",
+        content: `| Payment | When |
+| --- | --- |
+| Fee to view or "reserve" a flat | Do not pay it |
+| First third of the deposit | When the tenancy starts |
+| The rest of the deposit | With the next two monthly rents |
+| Broker (Makler) | Only if you hired them yourself, and only after you have signed |
+
+The whole deposit (Kaution) is at most three months of cold rent.
+
+If the landlord hired the broker, the landlord pays. A broker may never ask for money in advance.`,
+      },
     ],
+    resources: [
+      {
+        id: "res-viewing-police",
+        title: "Report a crime online (Bavarian police)",
+        url: "https://portal.onlinewache.polizei.de/de/by/",
+        type: "official",
+        description: "For fake listings and money you have already sent",
+      },
+      {
+        id: "res-apartment-5",
+        title: "City rental advice (Mietberatung)",
+        url: "https://stadt.muenchen.de/service/info/mietberatung/1074551/n0/",
+        type: "official",
+        description: "Free advice for tenants in Munich, in German",
+      },
+    ],
+    /* Checked on 2026-12-23: BGB § 551 (deposit and instalments), WoVermittG
+       § 2 (broker fee, no advance). The warning signs are our experience. */
+    dossier: {
+      facts: [
+        {
+          id: "no-prepayment",
+          kind: "rule",
+          value: "Pay nothing before you have seen the flat in person and signed the contract.",
+        },
+        {
+          id: "deposit",
+          kind: "money",
+          value: "The deposit is at most three months of cold rent, payable in three instalments.",
+        },
+        {
+          id: "broker-fee",
+          kind: "rule",
+          value: "You only pay a broker if you hired them yourself.",
+        },
+      ],
+      documents: [],
+    },
+    relatedSlugs: ["rental-contract", "letters-contracts-scams", "rental-application"],
+  },
+
+  {
+    slug: "rental-contract",
+    parent: "find-apartment-munich",
+    title: "Sign the contract and move in",
+    metaTitle: "Sign a rental contract in Munich and move in",
+    summary:
+      "What to read before you sign, how the rent brake works, what to do on the day you get the keys, and who helps when something goes wrong.",
+    categoryKey: "rent-housing",
+    tags: ["newcomer", "documents", "tips"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "§ 573c BGB, notice periods (Federal Ministry of Justice)",
+      url: "https://www.gesetze-im-internet.de/bgb/__573c.html",
+    },
+    readingTime: 2,
+    updates: [
+      {
+        id: "rent-reform",
+        text: "Parliament passed new rules for furnished flats, short-term lets and index rents on 17 December 2026. The Bundesrat still has to vote, and the rules would only cover new contracts.",
+      },
+    ],
+    sections: [
+      {
+        id: "your-rental-contract",
+        title: "Read the contract before you sign",
+        answer:
+          "Check four things: the warm rent, the deposit, the notice period, and if the contract ends on a fixed date.",
+        content: `The deposit (Kaution) is at most three months of cold rent. You can pay it in three monthly instalments, the first when the tenancy starts. You get it back after you move out, minus justified claims.
+
+A fixed-term contract usually cannot be ended early, so ask what happens if you have to leave.`,
+        subsections: [
+          {
+            id: "giving-notice",
+            title: "How to give notice",
+            content: `Send a letter on paper with your signature. Email and WhatsApp do not count.
+
+| Your contract | Notice |
+| --- | --- |
+| Open-ended | About three months. The letter must arrive by the third working day of a month for that month to count. |
+| Furnished room in the landlord's own flat | The letter must arrive by the 15th, and you leave at the end of that month. |
+| Fixed-term | Usually no early exit |`,
+          },
+        ],
+      },
+      {
+        id: "rent-brake",
+        title: "Check the rent",
+        answer:
+          "A starting rent may be at most 10 percent above the local reference rent, but there are many exceptions. Get free advice before you complain.",
+        content: `Work out the reference rent with the city's [free calculator](https://2025.mietspiegel-muenchen.de/). The rent brake (Mietpreisbremse) applies until 31 December 2029.
+
+It does not cover:
+
+- flats first rented out after 1 October 2014
+- the first letting after a full modernisation
+- lets for temporary use, and places in student residences
+- furnished rooms in the landlord's own home
+
+The rent may also be higher if the previous tenant already paid more, or if the flat was modernised in the last three years. The landlord must tell you about such a reason in writing before you sign.
+
+If the rent is still too high, complain in writing. An email is enough. If you do so within 30 months of moving in, you can claim back what you overpaid from the start. After that, only later rent counts.`,
+      },
+      {
+        id: "moving-in",
+        title: "Record everything on the day you get the keys",
+        answer:
+          "Write down every scratch and all meter readings, take photos, and have both sides sign.",
+        content: `This handover record (Übergabeprotokoll) is, in our experience, what saves your deposit later.
+
+Ask for the landlord's move-in confirmation (Wohnungsgeberbestätigung) on the same day. You need it to [register your address](/guides/register-address) within two weeks.`,
+      },
+      {
+        id: "problems-and-help",
+        title: "Get help if something goes wrong",
+        answer:
+          "The city's rental advice is free. Ask there before you pay a claim you do not understand or give up your deposit.",
+        content: `- **City rental advice (Mietberatung):** free, for flats in Munich. Franziskanerstraße 8, phone 089 233-40200.
+- **Tenants' association (Mieterverein München):** 120 euros a year for at least two years, including legal advice.
+- **Studierendenwerk legal advice:** free for students, by phone.
+
+**The yearly bill for running costs** must reach you within 12 months of the end of the billing period. After that the landlord usually cannot ask for more money. You then have 12 months to object.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-apartment-5",
+        title: "City rental advice (Mietberatung)",
+        url: "https://stadt.muenchen.de/service/info/mietberatung/1074551/n0/",
+        type: "official",
+        description: "Free advice for tenants in Munich, in German",
+      },
+      {
+        id: "res-contract-calculator",
+        title: "Rent index calculator (Mietspiegel 2025)",
+        url: "https://2025.mietspiegel-muenchen.de/",
+        type: "official",
+        description: "The local reference rent for your flat, in German",
+      },
+    ],
+    /* Read on 2026-12-29: BGB §§ 549, 556e, 556f, 556g, 573c. From
+       2026-12-23: BGB §§ 551, 556, 556d, 568, the city's Mietberatung page,
+       Mieterverein München. The rent brake has more exceptions than fit here,
+       so the guide sends readers to the free advice before they complain. */
+    dossier: {
+      documentsMode: "prepare",
+      facts: [
+        {
+          id: "deposit",
+          kind: "money",
+          value: "The deposit is at most three months of cold rent, payable in three instalments.",
+        },
+        {
+          id: "notice",
+          kind: "deadline",
+          value: "Notice for an open-ended contract is about three months, by signed letter.",
+        },
+        {
+          id: "registration",
+          kind: "deadline",
+          value: "Register your address within two weeks of moving in.",
+        },
+      ],
+      documents: [
+        {
+          id: "signed-contract",
+          label: "Contract signed by both sides",
+          note: "Keep your own copy.",
+        },
+        {
+          id: "handover-record",
+          label: "Handover record (Übergabeprotokoll)",
+          note: "Signed, with meter readings and the number of keys.",
+        },
+        { id: "photos", label: "Photos of every room", note: "Taken on the day you get the keys." },
+        {
+          id: "landlord-confirmation",
+          label: "Move-in confirmation (Wohnungsgeberbestätigung)",
+          note: "You need it for your Anmeldung.",
+        },
+      ],
+    },
+    relatedSlugs: ["register-address", "rental-viewing-and-scams", "letters-contracts-scams"],
   },
 
   // ─── KVR & RESIDENCE ─────────────────────────────────────────────────────────
@@ -267,7 +556,7 @@ Ask for the landlord's move-in confirmation (Wohnungsgeberbestätigung) on the s
     categoryKey: "kvr-residence",
     tags: ["newcomer", "urgent", "documents", "time-sensitive"],
     author: "Atlas Munich Team",
-    lastUpdated: "2026-12-23",
+    lastUpdated: "2026-12-29",
     lastVerified: "2026-12-23",
     primarySource: {
       title: "Welcome Center (Landeshauptstadt München)",
@@ -299,7 +588,7 @@ Ask for the landlord's move-in confirmation (Wohnungsgeberbestätigung) on the s
 4. Keep the registration confirmation you receive. Banks and offices will ask for it.
 5. Put your full name on the mailbox the same day. Your next papers come by post.
 
-The details are in our [Anmeldung guide](/guides/anmeldung-city-registration).`,
+The details are in our [Anmeldung guide](/guides/register-address). If you live outside the city, for example in Garching, you register in your own town.`,
         warning: "Registering late can cost you a fine of up to 1,000 euros.",
       },
       {
@@ -311,7 +600,7 @@ The details are in our [Anmeldung guide](/guides/anmeldung-city-registration).`,
 - **Bank account:** many banks ask for your registration confirmation. Anyone legally in the EU can ask for a basic account (Basiskonto), even without a fixed address.
 - **Blocked account:** give the provider your new IBAN, so the monthly amount can be paid out.
 
-More in our guide to [everyday apps and banking](/guides/essential-apps-munich).`,
+More in our guides to [bank accounts](/guides/banking-and-transfers) and [SIM cards](/guides/mobile-and-communication).`,
       },
       {
         id: "finish-enrolment",
@@ -323,7 +612,7 @@ More in our guide to [everyday apps and banking](/guides/essential-apps-munich).
 3. Upload or hand in the papers your admission letter lists.
 4. Download your enrolment certificate. You need it for the student ticket and your residence permit.
 
-You do not have to wait for your Anmeldung to enrol. See [your first semester](/guides/student-life-munich).`,
+You do not have to wait for your Anmeldung to enrol. See [how to enrol](/guides/university-enrollment).`,
       },
       {
         id: "apply-permit",
@@ -334,7 +623,7 @@ You do not have to wait for your Anmeldung to enrol. See [your first semester](/
 
 Save the confirmation page as a PDF as soon as you have sent the form. It is your proof for your employer and other offices.
 
-EU citizens skip this step. Everyone else finds the papers and costs in our [residence permit guide](/guides/residence-permit-students).`,
+EU citizens skip this step. Everyone else finds the papers, the costs and the right office for their address in our [residence permit guide](/guides/student-permit-first-application).`,
         warning:
           "If your visa expires before you apply, you lose this protection and your stay may no longer be legal.",
       },
@@ -449,8 +738,9 @@ Call or write before you go, and ask which languages they offer.`,
       },
     },
     relatedSlugs: [
-      "anmeldung-city-registration",
-      "residence-permit-students",
+      "register-address",
+      "student-permit-first-application",
+      "find-a-room",
       "letters-contracts-scams",
     ],
   },
@@ -460,18 +750,44 @@ Call or write before you go, and ask which languages they offer.`,
     title: "How to complete your Anmeldung",
     metaTitle: "How to complete your Anmeldung in Munich",
     summary:
-      "The Anmeldung registers your home address with the city. It is free, it is the law, and your tax ID, bank account and residence permit wait for it.",
+      "The Anmeldung registers your home address with the city. It is free and required by law, and your tax ID, bank account and residence permit wait for it.",
     categoryKey: "kvr-residence",
     tags: ["newcomer", "urgent", "documents", "official"],
     author: "Atlas Munich Team",
-    lastUpdated: "2026-12-23",
+    lastUpdated: "2026-12-29",
     lastVerified: "2026-12-23",
     primarySource: {
       title: "Wohnsitzanmeldung (Landeshauptstadt München)",
       url: "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0/",
     },
-    readingTime: 4,
+    readingTime: 6,
     featured: true,
+    sections: [],
+    relatedSlugs: [
+      "first-30-days-munich",
+      "residence-permit-students",
+      "find-apartment-munich",
+      "letters-contracts-scams",
+    ],
+  },
+
+  {
+    slug: "register-address",
+    parent: "anmeldung-city-registration",
+    title: "Register your address (Anmeldung)",
+    metaTitle: "Register your address in Munich (Anmeldung)",
+    summary:
+      "When you have to register, how to get an appointment, and the two papers you need to bring.",
+    categoryKey: "kvr-residence",
+    tags: ["newcomer", "urgent", "documents", "official"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Wohnsitzanmeldung (Landeshauptstadt München)",
+      url: "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0/",
+    },
+    readingTime: 2,
     ordered: true,
     sections: [
       {
@@ -479,13 +795,11 @@ Call or write before you go, and ask which languages they offer.`,
         title: "Check when you must register",
         answer:
           "Register within 14 days after you move in. You cannot do it before, because the city does not accept a future date.",
-        content: `This also applies when you move within Munich, even to another floor of the same building.
+        content: `This covers rooms, flats and sublets. It also applies when you move within Munich, even to another floor of the same building.
 
-**It counts as moving in** if you rent a room, a flat or a sublet and live there.
+**If you live outside the city,** register in your own town. Garching, for example, has [its own office](https://www.garching.de/verwaltung-politik/verwaltung/online-terminbuchung-einwohnermeldeamt).
 
-**It does not count** if you stay in a hotel or hostel. If you are not registered anywhere in Germany, you only have to register once such a stay goes beyond three months.
-
-**Two exceptions for short stays:** if you are already registered in Germany, you can use a second flat for up to six months without registering. If you normally live abroad and are only here for a while, you must register after three months. If you came to study or work here, register within the 14 days.`,
+You are in a hotel, or only here for a short stay? See [special cases](/guides/registration-exceptions).`,
         warning: "Registering late can be fined with up to 1,000 euros.",
       },
       {
@@ -495,20 +809,14 @@ Call or write before you go, and ask which languages they offer.`,
           "Book online at stadt.muenchen.de. You can choose any of the six Bürgerbüros, and none of them takes walk-ins.",
         content: `The six offices are Orleansplatz, Leonrodstraße, Scheidplatz, Forstenrieder Allee, Pasing and Ruppertstraße.
 
-If nothing is free within your 14 days:
-
-1. Book the earliest slot you see, at any office.
-2. Keep a screenshot that shows you tried in time.
-3. Check again in the morning. In our experience cancelled slots come back then.
-
-Slots are hardest to get around the start of the semesters in October and April.`,
+If nothing is free within your 14 days, book the earliest slot at any office. Keep a screenshot that shows you tried in time, and look again later for cancelled slots. In our experience October and April are the hardest months.`,
         subsections: [
           {
             id: "online-option",
             title: "Register online instead",
             content: `This works if you are **moving within Germany** and have a German ID card or an eID card for EU citizens with the online function switched on. It is free at [wohnsitzanmeldung.gov.de](https://wohnsitzanmeldung.gov.de).
 
-If you arrive from abroad with a passport, you have to go in person.`,
+If you arrive from abroad with a passport, go in person.`,
           },
         ],
       },
@@ -516,21 +824,12 @@ If you arrive from abroad with a passport, you have to go in person.`,
         id: "what-you-need",
         title: "Bring these papers",
         answer:
-          "You need two things: a valid passport or ID for every person, and the landlord's move-in confirmation. Bring originals.",
-        content: `**Wohnungsgeberbestätigung.** Whoever gives you the flat must sign it within two weeks of your move. Use the [city's form](https://stadt.muenchen.de/dms/Home/Stadtverwaltung/Kreisverwaltungsreferat/fachspezifisch/HA-II/Buergerbuero/Dokumente/Wohnungsgeberbestaetigung_Internet). Your rental contract does not replace it.
+          "Bring the original passport or ID of every person, and the landlord's move-in confirmation. Your rental contract does not replace it.",
+        content: `**Wohnungsgeberbestätigung.** Whoever gives you the flat must sign it within two weeks of your move. Use the [city's form](https://stadt.muenchen.de/dms/Home/Stadtverwaltung/Kreisverwaltungsreferat/fachspezifisch/HA-II/Buergerbuero/Dokumente/Wohnungsgeberbestaetigung_Internet). If they do not sign, [register anyway](/guides/registration-exceptions).
 
-**The registration form (Meldeschein).** Optional, but filling it in at home saves time.
+**The registration form (Meldeschein)** is optional, but filling it in at home saves time.
 
 Family members who move in together can use one form, and one of them can go for all. Flatmates each go for themselves. Someone else can go for you with a signed power of attorney (Vollmacht), their own ID and your original ID.`,
-        subsections: [
-          {
-            id: "landlord-refuses",
-            title: "If the landlord does not sign",
-            content: `Do not wait for them. Fill in the city's declaration on the missing confirmation (Erklärung zur fehlenden Wohnungsgeberbestätigung), register with it, and hand in the confirmation later. The law obliges the landlord to give it to you.`,
-          },
-        ],
-        warning:
-          "Never register at an address where you do not live. Offering a fake address can be fined with up to 50,000 euros.",
       },
       {
         id: "what-is-anmeldung",
@@ -541,20 +840,7 @@ Family members who move in together can use one form, and one of them can go for
 
 The forms are in German. In our experience staff help even if your German is limited, and you can bring a friend.
 
-If someone later asks for a **Meldebescheinigung**, that is a separate certificate. As a PDF it is free through the city's online service. On paper it costs 5 euros.`,
-      },
-      {
-        id: "after-registration",
-        title: "Wait for your tax ID",
-        answer:
-          "After your first registration in Germany, your tax ID comes by post in about two to four weeks. You keep the same number for life.",
-        content: `- **Put your full name on the mailbox.** Without it the letter goes back.
-- **Tell your employer** if you start work before it arrives. They need it for your first payslip.
-- **If it does not come,** ask the Federal Central Tax Office (BZSt) to send it again through its online form.
-
-Now you can open a bank account and [apply for your residence permit](/guides/residence-permit-students). A letter about the [broadcasting fee](/guides/letters-contracts-scams) will follow too. It is real, so answer it.
-
-When you move again, register the new address within 14 days. You only deregister if you leave Germany.`,
+**Next:** your [tax ID](/guides/registration-documents-and-tax-id) comes by post, and you can now [apply for your residence permit](/guides/student-permit-first-application).`,
       },
     ],
     resources: [
@@ -572,11 +858,18 @@ When you move again, register the new address within 14 days. You only deregiste
         type: "document",
         description: "For your landlord to sign",
       },
+      {
+        id: "res-register-garching",
+        title: "Register in Garching",
+        url: "https://www.garching.de/verwaltung-politik/verwaltung/online-terminbuchung-einwohnermeldeamt",
+        type: "official",
+        description: "Appointments at the town's own office, in German",
+      },
     ],
-    /* Checked on 2026-12-23: the city's Wohnsitzanmeldung page (deadline,
-       exceptions, papers, fees), BMG §§ 17, 19, 27, 29, 54 and
-       wohnsitzanmeldung.gov.de. That service names the German ID and the eID
-       card but not the electronic residence permit, so neither do we. */
+    /* Read on 2026-12-29: the city's Wohnsitzanmeldung page, BMG §§ 27, 29,
+       wohnsitzanmeldung.gov.de, Garching's booking page. From 2026-12-23: BMG
+       §§ 17, 19, 54 and the fees. The online service names the German ID and the
+       eID card but not the electronic residence permit, so neither do we. */
     dossier: {
       documentsMode: "bring",
       facts: [
@@ -632,11 +925,236 @@ When you move again, register the new address within 14 days. You only deregiste
       },
     },
     relatedSlugs: [
-      "first-30-days-munich",
-      "residence-permit-students",
-      "find-apartment-munich",
-      "letters-contracts-scams",
+      "registration-exceptions",
+      "registration-documents-and-tax-id",
+      "student-permit-first-application",
     ],
+  },
+
+  {
+    slug: "registration-exceptions",
+    parent: "anmeldung-city-registration",
+    title: "Solve problems with your Anmeldung",
+    metaTitle: "Solve problems with your Anmeldung in Munich",
+    summary:
+      "What to do if the landlord does not sign, if you only have a temporary place, or if someone offers you an address for money.",
+    categoryKey: "kvr-residence",
+    tags: ["newcomer", "urgent", "official"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-29",
+    primarySource: {
+      title: "§ 27 BMG, exceptions (Federal Ministry of Justice)",
+      url: "https://www.gesetze-im-internet.de/bmg/__27.html",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "landlord-refuses",
+        title: "If the landlord does not sign",
+        answer:
+          "Register anyway. Bring the city's declaration on the missing confirmation, then hand in the signed one within two weeks.",
+        content: `The law obliges the landlord to give you the confirmation. The owner, the property manager or the main tenant you rent from can sign it.
+
+1. Ask for it in writing and keep the messages.
+2. Fill in the city's [declaration](https://stadt.muenchen.de/dam/jcr%3A5ea6de2a-7d01-4b34-8902-63b853914c17/Erklaerung_fehlende_WGB.pdf) (Erklärung zur fehlenden Wohnungsgeberbestätigung) and take it to your appointment.
+3. Send the signed confirmation within two weeks, through the [contact form](https://service.muenchen.de/intelliform/forms/01/02/02/buergerbuero_kontakt/index) or by post.
+4. If the landlord still refuses, tell the office. A landlord who does not sign can be fined with up to 1,000 euros.`,
+        warning:
+          "Do not let the two weeks pass in silence. If you send nothing and do not get in touch, the city can start proceedings against you.",
+      },
+      {
+        id: "temporary-housing",
+        title: "If you only have a temporary place",
+        answer:
+          "A sublet counts as moving in, even for a few months. A hotel or a hostel does not at first.",
+        content: `| Your situation | Register |
+| --- | --- |
+| You came to study or work and rent a room, flat or sublet | Within 14 days |
+| You stay in a hotel or hostel and are not registered anywhere in Germany | Once the stay goes beyond three months |
+| You are registered elsewhere in Germany and use a second flat here | Once you use it for more than six months |
+| You normally live abroad and are only here for a while | After three months |
+
+If a host tells you that you cannot register, take it seriously. You would live there without your tax ID and could not apply for your residence permit.`,
+      },
+      {
+        id: "real-address",
+        title: "Register only where you live",
+        answer:
+          "Do not buy an address or borrow one from a friend. Register where you really live.",
+        content: `Some people sell registrations online to newcomers who have no flat yet. Your permit, your tax ID and your bank letters would then go to an address where you do not live.
+
+If you have nothing yet, a sublet you can register at is worth more than a cheaper room you cannot. Our guide to [finding a room](/guides/find-a-room) shows where to look.`,
+        warning: "Offering or providing a fake address can be fined with up to 50,000 euros.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-exceptions-form",
+        title: "Declaration for a missing confirmation",
+        url: "https://stadt.muenchen.de/dam/jcr%3A5ea6de2a-7d01-4b34-8902-63b853914c17/Erklaerung_fehlende_WGB.pdf",
+        type: "document",
+        description: "The city's form, in German",
+      },
+      {
+        id: "res-anmeldung-2",
+        title: "Wohnungsgeberbestätigung form",
+        url: "https://stadt.muenchen.de/dms/Home/Stadtverwaltung/Kreisverwaltungsreferat/fachspezifisch/HA-II/Buergerbuero/Dokumente/Wohnungsgeberbestaetigung_Internet",
+        type: "document",
+        description: "For your landlord to sign",
+      },
+      {
+        id: "res-exceptions-contact",
+        title: "Contact form of the Bürgerbüro",
+        url: "https://service.muenchen.de/intelliform/forms/01/02/02/buergerbuero_kontakt/index",
+        type: "official",
+        description: "Send the confirmation later, or report a refusal",
+      },
+    ],
+    /* Read on 2026-12-29: the city's declaration form (two weeks to hand in the
+       confirmation, who may sign it, both fines), its Wohnsitzanmeldung page,
+       BMG §§ 27, 29. */
+    dossier: {
+      documentsMode: "bring",
+      facts: [
+        {
+          id: "missing-paper",
+          kind: "deadline",
+          value: "Hand in the missing confirmation within two weeks of registering.",
+        },
+        {
+          id: "temporary-home",
+          kind: "rule",
+          value: "A sublet counts as moving in. A hotel does so only after three months.",
+        },
+        {
+          id: "contact",
+          kind: "where",
+          value: "Online through the Bürgerbüro's contact form, or by post.",
+        },
+      ],
+      documents: [
+        { id: "valid-id", label: "Valid passport or ID card", note: "The original." },
+        {
+          id: "missing-declaration",
+          label: "Declaration on the missing confirmation",
+          note: "Filled in and signed by you.",
+        },
+        {
+          id: "landlord-messages",
+          label: "Your messages to the landlord",
+          note: "They show that you asked.",
+          optional: true,
+        },
+      ],
+      action: {
+        title: "Open the city's declaration",
+        url: "https://stadt.muenchen.de/dam/jcr%3A5ea6de2a-7d01-4b34-8902-63b853914c17/Erklaerung_fehlende_WGB.pdf",
+      },
+    },
+    relatedSlugs: ["register-address", "registration-documents-and-tax-id", "find-a-room"],
+  },
+
+  {
+    slug: "registration-documents-and-tax-id",
+    parent: "anmeldung-city-registration",
+    title: "Get your certificates and your tax ID",
+    metaTitle: "Get your Meldebescheinigung and tax ID in Munich",
+    summary:
+      "Which paper you get at the appointment, which one you can order later, and what to do if your tax ID does not arrive.",
+    categoryKey: "kvr-residence",
+    tags: ["newcomer", "documents", "official"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Meldebescheinigung (Landeshauptstadt München)",
+      url: "https://stadt.muenchen.de/service/info/burgerburo-ruppertstrasse/1063580/",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "which-document",
+        title: "Know which paper you have",
+        answer:
+          "You leave the appointment with the Anmeldebestätigung. In our experience it is enough for most banks and employers.",
+        content: `| Paper | What it does | How you get it |
+| --- | --- | --- |
+| Anmeldebestätigung | Shows that you registered | At the appointment, free |
+| Meldebescheinigung | A certificate of your current address, for offices that ask for it | Order it from the city |
+| Letter with your tax ID | The number for your employer and your bank | By post, on its own |`,
+      },
+      {
+        id: "meldebescheinigung",
+        title: "Order a Meldebescheinigung",
+        answer:
+          "On paper it costs 5 euros. Online it is free, but only with an ID that has the online function switched on.",
+        content: `For the [online version](https://stadt.muenchen.de/service/info/burgerburo-ruppertstrasse/1063580/) you must be registered in Munich and have one of these:
+
+- a German ID card
+- an electronic residence permit (eAT)
+- an eID card for EU citizens
+
+If you only have a passport and a visa so far, order it on paper.`,
+      },
+      {
+        id: "after-registration",
+        title: "Wait for your tax ID",
+        answer:
+          "After your first registration in Germany, your tax ID comes by post in about two to four weeks. You keep the same number for life.",
+        content: `- **Put your full name on the mailbox.** Without it the letter goes back.
+- **Tell your employer** if you start work before it arrives. They need it for your first payslip.
+- **If it has not come after three months,** ask the Federal Central Tax Office (BZSt) to [send it again](https://online.portal.bzst.de/SharedDocs/Leistungsbeschreibung/DE/erneute_mitteilung_der_ID-Nr.html). They only send it by post, not by phone or email.
+
+A letter about the [broadcasting fee](/guides/letters-contracts-scams) will come too. It is real, so answer it.
+
+When you move again, register the new address within 14 days. You only deregister if you leave Germany.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-documents-melde",
+        title: "Meldebescheinigung (City of Munich)",
+        url: "https://stadt.muenchen.de/service/info/burgerburo-ruppertstrasse/1063580/",
+        type: "official",
+        description: "Order it online or on paper, in German",
+      },
+      {
+        id: "res-documents-taxid",
+        title: "Ask for your tax ID again (BZSt)",
+        url: "https://online.portal.bzst.de/SharedDocs/Leistungsbeschreibung/DE/erneute_mitteilung_der_ID-Nr.html",
+        type: "official",
+        description: "The official request, in German",
+      },
+    ],
+    /* Read on 2026-12-29: the city's Meldebescheinigung page (fee, which IDs
+       open the free online version), the BZSt page on sending the tax ID again.
+       Two to four weeks is an estimate, not a promise by the BZSt. */
+    dossier: {
+      facts: [
+        {
+          id: "tax-id",
+          kind: "duration",
+          value: "About two to four weeks by post after your first registration.",
+        },
+        {
+          id: "tax-id-missing",
+          kind: "deadline",
+          value: "Nothing after three months? Ask the BZSt to send it again.",
+        },
+        {
+          id: "certificate",
+          kind: "cost",
+          value: "A Meldebescheinigung costs 5 euros on paper and nothing online.",
+        },
+      ],
+      documents: [],
+      action: {
+        title: "Order a Meldebescheinigung",
+        url: "https://stadt.muenchen.de/service/info/burgerburo-ruppertstrasse/1063580/",
+      },
+    },
+    relatedSlugs: ["banking-and-transfers", "student-pay-and-taxes", "register-address"],
   },
 
   {
@@ -644,17 +1162,43 @@ When you move again, register the new address within 14 days. You only deregiste
     title: "Getting your residence permit as a student",
     metaTitle: "Getting your residence permit as a student in Munich",
     summary:
-      "If you are not an EU citizen, you need a residence permit to study here. You apply online, without an appointment. What matters most is applying before your visa expires.",
+      "If you are not an EU citizen, you need a residence permit to study here. Apply before your visa or permit expires, and read up before you travel while you wait.",
     categoryKey: "kvr-residence",
     tags: ["documents", "official", "urgent", "newcomer"],
     author: "Atlas Munich Team",
-    lastUpdated: "2026-12-23",
+    lastUpdated: "2026-12-29",
     lastVerified: "2026-12-23",
     primarySource: {
       title: "Residence permit for study (Landeshauptstadt München)",
       url: "https://stadt.muenchen.de/service/en-GB/info/servicestelle-fur-zuwanderung-und-einburgerung/10424886/",
     },
-    readingTime: 6,
+    readingTime: 8,
+    sections: [],
+    relatedSlugs: [
+      "anmeldung-city-registration",
+      "change-or-leave-studies",
+      "student-health-insurance",
+      "stay-after-graduation",
+    ],
+  },
+
+  {
+    slug: "student-permit-first-application",
+    parent: "residence-permit-students",
+    title: "Apply for your first student permit",
+    metaTitle: "Apply for your first student residence permit in Munich",
+    summary:
+      "Who needs a permit, which office is responsible for your address, which papers to collect, and how the online application works.",
+    categoryKey: "kvr-residence",
+    tags: ["documents", "official", "urgent", "newcomer"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Residence permit for study (Landeshauptstadt München)",
+      url: "https://stadt.muenchen.de/service/en-GB/info/servicestelle-fur-zuwanderung-und-einburgerung/10424886/",
+    },
+    readingTime: 2,
     sections: [
       {
         id: "do-you-need-one",
@@ -666,9 +1210,23 @@ When you move again, register the new address within 14 days. You only deregiste
 | With a national D visa | Before the visa expires |
 | Without a visa, for example from the USA, the UK, Canada or Japan | Within 90 days of entering Germany |
 
-Register your address first. Then apply at the **Servicestelle für Zuwanderung und Einbürgerung**, the city's immigration office. Many people still call it the Ausländerbehörde. It belongs to the KVR, the city department for public order, but it is not the Bürgerbüro.`,
+[Register your address](/guides/register-address) first.`,
         warning:
           "If you apply after your visa has expired, you lose the automatic right to stay while the office decides.",
+      },
+      {
+        id: "which-office",
+        title: "Find the office for your address",
+        answer: "It depends on where you are registered, not on where you study.",
+        content: `| You are registered in | Your office |
+| --- | --- |
+| The city of Munich | Servicestelle für Zuwanderung und Einbürgerung |
+| Garching, Unterföhring or another town in the district of Munich | [Landratsamt München](https://www.landkreis-muenchen.de/buergerservice/dienstleistung/aufenthaltstitel-fuer-nicht-eu-buerger/) |
+| Another district, for example Freising | The Landratsamt of that district |
+
+Many people call all of them the Ausländerbehörde. The Bürgerbüro is a different office.
+
+The form, the waiting time and the fees below are those of the city. The Landratsamt München has its own online portal.`,
       },
       {
         id: "documents-needed",
@@ -682,9 +1240,9 @@ Register your address first. Then apply at the **Servicestelle für Zuwanderung 
           {
             id: "proof-of-funds",
             title: "Blocked account and other proof of funds",
-            content: `You must show 992 euros a month. For a first application one of these is enough:
+            content: `You must show ${f.monthlyFunds} euros a month. For a first application one of these is enough:
 
-- a blocked account (Sperrkonto) with at least 11,904 euros, which pays out 992 euros a month. The amount is the same in 2026 and 2027.
+- a blocked account (Sperrkonto) with at least ${f.blockedAccount} euros. The amount is the same in 2026 and 2027.
 - a scholarship letter
 - a declaration of commitment from a sponsor (Verpflichtungserklärung)
 - a notarised declaration from your parents, with proof of their income for the last three months`,
@@ -695,78 +1253,19 @@ Register your address first. Then apply at the **Servicestelle für Zuwanderung 
         id: "application-process",
         title: "Apply online",
         answer:
-          "Fill in the city's online form and upload your papers. The office then writes to you with an appointment.",
+          "Fill in the city's online form and upload your papers. The office checks them and then writes to you with an appointment.",
         content: `1. Open the [online form](https://service.muenchen.de/intelliform/forms/01/02/02/kontaktabhaufenthaltfuerstudienzwecke/index) and upload your papers, as PDF files if possible.
-2. Save the confirmation page as a PDF. It says your current visa or permit stays valid and you can keep working as before.
+2. Save the confirmation page as a PDF. It shows that you applied in time.
 3. Answer if the office asks for more papers.
 4. Go to the appointment. In our experience it helps to bring the originals.
-5. Collect your residence card (eAT) after four to six weeks, or have it delivered.
+5. Wait for your residence card (eAT). It takes about four to eight weeks after the appointment.
 6. Check your name, the dates, and the extra sheet (Zusatzblatt) with your work rules.
 
-**Time:** the city says up to 10 months. TUM tells its students to expect about a year.
+**Time:** the city says up to 10 months in total. TUM tells its students to expect about a year.
 
-**Cost:** 100 euros for a first permit. It is free if your scholarship comes from German public funds, a German foundation or an EU programme.`,
-      },
-      {
-        id: "working-as-student",
-        title: "Know how much you can work",
-        answer:
-          "You can work 140 full days or 280 half days per calendar year. A day of up to four hours counts as half.",
-        content: `**There is a second way to count.** A week with up to 20 hours of work during lectures can count as 2.5 days. In the semester break every week can, however many hours you work. The rule that is better for you applies, week by week.
+**Cost:** ${f.permitFirst} euros. It is free if your scholarship comes from German public funds, a German foundation or an EU programme.
 
-**These do not count:**
-
-- student jobs at your university, for example as a HiWi or tutor
-- internships your study rules require
-- holidays and sick days
-
-**These do count:** work in the semester break, and voluntary internships, paid or not.
-
-The account starts again every January, not when you renew your permit. Keep your own list of the days you work.`,
-        warning:
-          "Working more than this without permission can cost you a fine of up to 5,000 euros and put your permit at risk.",
-      },
-      {
-        id: "travel-while-waiting",
-        title: "Travel while you wait",
-        answer:
-          "Do not book a trip on the online confirmation alone. If your visa or permit has expired, you need a Fiktionsbescheinigung to come back.",
-        content: `A **Fiktionsbescheinigung** is an official paper that says your stay is legal while the office decides. There are two kinds:
-
-| Kind | Who gets it | Re-entry |
-| --- | --- | --- |
-| Fortgeltungsfiktion (§ 81 (4)) | You applied before your visa or permit expired | Carry it with your passport and old permit |
-| Erlaubnisfiktion (§ 81 (3)) | You came without a visa and applied for a first permit | Not allowed |
-
-Ask the Servicestelle for it on +49 89 233-96010, well before you travel. Carry all your papers, also for trips inside the Schengen area. The safest time to travel is while your card or visa is still valid.`,
-      },
-      {
-        id: "renewing-permit",
-        title: "Renew it in time",
-        answer:
-          "Apply online before the permit expires, with the same form. TUM advises its students to do it a year ahead.",
-        content: `Upload the current version of your papers:
-
-- enrolment certificate
-- proof of funds and health insurance
-- transcript of records, from the 4th semester
-- a letter from your university about your progress, if you are past the standard period of study (Regelstudienzeit)
-
-It costs 93 euros, or 96 euros if the extension is for three months or less. If you apply in time, your old permit and its work rules stay valid until the office decides.
-
-If you want to switch subjects or your exams are going badly, read [this guide](/guides/change-or-leave-studies) first.`,
-      },
-      {
-        id: "permit-types",
-        title: "Find the right permit for you",
-        answer:
-          "Most students need the permit for study (§ 16b). Other stages of your path have their own.",
-        content: `| Your situation | Permit |
-| --- | --- |
-| Admitted to a full-time degree | Study, § 16b. In Munich usually for three years. |
-| Accepted at a Studienkolleg, or a language course your admission requires | Also § 16b |
-| Still looking for a study place | Applicants, § 17. Up to nine months. |
-| Finished your degree | [Job search or work](/guides/stay-after-graduation) |`,
+Do not plan a trip on the confirmation alone. Read [how to travel while you wait](/guides/permit-pending-travel).`,
       },
     ],
     faqs: [
@@ -775,12 +1274,6 @@ If you want to switch subjects or your exams are going badly, read [this guide](
         question: "Which blocked account provider should I choose?",
         answer:
           "Compare the fees and how long it takes to open the account. Fintiba and Expatrio are providers many students use. We do not recommend one, and nobody pays us to. Before you transfer money, check that the provider is on the list of the German mission that handles your visa.",
-      },
-      {
-        id: "faq-permit-4",
-        question: "My permit expires soon and the office has not answered. What can I do?",
-        answer:
-          "Check that you have the confirmation from your online application, because it protects your stay. If you need a document urgently, for a trip or a job, call +49 89 233-96010 and ask for an emergency appointment. Bring proof of why it is urgent.",
       },
     ],
     resources: [
@@ -792,11 +1285,11 @@ If you want to switch subjects or your exams are going badly, read [this guide](
         description: "Requirements, papers and the online form",
       },
       {
-        id: "res-permit-4",
-        title: "Work rules for international students (Munich)",
-        url: "https://stadt.muenchen.de/infos/studium-arbeiten-aufenthaltsrecht.html",
+        id: "res-permit-county",
+        title: "Residence permits in the district of Munich",
+        url: "https://www.landkreis-muenchen.de/buergerservice/dienstleistung/aufenthaltstitel-fuer-nicht-eu-buerger/",
         type: "official",
-        description: "What counts toward the 140 days, in German",
+        description: "For Garching, Unterföhring and the other towns, in German",
       },
       {
         id: "res-permit-3",
@@ -806,17 +1299,18 @@ If you want to switch subjects or your exams are going badly, read [this guide](
         description: "Visa and permit advice for TUM students",
       },
     ],
-    /* Checked on 2026-12-23: the city's student permit pages (German and
-       English), its work rules page and SZE FAQ, AufenthG §§ 16b, 17, 81, 98,
-       AufenthV, and the 2027 funds notice (BAnz AT 31.08.2026 B1). "A year"
-       is from TUM's visa session of 24 March 2026. */
+    /* Read on 2026-12-29: the city's student permit page and SZE FAQ, the
+       Landkreis München page, AufenthG §§ 16b, 81. From 2026-12-23: AufenthV and
+       the 2027 funds notice (BAnz AT 31.08.2026 B1). "A year" is from TUM's
+       visa session of 24 March 2026. The city names 4 to 6 weeks for the card on
+       one page and 6 to 8 on another. */
     dossier: {
       documentsMode: "prepare",
       facts: [
         {
           id: "apply-before-expiry",
           kind: "deadline",
-          value: "Apply before your visa or permit expires. Then your stay remains legal.",
+          value: "Apply before your visa expires. Then your stay remains legal.",
         },
         {
           id: "online-application",
@@ -826,18 +1320,14 @@ If you want to switch subjects or your exams are going badly, read [this guide](
         {
           id: "fees",
           kind: "cost",
-          value: "100 euros for a first permit, 93 euros for an extension.",
+          value: `${f.permitFirst} euros for a first permit in the city of Munich.`,
         },
         {
           id: "blocked-account",
           kind: "money",
-          value: "A blocked account needs at least 11,904 euros.",
+          value: `A blocked account needs at least ${f.blockedAccount} euros.`,
         },
-        {
-          id: "processing-time",
-          kind: "duration",
-          value: "Up to 10 months, sometimes longer.",
-        },
+        { id: "processing-time", kind: "duration", value: "Up to 10 months, sometimes longer." },
       ],
       documents: [
         { id: "application-form", label: "Completed application form" },
@@ -864,10 +1354,133 @@ If you want to switch subjects or your exams are going badly, read [this guide](
           note: "Only if you needed one.",
           optional: true,
         },
+      ],
+      action: {
+        title: "Apply online",
+        url: "https://service.muenchen.de/intelliform/forms/01/02/02/kontaktabhaufenthaltfuerstudienzwecke/index",
+      },
+    },
+    relatedSlugs: ["permit-pending-travel", "student-work-rules", "student-health-insurance"],
+  },
+
+  {
+    slug: "student-permit-renewal",
+    parent: "residence-permit-students",
+    title: "Renew your student permit",
+    metaTitle: "Renew your student residence permit in Munich",
+    summary:
+      "When to apply for the extension, which papers are new compared with the first time, and what protects you while the office decides.",
+    categoryKey: "kvr-residence",
+    tags: ["documents", "official", "urgent", "time-sensitive"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Residence permit for study (Landeshauptstadt München)",
+      url: "https://stadt.muenchen.de/service/en-GB/info/servicestelle-fur-zuwanderung-und-einburgerung/10424886/",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "renewing-permit",
+        title: "Apply in time",
+        answer:
+          "Apply online before the permit expires, with the same form as the first time. TUM advises its students to do it a year ahead.",
+        content: `1. Check the date on your card and the one in your passport. Renew the passport first if it runs out soon.
+2. Upload your papers through the [online form](https://service.muenchen.de/intelliform/forms/01/02/02/kontaktabhaufenthaltfuerstudienzwecke/index).
+3. Save the confirmation page as a PDF.
+
+The city says it can take up to 10 months. The extension costs ${f.permitExtension} euros, or ${f.permitShortExtension} euros if it is for three months or less.
+
+If you have moved out of the city of Munich, [another office](/guides/student-permit-first-application) may be responsible.`,
+        warning:
+          "If you apply even one day after the permit has expired, your old rights do not continue by themselves. Contact the office at once.",
+      },
+      {
+        id: "renewal-papers",
+        title: "Upload the current papers",
+        answer:
+          "The office wants to see that you are enrolled, insured, able to pay for your life here, and making progress.",
+        content: `- enrolment certificate for the current semester
+- proof of funds and health insurance
+- transcript of records, from the 4th semester
+- a letter from your university about your progress, if you are past the standard period of study (Regelstudienzeit)
+
+Are your exams going badly, or do you want to switch subjects? Read [this guide](/guides/change-or-leave-studies) before you apply.`,
+      },
+      {
+        id: "while-you-wait",
+        title: "Know what holds while you wait",
+        answer:
+          "If you applied in time, your old permit and its work rules stay valid in Germany until the office decides.",
+        content: `Show the confirmation together with your old permit when your employer, your bank or an office asks. If they do not accept it, or if you want to leave Germany, read [travel and proof while you wait](/guides/permit-pending-travel).
+
+Your ${f.workDays} work days are counted per calendar year. A new permit does not restart them.`,
+      },
+    ],
+    faqs: [
+      {
+        id: "faq-permit-4",
+        question: "My permit expires soon and the office has not answered. What can I do?",
+        answer:
+          "Check that you have the confirmation from your online application, because it shows that you applied in time. You do not need to apply again. If something urgent depends on it, such as a trip you cannot move or a job you would lose, the city has an emergency service for students. You need an appointment and proof of why it is urgent.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-permit-1",
+        title: "Residence permit for study (Munich)",
+        url: "https://stadt.muenchen.de/service/en-GB/info/servicestelle-fur-zuwanderung-und-einburgerung/10424886/",
+        type: "official",
+        description: "Requirements, papers and the online form",
+      },
+      {
+        id: "res-permit-county",
+        title: "Residence permits in the district of Munich",
+        url: "https://www.landkreis-muenchen.de/buergerservice/dienstleistung/aufenthaltstitel-fuer-nicht-eu-buerger/",
+        type: "official",
+        description: "For Garching, Unterföhring and the other towns, in German",
+      },
+    ],
+    /* Read on 2026-12-29: the city's student permit page (papers, fees, up to
+       10 months), AufenthG § 81 (4). The advice to apply a year ahead is from
+       TUM's visa session of 24 March 2026. */
+    dossier: {
+      documentsMode: "prepare",
+      facts: [
+        {
+          id: "apply-before-expiry",
+          kind: "deadline",
+          value: "Apply before the permit expires, better a year ahead.",
+        },
+        {
+          id: "fees",
+          kind: "cost",
+          value: `${f.permitExtension} euros, or ${f.permitShortExtension} euros for three months or less.`,
+        },
+        { id: "processing-time", kind: "duration", value: "Up to 10 months, sometimes longer." },
+      ],
+      documents: [
+        { id: "application-form", label: "Completed application form" },
+        { id: "passport", label: "Valid passport" },
+        {
+          id: "biometric-photo",
+          label: "Biometric photo, sent digitally",
+          note: "From a certified studio, a chemist's, or the kiosk at the office.",
+        },
+        { id: "enrolment", label: "Enrolment certificate" },
+        { id: "health-insurance", label: "Proof of health insurance" },
+        { id: "proof-of-funds", label: "Proof of funds" },
         {
           id: "transcripts",
           label: "Transcript of records",
-          note: "For an extension from the 4th semester.",
+          note: "From the 4th semester.",
+          optional: true,
+        },
+        {
+          id: "progress-letter",
+          label: "Letter about your progress",
+          note: "If you are past the standard period of study.",
           optional: true,
         },
       ],
@@ -876,12 +1489,217 @@ If you want to switch subjects or your exams are going badly, read [this guide](
         url: "https://service.muenchen.de/intelliform/forms/01/02/02/kontaktabhaufenthaltfuerstudienzwecke/index",
       },
     },
-    relatedSlugs: [
-      "anmeldung-city-registration",
-      "change-or-leave-studies",
-      "student-health-insurance",
-      "stay-after-graduation",
+    relatedSlugs: ["permit-pending-travel", "change-or-leave-studies", "stay-after-graduation"],
+  },
+
+  {
+    slug: "permit-pending-travel",
+    parent: "residence-permit-students",
+    title: "Travel and prove your status while you wait",
+    metaTitle: "Travel while your German residence permit is pending",
+    summary:
+      "Your permit has expired and the new one is not here yet. Here is which paper lets you travel, which one does not, and where to go when it is urgent.",
+    categoryKey: "kvr-residence",
+    tags: ["official", "urgent", "documents"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-29",
+    primarySource: {
+      title: "FAQ of the immigration office (Landeshauptstadt München)",
+      url: "https://stadt.muenchen.de/infos/sze-faq.html",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "travel-while-waiting",
+        title: "Check before you book",
+        answer:
+          "Do not travel on the online confirmation alone. If your visa or permit has expired, you need a Fiktionsbescheinigung to come back.",
+        content: `A **Fiktionsbescheinigung** is an official paper that says your stay is legal while the office decides. The safest time to travel is while your card or visa is still valid.
+
+Take all your papers with you, also for trips inside the Schengen area.`,
+        warning:
+          "If you leave with only the online confirmation, you can be refused at the border and may need a new visa to come back.",
+      },
+      {
+        id: "which-proof",
+        title: "See what your paper allows",
+        answer:
+          "The online confirmation is made for offices and employers in Germany. It is not a travel document.",
+        content: `| You have | In Germany | Coming back from abroad |
+| --- | --- | --- |
+| A visa or permit that is still valid | Valid as before | Yes, until it expires |
+| An expired visa or permit and only the online confirmation | Shows that you applied in time | No |
+| Fiktionsbescheinigung under § 81 (4), because you applied before your visa or permit expired | Your old rights continue | Yes, with your passport and your old permit |
+| Fiktionsbescheinigung under § 81 (3), because you came without a visa | Your stay is allowed | No |
+
+The paper shows which of the two you have. Some countries have rules of their own, so check with their embassy too.`,
+      },
+      {
+        id: "get-fiktionsbescheinigung",
+        title: "Ask for a Fiktionsbescheinigung",
+        answer:
+          "Ask the office that has your application, well before you travel. By law it has to give you the paper.",
+        content: `1. Write to the office or call. In the city of Munich the number is +49 89 233-96010.
+2. Give your name, date of birth, the date of your online application and your travel dates.
+3. When you get the paper, check that your name is right and that § 81 (4) is ticked.
+4. Check the line about work. Your permission to work has to be noted there.
+
+If you live in the district of Munich, ask the Landratsamt. It charges 13 euros.`,
+      },
+      {
+        id: "urgent-travel",
+        title: "Use the emergency service",
+        answer:
+          "The city has a service for students with a proven emergency. You need an appointment, and booking it is free.",
+        content: `It is meant for urgent trips, and for cases where you would lose your job or your benefits. A new job does not count as an emergency.
+
+Bring your passport, your old permit, the confirmation of your application and proof of the emergency, for example a ticket and a medical letter. The office is at Ruppertstraße 19, entrance C.
+
+The conditions change, so read the [city's page](https://stadt.muenchen.de/service/info/hilfe-bei-fehlendem-aufenthaltstitel-notfaelle-student-in-hochschulabsolvent-in-oder-selbststaendig/10339027/) before you book.`,
+        warning: "Do not pay anyone for an appointment. The city does not charge for booking one.",
+      },
     ],
+    resources: [
+      {
+        id: "res-travel-faq",
+        title: "Questions about permits (City of Munich)",
+        url: "https://stadt.muenchen.de/infos/sze-faq.html",
+        type: "official",
+        description: "Travel, waiting times and proof, in German",
+      },
+      {
+        id: "res-travel-emergency",
+        title: "Emergency service for students (City of Munich)",
+        url: "https://stadt.muenchen.de/service/info/hilfe-bei-fehlendem-aufenthaltstitel-notfaelle-student-in-hochschulabsolvent-in-oder-selbststaendig/10339027/",
+        type: "official",
+        description: "Who can come, what to bring, how to book, in German",
+      },
+      {
+        id: "res-travel-law",
+        title: "§ 81 AufenthG",
+        url: "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html",
+        type: "official",
+        description: "The law on applications and the Fiktionsbescheinigung, in German",
+      },
+    ],
+    /* Read on 2026-12-29: the city's SZE FAQ, its emergency page for students,
+       AufenthG § 81 (3) to (5a). The city's pages disagree on how soon a trip
+       has to be to count as urgent (three weeks or seven days), so the guide
+       names neither and links the page. */
+    dossier: {
+      documentsMode: "bring",
+      facts: [
+        {
+          id: "no-travel-on-pdf",
+          kind: "rule",
+          value: "The online confirmation is not a travel document.",
+        },
+        {
+          id: "who-to-call",
+          kind: "where",
+          value: "City of Munich: +49 89 233-96010. In the district, the Landratsamt.",
+        },
+      ],
+      documents: [
+        { id: "passport", label: "Passport" },
+        { id: "old-permit", label: "Your old permit or visa", note: "Also when it has expired." },
+        {
+          id: "fiction-certificate",
+          label: "Fiktionsbescheinigung under § 81 (4)",
+          note: "If your visa or permit has expired.",
+        },
+        { id: "application-confirmation", label: "Confirmation of your online application" },
+        { id: "enrolment", label: "Enrolment certificate", note: "Shows that you study here." },
+      ],
+    },
+    relatedSlugs: ["student-permit-renewal", "student-permit-first-application"],
+  },
+
+  {
+    slug: "student-visa-and-next-steps",
+    parent: "residence-permit-students",
+    title: "Understand your permit and what comes next",
+    metaTitle: "German student residence permit: types, length and next steps",
+    summary:
+      "Which permit fits your stage, how long it lasts, and why you should plan the one after your degree early.",
+    categoryKey: "kvr-residence",
+    tags: ["official", "documents"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "§ 16b AufenthG, permit for study (Federal Ministry of Justice)",
+      url: "https://www.gesetze-im-internet.de/aufenthg_2004/__16b.html",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "permit-types",
+        title: "Find the right permit for you",
+        answer:
+          "Most students need the permit for study (§ 16b). Other stages of your path have their own.",
+        content: `| Your situation | Permit |
+| --- | --- |
+| Admitted to a full-time degree | Study, § 16b |
+| Accepted at a Studienkolleg, or a language course your admission requires | Also § 16b |
+| Still looking for a study place | Applicants, § 17. Up to nine months. |
+| Finished your degree | [Job search or work](/guides/stay-after-graduation) |`,
+      },
+      {
+        id: "permit-length",
+        title: "Check how long it lasts",
+        answer:
+          "In Munich the student permit is usually given for three years. The date on your card is the one that counts.",
+        content: `The law speaks of two years as a rule and one year at least. If your studies end sooner, the permit is shorter.
+
+The permit is tied to your degree. If you want to [change or stop your studies](/guides/change-or-leave-studies), talk to the office first.`,
+      },
+      {
+        id: "after-your-degree",
+        title: "Plan the switch after your degree",
+        answer:
+          "Your student permit does not turn into a work permit by itself. Apply for the next one before it expires.",
+        content: `Which permit you need depends on what you have when you finish: a job that fits your degree, a job offer, or nothing yet. There is a permit to look for work for the last case.
+
+Our guide on [staying after graduation](/guides/stay-after-graduation) compares them and tells you when to apply.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-visa-law",
+        title: "§ 16b AufenthG",
+        url: "https://www.gesetze-im-internet.de/aufenthg_2004/__16b.html",
+        type: "official",
+        description: "The law on the student permit, in German",
+      },
+      {
+        id: "res-visa-jobsearch",
+        title: "Residence permit for looking for work (Munich)",
+        url: "https://stadt.muenchen.de/service/en-GB/info/residence-permit-looking-for-work/10400882/n0/",
+        type: "official",
+        description: "For the time after your degree",
+      },
+    ],
+    /* Read on 2026-12-29: AufenthG § 16b (2) (two years as a rule, at least
+       one) and the city's student permit page (usually three years). From
+       2026-12-23: AufenthG §§ 17, 20 and the city's job search page. */
+    dossier: {
+      facts: [
+        {
+          id: "permit-length",
+          kind: "duration",
+          value: "Usually three years in Munich, by law at least one.",
+        },
+        {
+          id: "no-automatic-switch",
+          kind: "rule",
+          value: "It does not become a work permit when you graduate.",
+        },
+      ],
+      documents: [],
+    },
+    relatedSlugs: ["stay-after-graduation", "change-or-leave-studies", "student-permit-renewal"],
   },
 
   {
@@ -1059,8 +1877,8 @@ In a mental health crisis call Krisendienste Bayern on 0800 655 3000, free, day 
       },
     },
     relatedSlugs: [
-      "residence-permit-students",
-      "student-life-munich",
+      "university-courses-and-exams",
+      "student-permit-renewal",
       "student-health-insurance",
       "stay-after-graduation",
     ],
@@ -1308,7 +2126,11 @@ Asking for help is confidential. Your doctor and the helplines may not tell your
         url: "https://www.gkv-spitzenverband.de/service/krankenkassen-37416.html",
       },
     },
-    relatedSlugs: ["student-life-munich", "residence-permit-students", "first-30-days-munich"],
+    relatedSlugs: [
+      "university-enrollment",
+      "student-permit-first-application",
+      "first-30-days-munich",
+    ],
   },
 
   // ─── UNIVERSITY LIFE ─────────────────────────────────────────────────────────
@@ -1317,24 +2139,45 @@ Asking for help is confidential. Your doctor and the helplines may not tell your
     title: "Your first semester",
     metaTitle: "Your first semester in Munich",
     summary:
-      "What to sort out before lectures start at TUM, LMU or Hochschule München: enrolment, fees, your ticket, your portals, and where to get help.",
+      "What to sort out around the start of lectures at TUM, LMU or Hochschule München, from enrolment and your ticket to exams and the people who can help.",
     categoryKey: "university-life",
     tags: ["newcomer", "tips", "community-verified"],
     author: "Atlas Munich Team",
-    lastUpdated: "2026-12-23",
+    lastUpdated: "2026-12-29",
     lastVerified: "2026-12-23",
     primarySource: {
       title: "Tuition fees for international students (TUM)",
       url: "https://www.tum.de/en/studies/fees/tuition",
     },
-    readingTime: 6,
+    readingTime: 8,
     featured: true,
+    sections: [],
+    relatedSlugs: [
+      "student-health-insurance",
+      "find-werkstudent-job",
+      "change-or-leave-studies",
+      "first-30-days-munich",
+    ],
+  },
+
+  {
+    slug: "university-enrollment",
+    parent: "student-life-munich",
+    title: "Enrol at your university and pay the fees",
+    metaTitle: "Enrol at TUM, LMU or HM in Munich and pay the fees",
+    summary:
+      "The steps at TUM and LMU, the semester fee and its deadlines, and who has to pay tuition.",
+    categoryKey: "university-life",
+    tags: ["newcomer", "documents", "time-sensitive"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Enrolment at TUM",
+      url: "https://www.tum.de/en/studies/application/enrollment-info-portal/enrollment/",
+    },
+    readingTime: 2,
     updates: [
-      {
-        id: "ticket-2027",
-        from: "2027-01-01",
-        text: "The student ticket for all of Germany rises from 43 to 46.80 euros a month.",
-      },
       {
         id: "tum-tuition-2027",
         from: "2027-10-01",
@@ -1343,13 +2186,39 @@ Asking for help is confidential. Your doctor and the helplines may not tell your
     ],
     sections: [
       {
-        id: "enrollment-and-id",
-        title: "Enrol and pay on time",
+        id: "enrol-steps",
+        title: "Enrol after you accept your place",
         answer:
-          "Your admission letter lists the papers and the deadline. A missing insurance notice and a late payment are what hold most people up.",
-        content: `**The semester fee (Semesterbeitrag)** is 97 euros at TUM, LMU and Hochschule München (HM). Everyone pays it, every semester. You pay it again to re-register (Rückmeldung).
+          "Your admission letter lists the papers and the deadline. Start with the health insurance notice, because it depends on someone else.",
+        content: `Ask your insurer to notify the university. Allow at least two weeks before the semester starts. Our guide to [student health insurance](/guides/student-health-insurance) explains which insurance you need.
 
-**Pay for the summer semester 2027 by:**
+At Hochschule München (HM), follow the steps in your admission letter.`,
+        subsections: [
+          {
+            id: "enrol-tum",
+            title: "At TUM",
+            content: `1. Accept the offer in TUMonline and add the missing data.
+2. Print the application, sign it and upload it.
+3. Upload the certificates it asks for. Papers in other languages need a sworn translation. No CV and no motivation letter this time.
+4. Pay the semester fee, and tuition if you owe it.
+
+Everything has to be there five weeks after lectures start at the latest. You will need your enrolment certificate much earlier, for your permit and your ticket.`,
+          },
+          {
+            id: "enrol-lmu",
+            title: "At LMU",
+            content: `1. Accept your place in campusLMU and fill in the form.
+2. Print it, sign it and upload it with a copy of your passport.
+3. Add proof of German if your programme asks for it.
+4. Pay the semester fee within a week of the email that asks for it.`,
+          },
+        ],
+      },
+      {
+        id: "enrollment-and-id",
+        title: "Pay the semester fee every semester",
+        answer: `The semester fee (Semesterbeitrag) is ${f.semesterFee} euros at TUM, LMU and HM. You pay it when you enrol and again each time you re-register (Rückmeldung).`,
+        content: `**For the summer semester 2027, pay by:**
 
 | University | Deadline |
 | --- | --- |
@@ -1357,9 +2226,9 @@ Asking for help is confidential. Your doctor and the helplines may not tell your
 | HM | 14 February 2027 |
 | TUM | 15 February 2027 |
 
-Use the exact payment reference from your portal and pay a few days early.
+Copy the payment reference from your portal, because it changes. Pay a few days early.
 
-**Your student card** is your ID, your library card and your proof of status in the Mensa. It is not a ticket for public transport.`,
+**Your student card** comes after you enrol. It is your ID on campus, your library card and your proof of status in the Mensa. TUM sends it to the German address in TUMonline. Validate it again after each re-registration.`,
         warning:
           "If you miss the re-registration deadline, you can lose your place at the university.",
       },
@@ -1377,49 +2246,230 @@ Use the exact payment reference from your portal and pay a few days early.
 | TUM, started from winter 2024/25 | Usually 2,000 or 3,000 euros | Usually 4,000 or 6,000 euros |
 | TUM, starting from winter 2027/28 | 2,300 or 3,400 euros | 4,600 or 6,800 euros |
 
-Some continuing education programmes cost extra everywhere. There are exemptions, waivers and scholarships, but you have to apply, and the deadlines are early. Read the fees page of your programme before you accept your place.`,
+Some continuing education programmes cost extra everywhere. There are exemptions, for example at TUM if you have a German Abitur, and there are waivers and scholarships. You have to apply for those, and the deadlines are early. Read the fees page of your programme before you accept your place.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-enrol-tum",
+        title: "Enrolment at TUM",
+        url: "https://www.tum.de/en/studies/application/enrollment-info-portal/enrollment/",
+        type: "official",
+        description: "Every step, with the papers for your programme",
       },
       {
+        id: "res-enrol-lmu",
+        title: "Registration at LMU",
+        url: "https://www.lmu.de/en/study/degree-students/registration/",
+        type: "official",
+        description: "Steps and papers for degree students",
+      },
+      {
+        id: "res-enrol-tuition",
+        title: "Tuition fees at TUM",
+        url: "https://www.tum.de/en/studies/fees/tuition",
+        type: "official",
+        description: "Rates, exemptions and scholarships",
+      },
+      {
+        id: "res-enrol-lmu-renew",
+        title: "Re-registration at LMU",
+        url: "https://www.lmu.de/en/workspace-for-students/abc-study-guide/continuation-of-registration/",
+        type: "official",
+        description: "Deadline, amount and payment reference",
+      },
+    ],
+    /* Read on 2026-12-29: TUM's pages on enrolment, insurance, tuition and the
+       StudentCard, LMU's pages on registration and re-registration. From
+       2026-12-23: hm.edu (fees and deadline) and TUM's re-registration date. */
+    dossier: {
+      documentsMode: "prepare",
+      facts: [
+        {
+          id: "insurance-notice",
+          kind: "deadline",
+          value: "Have your insurer notify the university two weeks before the semester starts.",
+        },
+        {
+          id: "semester-fee",
+          kind: "cost",
+          value: `${f.semesterFee} euros at TUM, LMU and HM, every semester.`,
+        },
+        {
+          id: "tuition",
+          kind: "money",
+          value: "TUM and HM charge new non-EU students tuition. LMU does not for regular degrees.",
+        },
+      ],
+      documents: [
+        { id: "admission", label: "Admission letter" },
+        { id: "passport", label: "Passport or ID card" },
+        {
+          id: "certificates",
+          label: "School and degree certificates",
+          note: "As your admission letter says, with sworn translations.",
+        },
+        {
+          id: "insurance",
+          label: "Health insurance",
+          note: "The insurer sends the notice digitally.",
+        },
+        {
+          id: "fee",
+          label: "Payment of the semester fee",
+          note: "With the reference from your portal.",
+        },
+      ],
+    },
+    relatedSlugs: [
+      "student-health-insurance",
+      "student-deutschlandticket",
+      "university-courses-and-exams",
+    ],
+  },
+
+  {
+    slug: "student-deutschlandticket",
+    parent: "student-life-munich",
+    title: "Get the student Deutschlandticket",
+    metaTitle: "Get the student Deutschlandticket in Munich",
+    summary:
+      "Your student card is not a ticket. Here is who gets the cheaper Deutschlandticket, how to order it, and how to keep the discount.",
+    categoryKey: "university-life",
+    tags: ["newcomer", "budget-friendly", "official"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-29",
+    primarySource: {
+      title: "Ermäßigungsticket (MVG)",
+      url: "https://www.mvg.de/abos-tickets/abos/ermaessigungsticket",
+    },
+    readingTime: 2,
+    updates: [
+      {
+        id: "ticket-2027",
+        from: "2027-01-01",
+        text: `The student ticket for all of Germany rises from 43 to ${f.studentTicket} euros a month.`,
+      },
+    ],
+    sections: [
+      {
         id: "semester-ticket",
-        title: "Get the student ticket",
-        answer:
-          "Your student card is not a ticket. Order the Bayerisches Ermäßigungsticket: 46.80 euros a month from January 2027, valid on local transport in all of Germany.",
-        content: `It is the Deutschlandticket at a lower price for students in Bavaria. It covers buses, trams, U-Bahn, S-Bahn and regional trains, but not the ICE or IC. The regular Deutschlandticket costs 66.80 euros from January 2027.
+        title: "Check if you can get it",
+        answer: `Students at a university in Bavaria can get the Bayerisches Ermäßigungsticket. It costs ${f.studentTicket} euros a month from January 2027.`,
+        content: `It is the Deutschlandticket at a lower price. You can use buses, trams, U-Bahn, S-Bahn and regional trains in all of Germany, but not the ICE or IC. The regular version costs ${f.deutschlandticket} euros.
 
-1. Download your enrolment certificate (Immatrikulationsbescheinigung). It must not be older than two months. A photo of your student ID is not enough.
-2. Order online, for example from [MVG](https://www.mvg.de/).
-3. Order by the 5th if you want to travel in the current month.
-4. Renew your proof when you are asked, or the discount ends.
-
-You can cancel it every month. If you rarely ride, single tickets or a strip ticket (Streifenkarte) can be cheaper.
+Guest students and senior students cannot get it.
 
 Older posts still say a semester ticket is included in your fee. That ended with the winter semester 2023/24.`,
       },
       {
-        id: "libraries-and-study",
-        title: "Set up your portals and find a study place",
+        id: "order-ticket",
+        title: "Order it online",
         answer:
-          "Log in to your university portal in the first week and note every registration deadline. A course and its exam are often two separate registrations.",
-        content: `- **TUM:** TUMonline for courses, exams, grades and certificates. Moodle for slides and exercises.
-- **LMU:** a new portal called campusLMU has been replacing LSF since December 2026. Course registration is planned to move in summer 2027, and exams and grades in November 2027. Until then, ask your faculty which one to use.
-- **Libraries:** your student card is your library card. Some branches let you reserve a seat.
-- **Bayerische Staatsbibliothek:** open to everyone on Ludwigstraße. To borrow, you need its own library card.
-
-In our experience the famous reading rooms fill up early before exams. Try a few quieter branches in your first weeks.`,
-        warning:
-          "If you miss the exam registration, you usually have to wait for the next exam date.",
+          "Order by the 5th if you want to travel in the current month. You need a recent enrolment certificate.",
+        content: `1. Download your enrolment certificate (Immatrikulationsbescheinigung). It must not be older than two months. Your student card does not count as proof.
+2. Order at the [MVG](https://www.mvg.de/abos-tickets/abos/ermaessigungsticket) and upload the certificate.
+3. Enter your bank details. The money is taken from your account every month.
+4. Load the ticket on your phone before your first ride, and carry an ID.`,
       },
       {
-        id: "student-services",
-        title: "Know who helps with what",
+        id: "keep-discount",
+        title: "Keep the discount",
         answer:
-          "Most help is free, and it works best early. Start with the student council of your department.",
-        content: `- **Student council (Fachschaft):** students a few semesters ahead of you. Ask them about courses, old exams and rumours.
-- **Departmental student advisors:** exams, credits, study plans.
-- **International office:** arriving, enrolling, exchange semesters.
-- **Studierendenwerk:** residences, Mensa, student finance (BAföG), and free social, legal and psychological advice.
-- **Language centre:** German courses for enrolled students. Places go fast.
-- **Student groups (Hochschulgruppen):** from rocket building to football. Many first friendships start here.`,
+          "Send a new certificate every six months, or the discount ends. Set a reminder when you order.",
+        content: `You can cancel the ticket every month, for example before you spend the holidays abroad.
+
+If you only ride a few times a month, compare the [other tickets](/guides/public-transport-apps) first.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-ticket-mvg",
+        title: "Ermäßigungsticket (MVG)",
+        url: "https://www.mvg.de/abos-tickets/abos/ermaessigungsticket",
+        type: "official",
+        description: "Conditions and order form, in German",
+      },
+      {
+        id: "res-student-4",
+        title: "Discounted ticket for students (MVV)",
+        url: "https://www.mvv-muenchen.de/tickets-abos-preise/bayerisches-ermaessigungsticket",
+        type: "official",
+        description: "Price, conditions and how to order, in German",
+      },
+    ],
+    /* Read on 2026-12-29: the MVG's Ermäßigungsticket page (who, proof not
+       older than two months, renewal every six months), the MVV's page (order by
+       the 5th for the current month), the MVG's prices from January 2027. */
+    dossier: {
+      documentsMode: "prepare",
+      facts: [
+        { id: "ticket", kind: "rule", value: "Your student card is not a ticket." },
+        { id: "price", kind: "cost", value: `${f.studentTicket} euros a month from January 2027.` },
+        {
+          id: "order-by",
+          kind: "deadline",
+          value: "Order by the 5th to travel in the same month.",
+        },
+      ],
+      documents: [
+        { id: "enrolment", label: "Enrolment certificate", note: "Not older than two months." },
+        {
+          id: "bank-details",
+          label: "IBAN of your bank account",
+          note: "For the monthly payment.",
+        },
+      ],
+      action: {
+        title: "Order the student ticket",
+        url: "https://www.mvg.de/abos-tickets/abos/ermaessigungsticket",
+      },
+    },
+    relatedSlugs: ["public-transport-apps", "university-enrollment", "university-campus-services"],
+  },
+
+  {
+    slug: "university-courses-and-exams",
+    parent: "student-life-munich",
+    title: "Register for courses and exams",
+    metaTitle: "Register for courses and exams at TUM and LMU",
+    summary:
+      "Which portal you need, why a course and its exam are two registrations, and how studying here differs from what you may know.",
+    categoryKey: "university-life",
+    tags: ["newcomer", "tips", "time-sensitive"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Exams at the TUM School of CIT",
+      url: "https://www.cit.tum.de/en/cit/studies/students/examination-matters-modules/",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "course-portals",
+        title: "Set up your portal in the first week",
+        answer: "Log in, find your timetable, and write down every registration deadline.",
+        content: `- **TUM:** TUMonline for courses, exams, grades and certificates. Moodle for slides and exercises.
+- **LMU:** the new portal campusLMU has been replacing LSF since December 2026. Course registration is planned to move in summer 2027, and exams and grades in November 2027. Until then, ask your faculty which one to use.
+- **HM:** ask your department which portal it uses.`,
+      },
+      {
+        id: "exam-registration",
+        title: "Register for the exam separately",
+        answer:
+          "Being in a course does not mean you are registered for its exam. Look up the dates of your own school or faculty.",
+        content: `At TUM's School of Computation, Information and Technology, for example, you register for the exams of winter 2026/27 between 16 November 2026 and 15 January 2027. Registration for the repeat exams has its own period, from 8 to 22 March 2027.
+
+For every course, write down four things:
+
+- when registration opens and closes
+- until when you can withdraw
+- the date and place of the exam
+- what you may bring`,
+        warning:
+          "If you miss the exam registration, you usually have to wait for the next exam date.",
       },
       {
         id: "academic-culture",
@@ -1428,10 +2478,112 @@ In our experience the famous reading rooms fill up early before exams. Try a few
           "Nobody checks if you keep up, and one exam often decides the whole course. Practise every week, not just before the exam.",
         content: `- **Go to the exercise classes.** The lecture (Vorlesung) explains, but the Übung or Tutorium is where you practise, even when it is optional.
 - **Read your examination rules (Prüfungsordnung) now.** They say how often you can repeat an exam and how many credits you need by when.
-- **Use office hours (Sprechstunde).** Write a short, polite email and say what you have already tried.
 - **Ask what is allowed.** Copying without a source, or handing in AI text where it is forbidden, can fail you.
 
 If it goes wrong, act early. This guide shows [how to change or leave your studies](/guides/change-or-leave-studies) without losing your permit.`,
+      },
+    ],
+    faqs: [
+      {
+        id: "faq-student-3",
+        question: "Is teaching in German or English?",
+        answer:
+          "It depends on your programme. Many master's programmes, especially at TUM, are in English, while most bachelor's programmes are in German. Your programme page names the language and the certificate you need.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-exams-cit",
+        title: "Exams at the TUM School of CIT",
+        url: "https://www.cit.tum.de/en/cit/studies/students/examination-matters-modules/",
+        type: "official",
+        description: "Registration periods and rules",
+      },
+      {
+        id: "res-exams-campuslmu",
+        title: "Help with campusLMU",
+        url: "https://www.lmu.de/en/workspace-for-students/student-support-services/campuslmu-support/",
+        type: "official",
+        description: "Which functions have moved to the new portal",
+      },
+    ],
+    /* Read on 2026-12-29: TUM CIT's page on exams (separate registration, dates
+       for winter 2026/27), LMU's campusLMU support page (rollout). Dates of
+       other schools and faculties are not listed, so the guide says to check. How
+       to study is our experience. */
+    dossier: {
+      facts: [
+        {
+          id: "two-registrations",
+          kind: "rule",
+          value: "A course and its exam are often two separate registrations.",
+        },
+        {
+          id: "exam-window",
+          kind: "deadline",
+          value: "The dates differ by school and faculty. Look yours up in the first week.",
+        },
+      ],
+      documents: [],
+    },
+    relatedSlugs: [
+      "change-or-leave-studies",
+      "university-campus-services",
+      "university-enrollment",
+    ],
+  },
+
+  {
+    slug: "university-campus-services",
+    parent: "student-life-munich",
+    title: "Find help and study places on campus",
+    metaTitle: "Find help and study places at Munich's universities",
+    summary:
+      "Who to ask about exams, money, housing or stress, where to study, and how to write to a professor.",
+    categoryKey: "university-life",
+    tags: ["newcomer", "tips", "community-verified"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Studierendenwerk München Oberbayern",
+      url: "https://www.studierendenwerk-muenchen-oberbayern.de/en/",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "student-services",
+        title: "Know who helps with what",
+        answer:
+          "Most help is free, and it works best early. Start with the student council of your department.",
+        content: `| You need help with | Ask |
+| --- | --- |
+| Courses, old exams, what a professor expects | Student council (Fachschaft) |
+| Credits, study plan, failed exams | Departmental student advisor |
+| Arriving, enrolling, exchange semesters | International office |
+| Housing, student finance (BAföG), legal or psychological advice | Studierendenwerk |
+| German courses | Language centre. Places go fast. |
+| Making friends | Student groups (Hochschulgruppen), from rockets to football |`,
+      },
+      {
+        id: "libraries-and-study",
+        title: "Find a place to study",
+        answer:
+          "Your student card is your library card. In our experience the famous reading rooms fill up early before exams, so try a few quieter ones.",
+        content: `- **University libraries:** some branches let you reserve a seat.
+- **Bayerische Staatsbibliothek:** open to everyone on Ludwigstraße. To borrow, you need its own library card.
+- **Your department:** many buildings have rooms where students work. Ask the Fachschaft.`,
+      },
+      {
+        id: "office-hours",
+        title: "Write to a professor",
+        answer:
+          "Keep it short and polite. Say which course you are in, what you have already tried, and what you want to know.",
+        content: `Professors have office hours (Sprechstunde) for questions like yours. An email could look like this:
+
+*Dear Professor Weber, I am in your Analysis course and I am stuck on exercise 3. I tried it with induction, but the second step fails. May I come to your office hours on Tuesday? Kind regards, Salma Amrani*
+
+Use your university address. In our experience emails from private accounts can end up in the spam folder.`,
       },
     ],
     faqs: [
@@ -1441,14 +2593,15 @@ If it goes wrong, act early. This guide shows [how to change or leave your studi
         answer:
           "The Mensa is the university canteen, run by the Studierendenwerk. You pay without cash, and students pay less than guests when they show a valid student status. Labels show which dishes contain pork, meat or alcohol, and there is always something vegetarian or vegan.",
       },
-      {
-        id: "faq-student-3",
-        question: "Is teaching in German or English?",
-        answer:
-          "It depends on your programme. Many master's programmes, especially at TUM, are in English, while most bachelor's programmes are in German. Your programme page names the language and the certificate you need.",
-      },
     ],
     resources: [
+      {
+        id: "res-student-3",
+        title: "Studierendenwerk München Oberbayern",
+        url: "https://www.studierendenwerk-muenchen-oberbayern.de/en/",
+        type: "official",
+        description: "Housing, Mensa, BAföG and free advice",
+      },
       {
         id: "res-student-1",
         title: "TUM for international students",
@@ -1463,72 +2616,26 @@ If it goes wrong, act early. This guide shows [how to change or leave your studi
         type: "official",
         description: "Support for international students at LMU",
       },
-      {
-        id: "res-student-3",
-        title: "Studierendenwerk München Oberbayern",
-        url: "https://www.studierendenwerk-muenchen-oberbayern.de/en/",
-        type: "official",
-        description: "Housing, Mensa, BAföG and free advice",
-      },
-      {
-        id: "res-student-4",
-        title: "Discounted ticket for students (MVV)",
-        url: "https://www.mvv-muenchen.de/tickets-abos-preise/bayerisches-ermaessigungsticket",
-        type: "official",
-        description: "Price, conditions and how to order, in German",
-      },
     ],
-    /* Checked on 2026-12-23: tum.de (tuition, semester fee, re-registration),
-       lmu.de (fees, re-registration, campusLMU), hm.edu (fees for non-EU
-       students, re-registration), MVG and MVV (student ticket, 2027 prices).
-       Advice without an official source is worded as our experience. */
+    /* Checked on 2026-12-23: the pages of the Studierendenwerk, TUM, LMU and
+       the Bayerische Staatsbibliothek. Advice without an official source is
+       worded as our experience. */
     dossier: {
-      documentsMode: "prepare",
       facts: [
         {
-          id: "semester-fee",
+          id: "free-advice",
           kind: "cost",
-          value: "The semester fee is 97 euros at TUM, LMU and HM, every semester.",
+          value: "The Studierendenwerk's social, legal and psychological advice is free.",
         },
         {
-          id: "tuition",
-          kind: "money",
-          value: "TUM and HM charge new non-EU students tuition. LMU does not for regular degrees.",
-        },
-        {
-          id: "insurance-notice",
-          kind: "deadline",
-          value: "Have your insurer notify the university two weeks before the semester starts.",
-        },
-        {
-          id: "ticket",
-          kind: "rule",
-          value:
-            "Your student card is not a ticket. The student ticket costs 46.80 euros from 2027.",
+          id: "first-stop",
+          kind: "where",
+          value: "Start with the student council (Fachschaft) of your department.",
         },
       ],
-      documents: [
-        { id: "admission", label: "Admission letter" },
-        { id: "passport", label: "Passport or ID card" },
-        {
-          id: "certificates",
-          label: "School and degree certificates",
-          note: "Originals or certified copies, as your admission letter says.",
-        },
-        {
-          id: "insurance",
-          label: "Health insurance",
-          note: "The insurer sends the notice digitally.",
-        },
-        { id: "fee", label: "Proof that you paid the semester fee" },
-      ],
+      documents: [],
     },
-    relatedSlugs: [
-      "student-health-insurance",
-      "find-werkstudent-job",
-      "change-or-leave-studies",
-      "first-30-days-munich",
-    ],
+    relatedSlugs: ["university-courses-and-exams", "find-a-room", "student-health-insurance"],
   },
 
   // ─── CAREER ──────────────────────────────────────────────────────────────────
@@ -1537,45 +2644,64 @@ If it goes wrong, act early. This guide shows [how to change or leave your studi
     title: "How to find a Werkstudent job",
     metaTitle: "How to find a Werkstudent job in Munich",
     summary:
-      "A Werkstudent job pays your bills and gets you known by an employer before you graduate. Here is where to look, how to apply, and which limits you must respect.",
+      "How to apply for a student job, how many days you may work, and what is taken off your pay.",
     categoryKey: "career",
     tags: ["tips", "community-verified", "budget-friendly"],
     author: "Atlas Munich Team",
-    lastUpdated: "2026-12-23",
+    lastUpdated: "2026-12-29",
     lastVerified: "2026-12-23",
     primarySource: {
       title: "§ 16b AufenthG (Federal Ministry of Justice)",
       url: "https://www.gesetze-im-internet.de/aufenthg_2004/__16b.html",
     },
-    readingTime: 6,
+    readingTime: 7,
     featured: true,
-    updates: [
-      {
-        id: "minimum-wage-2027",
-        from: "2027-01-01",
-        text: "The minimum wage rises from 13.90 to 14.60 euros an hour, and the mini-job limit from 603 to 633 euros a month.",
-      },
+    sections: [],
+    relatedSlugs: [
+      "first-tax-return",
+      "stay-after-graduation",
+      "residence-permit-students",
+      "student-life-munich",
     ],
+  },
+
+  {
+    slug: "werkstudent-application",
+    parent: "find-werkstudent-job",
+    title: "Apply for a Werkstudent job",
+    metaTitle: "Apply for a Werkstudent job in Munich",
+    summary:
+      "Which kind of student job suits you, where companies look for students, what a German application contains, and what your contract has to give you.",
+    categoryKey: "career",
+    tags: ["tips", "community-verified"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Applying for a job (Federal Employment Agency)",
+      url: "https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/newsletter-iss/06-2026/bewerbungsform",
+    },
+    readingTime: 3,
     sections: [
       {
         id: "what-is-werkstudent",
         title: "Choose the right kind of job",
         answer:
           "A Werkstudent job is a part-time job for enrolled students, with up to 20 hours a week during lectures. You keep more of your pay than a normal employee.",
-        content: `| Job | What it means |
+        content: `| Job | Good if |
 | --- | --- |
-| Werkstudent | Up to 20 hours a week during lectures. You only pay pension insurance. |
-| Mini-job | Up to 633 euros a month from January 2027. Good for a few hours a week. |
-| Student assistant (HiWi) | A job at your university. It does not count toward the 140 days on your permit. |
-| Mandatory internship | Required by your study rules. It does not count toward the 140 days. |
+| Werkstudent | You want experience in your field and a steady income |
+| Mini-job | You only want a few hours a week, up to ${f.miniJob} euros a month |
+| Student assistant (HiWi) | You want to work at your university. It does not count toward the ${f.workDays} days on your permit. |
+| Mandatory internship | Your study rules require one. It does not count toward the ${f.workDays} days either. |
 
-The minimum wage is 14.60 euros an hour from January 2027. In our experience most Werkstudent jobs in Munich pay between 15 and 25 euros.`,
+The minimum wage is ${f.minimumWage} euros an hour from January 2027. In our experience most Werkstudent jobs in Munich pay between 15 and 25 euros.`,
       },
       {
         id: "where-to-find-jobs",
         title: "Search where students are wanted",
         answer:
-          'Search for "Werkstudent" plus your field, and check your university\'s own job portal first. Companies there already look for people like you.',
+          'Search for "Werkstudent" plus your field, and check your university\'s own job portal first.',
         content: `- **University portals:** the career services of TUM and LMU, and the notice boards of your chairs.
 - **Job boards:** LinkedIn, Stepstone, Indeed and Xing.
 - **Company websites:** many large firms list student jobs only on their own careers page.
@@ -1600,39 +2726,19 @@ You can work in English at many tech and research companies. For jobs with custo
 If you hear nothing after two weeks, one short, friendly email is fine.`,
       },
       {
-        id: "work-hours-rules",
-        title: "Stay within two separate limits",
+        id: "job-interview",
+        title: "Prepare for the interview",
         answer:
-          "Two rules apply at once: 20 hours a week for your insurance, and 140 days a year for your residence permit. EU citizens only have the first.",
-        content: `| Rule | Limit | What happens above it |
-| --- | --- | --- |
-| Insurance | 20 hours a week during lectures | You count as a normal employee and pay full contributions |
-| Residence permit | 140 full or 280 half days a year | A fine, and trouble with your permit |
+          "Pick two things you have done and be ready to explain them: what the problem was, what you did, and what came out.",
+        content: `A university project is a good example if you can say which part was yours.
 
-**More than 20 hours** is fine in the semester break. During lectures it is only allowed at night, in the evening or at weekends, and for at most 26 weeks within a year.
+You will probably be asked about your timetable. Know which days you can work, and how many hours in the semester break. Ask in return who will show you the work and how you are paid for extra hours.
 
-**For your permit** every job counts, in the semester break too, except student assistant jobs and mandatory internships. A week with up to 20 hours during lectures can count as 2.5 days if that is better for you. Our [permit guide](/guides/residence-permit-students) explains how to count.
-
-Freelance work is not included. You need permission from the immigration office first.`,
-        warning:
-          "Working beyond the 140 days without permission can cost you up to 5,000 euros and put your residence permit at risk.",
-      },
-      {
-        id: "taxes-and-insurance",
-        title: "Read your payslip",
-        answer:
-          "Give your employer your tax ID and social security number. You pay your share of pension insurance, and often no income tax in the end.",
-        content: `- **Tax ID:** comes by post two to four weeks after your first Anmeldung.
-- **Social security number:** the Deutsche Rentenversicherung sends it when you start your first job.
-- **Pension insurance:** 9.3 percent of your wage. Below 2,000 euros a month you usually pay less.
-- **Health insurance:** you keep paying your student insurance yourself.
-- **Income tax:** you owe none if your taxable income in 2026 stays below 12,348 euros.
-
-If tax was taken from your wage, you can often get it back. See [your first tax return](/guides/first-tax-return). Keep every payslip.`,
+You do not have to answer questions about pregnancy, religion or family plans.`,
       },
       {
         id: "your-rights",
-        title: "Know your rights at work",
+        title: "Know what your contract has to give you",
         answer:
           "Student jobs are normal jobs. You have paid holiday, sick pay and a notice period like everyone else.",
         content: `- **Paid holiday:** at least four weeks a year, in proportion to the days you work.
@@ -1643,20 +2749,6 @@ If tax was taken from your wage, you can often get it back. See [your first tax 
 No serious employer asks you for money, for your online banking login, or to pass money on through your account.`,
       },
     ],
-    faqs: [
-      {
-        id: "faq-werk-1",
-        question: "Can I have two jobs at the same time?",
-        answer:
-          "Yes, but add up the hours. Together they should stay at 20 a week during lectures, or you lose the lower contributions. For your residence permit, both jobs count toward the same 140 days. Tell both employers.",
-      },
-      {
-        id: "faq-werk-2",
-        question: "How much is left at the end of the month?",
-        answer:
-          "At 20 hours a week and 16 euros an hour you earn roughly 1,380 euros a month before deductions. Pension insurance is taken off, and possibly some income tax. You also pay your student health insurance yourself.",
-      },
-    ],
     resources: [
       {
         id: "res-werk-1",
@@ -1664,13 +2756,6 @@ No serious employer asks you for money, for your online banking login, or to pas
         url: "https://www.community.tum.de/en/career-service/",
         type: "official",
         description: "Job portal and application advice for TUM students",
-      },
-      {
-        id: "res-werk-4",
-        title: "Work rules for international students (Munich)",
-        url: "https://stadt.muenchen.de/infos/studium-arbeiten-aufenthaltsrecht.html",
-        type: "official",
-        description: "What counts toward the 140 days, in German",
       },
       {
         id: "res-werk-2",
@@ -1687,18 +2772,12 @@ No serious employer asks you for money, for your online banking login, or to pas
         description: "Good for English-speaking roles",
       },
     ],
-    /* Checked on 2026-12-23: AufenthG §§ 16b, 98; the city's work rules page;
-       the minimum wage for 2027; the social insurers' 20-hour and 26-week
-       rule; EStG § 32a; the Arbeitsagentur on CV photos; BUrlG, EFZG, NachwG,
-       BGB § 623, KSchG § 4. The 15 to 25 euro range is our experience. */
+    /* Checked on 2026-12-23: the Arbeitsagentur on CV photos, the minimum wage
+       for 2027, BUrlG, EFZG, NachwG, BGB § 623, KSchG § 4. Pay range, language
+       level and interview advice are our experience. */
     dossier: {
       documentsMode: "prepare",
       facts: [
-        {
-          id: "work-limit",
-          kind: "rule",
-          value: "Non-EU students: 140 full or 280 half days per calendar year, breaks included.",
-        },
         {
           id: "twenty-hours",
           kind: "rule",
@@ -1707,12 +2786,7 @@ No serious employer asks you for money, for your online banking login, or to pas
         {
           id: "minimum-wage",
           kind: "money",
-          value: "The minimum wage is 14.60 euros an hour from January 2027.",
-        },
-        {
-          id: "tax-allowance",
-          kind: "money",
-          value: "No income tax up to 12,348 euros of taxable income in 2026.",
+          value: `The minimum wage is ${f.minimumWage} euros an hour from January 2027.`,
         },
       ],
       documents: [
@@ -1727,44 +2801,276 @@ No serious employer asks you for money, for your online banking login, or to pas
           note: "Your employer needs a new one every semester.",
         },
         {
+          id: "certificates",
+          label: "Certificates and transcript",
+          note: "In the same PDF as your CV.",
+        },
+        {
           id: "cover-letter",
           label: "Cover letter (Anschreiben)",
           note: "One page, written for this company.",
           optional: true,
         },
-        { id: "tax-id", label: "Tax ID", note: "Once you have the job." },
-        { id: "social-security", label: "Social security number", note: "Once you have the job." },
         {
           id: "residence-permit",
           label: "Your residence permit with the extra sheet",
           note: "Only for non-EU students.",
           optional: true,
         },
+      ],
+    },
+    relatedSlugs: ["student-work-rules", "student-pay-and-taxes", "stay-after-graduation"],
+  },
+
+  {
+    slug: "student-work-rules",
+    parent: "find-werkstudent-job",
+    title: "Know how much you may work",
+    metaTitle: "How much international students may work in Germany",
+    summary:
+      "Two limits apply at the same time, one for your insurance and one for your residence permit. Here is how to count both.",
+    categoryKey: "career",
+    tags: ["official", "urgent"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "§ 16b AufenthG (Federal Ministry of Justice)",
+      url: "https://www.gesetze-im-internet.de/aufenthg_2004/__16b.html",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "work-hours-rules",
+        title: "Keep two limits apart",
+        answer: `Your insurance looks at 20 hours a week. Your residence permit looks at ${f.workDays} days a year. EU citizens only have the first limit.`,
+        content: `| Limit | What counts | What happens above it |
+| --- | --- | --- |
+| 20 hours a week during lectures | All your jobs together | You count as a normal employee and pay full contributions |
+| ${f.workDays} full or ${f.workHalfDays} half days per calendar year | Almost every job, in the semester break too | A fine, and trouble with your permit |
+
+**More than 20 hours** is fine for your insurance in the semester break. During lectures it is only allowed at night, in the evening or at weekends, and for at most 26 weeks within a year.`,
+      },
+      {
+        id: "working-as-student",
+        title: "Count the days for your permit",
+        answer:
+          "There are two ways to count, by day or by week. Each week the better one for you applies.",
+        content: `- **By day:** up to four hours is half a day. Anything longer is a full day.
+- **By week:** a week counts as 2.5 days if you work up to 20 hours during lectures. In the semester break it does so however many hours you work.
+
+| Your week | By day | By week | It counts as |
+| --- | --- | --- | --- |
+| 2 days of 8 hours, during lectures | 2 | 2.5 | 2 days |
+| 4 days of 5 hours, during lectures | 4 | 2.5 | 2.5 days |
+| 5 days of 5 hours, during lectures | 5 | Not possible, over 20 hours | 5 days |
+| 5 days of 8 hours, in the semester break | 5 | 2.5 | 2.5 days |
+
+At 2.5 days a week you use 130 days in 52 weeks. A normal Werkstudent job all year stays under the limit.
+
+**Not counted:** student jobs at your university, internships your study rules require, holidays and sick days. **Counted:** voluntary internships, paid or not.
+
+Write down your hours every week. The city's own page only explains the count by day, so your list helps if someone asks. The count starts again every January, not when you renew your permit.`,
+        warning:
+          "Working more than this without permission can cost you a fine of up to 5,000 euros and put your permit at risk.",
+      },
+      {
+        id: "ask-first",
+        title: "Ask before you do more",
+        answer:
+          "You need permission from the immigration office before you work beyond the limit or work freelance.",
+        content: `Freelance work includes tutoring on your own account, delivery work as a self-employed rider and paid design jobs. Read the extra sheet (Zusatzblatt) of your permit, because it says what you may do.
+
+Ask in writing and wait for the answer before you start.`,
+      },
+    ],
+    faqs: [
+      {
+        id: "faq-werk-1",
+        question: "Can I have two jobs at the same time?",
+        answer: `Yes, but add up the hours. Together they should stay at 20 a week during lectures, or you lose the lower contributions. For your residence permit, both jobs count toward the same ${f.workDays} days. Tell both employers.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-permit-4",
+        title: "Work rules for international students (Munich)",
+        url: "https://stadt.muenchen.de/infos/studium-arbeiten-aufenthaltsrecht.html",
+        type: "official",
+        description: `What counts toward the ${f.workDays} days, in German`,
+      },
+      {
+        id: "res-rules-tk",
+        title: "More than 20 hours a week (TK)",
+        url: "https://www.tk.de/firmenkunden/versicherung/versicherung-richtig-einstufen/haeufige-fragen-zu-studenten-und-praktikanten/mehrarbeit-20-std-werkstudent-vorlesungsfreie-zeit-2036718",
+        type: "official",
+        description: "The exceptions for evenings, weekends and breaks, in German",
+      },
+    ],
+    /* Read on 2026-12-29: AufenthG § 16b (3) (both ways of counting), the city's
+       work rules page (shows the count by day only), TK on the 20 hours and 26
+       weeks. From 2026-12-23: AufenthG § 98 (the fine). */
+    dossier: {
+      documentsMode: "prepare",
+      facts: [
+        {
+          id: "work-limit",
+          kind: "rule",
+          value: `Non-EU students: ${f.workDays} full or ${f.workHalfDays} half days per calendar year, breaks included.`,
+        },
+        {
+          id: "twenty-hours",
+          kind: "rule",
+          value: "Up to 20 hours a week during lectures, you only pay pension insurance.",
+        },
+        {
+          id: "over-limit",
+          kind: "cost",
+          value: "Working more without permission can be fined with up to 5,000 euros.",
+        },
+      ],
+      documents: [
+        {
+          id: "residence-permit",
+          label: "Your residence permit with the extra sheet",
+          note: "It says what work you may do.",
+        },
         {
           id: "day-log",
-          label: "A list of the days you work",
-          note: "So you can prove you stayed under 140 days.",
-          optional: true,
+          label: "A list of your days and hours",
+          note: `So you can prove you stayed under ${f.workDays} days.`,
         },
       ],
     },
-    relatedSlugs: [
-      "first-tax-return",
-      "stay-after-graduation",
-      "residence-permit-students",
-      "student-life-munich",
+    relatedSlugs: ["student-pay-and-taxes", "werkstudent-application", "student-permit-renewal"],
+  },
+
+  {
+    slug: "student-pay-and-taxes",
+    parent: "find-werkstudent-job",
+    title: "Understand your pay",
+    metaTitle: "Student pay, tax and insurance in Germany",
+    summary:
+      "What your employer needs from you, what is taken off your wage, and when a mini-job is the better choice.",
+    categoryKey: "career",
+    tags: ["budget-friendly", "official"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Minimum wage from January 2027 (BMAS)",
+      url: "https://www.bmas.de/DE/Service/Presse/Pressemitteilungen/2026/mindestlohn-steigt-zum-ersten-januar-2027.html",
+    },
+    readingTime: 2,
+    updates: [
+      {
+        id: "minimum-wage-2027",
+        from: "2027-01-01",
+        text: `The minimum wage rises from 13.90 to ${f.minimumWage} euros an hour, and the mini-job limit from 603 to ${f.miniJob} euros a month.`,
+      },
     ],
+    sections: [
+      {
+        id: "taxes-and-insurance",
+        title: "Read your payslip",
+        answer:
+          "As a Werkstudent you pay your share of pension insurance, and often no income tax in the end.",
+        content: `- **Pension insurance:** 9.3 percent of your wage. Below 2,000 euros a month you usually pay less.
+- **Health insurance:** you keep paying your student insurance yourself.
+- **Income tax:** you owe none if your taxable income in 2026 stays below ${f.taxAllowance} euros.
+
+Your employer needs your [tax ID](/guides/registration-documents-and-tax-id) and your social security number. The Deutsche Rentenversicherung sends you the second one when you start your first job.`,
+      },
+      {
+        id: "mini-job-or-werkstudent",
+        title: "Choose between a mini-job and a Werkstudent job",
+        answer: `A mini-job suits a few hours a week. If you want to earn more than ${f.miniJob} euros a month, look for a Werkstudent job.`,
+        content: `| | Mini-job | Werkstudent |
+| --- | --- | --- |
+| Pay | Up to ${f.miniJob} euros a month from January 2027 | No upper limit |
+| Hours | About 43 a month at the minimum wage | Up to 20 a week during lectures |
+| Your permit | Counts toward the ${f.workDays} days | Counts toward the ${f.workDays} days |
+
+The minimum wage of ${f.minimumWage} euros an hour applies to both. If you have two mini-jobs, their pay is added up.`,
+      },
+      {
+        id: "tax-refund",
+        title: "Get your tax back",
+        answer:
+          "If tax was taken from your wage, you can often get it back with a tax return. Keep every payslip.",
+        content:
+          "Your employer sends you a yearly summary (Lohnsteuerbescheinigung) after December or when you leave. You need its figures for [your first tax return](/guides/first-tax-return).",
+      },
+    ],
+    faqs: [
+      {
+        id: "faq-werk-2",
+        question: "How much is left at the end of the month?",
+        answer:
+          "At 20 hours a week and 16 euros an hour you earn roughly 1,380 euros a month before deductions. Pension insurance is taken off, and possibly some income tax. You also pay your student health insurance yourself.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-pay-minijob",
+        title: "Mini-job limit in 2027 (Minijob-Zentrale)",
+        url: "https://magazin.minijob-zentrale.de/minijob-grenze-2027/",
+        type: "official",
+        description: "What you can earn and when you may go over, in German",
+      },
+      {
+        id: "res-pay-wage",
+        title: "Minimum wage from January 2027 (BMAS)",
+        url: "https://www.bmas.de/DE/Service/Presse/Pressemitteilungen/2026/mindestlohn-steigt-zum-ersten-januar-2027.html",
+        type: "official",
+        description: "The announcement by the labour ministry, in German",
+      },
+    ],
+    /* Checked on 2026-12-23: the 2027 minimum wage (BMAS), EStG § 32a, the
+       pension share. Read on 2026-12-29: the Minijob-Zentrale on the 2027 limit.
+       The allowance is for 2026; the one for 2027 is not law yet. */
+    dossier: {
+      documentsMode: "prepare",
+      facts: [
+        {
+          id: "minimum-wage",
+          kind: "money",
+          value: `${f.minimumWage} euros an hour from January 2027.`,
+        },
+        {
+          id: "mini-job",
+          kind: "money",
+          value: `A mini-job pays at most ${f.miniJob} euros a month from January 2027.`,
+        },
+        {
+          id: "tax-allowance",
+          kind: "money",
+          value: `No income tax up to ${f.taxAllowance} euros of taxable income in 2026.`,
+        },
+      ],
+      documents: [
+        { id: "tax-id", label: "Tax ID", note: "Comes by post after your first Anmeldung." },
+        {
+          id: "social-security",
+          label: "Social security number",
+          note: "Sent to you when you start your first job.",
+        },
+        { id: "iban", label: "IBAN of your bank account" },
+        { id: "enrolment", label: "Enrolment certificate", note: "A new one every semester." },
+      ],
+    },
+    relatedSlugs: ["first-tax-return", "registration-documents-and-tax-id", "student-work-rules"],
   },
 
   {
     slug: "stay-after-graduation",
     title: "Stay in Germany after you graduate",
     summary:
-      "With a German degree you have good options to stay. Which permit you need depends on one thing: whether you already have a job offer.",
+      "With a German degree you have good options to stay. Which permit you need depends on whether you already have a job offer.",
     categoryKey: "career",
     tags: ["official", "documents", "time-sensitive"],
     author: "Atlas Munich Team",
-    lastUpdated: "2026-12-23",
+    lastUpdated: "2026-12-29",
     lastVerified: "2026-12-23",
     primarySource: {
       title: "Residence permit to look for work (Landeshauptstadt München)",
@@ -1950,9 +3256,9 @@ Sign the new contract first and keep the old job until the change is cleared. Af
       },
     },
     relatedSlugs: [
-      "residence-permit-students",
+      "student-visa-and-next-steps",
+      "permit-pending-travel",
       "first-tax-return",
-      "find-werkstudent-job",
       "letters-contracts-scams",
     ],
   },
@@ -1985,7 +3291,7 @@ Sign the new contract first and keep the old job until the change is cleared. Af
         title: "Check if it is worth it",
         answer:
           'Look at your yearly wage statement (Lohnsteuerbescheinigung). If it shows an amount next to "Lohnsteuer", filing usually pays off.',
-        content: `For 2026 you owe no income tax on taxable income up to 12,348 euros. Your employer still takes tax off every month, as if you earned that much all year. If you only worked for a few months, or your pay went up and down, you probably paid too much.
+        content: `For 2026 you owe no income tax on taxable income up to ${f.taxAllowance} euros. Your employer still takes tax off every month, as if you earned that much all year. If you only worked for a few months, or your pay went up and down, you probably paid too much.
 
 You will not get pension contributions back this way. They are not a tax.`,
       },
@@ -2116,7 +3422,7 @@ Make a list of the days you went to the office and the days you worked from home
         {
           id: "allowance",
           kind: "money",
-          value: "No income tax up to 12,348 euros of taxable income in 2026.",
+          value: `No income tax up to ${f.taxAllowance} euros of taxable income in 2026.`,
         },
       ],
       documents: [
@@ -2141,7 +3447,7 @@ Make a list of the days you went to the office and the days you worked from home
       ],
       action: { title: "Open ELSTER", url: "https://www.elster.de/eportal/start" },
     },
-    relatedSlugs: ["find-werkstudent-job", "stay-after-graduation", "letters-contracts-scams"],
+    relatedSlugs: ["student-pay-and-taxes", "stay-after-graduation", "letters-contracts-scams"],
   },
 
   // ─── EVERYDAY LIFE & APPS ────────────────────────────────────────────────────
@@ -2153,7 +3459,7 @@ Make a list of the days you went to the office and the days you worked from home
     categoryKey: "useful-apps",
     tags: ["newcomer", "tips", "time-sensitive"],
     author: "Atlas Munich Team",
-    lastUpdated: "2026-12-23",
+    lastUpdated: "2026-12-29",
     lastVerified: "2026-12-23",
     primarySource: {
       title: "Students and apprentices (ARD ZDF Deutschlandradio Beitragsservice)",
@@ -2164,8 +3470,7 @@ Make a list of the days you went to the office and the days you worked from home
       {
         id: "broadcasting-fee",
         title: "Answer the broadcasting fee letter",
-        answer:
-          "The Rundfunkbeitrag is real: 18.36 euros a month per flat, even without a TV. In a shared flat only one person pays.",
+        answer: `The Rundfunkbeitrag is real: ${f.broadcastingFee} euros a month per flat, even without a TV. In a shared flat only one person pays.`,
         content: `- **Someone in your flat already pays?** Send their contribution number (Beitragsnummer) through the [official website](https://www.rundfunkbeitrag.de/welcome/english).
 - **Nobody pays yet?** Register one person and split the cost.
 - **Student residence?** A room that opens onto a hallway everyone can use counts as its own flat. Rooms inside a shared unit count as one.
@@ -2229,7 +3534,7 @@ You usually do not need the phone, luggage or accident insurance that shops and 
 - **"Easy job" with your account:** if you receive money and pass it on, you may be helping to launder it. You can be punished even if you were only careless.
 - **Fake job checks:** someone asks you to open a bank account or do a video ID "as a test". The account will be used for fraud in your name.
 - **Links in messages:** a parcel fee, a bank "security update". Open the app or website yourself instead.
-- **A flat you cannot view:** see our [housing guide](/guides/find-apartment-munich).
+- **A flat you cannot view:** see [how to spot a rental scam](/guides/rental-viewing-and-scams).
 
 **If it happened:** block your cards on 116 116, call your bank, change your passwords, and [report it to the police online](https://portal.onlinewache.polizei.de/de/by/). It is not your fault, and reporting quickly helps.`,
       },
@@ -2300,7 +3605,7 @@ If you only move within Germany, you do not deregister. You register at the new 
         {
           id: "broadcasting",
           kind: "money",
-          value: "The broadcasting fee is 18.36 euros a month per flat, not per person.",
+          value: `The broadcasting fee is ${f.broadcastingFee} euros a month per flat, not per person.`,
         },
         { id: "block-cards", kind: "where", value: "Block bank cards, day and night: 116 116." },
       ],
@@ -2318,7 +3623,7 @@ If you only move within Germany, you do not deregister. You register at the new 
         },
       ],
     },
-    relatedSlugs: ["essential-apps-munich", "first-30-days-munich", "find-apartment-munich"],
+    relatedSlugs: ["rental-viewing-and-scams", "banking-and-transfers", "first-30-days-munich"],
   },
 
   {
@@ -2326,22 +3631,43 @@ If you only move within Germany, you do not deregister. You register at the new 
     title: "Essential apps for daily life",
     metaTitle: "Essential apps for daily life in Munich",
     summary:
-      "The few apps that make the first months easier, from tickets and banking to doctors and German letters, with what they cost and what to watch out for.",
+      "The apps and accounts you use every week: tickets, bank, phone, shopping and paperwork.",
     categoryKey: "useful-apps",
     tags: ["tips", "community-verified", "budget-friendly"],
     author: "Atlas Munich Team",
-    lastUpdated: "2026-12-23",
+    lastUpdated: "2026-12-29",
     lastVerified: "2026-12-23",
     primarySource: {
       title: "MVV, Munich transport network",
       url: "https://www.mvv-muenchen.de/en/",
     },
-    readingTime: 5,
+    readingTime: 8,
+    sections: [],
+    relatedSlugs: ["letters-contracts-scams", "student-life-munich", "first-30-days-munich"],
+  },
+
+  {
+    slug: "public-transport-apps",
+    parent: "essential-apps-munich",
+    title: "Get around with the right ticket",
+    metaTitle: "Public transport in Munich: apps and tickets",
+    summary:
+      "Two apps show every connection and sell tickets. Which ticket is cheapest depends on how often you ride.",
+    categoryKey: "useful-apps",
+    tags: ["newcomer", "tips", "budget-friendly"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Prices from January 2027 (MVG)",
+      url: "https://www.mvg.de/news/tarifwechsel",
+    },
+    readingTime: 2,
     updates: [
       {
         id: "tickets-2027",
         from: "2027-01-01",
-        text: "The Deutschlandticket rises from 63 to 66.80 euros a month, and the student version in Bavaria from 43 to 46.80 euros.",
+        text: `The Deutschlandticket rises from 63 to ${f.deutschlandticket} euros a month, and the student version in Bavaria from 43 to ${f.studentTicket} euros.`,
       },
       {
         id: "u-bahn-2027",
@@ -2352,28 +3678,225 @@ If you only move within Germany, you do not deregister. You register at the new 
     sections: [
       {
         id: "transport-apps",
-        title: "Get around the city",
+        title: "Install one of the two apps",
         answer:
-          "Install the MVV-App or MVGO. Both show routes and sell tickets. If you travel most days, a subscription is cheaper.",
-        content: `- **MVV-App:** the whole Munich network. Its swipe function works out the fare for you: check in when you board, check out when you get off.
+          "Take the MVV-App or MVGO. Both show routes and sell tickets for the whole Munich network.",
+        content: `- **MVV-App:** its swipe function works out the fare for you. Check in when you board, check out when you get off.
 - **MVGO:** the same tickets, plus bikes and scooters nearby.
 - **DB Navigator:** for trains beyond Munich.
-- **MyRadl:** the city's shared bikes. 1 euro per 30 minutes, at most 9 euros for 24 hours. Return the bike at an official station, or you pay 20 euros extra.
-
-**Subscriptions from January 2027:** the Deutschlandticket costs 66.80 euros a month. Students in Bavaria pay 46.80 euros. Here is [how to order it](/guides/student-life-munich).`,
+- **MyRadl:** the city's shared bikes. 1 euro per 30 minutes, at most 9 euros for 24 hours. Return the bike at an official station, or you pay 20 euros extra.`,
       },
       {
-        id: "banking-apps",
-        title: "Open a bank account",
+        id: "which-ticket",
+        title: "Choose your ticket",
         answer:
-          "You need an account with an IBAN for rent, salary and insurance. Compare the monthly fee and where you can take out cash for free.",
-        content: `- **Online banks** such as N26 or DKB open accounts by app or video call.
-- **Branch banks** such as the Stadtsparkasse München let you speak to a person, which helps if your papers are unusual.
-- **Basic account (Basiskonto):** anyone legally in the EU can ask for one, even without a fixed address. The bank must offer it within ten business days. It can refuse if you already have a working account in Germany.
-- **Blocked account:** it only pays a fixed amount each month into your normal account. You need both.
+          "If you ride on five days a month or more, the student ticket is already cheaper than day tickets for zone M.",
+        content: `**Prices from January 2027:**
 
-**Sending money home:** compare the fee and the exchange rate together. Services such as Wise show both before you send.`,
+| You ride | Take | Price |
+| --- | --- | --- |
+| Most days, as a student | [Student Deutschlandticket](/guides/student-deutschlandticket) | ${f.studentTicket} euros a month |
+| Most days, not a student | Deutschlandticket | ${f.deutschlandticket} euros a month |
+| A lot on one day | Day ticket, zone M | 10.80 euros |
+| Now and then | Strip ticket (Streifenkarte) | 21 euros, or 19.50 euros in the app |
+
+Zone M covers the city. For places further out, such as the airport, you need more zones. The app works them out for you.
+
+Stamp a paper strip ticket before you ride. In our experience inspectors do not accept an unstamped one.`,
       },
+    ],
+    resources: [
+      {
+        id: "res-apps-1",
+        title: "MVV",
+        url: "https://www.mvv-muenchen.de/en/",
+        type: "official",
+        description: "Routes, tickets and prices for Munich",
+      },
+      {
+        id: "res-apps-5",
+        title: "MyRadl",
+        url: "https://www.myradl.de/de/",
+        type: "official",
+        description: "Munich's bike sharing scheme, stations and prices",
+      },
+    ],
+    /* Read on 2026-12-29: the MVG's prices from January 2027. From 2026-12-23:
+       the U3/U6 works, mvv-muenchen.de, myradl.de. The MVV
+       pages we read do not explain stamping, so it is worded as our experience. */
+    dossier: {
+      facts: [
+        {
+          id: "ticket",
+          kind: "cost",
+          value: `Deutschlandticket: ${f.deutschlandticket} euros a month from 2027. Students in Bavaria: ${f.studentTicket} euros.`,
+        },
+        {
+          id: "day-ticket",
+          kind: "cost",
+          value: "A day ticket for zone M costs 10.80 euros from 2027.",
+        },
+      ],
+      documents: [],
+    },
+    relatedSlugs: ["student-deutschlandticket", "daily-life-apps"],
+  },
+
+  {
+    slug: "banking-and-transfers",
+    parent: "essential-apps-munich",
+    title: "Open a bank account and send money",
+    metaTitle: "Open a bank account in Munich and send money to Morocco",
+    summary:
+      "What to compare before you choose a bank, what to do if a bank says no, and how to send money to Morocco without losing out on the exchange rate.",
+    categoryKey: "useful-apps",
+    tags: ["newcomer", "documents", "budget-friendly"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Basic payment account (BaFin)",
+      url: "https://www.bafin.de/EN/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node_en.html",
+    },
+    readingTime: 2,
+    sections: [
+      {
+        id: "banking-apps",
+        title: "Choose a bank",
+        answer:
+          "You need an account with an IBAN for rent, salary and insurance. First check that the bank accepts your passport and your residence status.",
+        content: `| | Good for | Check first |
+| --- | --- | --- |
+| Online bank, such as N26 or DKB | Opening it by app or video call | If your passport is on the bank's list. It is shown when you sign up. |
+| Branch bank, such as the Stadtsparkasse München | Unusual papers and talking to a person | The monthly fee |
+
+Then compare the monthly fee, until when it stays free, and where you can take out cash. Some accounts are free only up to a certain age or with a regular income. The official [comparison site](https://kontenvergleich.bafin.de/en) shows the fees side by side.
+
+A **blocked account** only pays a fixed amount each month into your normal account. You need both.`,
+      },
+      {
+        id: "basic-account",
+        title: "Ask for a basic account if a bank refuses",
+        answer:
+          "Anyone legally in the EU has the right to a basic account (Basiskonto), even without a fixed address.",
+        content: `1. Ask the bank for its form for a basic account. It has to offer you the account within ten business days.
+2. Bring your passport. A Fiktionsbescheinigung is not accepted as ID.
+3. If the bank says no, ask for the reason in writing. It may refuse if you already have a working account in Germany.
+4. You can complain to the financial regulator, BaFin, for free.`,
+      },
+      {
+        id: "send-money-home",
+        title: "Send money to Morocco",
+        answer:
+          "Compare how many dirhams arrive, not the fee alone. A bad exchange rate costs more than most fees.",
+        content: `1. Ask your family for the 24-digit account number (RIB), and for the name exactly as the bank has it.
+2. Enter the same amount with two or three providers on the same day. Services such as Wise show the fee and the rate before you send.
+3. Compare the amount in dirhams that arrives. The bank in Morocco may take up to 20 dirhams more.
+4. Send a small amount first.`,
+        warning:
+          "Never pass on money for someone you do not know, even for a commission. It can be money laundering, and your account can be closed.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-bank-bafin",
+        title: "Basic payment account (BaFin)",
+        url: "https://www.bafin.de/EN/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node_en.html",
+        type: "official",
+        description: "Your rights, the form and how to complain",
+      },
+      {
+        id: "res-bank-compare",
+        title: "Account comparison (BaFin)",
+        url: "https://kontenvergleich.bafin.de/en",
+        type: "official",
+        description: "The regulator's list of accounts and fees",
+      },
+      {
+        id: "res-bank-n26",
+        title: "Accepted IDs (N26)",
+        url: "https://support.n26.com/en-de/account-and-personal-details/verifying-my-identity/how-to-prove-my-identity",
+        type: "tool",
+        description: "Which documents work for your nationality",
+      },
+      {
+        id: "res-bank-wise",
+        title: "Send money to Morocco (Wise)",
+        url: "https://wise.com/de/send-money/send-money-to-morocco",
+        type: "tool",
+        description: "Shows the fee and the rate before you send",
+      },
+    ],
+    /* Read on 2026-12-29: BaFin on the basic account (ten business days, reasons
+       to refuse, no Fiktionsbescheinigung as ID), N26 on accepted IDs, DKB on its
+       student account, Wise on transfers to Morocco. We name providers as
+       examples, and nobody pays us to. */
+    dossier: {
+      documentsMode: "prepare",
+      facts: [
+        {
+          id: "bank",
+          kind: "rule",
+          value: "Anyone legally in the EU can ask for a basic bank account.",
+        },
+        {
+          id: "bank-deadline",
+          kind: "duration",
+          value: "The bank has to offer a basic account within ten business days.",
+        },
+        {
+          id: "transfer",
+          kind: "money",
+          value: "Compare the amount that arrives in dirhams, not the fee alone.",
+        },
+      ],
+      documents: [
+        { id: "passport", label: "Passport" },
+        {
+          id: "registration",
+          label: "Registration confirmation from your Anmeldung",
+          note: "Many banks ask for it. Not needed for a basic account.",
+          optional: true,
+        },
+        {
+          id: "residence-permit",
+          label: "Residence permit or visa",
+          note: "Many banks ask for it.",
+          optional: true,
+        },
+        {
+          id: "tax-id",
+          label: "Tax ID",
+          note: "You can usually hand it in later.",
+          optional: true,
+        },
+      ],
+    },
+    relatedSlugs: [
+      "registration-documents-and-tax-id",
+      "student-permit-first-application",
+      "letters-contracts-scams",
+    ],
+  },
+
+  {
+    slug: "mobile-and-communication",
+    parent: "essential-apps-munich",
+    title: "Get a SIM card and stay in touch",
+    metaTitle: "Get a SIM card in Germany and stay in touch",
+    summary:
+      "Which mobile plan to start with, how to check the network at your address, and when a message is not enough.",
+    categoryKey: "useful-apps",
+    tags: ["newcomer", "tips"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Mobile coverage (Bundesnetzagentur)",
+      url: "https://www.bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Mobilfunkversorgung/start.html",
+    },
+    readingTime: 2,
+    sections: [
       {
         id: "mobile-contracts",
         title: "Choose a mobile plan",
@@ -2385,6 +3908,82 @@ The networks are Telekom, Vodafone, O2 and 1&1. Cheaper brands use the same netw
         warning:
           "A 24-month contract with a phone usually cannot be cancelled early, even if you leave Germany.",
       },
+      {
+        id: "coverage-check",
+        title: "Check the network at your address",
+        answer:
+          "Look up your home and your campus on the official coverage map before you sign for a long time.",
+        content: `The [map of the Bundesnetzagentur](https://www.bundesnetzagentur.de/GIGA/DE/MobilfunkMonitoring/Vollbild/start.html) compares all networks. It shows coverage outdoors, so thick walls and basements can still be a problem.
+
+The surest test is a prepaid SIM on that network for a month.`,
+      },
+      {
+        id: "right-channel",
+        title: "Choose message, email or letter",
+        answer:
+          "Friends and flatmates write on WhatsApp. Offices, professors and employers expect an email, and some things only count on paper.",
+        content: `| What | How |
+| --- | --- |
+| Flatmates, study groups, community | WhatsApp |
+| Professors, employers, landlords | Email, with your full name and a clear subject |
+| Offices | Their online form if there is one. The answer often comes by post. |
+| Giving notice on your flat | Signed letter on paper |
+
+Put your full name on the mailbox, or letters go back. If you want to end a contract or answer a claim, read [letters and contracts](/guides/letters-contracts-scams).`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-mobile-map",
+        title: "Mobile coverage map (Bundesnetzagentur)",
+        url: "https://www.bundesnetzagentur.de/GIGA/DE/MobilfunkMonitoring/Vollbild/start.html",
+        type: "official",
+        description: "All networks at any address, in German",
+      },
+    ],
+    /* Read on 2026-12-29: the Bundesnetzagentur on its coverage map (outdoor
+       coverage, reported by the operators). From 2026-12-23: the identity check
+       and contract terms. How people write to each other is our experience. */
+    dossier: {
+      facts: [
+        {
+          id: "identity",
+          kind: "rule",
+          value: "You must prove your identity to activate a SIM card.",
+        },
+        {
+          id: "long-contract",
+          kind: "rule",
+          value: "A 24-month contract does not end because you leave Germany.",
+        },
+      ],
+      documents: [],
+    },
+    relatedSlugs: [
+      "letters-contracts-scams",
+      "university-campus-services",
+      "banking-and-transfers",
+    ],
+  },
+
+  {
+    slug: "daily-life-apps",
+    parent: "essential-apps-munich",
+    title: "Shop, eat and keep your papers in order",
+    metaTitle: "Useful apps for daily life in Munich",
+    summary:
+      "The apps we use ourselves for groceries, doctors, scans and German letters, and what to watch out for with each.",
+    categoryKey: "useful-apps",
+    tags: ["tips", "community-verified", "budget-friendly"],
+    author: "Atlas Munich Team",
+    lastUpdated: "2026-12-29",
+    lastVerified: "2026-12-23",
+    primarySource: {
+      title: "Retirement of Microsoft Lens (Microsoft)",
+      url: "https://support.microsoft.com/en-us/lens/retirement-of-microsoft-lens",
+    },
+    readingTime: 2,
+    sections: [
       {
         id: "food-apps",
         title: "Order food and save on groceries",
@@ -2410,26 +4009,10 @@ Carry some cash. Small cafes, bakeries and some offices do not take cards.
 - **Health insurer's app:** certificates, sick notes and messages.
 - **Doctolib:** doctors' appointments, with a language filter.
 - **NINA or KATWARN:** warnings about storms and large fires.
-- **Learning German:** Deutsche Welle has free courses from beginner level up. Combine them with a course where you speak.
-
-**Post still counts.** Offices write letters, so put your full name on the mailbox. See [letters and contracts](/guides/letters-contracts-scams).`,
+- **Learning German:** Deutsche Welle has free courses from beginner level up. Combine them with a course where you speak.`,
       },
     ],
     resources: [
-      {
-        id: "res-apps-1",
-        title: "MVV",
-        url: "https://www.mvv-muenchen.de/en/",
-        type: "official",
-        description: "Routes, tickets and prices for Munich",
-      },
-      {
-        id: "res-apps-5",
-        title: "MyRadl",
-        url: "https://www.myradl.de/de/",
-        type: "official",
-        description: "Munich's bike sharing scheme, stations and prices",
-      },
       {
         id: "res-apps-4",
         title: "Deutsche Welle German courses",
@@ -2438,46 +4021,21 @@ Carry some cash. Small cafes, bakeries and some offices do not take cards.
         description: "Free structured German courses for all levels",
       },
     ],
-    /* Checked on 2026-12-23: mvg.de (2027 prices, U3/U6 works),
-       mvv-muenchen.de, myradl.de, ZKG §§ 31, 35, Microsoft's notice on Lens.
-       App features change without notice, so the prose avoids quoting private
-       companies' prices. */
+    /* Checked on 2026-12-23: Microsoft's notice on Lens. The apps are examples
+       we use ourselves. Their features and prices change, so the guide quotes
+       neither. */
     dossier: {
-      documentsMode: "prepare",
       facts: [
+        { id: "sunday", kind: "rule", value: "Shops are closed on Sundays and public holidays." },
         {
-          id: "ticket",
-          kind: "cost",
-          value:
-            "Deutschlandticket: 66.80 euros a month from 2027. Students in Bavaria: 46.80 euros.",
-        },
-        {
-          id: "bank",
+          id: "sensitive-papers",
           kind: "rule",
-          value: "Anyone legally in the EU can ask for a basic bank account.",
+          value: "Leave passport numbers and medical details out of translation apps.",
         },
       ],
-      documents: [
-        {
-          id: "passport",
-          label: "Passport",
-          note: "To activate a SIM card and open a bank account.",
-        },
-        {
-          id: "registration",
-          label: "Registration confirmation from your Anmeldung",
-          note: "Many banks ask for it. Not needed for a basic account.",
-          optional: true,
-        },
-        {
-          id: "enrolment",
-          label: "Enrolment certificate",
-          note: "For the student ticket. Not older than two months.",
-          optional: true,
-        },
-      ],
+      documents: [],
     },
-    relatedSlugs: ["letters-contracts-scams", "student-life-munich", "first-30-days-munich"],
+    relatedSlugs: ["public-transport-apps", "student-health-insurance", "letters-contracts-scams"],
   },
 ];
 
@@ -2485,25 +4043,46 @@ export function getGuideBySlug(slug: string): Guide | undefined {
   return guides.find((g) => g.slug === slug);
 }
 
-export function getGuidesByCategory(categoryKey: string): Guide[] {
-  return guides.filter((g) => g.categoryKey === categoryKey);
+/** The tasks of an overview, in reading order. Empty for every other guide. */
+export function getChildGuides(slug: string): Guide[] {
+  return guides.filter((g) => g.parent === slug);
 }
+
+export const isOverview = (guide: Guide): boolean => getChildGuides(guide.slug).length > 0;
+
+/**
+ * Where each section and question of an overview lives now, by id: "travel-while-waiting" →
+ * "permit-pending-travel". The overviews were long guides once, and links to
+ * their sections are out there. Section ids moved with the text, so only the
+ * sections that ended up under another overview are named by hand.
+ */
+export function getMovedSections(slug: string): Record<string, string> {
+  return {
+    ...MOVED_ELSEWHERE[slug],
+    ...Object.fromEntries(
+      getChildGuides(slug).flatMap((child) =>
+        [
+          ...child.sections.flatMap((section) => [section, ...(section.subsections ?? [])]),
+          ...(child.faqs ?? []),
+        ].map(({ id }) => [id, child.slug])
+      )
+    ),
+  };
+}
+
+const MOVED_ELSEWHERE: Record<string, Record<string, string>> = {
+  "residence-permit-students": { "working-as-student": "student-work-rules" },
+};
 
 export function getFeaturedGuides(): Guide[] {
   return guides.filter((g) => g.featured);
 }
 
+/** What to read next: the guides named by hand first, then neighbours. */
 export function getRelatedGuides(guide: Guide, limit = 4): Guide[] {
-  const explicitly = guide.relatedSlugs
-    ? guides.filter((g) => guide.relatedSlugs!.includes(g.slug))
-    : [];
-
-  if (explicitly.length >= limit) return explicitly.slice(0, limit);
-
-  const byCat = guides.filter((g) => g.categoryKey === guide.categoryKey && g.slug !== guide.slug);
-  const combined = [
-    ...explicitly,
-    ...byCat.filter((g) => !explicitly.find((e) => e.slug === g.slug)),
-  ];
-  return combined.slice(0, limit);
+  const named = (guide.relatedSlugs ?? []).flatMap((slug) => getGuideBySlug(slug) ?? []);
+  const near = guide.parent
+    ? getChildGuides(guide.parent)
+    : guides.filter((g) => g.categoryKey === guide.categoryKey && !g.parent);
+  return [...new Set([...named, ...near])].filter((g) => g !== guide).slice(0, limit);
 }

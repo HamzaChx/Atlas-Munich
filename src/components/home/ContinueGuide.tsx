@@ -12,16 +12,21 @@ import { readTicks } from "@/lib/checklist";
 export function ContinueGuide({
   guides,
 }: {
-  guides: { slug: string; label: string; needed: string[] }[];
+  guides: { slug: string; section?: string; label: string; needed: string[] }[];
 }) {
   const t = useTranslations("guidePage.dossier");
-  const [open, setOpen] = React.useState<{ slug: string; label: string; done: number }>();
+  const [open, setOpen] = React.useState<{
+    slug: string;
+    section?: string;
+    label: string;
+    done: number;
+  }>();
 
   React.useEffect(() => {
-    for (const { slug, label, needed } of guides) {
+    for (const { slug, section, label, needed } of guides) {
       const done = readTicks(slug, needed).size;
       if (done > 0 && done < needed.length) {
-        setOpen({ slug, label, done });
+        setOpen({ slug, section, label, done });
         return;
       }
     }
@@ -31,7 +36,7 @@ export function ContinueGuide({
   const total = guides.find((guide) => guide.slug === open.slug)!.needed.length;
   return (
     <Link
-      href={`/guides/${open.slug}`}
+      href={`/guides/${open.slug}${open.section ? `#${open.section}` : ""}`}
       className="inline-flex min-h-11 items-center font-semibold text-zellige underline-offset-4 hover:underline"
     >
       {open.label}: {t("progress", { done: open.done, total })}

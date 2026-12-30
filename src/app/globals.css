@@ -439,18 +439,11 @@
    use: paragraphs, bold-led checklists (grouped into ul.guide-terms by
    src/lib/rehype-term-lists.ts), plain lists, emphasis, inline code, links. */
 .guide-prose {
-  max-width: 68ch;
+  max-width: 40rem;
   font-size: 1.0625rem;
   line-height: 1.7;
   color: var(--zinc-700);
   text-wrap: pretty;
-}
-
-@media (min-width: 640px) {
-  .guide-prose {
-    font-size: 1.125rem;
-    line-height: 1.75;
-  }
 }
 
 .guide-prose > * + * {
@@ -574,8 +567,46 @@
 }
 
 .guide-prose td:first-child {
+  /* Wide enough for a phone number on one line. */
+  min-width: 8.75rem;
   color: var(--foreground);
   font-weight: 600;
+}
+
+.guide-column {
+  display: none;
+}
+
+@media screen and (max-width: 34rem) {
+  .guide-table thead {
+    @apply sr-only;
+  }
+
+  .guide-table :is(table, tbody, tr, td) {
+    display: block;
+  }
+
+  .guide-table tr {
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .guide-table td {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .guide-table td + td {
+    margin-top: 0.625rem;
+  }
+
+  .guide-column {
+    display: block;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--building);
+  }
 }
 
 /* ===== Guide dossier: screen/print parts and the one-page sheet ===== */

@@ -71,7 +71,7 @@ function findHits(topics: ExplorerTopic[], query: string): Hit[] {
   const guides: Hit[] = [];
   const sections: Hit[] = [];
   for (const topic of topics) {
-    for (const guide of topic.guides) {
+    for (const guide of topic.guides.flatMap((guide) => [guide, ...guide.children])) {
       const names = [guide.title, guide.label];
       if (
         matches(query, [

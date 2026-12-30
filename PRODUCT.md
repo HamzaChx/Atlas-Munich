@@ -33,7 +33,7 @@ Made by Moroccans who already live in Munich and went through the same steps, wr
 ## Capabilities and Constraints
 
 - Next.js 16 App Router, Tailwind v4, next-intl, react-markdown, Leaflet maps, Serwist service worker, Vercel hosting.
-- Content catalog is small: twelve guides today across housing, KVR and residence, health insurance, university life, career, and everyday life, plus 39 FAQs. All of it exists in three languages and `npm test` fails when a translation is missing.
+- Content catalog is small: 28 guides today across housing, KVR and residence, health insurance, university life, career, and everyday life, plus 39 FAQs. All of it exists in three languages and `npm test` fails when a translation is missing.
 - No accounts and no server-side user data. Anything personal (progress, preferences) stays in the visitor's browser.
 - Undecided: an Arabic locale. Arabic and Darija remain an accent in the voice (the /chat landing, greetings), not a translated reading layer.
 
@@ -47,7 +47,9 @@ Made by Moroccans who already live in Munich and went through the same steps, wr
 
 ## Evidence on Hand
 
-- Twelve guides with official primary sources (`src/data/guides.ts`), all re-verified on 2026-12-23. `lastVerified` in each guide is the record. Figures that change every January (minimum wage, mini-job limit, insurance rates, blocked account) are the first to go stale.
+- 28 guides with official primary sources (`src/data/guides.ts`). `lastVerified` in each guide is the record.
+- One guide is one task. Six subjects (housing, Anmeldung, residence permit, first semester, student jobs, apps) are overviews: a page that lists its task guides and has no text of its own. A task guide names its overview in `parent`.
+- Amounts that appear in more than one place live once in `src/data/facts.ts`, with their source and the date of the next check. `npm run guides:freshness` lists what is due.
 - Munich skyline and topic illustrations in `public/illustrations/`, assistant portraits and the logo.
 - Team portraits on /about.
 - Absent, never to be fabricated: testimonials, member counts, partner logos, usage statistics. Real photography beyond the hero film will be supplied by the owner.

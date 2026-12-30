@@ -1,9 +1,11 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { arrivalStops } from "@/data/arrival-stops";
 import { categories } from "@/data/categories";
 import { getAllFaqs } from "@/data/faqs";
 import { loadFaqOverlay } from "@/data/faqs-i18n";
-import { guides } from "@/data/guides";
+import { FACTS, formatFigure } from "@/data/facts";
+import { getChildGuides, getMovedSections, guides, isOverview } from "@/data/guides";
 import { guideAskSlugs } from "@/lib/guide-ask";
 import { guideTranslations as french } from "@/data/guides.fr";
 import { guideTranslations as german } from "@/data/guides.de";
@@ -85,6 +87,18 @@ describe("guides", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     const keys = categories.map((category) => category.key);
     for (const guide of guides) expect(keys).toContain(guide.categoryKey);
+  });
+
+  it("keeps every arrival stop linked to a room object and its preparation documents", () => {
+    for (const stop of arrivalStops) {
+      const guide = guides.find((entry) => entry.slug === stop.slug && !entry.parent);
+      expect(guide, stop.id).toBeDefined();
+      const source = stop.task
+        ? getChildGuides(stop.slug).find((child) => child.slug === stop.task)
+        : guide;
+      const documents = source?.dossier?.documents.map(({ id }) => id);
+      expect(documents, stop.id).toEqual(expect.arrayContaining(stop.documents));
+    }
   });
 
   it("only relate to guides that exist", () => {
@@ -193,6 +207,96 @@ describe("guide sections", () => {
         expect(figures(translated?.value ?? ""), `${guide.slug} › ${fact.id}`).toEqual(
           figures(fact.value)
         );
+      }
+    }
+  });
+});
+
+/* An overview is a list of task guides. Its address and its old sections were
+   shared for a year, so both have to keep leading somewhere. */
+describe("overviews", () => {
+  const overviews = guides.filter(isOverview);
+
+  it("are one level deep, with no text of their own", () => {
+    for (const guide of guides.filter((g) => g.parent)) {
+      const parent = guides.find((g) => g.slug === guide.parent);
+      expect(parent, guide.slug).toBeTruthy();
+      expect(parent!.parent, guide.slug).toBeUndefined();
+      expect(parent!.categoryKey, guide.slug).toBe(guide.categoryKey);
+    }
+    for (const overview of overviews) expect(overview.sections, overview.slug).toEqual([]);
+    for (const guide of guides) {
+      if (!isOverview(guide)) expect(guide.sections.length, guide.slug).toBeGreaterThan(0);
+    }
+  });
+
+  it("have task guides whose section ids never collide", () => {
+    for (const { slug } of overviews) {
+      const ids = getChildGuides(slug).flatMap((guide) =>
+        guide.sections.flatMap((s) => [s.id, ...(s.subsections ?? []).map((sub) => sub.id)])
+      );
+      expect(new Set(ids).size, slug).toBe(ids.length);
+    }
+  });
+
+  it("forward every section and question they used to have", () => {
+    const former: Record<string, string> = {
+      "find-apartment-munich":
+        "the-munich-market where-to-search wg-vs-private your-application viewing-and-deciding your-rental-contract problems-and-help",
+      "anmeldung-city-registration":
+        "when-to-register the-appointment online-option what-you-need landlord-refuses what-is-anmeldung after-registration",
+      "residence-permit-students":
+        "do-you-need-one documents-needed proof-of-funds application-process working-as-student travel-while-waiting renewing-permit permit-types faq-permit-1 faq-permit-4",
+      "student-life-munich":
+        "enrollment-and-id tuition semester-ticket libraries-and-study student-services academic-culture faq-student-2 faq-student-3",
+      "find-werkstudent-job":
+        "what-is-werkstudent where-to-find-jobs german-application work-hours-rules taxes-and-insurance your-rights faq-werk-1 faq-werk-2",
+      "essential-apps-munich":
+        "transport-apps banking-apps mobile-contracts food-apps admin-and-study",
+    };
+    expect(overviews.map((guide) => guide.slug).sort()).toEqual(Object.keys(former).sort());
+    for (const [slug, ids] of Object.entries(former)) {
+      const moved = getMovedSections(slug);
+      for (const id of ids.split(" ")) {
+        const target = guides.find((guide) => guide.slug === moved[id]);
+        const there = [
+          ...(target?.sections ?? []).flatMap((s) => [s, ...(s.subsections ?? [])]),
+          ...(target?.faqs ?? []),
+        ].map((part) => part.id);
+        expect(there, `${slug}#${id}`).toContain(id);
+      }
+    }
+  });
+});
+
+describe("figures", () => {
+  it("say where they come from and when to check them again", () => {
+    for (const [key, fact] of Object.entries(FACTS)) {
+      expect(fact.source, key).toMatch(/^https:\/\//);
+      expect(fact.checked < fact.until, key).toBe(true);
+    }
+  });
+
+  it("are written the way each language writes them", () => {
+    expect(formatFigure(11904, "en")).toBe("11,904");
+    expect(formatFigure(11904, "fr")).toBe("11\u00a0904");
+    expect(formatFigure(46.8, "de")).toBe("46,80");
+  });
+
+  /* Typed out by hand, an amount goes stale in the file nobody thought of. */
+  it.each(["guides", "faqs"])("are quoted from facts.ts in %s", (name) => {
+    const amounts = [FACTS.averageRent, FACTS.residenceRent, FACTS.blockedAccount].concat(
+      FACTS.studentTicket,
+      FACTS.deutschlandticket,
+      FACTS.minimumWage,
+      FACTS.taxAllowance,
+      FACTS.broadcastingFee
+    );
+    for (const locale of ["en", "de", "fr"] as const) {
+      const file = `src/data/${name}${locale === "en" ? "" : `.${locale}`}.ts`;
+      const source = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+      for (const { value, what } of amounts) {
+        expect(source.includes(formatFigure(value, locale)), `${file}: ${what}`).toBe(false);
       }
     }
   });

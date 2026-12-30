@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
-import { getGuideBySlug } from "@/data/guides";
+import { getChildGuides, getGuideBySlug } from "@/data/guides";
 import { localizeGuide } from "@/data/guides-i18n";
 import { computeReadingTime } from "@/lib/reading-time";
 
@@ -29,7 +29,13 @@ export default async function Image({
   // Without the overlay a French or German link previewed in English.
   const guide = source && (await localizeGuide(source, locale));
   const t = await getTranslations({ locale });
-  const readingTime = guide && `${computeReadingTime(guide)} ${t("home.featured.minRead")}`;
+  // An overview has nothing to read, so its card says how many guides it leads to.
+  const tasks = getChildGuides(slug).length;
+  const badge =
+    guide &&
+    (tasks > 0
+      ? t("hubs.explorer.guides", { count: tasks })
+      : `${computeReadingTime(guide)} ${t("home.featured.minRead")}`);
   const palette = PALETTE[guide?.categoryKey ?? ""] ?? PALETTE["rent-housing"];
   const title = guide?.metaTitle ?? guide?.title ?? "Atlas Munich";
 
@@ -94,7 +100,7 @@ export default async function Image({
           }}
         >
           <span style={{ fontSize: 20, fontWeight: 700, color: palette.acc }}>
-            {readingTime ?? "Guide"}
+            {badge ?? "Guide"}
           </span>
         </div>
         <span style={{ fontSize: 26, fontWeight: 800, color: "#1c1c1a" }}>Atlas Munich</span>

@@ -51,7 +51,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entry("/map", { changeFrequency: "weekly", priority: 0.95 }),
     ...entry("/chat", { changeFrequency: "weekly", priority: 0.95 }),
     ...entry("/guides", { changeFrequency: "weekly", priority: 0.95 }),
-    ...entry("/community", { changeFrequency: "monthly", priority: 0.8 }),
   ];
 
   // Topic hub pages — high-intent landing pages per domain. /chat/housing is

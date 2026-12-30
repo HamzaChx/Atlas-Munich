@@ -27,7 +27,7 @@ export interface FaqTopicView {
   key: FaqTopicKey;
   title: string;
   /** Hub that covers this topic in depth, with its label. */
-  hubHref: string;
+  hubHref?: string;
   hubLabel: string;
   faqs: { id: string; question: string; answer: string }[];
 }
@@ -141,12 +141,14 @@ export function FaqDirectory({ topics }: { topics: FaqTopicView[] }) {
                   <h2 id={`topic-${topic.key}`} className="display-section">
                     {topic.title}
                   </h2>
-                  <Link
-                    href={topic.hubHref}
-                    className="inline-flex min-h-11 items-center font-semibold text-zellige underline-offset-4 hover:underline"
-                  >
-                    {topic.hubLabel}
-                  </Link>
+                  {topic.hubHref && (
+                    <Link
+                      href={topic.hubHref}
+                      className="inline-flex min-h-11 items-center font-semibold text-zellige underline-offset-4 hover:underline"
+                    >
+                      {topic.hubLabel}
+                    </Link>
+                  )}
                 </div>
 
                 <div className="space-y-2">

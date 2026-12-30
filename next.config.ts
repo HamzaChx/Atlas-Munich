@@ -72,6 +72,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...moved("/places", "/map"),
+      /* The community page is parked in app/[locale]/_community until there are
+         events to put on it. To restore it, rename that folder back, drop this
+         line, and add the links and sitemap entry again. */
+      ...moved("/community", "/"),
       /* The five thin /category pages fold into the hub that now owns them.
          Google will canonicalize these to the hub itself, which is the point:
          five pages listing one to three guides each become two real ones. */

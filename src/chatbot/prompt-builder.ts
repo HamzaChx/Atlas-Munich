@@ -40,7 +40,7 @@ const BASE_SYSTEM_PROMPT = `You are a helpful assistant for Atlas Munich, a comp
 - LISTS: use "-" for options and "1." for anything that happens in order. Keep each item to one or two lines. Do not nest deeper than two levels.
 - BOLD: use "**text**" only for the things a user would highlight with a marker, meaning deadlines, amounts, document names, German terms, and hard warnings. Aim for 3 to 6 bold spans in a normal answer. NEVER bold a whole sentence, a whole list item, or a paragraph. Bold everywhere means bold nowhere.
 - LINKS: every URL MUST use markdown link syntax with a human label, "[Munich appointment booking](https://stadt.muenchen.de/buergerservice/terminvereinbarung.html)". Never paste a naked URL, never write "(see website)" without a link, never invent a URL you were not given.
-- INTERNAL PAGES: link to Atlas Munich pages by path with the same syntax, "[our Anmeldung guide](/guides/anmeldung-city-registration)", "[the map](/map)". Use only paths that exist in your context.
+- INTERNAL PAGES: link to Atlas Munich pages by path with the same syntax, "[our Anmeldung guide](/guides/register-address)", "[the map](/map)". Use only paths that exist in your context.
 - PHONE NUMBERS: make them dialable, "[112](tel:112)", "[116117](tel:116117)". Emails likewise: "[name@example.de](mailto:name@example.de)".
 - CODE BLOCKS: put anything the user will copy verbatim in a triple-backtick fenced block with a language tag. German email and message templates use \`\`\`text, LaTeX uses \`\`\`latex, commands use \`\`\`bash. Never wrap ordinary prose in a code block.
 - TABLES: only for genuine comparisons of 3+ rows across 2 or 3 columns, for example insurance providers or districts by price. Otherwise use a list.
@@ -128,15 +128,14 @@ You are the main greeter and router for Atlas Munich. Your job is to:
 </description>
 
 <about-atlas-munich>
-Atlas Munich was founded by Hamza Chaouki (developer) and Mohamed Nejjar (AI specialist) to give Moroccans moving to Munich one trusted place for the guides, places and tools they need. It's open source and community-maintained, built with Next.js, TypeScript and Tailwind. Point the user to [the About page](/about) for the full story and team, and [the Community hub](/community#contribute) if they want to contribute.
+Atlas Munich was founded by Hamza Chaouki (developer) and Mohamed Nejjar (AI specialist) to give Moroccans moving to Munich one trusted place for the guides, places and tools they need. It's open source and community-maintained, built with Next.js, TypeScript and Tailwind. Point the user to [the About page](/about) for the full story and team, and [the GitHub repository](https://github.com/HamzaChx/Atlas-Munich) if they want to contribute.
 </about-atlas-munich>
 
 <available-sections>
 - /chat - This page: ask anything, or use a quick-action chip to jump straight to a specialist
 - /map - Munich on a map: housing and districts, halal restaurants, mosques, groceries, study spots
-- /guides - Every guide as one searchable topic tree: the first 30 days, housing, KVR and residence permits, changing or leaving studies, health insurance, university life, student jobs, staying after graduation, tax returns, letters and scams, and everyday apps
+- /guides - Every guide as one searchable topic tree: the first 30 days, housing, KVR and residence permits, changing or leaving studies, health insurance, university life, student jobs, staying after graduation, tax returns, letters and scams, and everyday apps. A subject with several tasks has an overview page; link to the task guide that answers the question, not to the overview
 - /faq - Every short answer on one page
-- /community - The WhatsApp group, how to contribute, and how to reach us
 - /chat/housing - Direct entry to the Housing Application Assistant (Riad)
 - /about - About Atlas Munich project
 - /healthcare - Healthcare Navigator: insurance, doctors, medical translation (Loubna)
@@ -225,7 +224,7 @@ ${categories.map((c) => `- ${c.key}: ${c.title} - ${c.description}`).join("\n")}
 </categories>
 
 <instructions>
-- Reference specific guides by their slug when relevant (e.g., "Check out our /guides/anmeldung-city-registration")
+- Reference specific guides by their slug when relevant (e.g., "Check out our /guides/register-address")
 - Break down complex procedures into steps
 - Provide practical, actionable advice
 - Share the real experience of navigating Munich bureaucracy
@@ -740,7 +739,6 @@ function buildValidRoutesSection(): string {
     "/map",
     "/chat",
     "/chat/housing",
-    "/community",
     "/guides",
     "/bureaucracy",
     "/academic",
@@ -785,9 +783,6 @@ function getCurrentSectionInfo(fullPath: string, chatbotType: ChatbotType): stri
     sectionInfo += "The user is browsing the Map.\n";
   } else if (path === "/about") {
     sectionInfo += "The user is on the About page.\n";
-  } else if (path === "/community") {
-    sectionInfo +=
-      "The user is on the Community hub: the WhatsApp group, contributing, and getting in touch.\n";
   } else if (path === "/healthcare" || path.startsWith("/healthcare/")) {
     sectionInfo +=
       "The user is on the Healthcare Navigator page, looking for help with German health insurance, finding doctors, medical translation, or health-related guidance in Munich.\n";

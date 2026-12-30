@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { guides } from "@/data/guides";
 import { Link } from "@/i18n/navigation";
 import { neededPapers } from "@/lib/guide-text";
+import { plans } from "@/components/guides/detail/plans";
 import { ContinueGuide } from "./ContinueGuide";
 
 export async function ArrivalHero() {
@@ -13,6 +14,7 @@ export async function ArrivalHero() {
 
   const checklists = guides.map((guide) => ({
     slug: guide.slug,
+    section: plans[guide.slug]?.papers,
     label: tTree(`${guide.slug}._`),
     needed: neededPapers(guide),
   }));

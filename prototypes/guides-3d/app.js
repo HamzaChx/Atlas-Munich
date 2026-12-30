@@ -1,5 +1,6 @@
-import { guides } from "../../src/data/guides.ts";
-import { categories } from "../../messages/en.json";
+import { arrivalStops } from "../../src/data/arrival-stops.ts";
+import { getChildGuides, guides } from "../../src/data/guides.ts";
+import { categories, neighborhood } from "../../messages/en.json";
 import { startScene } from "../../src/components/guides/neighborhood/scene.js";
 
 const icons = __ATLAS_ICONS__;
@@ -144,58 +145,18 @@ const catalog = [
 const districts = catalog.map((district) => ({
   ...district,
   ...categories[district.key],
-  guides: guides.filter((guide) => guide.categoryKey === district.key),
+  guides: guides.filter((guide) => !guide.parent && guide.categoryKey === district.key),
 }));
 const guideIndex = districts.flatMap((district, districtIndex) =>
   district.guides.map((guide, index) => ({ guide, district, districtIndex, index }))
 );
 
-const routeStops = [
-  [
-    "find-apartment-munich",
-    "Find a place to live",
-    "Ask whether you can register at the address before you commit to a room.",
-    ["cover-letter", "job-or-enrolment"],
-  ],
-  [
-    "student-health-insurance",
-    "Arrange health insurance",
-    "Choose your cover and ask your insurer to send the notice to your university.",
-    ["passport", "admission", "address"],
-  ],
-  [
-    "anmeldung-city-registration",
-    "Register your address",
-    "Book a Bürgerbüro appointment. Ask for the move-in confirmation when you get the keys.",
-    ["valid-id", "wohnungsgeberbestaetigung"],
-  ],
-  [
-    "essential-apps-munich",
-    "Set up banking and a SIM",
-    "Set up a phone number and a bank account for forms, rent and bills.",
-    ["passport", "registration"],
-  ],
-  [
-    "student-life-munich",
-    "Finish your enrolment",
-    "Check your admission letter, confirm the insurance notice and pay the semester fee.",
-    ["admission", "certificates", "fee"],
-  ],
-  [
-    "residence-permit-students",
-    "Prepare your residence permit",
-    "If you need a residence permit, use the guide to check when to apply and what to submit.",
-    ["passport", "admission", "health-insurance"],
-  ],
-  [
-    "letters-contracts-scams",
-    "Check your post",
-    "Keep official letters with their envelopes so you can check dates and follow up.",
-    ["letters", "contracts"],
-  ],
-].flatMap(([slug, title, action, documents]) => {
+const routeStops = arrivalStops.flatMap(({ id, slug, task, documents }) => {
   const match = guideIndex.find(({ guide }) => guide.slug === slug);
-  return match ? [{ title, action, documents, ...match }] : [];
+  if (!match) return [];
+  const source = task ? guides.find((guide) => guide.slug === task) : match.guide;
+  const papers = source?.dossier?.documents.filter((item) => documents.includes(item.id)) ?? [];
+  return [{ ...neighborhood.stops[id], papers, ...match }];
 });
 const stopsByDistrict = districts.map((_, districtIndex) =>
   routeStops.flatMap((stop, index) => (stop.districtIndex === districtIndex ? [index] : []))
@@ -380,8 +341,11 @@ function findGuides(search) {
         guide.summary,
         district.title,
         district.building,
-        ...guide.sections.map((section) => section.title),
-        ...(guide.dossier?.documents ?? []).map((document) => document.label),
+        ...[guide, ...getChildGuides(guide.slug)].flatMap((entry) => [
+          entry.title,
+          ...entry.sections.map((section) => section.title),
+          ...(entry.dossier?.documents ?? []).map((document) => document.label),
+        ]),
       ].join(" ")
     );
     return words.every((word) => index.includes(word));
@@ -418,9 +382,15 @@ function guideContent(district, guide) {
   const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(
     new Date(guide.lastVerified)
   );
-  const links = guide.sections.map(
-    (section) =>
-      `<li><a href="${site}/${guide.slug}#${section.id}">${icon("arrow-up-right")}${escapeHTML(section.title)}</a></li>`
+  const links = getChildGuides(guide.slug).map(
+    (task) =>
+      `<li><a href="${site}/${task.slug}">${icon("arrow-up-right")}${escapeHTML(task.title)}</a></li>`
+  );
+  links.push(
+    ...guide.sections.map(
+      (section) =>
+        `<li><a href="${site}/${guide.slug}#${section.id}">${icon("arrow-up-right")}${escapeHTML(section.title)}</a></li>`
+    )
   );
   return `${backButton(mode === "route" ? (routeStop === null ? "All stops" : "Route stop") : mode === "list" ? "All guides" : district.building, "room")}
     <div class="room-heading open-file">
@@ -450,13 +420,10 @@ function routeContent() {
       <a class="source-link" href="${site}/first-30-days-munich">Read the arrival guide ${icon("arrow-up-right")}</a>`;
   }
 
-  const items = stop.documents
-    .map((id) => stop.guide.dossier?.documents.find((document) => document.id === id))
-    .filter(Boolean)
-    .map(
-      ({ label, optional }) =>
-        `<li>${icon("file-text")}<span>${escapeHTML(label)}${optional ? " <small>(if applicable)</small>" : ""}</span></li>`
-    );
+  const items = stop.papers.map(
+    ({ label, optional }) =>
+      `<li>${icon("file-text")}<span>${escapeHTML(label)}${optional ? " <small>(if applicable)</small>" : ""}</span></li>`
+  );
   const guideObject = stop.district.objects[stop.guide.slug];
   const nextStop = routeStops[routeStop + 1];
   return `${backButton("All stops", "route-overview")}

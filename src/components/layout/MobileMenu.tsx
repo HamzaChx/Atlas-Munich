@@ -41,7 +41,6 @@ export function MobileMenu({ onClose, locale }: MobileMenuProps) {
     { label: t("ask"), href: "/chat" },
     { label: t("map"), href: "/map" },
     { label: t("guides"), href: "/guides" },
-    { label: t("community"), href: "/community" },
     { label: t("faq"), href: "/faq" },
   ];
 

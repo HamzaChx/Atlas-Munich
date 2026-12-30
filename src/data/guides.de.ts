@@ -1,132 +1,73 @@
 import { GuideTranslation } from "@/types";
+import { figuresIn } from "./facts";
+
+const f = figuresIn("de");
 
 export const guideTranslations: Record<string, GuideTranslation> = {
   "find-apartment-munich": {
     title: "So findest du eine Wohnung",
     metaTitle: "So findest du eine Wohnung in München",
     summary:
-      "In München suchen mehr Menschen eine Wohnung, als es Wohnungen gibt. Hier steht, wo du suchst, was du schickst, was ein Vermieter fragen darf und wie du nicht auf Betrug hereinfällst.",
+      "Suchen, bewerben, besichtigen, unterschreiben. Vier kurze Guides bringen dich von der ersten Nachricht bis zu den Schlüsseln und zeigen dir, woran du Betrug erkennst.",
+    sections: [],
+  },
+  "find-a-room": {
+    title: "Ein Zimmer oder eine Wohnung finden",
+    metaTitle: "Ein Zimmer oder eine Wohnung in München finden",
+    summary:
+      "Was Wohnen in München kostet, wo du nach einem Zimmer suchst und warum du dich am selben Tag für ein Wohnheim bewerben solltest.",
     updates: [
       {
         id: "rent-index-2027",
         text: "Die Stadt erneuert ihren Mietspiegel alle zwei Jahre. Der aktuelle ist vom März 2025, für 2027 ist also ein neuer Durchschnittswert fällig.",
       },
-      {
-        id: "rent-reform",
-        text: "Der Bundestag hat am 17. Dezember 2026 neue Regeln für möblierte Wohnungen, Kurzzeitmiete und Indexmieten beschlossen. Der Bundesrat muss noch abstimmen, und die Regeln würden nur für neue Verträge gelten.",
-      },
     ],
     sections: [
       {
         id: "the-munich-market",
-        title: "Wissen, was hier normal ist",
+        title: "Wissen, was Wohnen hier kostet",
         answer:
-          "Die durchschnittliche Kaltmiete liegt bei 15,38 Euro pro Quadratmeter, neue Inserate liegen oft darüber. Fang zwei bis drei Monate vor dem Umzug an zu suchen.",
-        content: `**Kaltmiete** ist die Miete nur für die Wohnung. In der **Warmmiete** sind die Nebenkosten dabei, zum Beispiel Heizung und Wasser. Strom und Internet kommen meist noch dazu. Vergleiche Wohnungen nach der Warmmiete.
+          "Die LMU schätzt 700 bis 1.000 Euro im Monat für ein privates Zimmer oder eine Wohnung und 400 bis 600 Euro fürs Wohnheim, jeweils mit Nebenkosten.",
+        content: `**Kaltmiete** ist die Miete nur für die Wohnung. In der **Warmmiete** sind die Nebenkosten dabei, zum Beispiel Heizung und Wasser. Strom und Internet kommen meist noch dazu. Vergleiche Angebote nach der Warmmiete.
 
-**Die Mietpreisbremse** begrenzt neue Mieten bis zum 31. Dezember 2029. Die Anfangsmiete darf höchstens 10 Prozent über der ortsüblichen Vergleichsmiete liegen. Die findest du mit dem [kostenlosen Rechner der Stadt](https://stadt.muenchen.de/infos/mietspiegel.html).
+Die durchschnittliche Kaltmiete in München liegt bei ${f.averageRent} Euro pro Quadratmeter. Der Wert stammt aus Verträgen, die zwischen Februar 2018 und Januar 2024 geschlossen oder geändert wurden. Neue Inserate liegen deshalb oft darüber.
 
-Die Mietpreisbremse gilt nicht für:
-
-- Wohnungen, die nach dem 1. Oktober 2014 zum ersten Mal vermietet wurden
-- die erste Vermietung nach einer umfassenden Modernisierung
-- Vermietung zum vorübergehenden Gebrauch und Zimmer in Studierendenwohnheimen
-
-Beruft sich der Vermieter auf eine Ausnahme, muss er dir das vor der Unterschrift sagen.`,
+Unserer Erfahrung nach sind zwei bis drei Monate Suche normal. Fang vor dem Umzug an.`,
       },
       {
         id: "where-to-search",
         title: "An mehreren Stellen gleichzeitig suchen",
         answer:
-          "Richte Benachrichtigungen auf zwei oder drei Portalen ein und antworte innerhalb weniger Stunden. Bewirb dich gleichzeitig für ein Wohnheim, denn die Wartezeit ist lang.",
+          "Richte Benachrichtigungen auf zwei oder drei Portalen ein und antworte auf neue Inserate innerhalb weniger Stunden.",
         content: `- **WG-Gesucht:** die erste Adresse für ein Zimmer in einer Wohngemeinschaft (WG).
 - **ImmobilienScout24:** das größte Portal, für ganze Wohnungen und möblierte Angebote.
 - **Immowelt und Kleinanzeigen:** mehr private Vermieter. Sei bei Kleinanzeigen besonders vorsichtig.
-- **Schwarze Bretter:** Aushänge der Unis haben Zimmer und Untermieten oft zuerst.
-- **Wohnheime:** das Studierendenwerk hat mehr als 9.000 Plätze, im Schnitt für etwa 400,60 Euro im Monat. Im ersten Studienjahr kannst du dich ab 15. Mai für das Wintersemester und ab 15. November für das Sommersemester bewerben.
+- **Schwarze Bretter der Unis** und die Liste privater Zimmer beim Studierendenwerk.
 
-**Makler:** du zahlst nur, wenn du den Makler selbst beauftragt hast und er die Wohnung wegen deines Auftrags aufgenommen hat. Sonst zahlt der Vermieter. Einen Vorschuss darf ein Makler nie verlangen.
+Frag vor einer Zwischenmiete, ob du dich dort [anmelden](/guides/register-address) kannst. Steuer-ID und Aufenthaltstitel hängen davon ab.
 
-> Marokkanische Studierendengruppen haben Zimmer und Untermieten oft zuerst. Frag in [unserer Community](/community).`,
+> Marokkanische Studierendengruppen haben Zimmer und Untermieten oft zuerst. Frag in [unserer Community](https://chat.whatsapp.com/BjITbXHnM9Q6xapvC1Q3rX).`,
         subsections: [
           {
             id: "wg-vs-private",
             title: "WG oder eigene Wohnung?",
             content: `Für die meisten, die neu ankommen, ist eine **WG** der leichtere Einstieg. Sie kostet weniger, viele Zimmer sind möbliert, und es entscheiden die Mitbewohner, nicht eine Firma, die drei Gehaltsabrechnungen sehen will.
 
-Eine **eigene Wohnung** bekommst du leichter, sobald du ein festes Einkommen hast. Auch eine Zwischenmiete für ein paar Monate ist ein guter Anfang, solange du dich dort anmelden kannst.`,
+Eine **eigene Wohnung** bekommst du leichter, sobald du ein festes Einkommen hast. Auch eine Zwischenmiete für ein paar Monate ist ein guter Anfang.`,
           },
         ],
       },
       {
-        id: "your-application",
-        title: "Eine vollständige Bewerbung schicken",
+        id: "student-residences",
+        title: "Dich für ein Wohnheim bewerben",
         answer:
-          "Schreib eine kurze, persönliche Nachricht auf Deutsch und halte deine Unterlagen als ein PDF bereit. Sensible Unterlagen gibst du erst heraus, wenn sich der Vermieter für dich entschieden hat.",
-        content: `**In die erste Nachricht** gehört: wer du bist, was du studierst oder arbeitest, wann du einziehen willst, wie viele Personen dort wohnen werden und warum es diese Wohnung sein soll.
+          "Bewirb dich so früh wie möglich und such trotzdem weiter. Die Wartezeit beträgt ein bis sieben Semester.",
+        content: `Das Studierendenwerk hat mehr als 9.000 Plätze, im Schnitt für etwa ${f.residenceRent} Euro im Monat.
 
-**Was ein Vermieter verlangen darf, und wann:**
+Im ersten Studienjahr kannst du dich früh bewerben:
 
-| Unterlage | Wann |
-| --- | --- |
-| Selbstauskunft | Wenn du die Wohnung willst |
-| Einkommensnachweis | Erst wenn er dich ausgewählt hat |
-| Bonitätsauskunft für Vermieter | Erst wenn er dich ausgewählt hat |
-| Ausweis | Zum Ansehen, nicht zum Kopieren |
-
-Fragen nach Staatsangehörigkeit, Schwangerschaft, Vorstrafen oder deinem früheren Vermieter kannst du leer lassen. Die erlaubten Fragen musst du ehrlich beantworten.
-
-**Noch keine SCHUFA?** Die SCHUFA ist eine private Auskunftei, und bei deiner Ankunft weiß sie nichts über dich. Sag das offen und zeig stattdessen einen Kontoauszug, eine Gehaltsabrechnung oder eine Stipendienzusage. Schwärze, was der Vermieter nicht braucht. Deine kostenlose SCHUFA-Datenkopie darf er nicht verlangen.`,
-        warning:
-          "Schick niemandem eine Kopie deines Reisepasses, den du nicht getroffen hast. Mit solchen Kopien stehlen Betrüger Identitäten.",
-      },
-      {
-        id: "viewing-and-deciding",
-        title: "Erst besichtigen, dann zahlen",
-        answer:
-          "Zahle nichts, bevor du die Wohnung selbst gesehen und den Vertrag unterschrieben hast. Die Kaution ist erst fällig, wenn das Mietverhältnis beginnt.",
-        content: `**Prüfe bei der Besichtigung:**
-
-- Fenster, Heizung, Wasserdruck, Feuchtigkeit oder Schimmel
-- welche Möbel und Geräte bleiben
-- die Warmmiete, die Kaution und was in den Nebenkosten steckt
-- ob du dich dort anmelden kannst
-
-**Daran erkennst du Betrug:**
-
-- der Eigentümer ist "im Ausland" und will dir die Schlüssel schicken
-- die Miete ist viel zu niedrig für die Gegend
-- du sollst vor der Besichtigung eine Kaution, eine "Reservierungsgebühr" oder eine Passkopie schicken
-- jemand drängt dich, noch heute zu zahlen
-
-Bist du noch im Ausland, ist ein Videoanruf ein guter erster Eindruck, aber keine Besichtigung. Buche zuerst etwas für den Übergang und entscheide dich, wenn du hier bist.`,
-        warning:
-          "Hast du schon an Betrüger gezahlt, ruf sofort deine Bank an, melde es dem Portal und [erstatte online Anzeige bei der Polizei](https://portal.onlinewache.polizei.de/de/by/).",
-      },
-      {
-        id: "your-rental-contract",
-        title: "Den Vertrag vor der Unterschrift lesen",
-        answer:
-          "Prüfe vier Dinge: die Warmmiete, die Kaution, die Kündigungsfrist und ob der Vertrag an einem festen Datum endet.",
-        content: `- **Kaution:** höchstens drei Monatskaltmieten. Du kannst sie in drei Monatsraten zahlen, die erste zu Beginn des Mietverhältnisses. Nach dem Auszug bekommst du sie zurück, abzüglich berechtigter Forderungen.
-- **Kündigungsfrist:** rund drei Monate bei einem unbefristeten Vertrag. Dein Brief muss spätestens am dritten Werktag eines Monats ankommen, damit dieser Monat zählt.
-- **So kündigst du:** auf Papier, mit deiner Unterschrift. E-Mail und WhatsApp gelten nicht.
-- **Befristeter Vertrag:** du kommst meist nicht früher heraus. Frag also, was passiert, wenn du musst.
-
-Halte bei der Schlüsselübergabe jeden Kratzer in einem Übergabeprotokoll fest und mach Fotos. Unserer Erfahrung nach rettet das später deine Kaution.
-
-Bitte am selben Tag um die Wohnungsgeberbestätigung. Du brauchst sie, um dich innerhalb von zwei Wochen [anzumelden](/guides/anmeldung-city-registration).`,
-      },
-      {
-        id: "problems-and-help",
-        title: "Hilfe holen, wenn etwas schiefgeht",
-        answer:
-          "Die Mietberatung der Stadt ist kostenlos. Frag dort, bevor du eine Forderung zahlst, die du nicht verstehst, oder auf deine Kaution verzichtest.",
-        content: `- **Mietberatung der Stadt:** kostenlos, für Wohnungen in München. Franziskanerstraße 8, Telefon 089 233-40200.
-- **Mieterverein München:** 120 Euro im Jahr, mindestens zwei Jahre, mit Rechtsberatung.
-- **Rechtsberatung des Studierendenwerks:** kostenlos für Studierende, am Telefon.
-
-**Die jährliche Nebenkostenabrechnung** muss innerhalb von 12 Monaten nach Ende des Abrechnungszeitraums bei dir sein. Danach kann der Vermieter meist nichts mehr nachfordern. Du hast dann 12 Monate Zeit, zu widersprechen.`,
+- ab 15. Mai für das Wintersemester
+- ab 15. November für das Sommersemester`,
       },
     ],
     resources: [
@@ -135,20 +76,88 @@ Bitte am selben Tag um die Wohnungsgeberbestätigung. Du brauchst sie, um dich i
         title: "ImmobilienScout24",
         description: "Deutschlands größtes Mietportal",
       },
-      {
-        id: "res-apartment-2",
-        title: "WG-Gesucht",
-        description: "WG-Zimmer und Zwischenmieten",
-      },
+      { id: "res-apartment-2", title: "WG-Gesucht", description: "WG-Zimmer und Zwischenmieten" },
       {
         id: "res-apartment-3",
         title: "Wohnheime des Studierendenwerks",
         description: "Preise, Wartezeiten und Bewerbung",
       },
       {
-        id: "res-apartment-5",
-        title: "Mietberatung der Stadt München",
-        description: "Kostenlose Beratung für Mieter in München",
+        id: "res-room-private",
+        title: "Private Zimmer beim Studierendenwerk",
+        description: "Angebote privater Vermieter für Studierende",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "average-rent",
+          value: `Die durchschnittliche Kaltmiete liegt bei ${f.averageRent} Euro pro Quadratmeter. Neue Inserate liegen oft darüber.`,
+        },
+        { id: "residence-wait", value: "Ein bis sieben Semester für einen Platz im Wohnheim." },
+        {
+          id: "can-register",
+          value: "Frag vor der Unterschrift, ob du dich dort anmelden kannst.",
+        },
+      ],
+      action: { title: "Für ein Wohnheim bewerben" },
+    },
+  },
+  "rental-application": {
+    title: "Dich auf ein Zimmer oder eine Wohnung bewerben",
+    metaTitle: "Auf ein Zimmer oder eine Wohnung in München bewerben",
+    summary:
+      "Eine erste Nachricht zum Anpassen, die Unterlagen, die du bereithältst, und was ein Vermieter in welchem Schritt verlangen darf.",
+    sections: [
+      {
+        id: "first-message",
+        title: "Eine kurze erste Nachricht schreiben",
+        answer:
+          "Fünf oder sechs Sätze reichen: wer du bist, was du machst, wann du einziehen willst, für wie lange und warum es dieses Zimmer sein soll.",
+        content: `Ein Beispiel für ein WG-Zimmer:
+
+*Hallo Lena, ich bin Salma, 22, und beginne im April mein Informatikstudium an der TUM. Ich suche ab dem 1. April ein Zimmer für mindestens ein Jahr. Dass ihr sonntags zusammen kocht, klingt nach der WG, die ich suche. Ich rauche nicht und kann jederzeit zur Besichtigung oder zu einem Videoanruf kommen. Viele Grüße, Salma*
+
+Salma nennt ihr Studium, ihr Datum und wie lange sie bleiben will, und sie greift ein Detail aus der Anzeige auf. Daran sieht man, dass sie sie gelesen hat. Bei einer ganzen Wohnung schreibst du dazu, wie viele Personen einziehen.
+
+Unser Wohnungsassistent [Riad](/chat/housing) hilft dir bei deiner eigenen Nachricht.`,
+      },
+      {
+        id: "your-application",
+        title: "Unterlagen erst schicken, wenn sie dran sind",
+        answer:
+          "Halte deine Unterlagen als ein PDF bereit. Den Einkommensnachweis gibst du aber erst heraus, wenn sich der Vermieter für dich entschieden hat.",
+        content: `Die deutschen Datenschutzbehörden unterscheiden drei Schritte:
+
+| Schritt | Was ein Vermieter verlangen darf |
+| --- | --- |
+| Bei der Besichtigung | Name und Kontaktdaten. Den Ausweis darf er ansehen, aber nicht kopieren. |
+| Du sagst, dass du die Wohnung willst | Wie viele Personen einziehen, Beruf und Arbeitgeber, Nettoeinkommen, ein offenes Insolvenzverfahren |
+| Er hat sich für dich entschieden | Einkommensnachweis und eine Bonitätsauskunft für Vermieter |
+
+Fragen nach Staatsangehörigkeit, Religion, Schwangerschaft, Heiratsplänen, Vorstrafen oder deinem früheren Vermieter kannst du leer lassen. Die erlaubten Fragen musst du ehrlich beantworten.
+
+Unserer Erfahrung nach wollen viele Vermieter alles auf einmal. Du kannst antworten, dass du den Einkommensnachweis gern schickst, sobald sie sich für dich entscheiden.`,
+        warning:
+          "Schick niemandem eine Kopie deines Reisepasses, den du nicht getroffen hast. Mit solchen Kopien stehlen Betrüger Identitäten.",
+      },
+      {
+        id: "no-schufa",
+        title: "Eine fehlende SCHUFA erklären",
+        answer:
+          "Sag, dass du neu in Deutschland bist, und biete stattdessen einen Kontoauszug, eine Gehaltsabrechnung oder eine Stipendienzusage an.",
+        content: `Die SCHUFA ist eine private Auskunftei. Bei deiner Ankunft weiß sie nichts über dich, und das ist normal.
+
+Schwärze, was der Vermieter nicht braucht, zum Beispiel andere Zahlungen auf dem Kontoauszug.
+
+Die SCHUFA muss dir kostenlos eine Kopie deiner Daten geben (Datenkopie). Sie ist für dich gedacht und enthält mehr, als ein Vermieter sehen sollte. Verlangen darf er sie deshalb nicht.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-application-dsk",
+        title: "Was Vermieter fragen dürfen (DSK)",
+        description: "Orientierungshilfe der Datenschutzbehörden",
       },
       {
         id: "res-apartment-4",
@@ -159,22 +168,11 @@ Bitte am selben Tag um die Wohnungsgeberbestätigung. Du brauchst sie, um dich i
     dossier: {
       facts: [
         {
-          id: "no-prepayment",
+          id: "stages",
           value:
-            "Zahle nichts, bevor du die Wohnung selbst gesehen und den Vertrag unterschrieben hast.",
+            "Den Einkommensnachweis gibst du erst heraus, wenn der Vermieter dich ausgewählt hat.",
         },
-        {
-          id: "deposit",
-          value: "Die Kaution beträgt höchstens drei Monatskaltmieten, zahlbar in drei Raten.",
-        },
-        {
-          id: "broker-fee",
-          value: "Einen Makler zahlst du nur, wenn du ihn selbst beauftragt hast.",
-        },
-        {
-          id: "registration",
-          value: "Melde dich innerhalb von zwei Wochen nach dem Einzug an.",
-        },
+        { id: "id-copy", value: "Ein Vermieter darf deinen Ausweis ansehen, aber nicht kopieren." },
       ],
       documents: [
         {
@@ -210,6 +208,205 @@ Bitte am selben Tag um die Wohnungsgeberbestätigung. Du brauchst sie, um dich i
       ],
     },
   },
+  "rental-viewing-and-scams": {
+    title: "Wohnungen besichtigen und Betrug erkennen",
+    metaTitle: "Wohnungen in München besichtigen und Betrug erkennen",
+    summary:
+      "Was du bei der Besichtigung prüfst, wann du zahlen musst und woran du ein falsches Inserat erkennst.",
+    sections: [
+      {
+        id: "viewing-and-deciding",
+        title: "Die Wohnung selbst ansehen",
+        answer:
+          "Sieh dir die Wohnung an, bevor du dich entscheidest. Ein Videoanruf ist ein guter erster Eindruck, ersetzt aber keine Besichtigung.",
+        content: `**Prüfe:**
+
+- Fenster, Heizung, Wasserdruck, Feuchtigkeit oder Schimmel
+- welche Möbel und Geräte bleiben
+- die Warmmiete, die Kaution und was in den Nebenkosten steckt
+- ob du dich dort anmelden kannst
+
+Bist du noch im Ausland, buche zuerst etwas für den Übergang und entscheide dich, wenn du hier bist.`,
+      },
+      {
+        id: "rental-scam-signs",
+        title: "Betrug erkennen",
+        answer:
+          "Brich ab, sobald jemand Geld oder eine Kopie deines Reisepasses will, bevor du die Wohnung gesehen hast.",
+        content: `- Der Eigentümer ist "im Ausland" und will dir die Schlüssel schicken.
+- Die Miete ist viel zu niedrig für die Gegend.
+- Du sollst vor der Besichtigung eine Kaution oder eine "Reservierungsgebühr" zahlen.
+- Jemand drängt dich, noch heute zu zahlen.
+
+Such die Adresse auf der Karte und die Fotos im Internet. Falsche Inserate übernehmen oft beides von woanders.`,
+        warning:
+          "Hast du schon an Betrüger gezahlt, ruf sofort deine Bank an, melde es dem Portal und [erstatte online Anzeige bei der Polizei](https://portal.onlinewache.polizei.de/de/by/).",
+      },
+      {
+        id: "when-to-pay",
+        title: "Wissen, wann du zahlen musst",
+        answer:
+          "Zahle nichts, bevor du die Wohnung gesehen und den Vertrag unterschrieben hast. Die Kaution ist erst fällig, wenn das Mietverhältnis beginnt.",
+        content: `| Zahlung | Wann |
+| --- | --- |
+| Gebühr für Besichtigung oder "Reservierung" | Nicht zahlen |
+| Erstes Drittel der Kaution | Zu Beginn des Mietverhältnisses |
+| Der Rest der Kaution | Mit den nächsten zwei Monatsmieten |
+| Makler | Nur wenn du ihn selbst beauftragt hast, und erst nach der Unterschrift |
+
+Die ganze Kaution beträgt höchstens drei Monatskaltmieten.
+
+Hat der Vermieter den Makler beauftragt, zahlt der Vermieter. Einen Vorschuss darf ein Makler nie verlangen.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-viewing-police",
+        title: "Onlinewache der Polizei Bayern",
+        description: "Für falsche Inserate und Geld, das du schon überwiesen hast",
+      },
+      {
+        id: "res-apartment-5",
+        title: "Mietberatung der Stadt München",
+        description: "Kostenlose Beratung für Mieter in München",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "no-prepayment",
+          value:
+            "Zahle nichts, bevor du die Wohnung selbst gesehen und den Vertrag unterschrieben hast.",
+        },
+        {
+          id: "deposit",
+          value: "Die Kaution beträgt höchstens drei Monatskaltmieten, zahlbar in drei Raten.",
+        },
+        {
+          id: "broker-fee",
+          value: "Einen Makler zahlst du nur, wenn du ihn selbst beauftragt hast.",
+        },
+      ],
+    },
+  },
+  "rental-contract": {
+    title: "Den Mietvertrag unterschreiben und einziehen",
+    metaTitle: "Mietvertrag in München unterschreiben und einziehen",
+    summary:
+      "Was du vor der Unterschrift liest, wie die Mietpreisbremse funktioniert, was am Tag der Schlüsselübergabe zählt und wer bei Problemen hilft.",
+    updates: [
+      {
+        id: "rent-reform",
+        text: "Der Bundestag hat am 17. Dezember 2026 neue Regeln für möblierte Wohnungen, Kurzzeitmiete und Indexmieten beschlossen. Der Bundesrat muss noch abstimmen, und die Regeln würden nur für neue Verträge gelten.",
+      },
+    ],
+    sections: [
+      {
+        id: "your-rental-contract",
+        title: "Den Vertrag vor der Unterschrift lesen",
+        answer:
+          "Prüfe vier Dinge: die Warmmiete, die Kaution, die Kündigungsfrist und ob der Vertrag an einem festen Datum endet.",
+        content: `Die Kaution beträgt höchstens drei Monatskaltmieten. Du kannst sie in drei Monatsraten zahlen, die erste zu Beginn des Mietverhältnisses. Nach dem Auszug bekommst du sie zurück, abzüglich berechtigter Forderungen.
+
+Aus einem befristeten Vertrag kommst du meist nicht früher heraus. Frag also, was passiert, wenn du gehen musst.`,
+        subsections: [
+          {
+            id: "giving-notice",
+            title: "So kündigst du",
+            content: `Schick einen Brief auf Papier mit deiner Unterschrift. E-Mail und WhatsApp gelten nicht.
+
+| Dein Vertrag | Frist |
+| --- | --- |
+| Unbefristet | Rund drei Monate. Der Brief muss spätestens am dritten Werktag eines Monats ankommen, damit dieser Monat zählt. |
+| Möbliertes Zimmer in der Wohnung des Vermieters | Der Brief muss bis zum 15. ankommen, dann ziehst du zum Monatsende aus. |
+| Befristet | Meist kein früherer Auszug |`,
+          },
+        ],
+      },
+      {
+        id: "rent-brake",
+        title: "Die Miete prüfen",
+        answer:
+          "Die Anfangsmiete darf höchstens 10 Prozent über der ortsüblichen Vergleichsmiete liegen, aber es gibt viele Ausnahmen. Lass dich kostenlos beraten, bevor du dich beschwerst.",
+        content: `Die Vergleichsmiete findest du mit dem [kostenlosen Rechner der Stadt](https://2025.mietspiegel-muenchen.de/). Die Mietpreisbremse gilt bis zum 31. Dezember 2029.
+
+Sie gilt nicht für:
+
+- Wohnungen, die nach dem 1. Oktober 2014 zum ersten Mal vermietet wurden
+- die erste Vermietung nach einer umfassenden Modernisierung
+- Vermietung zum vorübergehenden Gebrauch und Plätze in Studierendenwohnheimen
+- möblierte Zimmer in der Wohnung des Vermieters
+
+Die Miete darf auch höher sein, wenn der Vormieter schon mehr gezahlt hat oder die Wohnung in den letzten drei Jahren modernisiert wurde. So einen Grund muss dir der Vermieter schriftlich nennen, bevor du unterschreibst.
+
+Ist die Miete trotzdem zu hoch, beschwer dich schriftlich. Eine E-Mail reicht. Tust du das innerhalb von 30 Monaten nach dem Einzug, kannst du alles zurückverlangen, was du von Anfang an zu viel gezahlt hast. Danach zählt nur noch die spätere Miete.`,
+      },
+      {
+        id: "moving-in",
+        title: "Bei der Schlüsselübergabe alles festhalten",
+        answer:
+          "Schreib jeden Kratzer und alle Zählerstände auf, mach Fotos und lass beide Seiten unterschreiben.",
+        content: `Dieses Übergabeprotokoll rettet unserer Erfahrung nach später deine Kaution.
+
+Bitte am selben Tag um die Wohnungsgeberbestätigung. Du brauchst sie, um dich innerhalb von zwei Wochen [anzumelden](/guides/register-address).`,
+      },
+      {
+        id: "problems-and-help",
+        title: "Hilfe holen, wenn etwas schiefgeht",
+        answer:
+          "Die Mietberatung der Stadt ist kostenlos. Frag dort, bevor du eine Forderung zahlst, die du nicht verstehst, oder auf deine Kaution verzichtest.",
+        content: `- **Mietberatung der Stadt:** kostenlos, für Wohnungen in München. Franziskanerstraße 8, Telefon 089 233-40200.
+- **Mieterverein München:** 120 Euro im Jahr, mindestens zwei Jahre, mit Rechtsberatung.
+- **Rechtsberatung des Studierendenwerks:** kostenlos für Studierende, am Telefon.
+
+**Die jährliche Nebenkostenabrechnung** muss innerhalb von 12 Monaten nach Ende des Abrechnungszeitraums bei dir sein. Danach kann der Vermieter meist nichts mehr nachfordern. Du hast dann 12 Monate Zeit, zu widersprechen.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-apartment-5",
+        title: "Mietberatung der Stadt München",
+        description: "Kostenlose Beratung für Mieter in München",
+      },
+      {
+        id: "res-contract-calculator",
+        title: "Rechner zum Mietspiegel 2025",
+        description: "Die ortsübliche Vergleichsmiete für deine Wohnung",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "deposit",
+          value: "Die Kaution beträgt höchstens drei Monatskaltmieten, zahlbar in drei Raten.",
+        },
+        {
+          id: "notice",
+          value:
+            "Bei einem unbefristeten Vertrag kündigst du mit rund drei Monaten Frist, per Brief mit Unterschrift.",
+        },
+        { id: "registration", value: "Melde dich innerhalb von zwei Wochen nach dem Einzug an." },
+      ],
+      documents: [
+        {
+          id: "signed-contract",
+          label: "Von beiden Seiten unterschriebener Vertrag",
+          note: "Behalte ein eigenes Exemplar.",
+        },
+        {
+          id: "handover-record",
+          label: "Übergabeprotokoll",
+          note: "Unterschrieben, mit Zählerständen und Anzahl der Schlüssel.",
+        },
+        { id: "photos", label: "Fotos von jedem Raum", note: "Vom Tag der Schlüsselübergabe." },
+        {
+          id: "landlord-confirmation",
+          label: "Wohnungsgeberbestätigung",
+          note: "Die brauchst du für die Anmeldung.",
+        },
+      ],
+    },
+  },
 
   "first-30-days-munich": {
     title: "Deine ersten 30 Tage",
@@ -239,7 +436,7 @@ Bitte am selben Tag um die Wohnungsgeberbestätigung. Du brauchst sie, um dich i
 4. Heb die Meldebestätigung auf, die du bekommst. Banken und Ämter fragen danach.
 5. Schreib noch am selben Tag deinen vollen Namen auf den Briefkasten. Die nächsten Papiere kommen per Post.
 
-Alle Einzelheiten stehen in unserem [Guide zur Anmeldung](/guides/anmeldung-city-registration).`,
+Alle Einzelheiten stehen in unserem [Guide zur Anmeldung](/guides/register-address). Wohnst du außerhalb der Stadt, zum Beispiel in Garching, meldest du dich in deiner Gemeinde an.`,
         warning: "Wer sich zu spät anmeldet, riskiert ein Bußgeld von bis zu 1.000 Euro.",
       },
       {
@@ -251,7 +448,7 @@ Alle Einzelheiten stehen in unserem [Guide zur Anmeldung](/guides/anmeldung-city
 - **Bankkonto:** viele Banken fragen nach der Meldebestätigung. Wer sich rechtmäßig in der EU aufhält, kann ein Basiskonto verlangen, auch ohne feste Adresse.
 - **Sperrkonto:** gib dem Anbieter deine neue IBAN, damit der monatliche Betrag ausgezahlt werden kann.
 
-Mehr dazu in unserem Guide zu [Apps und Bankkonto](/guides/essential-apps-munich).`,
+Mehr dazu in unseren Guides zu [Bankkonto](/guides/banking-and-transfers) und [SIM-Karte](/guides/mobile-and-communication).`,
       },
       {
         id: "finish-enrolment",
@@ -263,7 +460,7 @@ Mehr dazu in unserem Guide zu [Apps und Bankkonto](/guides/essential-apps-munich
 3. Lade die Unterlagen hoch, die im Zulassungsbescheid stehen, oder gib sie ab.
 4. Lade deine Immatrikulationsbescheinigung herunter. Du brauchst sie für das Ticket und den Aufenthaltstitel.
 
-Für die Einschreibung musst du nicht auf die Anmeldung warten. Siehe [dein erstes Semester](/guides/student-life-munich).`,
+Für die Einschreibung musst du nicht auf die Anmeldung warten. Siehe [so schreibst du dich ein](/guides/university-enrollment).`,
       },
       {
         id: "apply-permit",
@@ -274,7 +471,7 @@ Für die Einschreibung musst du nicht auf die Anmeldung warten. Siehe [dein erst
 
 Speichere die Bestätigungsseite als PDF, sobald du das Formular abgeschickt hast. Sie ist dein Nachweis für Arbeitgeber und andere Ämter.
 
-EU-Bürger überspringen diesen Schritt. Alle anderen finden Unterlagen und Kosten in unserem [Guide zum Aufenthaltstitel](/guides/residence-permit-students).`,
+EU-Bürger überspringen diesen Schritt. Alle anderen finden Unterlagen, Kosten und die zuständige Behörde in unserem [Guide zum Aufenthaltstitel](/guides/student-permit-first-application).`,
         warning:
           "Läuft dein Visum vor dem Antrag ab, verlierst du diesen Schutz, und dein Aufenthalt ist möglicherweise nicht mehr erlaubt.",
       },
@@ -377,19 +574,24 @@ Ruf vorher an oder schreib, und frag, welche Sprachen dort gesprochen werden.`,
     metaTitle: "So meldest du deinen Wohnsitz in München an",
     summary:
       "Mit der Anmeldung meldest du der Stadt deine Adresse. Sie ist kostenlos und gesetzlich vorgeschrieben, und deine Steuer-ID, dein Bankkonto und dein Aufenthaltstitel warten darauf.",
+    sections: [],
+  },
+  "register-address": {
+    title: "Deine Adresse anmelden",
+    metaTitle: "Deine Adresse in München anmelden",
+    summary:
+      "Bis wann du dich anmelden musst, wie du einen Termin bekommst und welche zwei Unterlagen du mitbringst.",
     sections: [
       {
         id: "when-to-register",
         title: "Prüfen, wann du dich anmelden musst",
         answer:
           "Melde dich innerhalb von 14 Tagen nach dem Einzug an. Vorher geht es nicht, denn die Stadt nimmt kein Datum in der Zukunft an.",
-        content: `Das gilt auch, wenn du innerhalb Münchens umziehst, sogar in ein anderes Stockwerk im selben Haus.
+        content: `Das gilt für Zimmer, Wohnungen und Zwischenmieten. Es gilt auch, wenn du innerhalb Münchens umziehst, sogar in ein anderes Stockwerk im selben Haus.
 
-**Als Einzug zählt,** wenn du ein Zimmer, eine Wohnung oder eine Zwischenmiete mietest und dort wohnst.
+**Wohnst du außerhalb der Stadt,** melde dich in deiner Gemeinde an. Garching zum Beispiel hat [ein eigenes Amt](https://www.garching.de/verwaltung-politik/verwaltung/online-terminbuchung-einwohnermeldeamt).
 
-**Nicht als Einzug zählt** ein Aufenthalt im Hotel oder Hostel. Bist du nirgends in Deutschland gemeldet, musst du dich erst anmelden, wenn so ein Aufenthalt länger als drei Monate dauert.
-
-**Zwei Ausnahmen für kurze Aufenthalte:** Bist du schon in Deutschland gemeldet, kannst du eine zweite Wohnung bis zu sechs Monate nutzen, ohne dich anzumelden. Wohnst du sonst im Ausland und bist nur eine Weile hier, musst du dich nach drei Monaten anmelden. Wenn du zum Studieren oder Arbeiten gekommen bist, melde dich innerhalb der 14 Tage an.`,
+Du wohnst im Hotel oder bist nur kurz hier? Dann lies die [Sonderfälle](/guides/registration-exceptions).`,
         warning: "Eine verspätete Anmeldung kann bis zu 1.000 Euro Bußgeld kosten.",
       },
       {
@@ -399,20 +601,14 @@ Ruf vorher an oder schreib, und frag, welche Sprachen dort gesprochen werden.`,
           "Buche online auf stadt.muenchen.de. Du kannst jedes der sechs Bürgerbüros wählen, und keines nimmt dich ohne Termin an.",
         content: `Die sechs Büros sind Orleansplatz, Leonrodstraße, Scheidplatz, Forstenrieder Allee, Pasing und Ruppertstraße.
 
-Wenn innerhalb deiner 14 Tage nichts frei ist:
-
-1. Buche den frühesten Termin, den du siehst, egal in welchem Büro.
-2. Heb einen Screenshot auf, der zeigt, dass du es rechtzeitig versucht hast.
-3. Schau morgens noch einmal. Unserer Erfahrung nach tauchen abgesagte Termine dann wieder auf.
-
-Zum Semesterstart im Oktober und April ist es am schwersten.`,
+Ist innerhalb deiner 14 Tage nichts frei, buche den frühesten Termin in irgendeinem Büro. Heb einen Screenshot auf, der zeigt, dass du es rechtzeitig versucht hast, und schau später noch einmal nach abgesagten Terminen. Unserer Erfahrung nach ist es im Oktober und April am schwersten.`,
         subsections: [
           {
             id: "online-option",
             title: "Stattdessen online anmelden",
             content: `Das geht, wenn du **innerhalb Deutschlands umziehst** und einen deutschen Personalausweis oder eine eID-Karte für EU-Bürger mit aktivierter Online-Funktion hast. Es ist kostenlos auf [wohnsitzanmeldung.gov.de](https://wohnsitzanmeldung.gov.de).
 
-Kommst du mit einem Reisepass aus dem Ausland, musst du persönlich hingehen.`,
+Kommst du mit einem Reisepass aus dem Ausland, geh persönlich hin.`,
           },
         ],
       },
@@ -420,21 +616,12 @@ Kommst du mit einem Reisepass aus dem Ausland, musst du persönlich hingehen.`,
         id: "what-you-need",
         title: "Diese Unterlagen mitbringen",
         answer:
-          "Du brauchst zwei Dinge: einen gültigen Reisepass oder Ausweis für jede Person und die Wohnungsgeberbestätigung. Bring Originale mit.",
-        content: `**Wohnungsgeberbestätigung.** Wer dir die Wohnung gibt, muss sie innerhalb von zwei Wochen nach dem Einzug unterschreiben. Nimm das [Formular der Stadt](https://stadt.muenchen.de/dms/Home/Stadtverwaltung/Kreisverwaltungsreferat/fachspezifisch/HA-II/Buergerbuero/Dokumente/Wohnungsgeberbestaetigung_Internet). Dein Mietvertrag ersetzt sie nicht.
+          "Bring den Reisepass oder Ausweis jeder Person im Original und die Wohnungsgeberbestätigung mit. Dein Mietvertrag ersetzt sie nicht.",
+        content: `**Wohnungsgeberbestätigung.** Wer dir die Wohnung gibt, muss sie innerhalb von zwei Wochen nach dem Einzug unterschreiben. Nimm das [Formular der Stadt](https://stadt.muenchen.de/dms/Home/Stadtverwaltung/Kreisverwaltungsreferat/fachspezifisch/HA-II/Buergerbuero/Dokumente/Wohnungsgeberbestaetigung_Internet). Unterschreibt niemand, [melde dich trotzdem an](/guides/registration-exceptions).
 
-**Der Meldeschein.** Freiwillig, aber es spart Zeit, wenn du ihn zu Hause ausfüllst.
+**Der Meldeschein** ist freiwillig, aber es spart Zeit, wenn du ihn zu Hause ausfüllst.
 
 Familien, die zusammen einziehen, können ein Formular nutzen, und eine Person kann für alle hingehen. In einer WG geht jeder selbst. Jemand anderes kann für dich hingehen, mit unterschriebener Vollmacht, dem eigenen Ausweis und deinem Ausweis im Original.`,
-        subsections: [
-          {
-            id: "landlord-refuses",
-            title: "Wenn der Vermieter nicht unterschreibt",
-            content: `Warte nicht auf ihn. Fülle die Erklärung zur fehlenden Wohnungsgeberbestätigung der Stadt aus, melde dich damit an und reiche die Bestätigung nach. Der Vermieter ist gesetzlich verpflichtet, sie dir zu geben.`,
-          },
-        ],
-        warning:
-          "Melde dich nie an einer Adresse an, an der du nicht wohnst. Wer eine Scheinadresse anbietet, riskiert bis zu 50.000 Euro Bußgeld.",
       },
       {
         id: "what-is-anmeldung",
@@ -445,20 +632,7 @@ Familien, die zusammen einziehen, können ein Formular nutzen, und eine Person k
 
 Die Formulare sind auf Deutsch. Unserer Erfahrung nach helfen die Mitarbeiter auch, wenn dein Deutsch noch nicht reicht, und du kannst jemanden mitbringen.
 
-Verlangt später jemand eine **Meldebescheinigung**, ist das ein eigenes Dokument. Als PDF ist sie über den Online-Dienst der Stadt kostenlos. Auf Papier kostet sie 5 Euro.`,
-      },
-      {
-        id: "after-registration",
-        title: "Auf die Steuer-ID warten",
-        answer:
-          "Nach der ersten Anmeldung in Deutschland kommt deine Steuer-ID in etwa zwei bis vier Wochen per Post. Die Nummer bleibt ein Leben lang gleich.",
-        content: `- **Schreib deinen vollen Namen auf den Briefkasten.** Sonst geht der Brief zurück.
-- **Sag deinem Arbeitgeber Bescheid,** wenn du vorher anfängst zu arbeiten. Er braucht sie für die erste Abrechnung.
-- **Kommt sie nicht,** bitte das Bundeszentralamt für Steuern (BZSt) über das Online-Formular, sie noch einmal zu schicken.
-
-Jetzt kannst du ein Konto eröffnen und [deinen Aufenthaltstitel beantragen](/guides/residence-permit-students). Auch ein Brief zum [Rundfunkbeitrag](/guides/letters-contracts-scams) wird kommen. Er ist echt, also antworte.
-
-Beim nächsten Umzug meldest du die neue Adresse innerhalb von 14 Tagen an. Abmelden musst du dich nur, wenn du Deutschland verlässt.`,
+**Danach:** Deine [Steuer-ID](/guides/registration-documents-and-tax-id) kommt per Post, und du kannst jetzt [deinen Aufenthaltstitel beantragen](/guides/student-permit-first-application).`,
       },
     ],
     resources: [
@@ -472,14 +646,16 @@ Beim nächsten Umzug meldest du die neue Adresse innerhalb von 14 Tagen an. Abme
         title: "Formular Wohnungsgeberbestätigung",
         description: "Zum Unterschreiben für deinen Vermieter",
       },
+      {
+        id: "res-register-garching",
+        title: "Anmelden in Garching",
+        description: "Termine im Einwohnermeldeamt der Stadt Garching",
+      },
     ],
     dossier: {
       facts: [
         { id: "deadline", value: "Innerhalb von 14 Tagen nach dem Einzug, nicht vorher." },
-        {
-          id: "cost",
-          value: "Kostenlos. Die neue Adresse im Fahrzeugschein kostet 12,60 Euro.",
-        },
+        { id: "cost", value: "Kostenlos. Die neue Adresse im Fahrzeugschein kostet 12,60 Euro." },
         { id: "where", value: "In jedem der sechs Münchner Bürgerbüros, nur mit Termin." },
       ],
       documents: [
@@ -498,11 +674,7 @@ Beim nächsten Umzug meldest du die neue Adresse innerhalb von 14 Tagen an. Abme
           label: "Meldeschein",
           note: "Spart Zeit, wenn du ihn zu Hause ausfüllst.",
         },
-        {
-          id: "power-of-attorney",
-          label: "Vollmacht",
-          note: "Nur wenn jemand für dich hingeht.",
-        },
+        { id: "power-of-attorney", label: "Vollmacht", note: "Nur wenn jemand für dich hingeht." },
         {
           id: "vehicle-papers",
           label: "Zulassungsbescheinigung Teil I",
@@ -512,12 +684,182 @@ Beim nächsten Umzug meldest du die neue Adresse innerhalb von 14 Tagen an. Abme
       action: { title: "Termin im Bürgerbüro buchen" },
     },
   },
+  "registration-exceptions": {
+    title: "Probleme bei der Anmeldung lösen",
+    metaTitle: "Probleme bei der Anmeldung in München lösen",
+    summary:
+      "Was du tust, wenn der Vermieter nicht unterschreibt, wenn du nur vorübergehend wohnst oder wenn dir jemand eine Adresse gegen Geld anbietet.",
+    sections: [
+      {
+        id: "landlord-refuses",
+        title: "Wenn der Vermieter nicht unterschreibt",
+        answer:
+          "Melde dich trotzdem an. Bring die Erklärung der Stadt zur fehlenden Bestätigung mit und reiche die unterschriebene innerhalb von zwei Wochen nach.",
+        content: `Der Vermieter ist gesetzlich verpflichtet, dir die Bestätigung zu geben. Unterschreiben kann der Eigentümer, die Hausverwaltung oder der Hauptmieter, von dem du mietest.
+
+1. Bitte schriftlich darum und heb die Nachrichten auf.
+2. Fülle die [Erklärung zur fehlenden Wohnungsgeberbestätigung](https://stadt.muenchen.de/dam/jcr%3A5ea6de2a-7d01-4b34-8902-63b853914c17/Erklaerung_fehlende_WGB.pdf) aus und nimm sie zum Termin mit.
+3. Schick die unterschriebene Bestätigung innerhalb von zwei Wochen, über das [Kontaktformular](https://service.muenchen.de/intelliform/forms/01/02/02/buergerbuero_kontakt/index) oder per Post.
+4. Weigert sich der Vermieter weiter, sag dem Bürgerbüro Bescheid. Wer nicht unterschreibt, riskiert bis zu 1.000 Euro Bußgeld.`,
+        warning:
+          "Lass die zwei Wochen nicht einfach verstreichen. Wenn du nichts schickst und dich nicht meldest, kann die Stadt ein Verfahren gegen dich einleiten.",
+      },
+      {
+        id: "temporary-housing",
+        title: "Wenn du nur vorübergehend wohnst",
+        answer:
+          "Eine Zwischenmiete zählt als Einzug, auch für ein paar Monate. Ein Hotel oder Hostel zählt zunächst nicht.",
+        content: `| Deine Situation | Anmelden |
+| --- | --- |
+| Du bist zum Studieren oder Arbeiten gekommen und mietest ein Zimmer, eine Wohnung oder eine Zwischenmiete | Innerhalb von 14 Tagen |
+| Du wohnst im Hotel oder Hostel und bist nirgends in Deutschland gemeldet | Sobald der Aufenthalt länger als drei Monate dauert |
+| Du bist woanders in Deutschland gemeldet und nutzt hier eine zweite Wohnung | Sobald du sie länger als sechs Monate nutzt |
+| Du wohnst sonst im Ausland und bist nur eine Weile hier | Nach drei Monaten |
+
+Sagt dir ein Vermieter, dass du dich nicht anmelden kannst, nimm das ernst. Du würdest dort ohne Steuer-ID wohnen und könntest keinen Aufenthaltstitel beantragen.`,
+      },
+      {
+        id: "real-address",
+        title: "Dich nur dort anmelden, wo du wohnst",
+        answer:
+          "Kauf keine Adresse und leih dir keine bei Freunden. Melde dich dort an, wo du wirklich wohnst.",
+        content: `Im Internet verkaufen Leute Anmeldungen an Neuankömmlinge, die noch keine Wohnung haben. Dein Aufenthaltstitel, deine Steuer-ID und die Briefe der Bank gingen dann an eine Adresse, an der du nicht wohnst.
+
+Hast du noch nichts, ist eine Zwischenmiete mit Anmeldung mehr wert als ein billigeres Zimmer ohne. Wo du suchst, steht im Guide [Zimmer finden](/guides/find-a-room).`,
+        warning:
+          "Wer eine Scheinadresse anbietet oder zur Verfügung stellt, riskiert bis zu 50.000 Euro Bußgeld.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-exceptions-form",
+        title: "Erklärung zur fehlenden Bestätigung",
+        description: "Das Formular der Stadt",
+      },
+      {
+        id: "res-anmeldung-2",
+        title: "Formular Wohnungsgeberbestätigung",
+        description: "Zum Unterschreiben für deinen Vermieter",
+      },
+      {
+        id: "res-exceptions-contact",
+        title: "Kontaktformular des Bürgerbüros",
+        description: "Bestätigung nachreichen oder eine Weigerung melden",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "missing-paper",
+          value:
+            "Reiche die fehlende Bestätigung innerhalb von zwei Wochen nach der Anmeldung nach.",
+        },
+        {
+          id: "temporary-home",
+          value: "Eine Zwischenmiete zählt als Einzug. Ein Hotel erst nach drei Monaten.",
+        },
+        { id: "contact", value: "Online über das Kontaktformular des Bürgerbüros oder per Post." },
+      ],
+      documents: [
+        { id: "valid-id", label: "Gültiger Reisepass oder Personalausweis", note: "Im Original." },
+        {
+          id: "missing-declaration",
+          label: "Erklärung zur fehlenden Wohnungsgeberbestätigung",
+          note: "Von dir ausgefüllt und unterschrieben.",
+        },
+        {
+          id: "landlord-messages",
+          label: "Deine Nachrichten an den Vermieter",
+          note: "Sie zeigen, dass du gefragt hast.",
+        },
+      ],
+      action: { title: "Erklärung der Stadt öffnen" },
+    },
+  },
+  "registration-documents-and-tax-id": {
+    title: "Meldebescheinigung und Steuer-ID bekommen",
+    metaTitle: "Meldebescheinigung und Steuer-ID in München bekommen",
+    summary:
+      "Welches Papier du beim Termin bekommst, welches du später bestellst und was du tust, wenn die Steuer-ID nicht kommt.",
+    sections: [
+      {
+        id: "which-document",
+        title: "Wissen, welches Papier du hast",
+        answer:
+          "Vom Termin nimmst du die Meldebestätigung mit. Unserer Erfahrung nach reicht sie den meisten Banken und Arbeitgebern.",
+        content: `| Papier | Was es zeigt | Wie du es bekommst |
+| --- | --- | --- |
+| Meldebestätigung (Anmeldebestätigung) | Dass du dich angemeldet hast | Beim Termin, kostenlos |
+| Meldebescheinigung | Deine aktuelle Adresse, für Ämter, die danach fragen | Bei der Stadt bestellen |
+| Brief mit der Steuer-ID | Die Nummer für Arbeitgeber und Bank | Kommt von selbst per Post |`,
+      },
+      {
+        id: "meldebescheinigung",
+        title: "Eine Meldebescheinigung bestellen",
+        answer:
+          "Auf Papier kostet sie 5 Euro. Online ist sie kostenlos, aber nur mit einem Ausweis mit aktivierter Online-Funktion.",
+        content: `Für die [Online-Version](https://stadt.muenchen.de/service/info/burgerburo-ruppertstrasse/1063580/) musst du in München gemeldet sein und eines davon haben:
+
+- einen deutschen Personalausweis
+- einen elektronischen Aufenthaltstitel (eAT)
+- eine eID-Karte für EU-Bürger
+
+Hast du bisher nur Reisepass und Visum, bestell sie auf Papier.`,
+      },
+      {
+        id: "after-registration",
+        title: "Auf die Steuer-ID warten",
+        answer:
+          "Nach der ersten Anmeldung in Deutschland kommt deine Steuer-ID in etwa zwei bis vier Wochen per Post. Die Nummer bleibt ein Leben lang gleich.",
+        content: `- **Schreib deinen vollen Namen auf den Briefkasten.** Sonst geht der Brief zurück.
+- **Sag deinem Arbeitgeber Bescheid,** wenn du vorher anfängst zu arbeiten. Er braucht sie für die erste Abrechnung.
+- **Ist sie nach drei Monaten nicht da,** bitte das Bundeszentralamt für Steuern (BZSt), [sie noch einmal zu schicken](https://online.portal.bzst.de/SharedDocs/Leistungsbeschreibung/DE/erneute_mitteilung_der_ID-Nr.html). Es schickt sie nur per Post, nicht am Telefon oder per E-Mail.
+
+Auch ein Brief zum [Rundfunkbeitrag](/guides/letters-contracts-scams) wird kommen. Er ist echt, also antworte.
+
+Beim nächsten Umzug meldest du die neue Adresse innerhalb von 14 Tagen an. Abmelden musst du dich nur, wenn du Deutschland verlässt.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-documents-melde",
+        title: "Meldebescheinigung (Stadt München)",
+        description: "Online oder auf Papier bestellen",
+      },
+      {
+        id: "res-documents-taxid",
+        title: "Steuer-ID erneut anfordern (BZSt)",
+        description: "Der offizielle Antrag",
+      },
+    ],
+    dossier: {
+      facts: [
+        { id: "tax-id", value: "Etwa zwei bis vier Wochen nach der ersten Anmeldung per Post." },
+        {
+          id: "tax-id-missing",
+          value: "Nach drei Monaten nichts da? Bitte das BZSt, sie noch einmal zu schicken.",
+        },
+        {
+          id: "certificate",
+          value: "Eine Meldebescheinigung kostet auf Papier 5 Euro und online nichts.",
+        },
+      ],
+      action: { title: "Meldebescheinigung bestellen" },
+    },
+  },
 
   "residence-permit-students": {
     title: "Dein Aufenthaltstitel fürs Studium",
     metaTitle: "Dein Aufenthaltstitel fürs Studium in München",
     summary:
-      "Ohne EU-Staatsangehörigkeit brauchst du zum Studieren einen Aufenthaltstitel. Du beantragst ihn online und ohne Termin. Am wichtigsten ist, dass du ihn beantragst, bevor dein Visum abläuft.",
+      "Ohne EU-Staatsangehörigkeit brauchst du zum Studieren einen Aufenthaltstitel. Beantrage ihn, bevor Visum oder Titel abläuft, und lies nach, bevor du während der Wartezeit verreist.",
+    sections: [],
+  },
+  "student-permit-first-application": {
+    title: "Deinen ersten Aufenthaltstitel beantragen",
+    metaTitle: "Ersten Aufenthaltstitel fürs Studium in München beantragen",
+    summary:
+      "Wer einen Aufenthaltstitel braucht, welche Behörde für deine Adresse zuständig ist, welche Unterlagen du sammelst und wie der Online-Antrag läuft.",
     sections: [
       {
         id: "do-you-need-one",
@@ -529,9 +871,23 @@ Beim nächsten Umzug meldest du die neue Adresse innerhalb von 14 Tagen an. Abme
 | Mit einem nationalen Visum (D) | Bevor das Visum abläuft |
 | Ohne Visum, zum Beispiel aus den USA, Großbritannien, Kanada oder Japan | Innerhalb von 90 Tagen nach der Einreise |
 
-Melde zuerst deinen Wohnsitz an. Den Antrag stellst du dann bei der **Servicestelle für Zuwanderung und Einbürgerung**. Viele nennen sie noch Ausländerbehörde. Sie gehört zum KVR (Kreisverwaltungsreferat), ist aber nicht das Bürgerbüro.`,
+[Melde zuerst deinen Wohnsitz an](/guides/register-address).`,
         warning:
           "Stellst du den Antrag erst nach Ablauf des Visums, verlierst du das automatische Recht, bis zur Entscheidung zu bleiben.",
+      },
+      {
+        id: "which-office",
+        title: "Die zuständige Behörde finden",
+        answer: "Es kommt darauf an, wo du gemeldet bist, nicht wo du studierst.",
+        content: `| Du bist gemeldet in | Deine Behörde |
+| --- | --- |
+| Der Stadt München | Servicestelle für Zuwanderung und Einbürgerung |
+| Garching, Unterföhring oder einer anderen Gemeinde im Landkreis München | [Landratsamt München](https://www.landkreis-muenchen.de/buergerservice/dienstleistung/aufenthaltstitel-fuer-nicht-eu-buerger/) |
+| Einem anderen Landkreis, zum Beispiel Freising | Das Landratsamt dieses Landkreises |
+
+Viele nennen sie alle Ausländerbehörde. Das Bürgerbüro ist eine andere Stelle.
+
+Formular, Wartezeit und Gebühren unten sind die der Stadt. Das Landratsamt München hat ein eigenes Online-Portal.`,
       },
       {
         id: "documents-needed",
@@ -545,9 +901,9 @@ Melde zuerst deinen Wohnsitz an. Den Antrag stellst du dann bei der **Serviceste
           {
             id: "proof-of-funds",
             title: "Sperrkonto und andere Finanzierungsnachweise",
-            content: `Du musst 992 Euro im Monat nachweisen. Beim ersten Antrag reicht eines davon:
+            content: `Du musst ${f.monthlyFunds} Euro im Monat nachweisen. Beim ersten Antrag reicht eines davon:
 
-- ein Sperrkonto mit mindestens 11.904 Euro, das 992 Euro im Monat auszahlt. Der Betrag ist 2026 und 2027 gleich.
+- ein Sperrkonto mit mindestens ${f.blockedAccount} Euro. Der Betrag ist 2026 und 2027 gleich.
 - eine Stipendienzusage
 - eine Verpflichtungserklärung von jemandem, der für dich aufkommt
 - eine notariell beglaubigte Erklärung deiner Eltern, mit Einkommensnachweisen der letzten drei Monate`,
@@ -558,78 +914,19 @@ Melde zuerst deinen Wohnsitz an. Den Antrag stellst du dann bei der **Serviceste
         id: "application-process",
         title: "Den Antrag online stellen",
         answer:
-          "Fülle das Online-Formular der Stadt aus und lade deine Unterlagen hoch. Danach schreibt dir die Behörde mit einem Termin.",
+          "Fülle das Online-Formular der Stadt aus und lade deine Unterlagen hoch. Die Behörde prüft sie und schreibt dir dann mit einem Termin.",
         content: `1. Öffne das [Online-Formular](https://service.muenchen.de/intelliform/forms/01/02/02/kontaktabhaufenthaltfuerstudienzwecke/index) und lade deine Unterlagen hoch, möglichst als PDF.
-2. Speichere die Bestätigungsseite als PDF. Darin steht, dass dein bisheriges Visum oder dein Titel weiter gilt und du wie bisher arbeiten darfst.
+2. Speichere die Bestätigungsseite als PDF. Sie zeigt, dass du den Antrag rechtzeitig gestellt hast.
 3. Antworte, wenn die Behörde noch etwas braucht.
 4. Geh zum Termin. Unserer Erfahrung nach hilft es, die Originale dabei zu haben.
-5. Hol deine Karte (eAT) nach vier bis sechs Wochen ab oder lass sie dir schicken.
+5. Warte auf deine Karte (eAT). Nach dem Termin dauert es etwa vier bis acht Wochen.
 6. Prüfe deinen Namen, die Daten und das Zusatzblatt mit deinen Arbeitsregeln.
 
-**Dauer:** die Stadt nennt bis zu 10 Monate. Die TUM rät ihren Studierenden, mit etwa einem Jahr zu rechnen.
+**Dauer:** Die Stadt nennt insgesamt bis zu 10 Monate. Die TUM rät ihren Studierenden, mit etwa einem Jahr zu rechnen.
 
-**Kosten:** 100 Euro für den ersten Titel. Kostenlos ist er, wenn dein Stipendium aus deutschen öffentlichen Mitteln, von einer deutschen Stiftung oder aus einem EU-Programm kommt.`,
-      },
-      {
-        id: "working-as-student",
-        title: "Wissen, wie viel du arbeiten darfst",
-        answer:
-          "Du darfst 140 volle oder 280 halbe Tage pro Kalenderjahr arbeiten. Ein Tag mit bis zu vier Stunden zählt als halber.",
-        content: `**Es gibt eine zweite Zählweise.** Eine Woche mit bis zu 20 Arbeitsstunden in der Vorlesungszeit kann als 2,5 Tage zählen. In den Semesterferien kann das jede Woche, egal wie viele Stunden du arbeitest. Es gilt Woche für Woche, was für dich günstiger ist.
+**Kosten:** ${f.permitFirst} Euro. Kostenlos ist er, wenn dein Stipendium aus deutschen öffentlichen Mitteln, von einer deutschen Stiftung oder aus einem EU-Programm kommt.
 
-**Das zählt nicht mit:**
-
-- studentische Jobs an deiner Hochschule, zum Beispiel als HiWi oder Tutor
-- Pflichtpraktika, die deine Studienordnung verlangt
-- Urlaub und Krankheitstage
-
-**Das zählt mit:** Arbeit in den Semesterferien und freiwillige Praktika, bezahlt oder nicht.
-
-Das Konto beginnt jeden Januar neu, nicht mit der Verlängerung deines Titels. Führ selbst eine Liste deiner Arbeitstage.`,
-        warning:
-          "Wer ohne Erlaubnis mehr arbeitet, riskiert ein Bußgeld von bis zu 5.000 Euro und seinen Aufenthaltstitel.",
-      },
-      {
-        id: "travel-while-waiting",
-        title: "Reisen, während du wartest",
-        answer:
-          "Buche keine Reise nur mit der Online-Bestätigung. Ist dein Visum oder Titel abgelaufen, brauchst du für die Rückkehr eine Fiktionsbescheinigung.",
-        content: `Eine **Fiktionsbescheinigung** bestätigt, dass dein Aufenthalt bis zur Entscheidung erlaubt ist. Es gibt zwei Arten:
-
-| Art | Wer sie bekommt | Wiedereinreise |
-| --- | --- | --- |
-| Fortgeltungsfiktion (§ 81 Abs. 4) | Du hast den Antrag vor Ablauf von Visum oder Titel gestellt | Mit Reisepass und altem Titel mitführen |
-| Erlaubnisfiktion (§ 81 Abs. 3) | Du bist ohne Visum gekommen und hast einen ersten Titel beantragt | Nicht erlaubt |
-
-Frag rechtzeitig vor der Reise bei der Servicestelle danach, unter +49 89 233-96010. Nimm alle Papiere mit, auch bei Reisen im Schengen-Raum. Am sichersten reist du, solange deine Karte oder dein Visum noch gültig ist.`,
-      },
-      {
-        id: "renewing-permit",
-        title: "Rechtzeitig verlängern",
-        answer:
-          "Stell den Antrag online, bevor der Titel abläuft, mit demselben Formular. Die TUM rät ihren Studierenden, das ein Jahr vorher zu tun.",
-        content: `Lade die aktuelle Fassung deiner Unterlagen hoch:
-
-- Immatrikulationsbescheinigung
-- Finanzierungsnachweis und Krankenversicherung
-- Notenübersicht (Transcript of Records), ab dem 4. Semester
-- ein Schreiben deiner Hochschule zu deinem Studienfortschritt, wenn du über der Regelstudienzeit bist
-
-Es kostet 93 Euro, oder 96 Euro bei einer Verlängerung um höchstens drei Monate. Stellst du den Antrag rechtzeitig, gelten dein alter Titel und seine Arbeitsregeln bis zur Entscheidung weiter.
-
-Willst du das Fach wechseln oder laufen deine Prüfungen schlecht, lies zuerst [diesen Guide](/guides/change-or-leave-studies).`,
-      },
-      {
-        id: "permit-types",
-        title: "Den richtigen Titel finden",
-        answer:
-          "Die meisten Studierenden brauchen die Aufenthaltserlaubnis zum Studium (§ 16b). Für andere Abschnitte gibt es eigene Titel.",
-        content: `| Deine Situation | Titel |
-| --- | --- |
-| Zulassung zu einem Vollzeitstudium | Studium, § 16b. In München meist für drei Jahre. |
-| Platz am Studienkolleg oder ein Sprachkurs, den deine Zulassung verlangt | Auch § 16b |
-| Noch auf der Suche nach einem Studienplatz | Studienbewerbung, § 17. Bis zu neun Monate. |
-| Studium abgeschlossen | [Jobsuche oder Arbeit](/guides/stay-after-graduation) |`,
+Plane keine Reise nur mit der Bestätigung. Lies, [wie du während der Wartezeit reist](/guides/permit-pending-travel).`,
       },
     ],
     faqs: [
@@ -639,12 +936,6 @@ Willst du das Fach wechseln oder laufen deine Prüfungen schlecht, lies zuerst [
         answer:
           "Vergleiche die Gebühren und wie lange die Eröffnung dauert. Fintiba und Expatrio sind Anbieter, die viele Studierende nutzen. Wir empfehlen keinen, und niemand bezahlt uns dafür. Prüfe vor der Überweisung, ob der Anbieter auf der Liste der deutschen Vertretung steht, die dein Visum bearbeitet.",
       },
-      {
-        id: "faq-permit-4",
-        question: "Mein Titel läuft bald ab und die Behörde antwortet nicht. Was kann ich tun?",
-        answer:
-          "Prüfe, ob du die Bestätigung deines Online-Antrags hast, denn sie schützt deinen Aufenthalt. Brauchst du dringend ein Dokument, für eine Reise oder einen Job, ruf +49 89 233-96010 an und bitte um einen Notfalltermin. Bring einen Nachweis mit, warum es dringend ist.",
-      },
     ],
     resources: [
       {
@@ -653,9 +944,9 @@ Willst du das Fach wechseln oder laufen deine Prüfungen schlecht, lies zuerst [
         description: "Voraussetzungen, Unterlagen und das Online-Formular",
       },
       {
-        id: "res-permit-4",
-        title: "Arbeitsregeln für internationale Studierende (München)",
-        description: "Was zu den 140 Tagen zählt",
+        id: "res-permit-county",
+        title: "Aufenthaltstitel im Landkreis München",
+        description: "Für Garching, Unterföhring und die anderen Gemeinden",
       },
       {
         id: "res-permit-3",
@@ -667,15 +958,17 @@ Willst du das Fach wechseln oder laufen deine Prüfungen schlecht, lies zuerst [
       facts: [
         {
           id: "apply-before-expiry",
-          value:
-            "Stell den Antrag, bevor Visum oder Titel abläuft. Dann bleibt dein Aufenthalt erlaubt.",
+          value: "Stell den Antrag, bevor dein Visum abläuft. Dann bleibt dein Aufenthalt erlaubt.",
         },
         {
           id: "online-application",
           value: "Online, ohne Termin. Melde zuerst deinen Wohnsitz an.",
         },
-        { id: "fees", value: "100 Euro für den ersten Titel, 93 Euro für eine Verlängerung." },
-        { id: "blocked-account", value: "Aufs Sperrkonto gehören mindestens 11.904 Euro." },
+        { id: "fees", value: `${f.permitFirst} Euro für den ersten Titel in der Stadt München.` },
+        {
+          id: "blocked-account",
+          value: `Aufs Sperrkonto gehören mindestens ${f.blockedAccount} Euro.`,
+        },
         { id: "processing-time", value: "Bis zu 10 Monate, manchmal länger." },
       ],
       documents: [
@@ -702,13 +995,273 @@ Willst du das Fach wechseln oder laufen deine Prüfungen schlecht, lies zuerst [
           label: "Dein Einreisevisum",
           note: "Nur wenn du eines gebraucht hast.",
         },
+      ],
+      action: { title: "Online beantragen" },
+    },
+  },
+  "student-permit-renewal": {
+    title: "Deinen Aufenthaltstitel verlängern",
+    metaTitle: "Aufenthaltstitel fürs Studium in München verlängern",
+    summary:
+      "Wann du die Verlängerung beantragst, welche Unterlagen neu dazukommen und was dich schützt, solange die Behörde entscheidet.",
+    sections: [
+      {
+        id: "renewing-permit",
+        title: "Rechtzeitig beantragen",
+        answer:
+          "Stell den Antrag online, bevor der Titel abläuft, mit demselben Formular wie beim ersten Mal. Die TUM rät ihren Studierenden, das ein Jahr vorher zu tun.",
+        content: `1. Schau auf das Datum deiner Karte und das in deinem Reisepass. Läuft der Pass bald ab, erneuere ihn zuerst.
+2. Lade deine Unterlagen über das [Online-Formular](https://service.muenchen.de/intelliform/forms/01/02/02/kontaktabhaufenthaltfuerstudienzwecke/index) hoch.
+3. Speichere die Bestätigungsseite als PDF.
+
+Die Stadt sagt, dass es bis zu 10 Monate dauern kann. Die Verlängerung kostet ${f.permitExtension} Euro, oder ${f.permitShortExtension} Euro bei höchstens drei Monaten.
+
+Bist du aus der Stadt München weggezogen, ist vielleicht [eine andere Behörde](/guides/student-permit-first-application) zuständig.`,
+        warning:
+          "Stellst du den Antrag auch nur einen Tag nach Ablauf, gelten deine alten Rechte nicht automatisch weiter. Melde dich sofort bei der Behörde.",
+      },
+      {
+        id: "renewal-papers",
+        title: "Die aktuellen Unterlagen hochladen",
+        answer:
+          "Die Behörde will sehen, dass du eingeschrieben und versichert bist, dein Leben hier bezahlen kannst und im Studium vorankommst.",
+        content: `- Immatrikulationsbescheinigung für das laufende Semester
+- Finanzierungsnachweis und Krankenversicherung
+- Notenübersicht (Transcript of Records), ab dem 4. Semester
+- ein Schreiben deiner Hochschule zu deinem Studienfortschritt, wenn du über der Regelstudienzeit bist
+
+Laufen deine Prüfungen schlecht oder willst du das Fach wechseln? Lies [diesen Guide](/guides/change-or-leave-studies), bevor du den Antrag stellst.`,
+      },
+      {
+        id: "while-you-wait",
+        title: "Wissen, was während der Wartezeit gilt",
+        answer:
+          "Hast du den Antrag rechtzeitig gestellt, gelten dein alter Titel und seine Arbeitsregeln in Deutschland bis zur Entscheidung weiter.",
+        content: `Zeig die Bestätigung zusammen mit dem alten Titel, wenn Arbeitgeber, Bank oder ein Amt danach fragt. Reicht das nicht oder willst du Deutschland verlassen, lies [Reisen und Nachweise während der Wartezeit](/guides/permit-pending-travel).
+
+Deine ${f.workDays} Arbeitstage zählen pro Kalenderjahr. Mit einem neuen Titel fangen sie nicht von vorn an.`,
+      },
+    ],
+    faqs: [
+      {
+        id: "faq-permit-4",
+        question: "Mein Titel läuft bald ab und die Behörde antwortet nicht. Was kann ich tun?",
+        answer:
+          "Prüfe, ob du die Bestätigung deines Online-Antrags hast, denn sie zeigt, dass du ihn rechtzeitig gestellt hast. Noch einmal beantragen musst du nichts. Hängt etwas Dringendes daran, etwa eine Reise, die du nicht verschieben kannst, oder ein Job, den du verlieren würdest, hat die Stadt einen Notfallservice für Studierende. Du brauchst einen Termin und einen Nachweis, warum es dringend ist.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-permit-1",
+        title: "Aufenthaltserlaubnis zum Studium (München)",
+        description: "Voraussetzungen, Unterlagen und das Online-Formular",
+      },
+      {
+        id: "res-permit-county",
+        title: "Aufenthaltstitel im Landkreis München",
+        description: "Für Garching, Unterföhring und die anderen Gemeinden",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "apply-before-expiry",
+          value: "Stell den Antrag, bevor der Titel abläuft, besser ein Jahr vorher.",
+        },
+        {
+          id: "fees",
+          value: `${f.permitExtension} Euro, oder ${f.permitShortExtension} Euro bei höchstens drei Monaten.`,
+        },
+        { id: "processing-time", value: "Bis zu 10 Monate, manchmal länger." },
+      ],
+      documents: [
+        { id: "application-form", label: "Ausgefüllter Antrag" },
+        { id: "passport", label: "Gültiger Reisepass" },
+        {
+          id: "biometric-photo",
+          label: "Biometrisches Foto, digital übermittelt",
+          note: "Vom zertifizierten Studio, aus der Drogerie oder vom Automaten in der Behörde.",
+        },
+        { id: "enrolment", label: "Immatrikulationsbescheinigung" },
+        { id: "health-insurance", label: "Nachweis der Krankenversicherung" },
+        { id: "proof-of-funds", label: "Finanzierungsnachweis" },
         {
           id: "transcripts",
           label: "Notenübersicht (Transcript of Records)",
-          note: "Für eine Verlängerung ab dem 4. Semester.",
+          note: "Ab dem 4. Semester.",
+        },
+        {
+          id: "progress-letter",
+          label: "Schreiben zum Studienfortschritt",
+          note: "Wenn du über der Regelstudienzeit bist.",
         },
       ],
       action: { title: "Online beantragen" },
+    },
+  },
+  "permit-pending-travel": {
+    title: "Reisen und deinen Status nachweisen, während du wartest",
+    metaTitle: "Reisen, während der Aufenthaltstitel bearbeitet wird",
+    summary:
+      "Dein Titel ist abgelaufen und der neue noch nicht da. Hier steht, mit welchem Papier du reisen kannst, mit welchem nicht und wohin du dich wendest, wenn es eilt.",
+    sections: [
+      {
+        id: "travel-while-waiting",
+        title: "Vor dem Buchen prüfen",
+        answer:
+          "Reise nicht nur mit der Online-Bestätigung. Ist dein Visum oder Titel abgelaufen, brauchst du für die Rückkehr eine Fiktionsbescheinigung.",
+        content: `Eine **Fiktionsbescheinigung** ist ein amtliches Papier. Es bestätigt, dass dein Aufenthalt bis zur Entscheidung erlaubt ist. Am sichersten reist du, solange deine Karte oder dein Visum noch gültig ist.
+
+Nimm alle Papiere mit, auch bei Reisen im Schengen-Raum.`,
+        warning:
+          "Reist du nur mit der Online-Bestätigung aus, kann man dich an der Grenze abweisen. Dann brauchst du vielleicht ein neues Visum, um zurückzukommen.",
+      },
+      {
+        id: "which-proof",
+        title: "Prüfen, was dein Papier erlaubt",
+        answer:
+          "Die Online-Bestätigung ist für Ämter und Arbeitgeber in Deutschland gedacht. Sie ist kein Reisedokument.",
+        content: `| Du hast | In Deutschland | Rückkehr aus dem Ausland |
+| --- | --- | --- |
+| Ein Visum oder einen Titel, der noch gilt | Gilt wie bisher | Ja, bis zum Ablauf |
+| Ein abgelaufenes Visum oder einen abgelaufenen Titel und nur die Online-Bestätigung | Zeigt, dass du den Antrag rechtzeitig gestellt hast | Nein |
+| Fiktionsbescheinigung nach § 81 Abs. 4, weil du den Antrag vor Ablauf von Visum oder Titel gestellt hast | Deine alten Rechte gelten weiter | Ja, mit Reisepass und altem Titel |
+| Fiktionsbescheinigung nach § 81 Abs. 3, weil du ohne Visum gekommen bist | Dein Aufenthalt ist erlaubt | Nein |
+
+Auf dem Papier steht, welche der beiden du hast. Manche Länder haben eigene Regeln, frag also auch bei ihrer Botschaft nach.`,
+      },
+      {
+        id: "get-fiktionsbescheinigung",
+        title: "Eine Fiktionsbescheinigung anfordern",
+        answer:
+          "Frag rechtzeitig vor der Reise bei der Behörde, bei der dein Antrag liegt. Sie muss dir das Papier nach dem Gesetz ausstellen.",
+        content: `1. Schreib der Behörde oder ruf an. In der Stadt München ist es die +49 89 233-96010.
+2. Nenne Namen, Geburtsdatum, das Datum deines Online-Antrags und deine Reisedaten.
+3. Wenn du das Papier hast, prüfe deinen Namen und ob § 81 Abs. 4 angekreuzt ist.
+4. Lies die Zeile zur Arbeit. Deine Arbeitserlaubnis muss dort eingetragen sein.
+
+Wohnst du im Landkreis München, frag beim Landratsamt. Dort kostet sie 13 Euro.`,
+      },
+      {
+        id: "urgent-travel",
+        title: "Den Notfallservice nutzen",
+        answer:
+          "Die Stadt hat einen Service für Studierende mit einem nachweisbaren Notfall. Du brauchst einen Termin, und die Buchung ist kostenlos.",
+        content: `Er ist für dringende Reisen gedacht und für Fälle, in denen du sonst deinen Job oder deine Leistungen verlierst. Ein neuer Job gilt nicht als Notfall.
+
+Bring Reisepass, alten Titel, die Bestätigung deines Antrags und einen Nachweis für den Notfall mit, zum Beispiel ein Ticket und ein ärztliches Schreiben. Die Behörde ist in der Ruppertstraße 19, Eingang C.
+
+Die Bedingungen ändern sich. Lies deshalb vor dem Buchen die [Seite der Stadt](https://stadt.muenchen.de/service/info/hilfe-bei-fehlendem-aufenthaltstitel-notfaelle-student-in-hochschulabsolvent-in-oder-selbststaendig/10339027/).`,
+        warning:
+          "Zahle niemandem Geld für einen Termin. Die Stadt verlangt für die Buchung nichts.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-travel-faq",
+        title: "Fragen zum Aufenthalt (Stadt München)",
+        description: "Reisen, Wartezeiten und Nachweise",
+      },
+      {
+        id: "res-travel-emergency",
+        title: "Notfallservice für Studierende (Stadt München)",
+        description: "Wer kommen kann, was du mitbringst, wie du buchst",
+      },
+      {
+        id: "res-travel-law",
+        title: "§ 81 AufenthG",
+        description: "Das Gesetz zu Antrag und Fiktionsbescheinigung",
+      },
+    ],
+    dossier: {
+      facts: [
+        { id: "no-travel-on-pdf", value: "Die Online-Bestätigung ist kein Reisedokument." },
+        {
+          id: "who-to-call",
+          value: "Stadt München: +49 89 233-96010. Im Landkreis das Landratsamt.",
+        },
+      ],
+      documents: [
+        { id: "passport", label: "Reisepass" },
+        {
+          id: "old-permit",
+          label: "Dein alter Titel oder dein Visum",
+          note: "Auch wenn sie abgelaufen sind.",
+        },
+        {
+          id: "fiction-certificate",
+          label: "Fiktionsbescheinigung nach § 81 Abs. 4",
+          note: "Wenn Visum oder Titel abgelaufen ist.",
+        },
+        { id: "application-confirmation", label: "Bestätigung deines Online-Antrags" },
+        {
+          id: "enrolment",
+          label: "Immatrikulationsbescheinigung",
+          note: "Zeigt, dass du hier studierst.",
+        },
+      ],
+    },
+  },
+  "student-visa-and-next-steps": {
+    title: "Deinen Titel verstehen und den nächsten planen",
+    metaTitle: "Aufenthaltstitel fürs Studium: Arten, Dauer und nächste Schritte",
+    summary:
+      "Welcher Titel zu deinem Abschnitt passt, wie lange er gilt und warum du den Titel nach dem Abschluss früh planst.",
+    sections: [
+      {
+        id: "permit-types",
+        title: "Den richtigen Titel finden",
+        answer:
+          "Die meisten Studierenden brauchen die Aufenthaltserlaubnis zum Studium (§ 16b). Für andere Abschnitte gibt es eigene Titel.",
+        content: `| Deine Situation | Titel |
+| --- | --- |
+| Zulassung zu einem Vollzeitstudium | Studium, § 16b |
+| Platz am Studienkolleg oder ein Sprachkurs, den deine Zulassung verlangt | Auch § 16b |
+| Noch auf der Suche nach einem Studienplatz | Studienbewerbung, § 17. Bis zu neun Monate. |
+| Studium abgeschlossen | [Jobsuche oder Arbeit](/guides/stay-after-graduation) |`,
+      },
+      {
+        id: "permit-length",
+        title: "Prüfen, wie lange er gilt",
+        answer:
+          "In München bekommst du den Titel fürs Studium meist für drei Jahre. Es zählt das Datum auf deiner Karte.",
+        content: `Das Gesetz nennt in der Regel zwei Jahre und mindestens eines. Endet dein Studium früher, ist auch der Titel kürzer.
+
+Der Titel hängt an deinem Studium. Willst du [wechseln oder abbrechen](/guides/change-or-leave-studies), sprich vorher mit der Behörde.`,
+      },
+      {
+        id: "after-your-degree",
+        title: "Den Wechsel nach dem Abschluss planen",
+        answer:
+          "Aus dem Titel fürs Studium wird nicht von selbst ein Titel zum Arbeiten. Beantrage den nächsten, bevor er abläuft.",
+        content: `Welcher Titel passt, hängt davon ab, was du beim Abschluss hast: einen Job, der zum Studium passt, ein Angebot oder noch nichts. Für den letzten Fall gibt es einen Titel zur Arbeitsuche.
+
+Der Guide [Nach dem Abschluss bleiben](/guides/stay-after-graduation) vergleicht sie und sagt dir, wann du den Antrag stellst.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-visa-law",
+        title: "§ 16b AufenthG",
+        description: "Das Gesetz zum Titel fürs Studium",
+      },
+      {
+        id: "res-visa-jobsearch",
+        title: "Aufenthaltserlaubnis zur Arbeitsuche (München)",
+        description: "Für die Zeit nach dem Abschluss, auf Englisch",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "permit-length",
+          value: "In München meist drei Jahre, nach dem Gesetz mindestens eines.",
+        },
+        {
+          id: "no-automatic-switch",
+          value: "Mit dem Abschluss wird daraus kein Titel zum Arbeiten.",
+        },
+      ],
     },
   },
 
@@ -1064,12 +1617,15 @@ Hilfe zu holen ist vertraulich. Ärzte und Hilfetelefone dürfen weder deiner Ho
     title: "Dein erstes Semester",
     metaTitle: "Dein erstes Semester in München",
     summary:
-      "Was du vor Vorlesungsbeginn an TUM, LMU oder Hochschule München klärst: Einschreibung, Gebühren, Ticket, Portale und wer dir hilft.",
+      "Was du rund um den Vorlesungsbeginn an TUM, LMU oder Hochschule München klärst, von Einschreibung und Ticket bis zu Prüfungen und den Menschen, die dir helfen.",
+    sections: [],
+  },
+  "university-enrollment": {
+    title: "Dich einschreiben und die Gebühren zahlen",
+    metaTitle: "An TUM, LMU oder HM in München einschreiben und zahlen",
+    summary:
+      "Die Schritte an TUM und LMU, der Semesterbeitrag und seine Fristen und wer Studiengebühren zahlt.",
     updates: [
-      {
-        id: "ticket-2027",
-        text: "Das Studierendenticket für ganz Deutschland steigt von 43 auf 46,80 Euro im Monat.",
-      },
       {
         id: "tum-tuition-2027",
         text: "Die TUM erhöht die Studiengebühren für Nicht-EU-Studierende, die ab dem Wintersemester 2027/28 anfangen. Bist du schon eingeschrieben, bleibt dein Satz gleich.",
@@ -1077,13 +1633,39 @@ Hilfe zu holen ist vertraulich. Ärzte und Hilfetelefone dürfen weder deiner Ho
     ],
     sections: [
       {
-        id: "enrollment-and-id",
-        title: "Rechtzeitig einschreiben und zahlen",
+        id: "enrol-steps",
+        title: "Dich nach der Zusage einschreiben",
         answer:
-          "Unterlagen und Frist stehen in deinem Zulassungsbescheid. Meist hängt es an der Meldung der Krankenkasse oder an einer späten Zahlung.",
-        content: `**Der Semesterbeitrag** beträgt 97 Euro an TUM, LMU und Hochschule München (HM). Alle zahlen ihn, in jedem Semester. Du zahlst ihn auch für die Rückmeldung.
+          "Unterlagen und Frist stehen in deinem Zulassungsbescheid. Fang mit der Meldung der Krankenkasse an, denn die liegt nicht allein bei dir.",
+        content: `Bitte deine Krankenkasse, die Hochschule zu informieren. Plane dafür mindestens zwei Wochen vor Semesterbeginn ein. Welche Versicherung du brauchst, steht im Guide [Krankenversicherung](/guides/student-health-insurance).
 
-**Für das Sommersemester 2027 zahlst du bis:**
+An der Hochschule München (HM) folgst du den Schritten im Zulassungsbescheid.`,
+        subsections: [
+          {
+            id: "enrol-tum",
+            title: "An der TUM",
+            content: `1. Nimm das Angebot in TUMonline an und ergänze die fehlenden Daten.
+2. Druck den Antrag aus, unterschreib ihn und lade ihn hoch.
+3. Lade die Zeugnisse hoch, die verlangt werden. Papiere in anderen Sprachen brauchen eine beglaubigte Übersetzung. Lebenslauf und Motivationsschreiben sind diesmal nicht nötig.
+4. Zahle den Semesterbeitrag und, falls du sie schuldest, die Studiengebühren.
+
+Spätestens fünf Wochen nach Vorlesungsbeginn muss alles da sein. Die Immatrikulationsbescheinigung brauchst du aber viel früher, für Aufenthaltstitel und Ticket.`,
+          },
+          {
+            id: "enrol-lmu",
+            title: "An der LMU",
+            content: `1. Nimm den Platz in campusLMU an und fülle das Formular aus.
+2. Druck es aus, unterschreib es und lade es mit einer Kopie deines Reisepasses hoch.
+3. Füge einen Deutschnachweis hinzu, wenn dein Studiengang ihn verlangt.
+4. Zahle den Semesterbeitrag innerhalb einer Woche, sobald die E-Mail dazu kommt.`,
+          },
+        ],
+      },
+      {
+        id: "enrollment-and-id",
+        title: "Jedes Semester den Semesterbeitrag zahlen",
+        answer: `Der Semesterbeitrag beträgt ${f.semesterFee} Euro an TUM, LMU und HM. Du zahlst ihn bei der Einschreibung und danach bei jeder Rückmeldung.`,
+        content: `**Für das Sommersemester 2027 zahlst du bis:**
 
 | Hochschule | Frist |
 | --- | --- |
@@ -1091,9 +1673,9 @@ Hilfe zu holen ist vertraulich. Ärzte und Hilfetelefone dürfen weder deiner Ho
 | HM | 14. Februar 2027 |
 | TUM | 15. Februar 2027 |
 
-Nimm genau den Verwendungszweck aus deinem Portal und zahle ein paar Tage früher.
+Kopiere den Verwendungszweck aus deinem Portal, denn er ändert sich. Zahle ein paar Tage früher.
 
-**Dein Studierendenausweis** ist Ausweis, Bibliothekskarte und Nachweis in der Mensa. Er ist kein Ticket für den Nahverkehr.`,
+**Dein Studierendenausweis** kommt nach der Einschreibung. Er ist dein Ausweis auf dem Campus, deine Bibliothekskarte und dein Nachweis in der Mensa. Die TUM schickt ihn an die deutsche Adresse in TUMonline. Validiere ihn nach jeder Rückmeldung neu.`,
         warning:
           "Verpasst du die Frist für die Rückmeldung, kannst du deinen Studienplatz verlieren.",
       },
@@ -1111,49 +1693,169 @@ Nimm genau den Verwendungszweck aus deinem Portal und zahle ein paar Tage frühe
 | TUM, Beginn ab Winter 2024/25 | Meist 2.000 oder 3.000 Euro | Meist 4.000 oder 6.000 Euro |
 | TUM, Beginn ab Winter 2027/28 | 2.300 oder 3.400 Euro | 4.600 oder 6.800 Euro |
 
-Manche Weiterbildungsstudiengänge kosten überall extra. Es gibt Ausnahmen, Erlasse und Stipendien, aber du musst sie beantragen, und die Fristen sind früh. Lies die Gebührenseite deines Studiengangs, bevor du den Platz annimmst.`,
+Manche Weiterbildungsstudiengänge kosten überall extra. Es gibt Ausnahmen, an der TUM zum Beispiel mit deutschem Abitur, dazu Erlasse und Stipendien. Die musst du beantragen, und die Fristen sind früh. Lies die Gebührenseite deines Studiengangs, bevor du den Platz annimmst.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-enrol-tum",
+        title: "Einschreibung an der TUM",
+        description: "Alle Schritte und die Unterlagen für deinen Studiengang",
       },
       {
+        id: "res-enrol-lmu",
+        title: "Einschreibung an der LMU",
+        description: "Schritte und Unterlagen, auf Englisch",
+      },
+      {
+        id: "res-enrol-tuition",
+        title: "Studiengebühren an der TUM",
+        description: "Sätze, Ausnahmen und Stipendien",
+      },
+      {
+        id: "res-enrol-lmu-renew",
+        title: "Rückmeldung an der LMU",
+        description: "Frist, Betrag und Verwendungszweck",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "insurance-notice",
+          value:
+            "Lass die Krankenkasse deine Hochschule zwei Wochen vor Semesterbeginn informieren.",
+        },
+        {
+          id: "semester-fee",
+          value: `${f.semesterFee} Euro an TUM, LMU und HM, in jedem Semester.`,
+        },
+        {
+          id: "tuition",
+          value:
+            "TUM und HM verlangen von neuen Nicht-EU-Studierenden Studiengebühren. Die LMU für reguläre Studiengänge nicht.",
+        },
+      ],
+      documents: [
+        { id: "admission", label: "Zulassungsbescheid" },
+        { id: "passport", label: "Reisepass oder Personalausweis" },
+        {
+          id: "certificates",
+          label: "Schul- und Studienzeugnisse",
+          note: "Wie es im Zulassungsbescheid steht, mit beglaubigter Übersetzung.",
+        },
+        {
+          id: "insurance",
+          label: "Krankenversicherung",
+          note: "Die Krankenkasse schickt die Meldung digital.",
+        },
+        {
+          id: "fee",
+          label: "Zahlung des Semesterbeitrags",
+          note: "Mit dem Verwendungszweck aus deinem Portal.",
+        },
+      ],
+    },
+  },
+  "student-deutschlandticket": {
+    title: "Das Deutschlandticket für Studierende holen",
+    metaTitle: "Das Deutschlandticket für Studierende in München",
+    summary:
+      "Dein Studierendenausweis ist kein Ticket. Hier steht, wer das günstigere Deutschlandticket bekommt, wie du es bestellst und wie du den Rabatt behältst.",
+    updates: [
+      {
+        id: "ticket-2027",
+        text: `Das Studierendenticket für ganz Deutschland steigt von 43 auf ${f.studentTicket} Euro im Monat.`,
+      },
+    ],
+    sections: [
+      {
         id: "semester-ticket",
-        title: "Das Studierendenticket holen",
-        answer:
-          "Dein Studierendenausweis ist kein Ticket. Bestell das Bayerische Ermäßigungsticket: 46,80 Euro im Monat ab Januar 2027, gültig im Nahverkehr in ganz Deutschland.",
-        content: `Es ist das Deutschlandticket zum günstigeren Preis für Studierende in Bayern. Es gilt für Bus, Tram, U-Bahn, S-Bahn und Regionalzüge, aber nicht für ICE oder IC. Das normale Deutschlandticket kostet ab Januar 2027 66,80 Euro.
+        title: "Prüfen, ob du es bekommst",
+        answer: `Wer an einer Hochschule in Bayern studiert, kann das Bayerische Ermäßigungsticket bekommen. Es kostet ab Januar 2027 ${f.studentTicket} Euro im Monat.`,
+        content: `Es ist das Deutschlandticket zum günstigeren Preis. Du fährst damit in ganz Deutschland mit Bus, Tram, U-Bahn, S-Bahn und Regionalzügen, aber nicht mit ICE oder IC. Die normale Version kostet ${f.deutschlandticket} Euro.
 
-1. Lade deine Immatrikulationsbescheinigung herunter. Sie darf höchstens zwei Monate alt sein. Ein Foto vom Studierendenausweis reicht nicht.
-2. Bestell online, zum Beispiel bei der [MVG](https://www.mvg.de/).
-3. Bestell bis zum 5., wenn du noch im laufenden Monat fahren willst.
-4. Erneuere den Nachweis, wenn du dazu aufgefordert wirst. Sonst endet der Rabatt.
-
-Du kannst monatlich kündigen. Fährst du selten, sind Einzeltickets oder eine Streifenkarte oft günstiger.
+Gaststudierende und Seniorenstudierende bekommen es nicht.
 
 In älteren Beiträgen steht noch, dass ein Semesterticket im Beitrag steckt. Das endete mit dem Wintersemester 2023/24.`,
       },
       {
-        id: "libraries-and-study",
-        title: "Portale einrichten und einen Lernplatz finden",
+        id: "order-ticket",
+        title: "Online bestellen",
         answer:
-          "Melde dich in der ersten Woche in deinem Portal an und notiere jede Anmeldefrist. Kurs und Prüfung sind oft zwei getrennte Anmeldungen.",
-        content: `- **TUM:** TUMonline für Kurse, Prüfungen, Noten und Bescheinigungen. Moodle für Folien und Übungen.
-- **LMU:** Seit Dezember 2026 löst das neue Portal campusLMU das LSF ab. Die Kursanmeldung soll im Sommer 2027 umziehen, Prüfungen und Noten im November 2027. Frag bis dahin deine Fakultät, welches Portal gilt.
-- **Bibliotheken:** dein Studierendenausweis ist deine Bibliothekskarte. In manchen Häusern kannst du einen Platz reservieren.
-- **Bayerische Staatsbibliothek:** steht allen offen, in der Ludwigstraße. Zum Ausleihen brauchst du einen eigenen Ausweis.
-
-Unserer Erfahrung nach sind die bekannten Lesesäle vor Prüfungen früh voll. Probier in den ersten Wochen ein paar ruhigere aus.`,
-        warning:
-          "Verpasst du die Prüfungsanmeldung, musst du meist auf den nächsten Prüfungstermin warten.",
+          "Bestell bis zum 5., wenn du noch im laufenden Monat fahren willst. Du brauchst eine aktuelle Immatrikulationsbescheinigung.",
+        content: `1. Lade deine Immatrikulationsbescheinigung herunter. Sie darf höchstens zwei Monate alt sein. Der Studierendenausweis zählt nicht als Nachweis.
+2. Bestell bei der [MVG](https://www.mvg.de/abos-tickets/abos/ermaessigungsticket) und lade die Bescheinigung hoch.
+3. Gib deine Bankdaten ein. Das Geld wird jeden Monat abgebucht.
+4. Lade das Ticket vor der ersten Fahrt aufs Handy und nimm einen Ausweis mit.`,
       },
       {
-        id: "student-services",
-        title: "Wissen, wer wobei hilft",
+        id: "keep-discount",
+        title: "Den Rabatt behalten",
         answer:
-          "Die meiste Hilfe ist kostenlos und wirkt früh am besten. Fang bei der Fachschaft deines Fachs an.",
-        content: `- **Fachschaft:** Studierende, die ein paar Semester weiter sind. Frag sie nach Kursen, alten Prüfungen und Gerüchten.
-- **Fachstudienberatung:** Prüfungen, Credits, Studienpläne.
-- **International Office:** Ankommen, Einschreiben, Austauschsemester.
-- **Studierendenwerk:** Wohnheime, Mensa, BAföG und kostenlose Sozial-, Rechts- und psychologische Beratung.
-- **Sprachenzentrum:** Deutschkurse für Eingeschriebene. Die Plätze sind schnell weg.
-- **Hochschulgruppen:** vom Raketenbau bis zum Fußball. Hier entstehen viele erste Freundschaften.`,
+          "Schick alle sechs Monate eine neue Bescheinigung, sonst endet der Rabatt. Stell dir beim Bestellen gleich eine Erinnerung.",
+        content: `Du kannst das Ticket monatlich kündigen, zum Beispiel bevor du die Ferien im Ausland verbringst.
+
+Fährst du nur ein paar Mal im Monat, vergleiche zuerst die [anderen Tickets](/guides/public-transport-apps).`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-ticket-mvg",
+        title: "Ermäßigungsticket (MVG)",
+        description: "Bedingungen und Bestellung",
+      },
+      {
+        id: "res-student-4",
+        title: "Ermäßigungsticket für Studierende (MVV)",
+        description: "Preis, Bedingungen und Bestellung",
+      },
+    ],
+    dossier: {
+      facts: [
+        { id: "ticket", value: "Dein Studierendenausweis ist kein Ticket." },
+        { id: "price", value: `${f.studentTicket} Euro im Monat ab Januar 2027.` },
+        { id: "order-by", value: "Bestell bis zum 5., um noch im selben Monat zu fahren." },
+      ],
+      documents: [
+        {
+          id: "enrolment",
+          label: "Immatrikulationsbescheinigung",
+          note: "Höchstens zwei Monate alt.",
+        },
+        { id: "bank-details", label: "IBAN deines Kontos", note: "Für die monatliche Zahlung." },
+      ],
+      action: { title: "Studierendenticket bestellen" },
+    },
+  },
+  "university-courses-and-exams": {
+    title: "Dich für Kurse und Prüfungen anmelden",
+    metaTitle: "Für Kurse und Prüfungen an TUM und LMU anmelden",
+    summary:
+      "Welches Portal du brauchst, warum Kurs und Prüfung zwei Anmeldungen sind und was am Studieren hier anders ist, als du es vielleicht kennst.",
+    sections: [
+      {
+        id: "course-portals",
+        title: "Dein Portal in der ersten Woche einrichten",
+        answer: "Melde dich an, such deinen Stundenplan und schreib jede Anmeldefrist auf.",
+        content: `- **TUM:** TUMonline für Kurse, Prüfungen, Noten und Bescheinigungen. Moodle für Folien und Übungen.
+- **LMU:** Seit Dezember 2026 löst das neue Portal campusLMU das LSF ab. Die Kursanmeldung soll im Sommer 2027 umziehen, Prüfungen und Noten im November 2027. Frag bis dahin deine Fakultät, welches Portal gilt.
+- **HM:** Frag deine Fakultät, welches Portal sie nutzt.`,
+      },
+      {
+        id: "exam-registration",
+        title: "Dich extra zur Prüfung anmelden",
+        answer:
+          "Wer in einem Kurs ist, ist noch nicht zur Prüfung angemeldet. Such die Termine deiner eigenen School oder Fakultät heraus.",
+        content: `An der TUM School of Computation, Information and Technology zum Beispiel meldest du dich für die Prüfungen im Winter 2026/27 zwischen dem 16. November 2026 und dem 15. Januar 2027 an. Für die Wiederholungsprüfungen gibt es einen eigenen Zeitraum, vom 8. bis 22. März 2027.
+
+Schreib dir für jeden Kurs vier Dinge auf:
+
+- wann die Anmeldung beginnt und endet
+- bis wann du dich abmelden kannst
+- Datum und Ort der Prüfung
+- was du mitbringen darfst`,
+        warning:
+          "Verpasst du die Prüfungsanmeldung, musst du meist auf den nächsten Prüfungstermin warten.",
       },
       {
         id: "academic-culture",
@@ -1162,10 +1864,81 @@ Unserer Erfahrung nach sind die bekannten Lesesäle vor Prüfungen früh voll. P
           "Niemand prüft, ob du mitkommst, und oft entscheidet eine Prüfung über den ganzen Kurs. Übe jede Woche, nicht erst vor der Prüfung.",
         content: `- **Geh in die Übungen.** Die Vorlesung erklärt, aber geübt wird in Übung oder Tutorium, auch wenn sie freiwillig sind.
 - **Lies jetzt deine Prüfungsordnung.** Darin steht, wie oft du eine Prüfung wiederholen darfst und wie viele Credits du bis wann brauchst.
-- **Nutze die Sprechstunde.** Schreib eine kurze, höfliche Mail und sag, was du schon versucht hast.
 - **Frag, was erlaubt ist.** Abschreiben ohne Quelle oder KI-Texte, wo sie verboten sind, können dich durchfallen lassen.
 
 Läuft es schlecht, handle früh. Dieser Guide zeigt, [wie du dein Studium wechselst oder abbrichst](/guides/change-or-leave-studies), ohne deinen Aufenthalt zu verlieren.`,
+      },
+    ],
+    faqs: [
+      {
+        id: "faq-student-3",
+        question: "Wird auf Deutsch oder auf Englisch gelehrt?",
+        answer:
+          "Das hängt vom Studiengang ab. Viele Masterstudiengänge, vor allem an der TUM, sind auf Englisch, die meisten Bachelorstudiengänge auf Deutsch. Auf der Seite deines Studiengangs stehen Sprache und nötiges Zertifikat.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-exams-cit",
+        title: "Prüfungen an der TUM School of CIT",
+        description: "Anmeldezeiträume und Regeln, auf Englisch",
+      },
+      {
+        id: "res-exams-campuslmu",
+        title: "Hilfe zu campusLMU",
+        description: "Welche Funktionen schon umgezogen sind, auf Englisch",
+      },
+    ],
+    dossier: {
+      facts: [
+        { id: "two-registrations", value: "Kurs und Prüfung sind oft zwei getrennte Anmeldungen." },
+        {
+          id: "exam-window",
+          value:
+            "Jede School und Fakultät hat eigene Termine. Such deine in der ersten Woche heraus.",
+        },
+      ],
+    },
+  },
+  "university-campus-services": {
+    title: "Hilfe und Lernplätze am Campus finden",
+    metaTitle: "Hilfe und Lernplätze an Münchens Hochschulen finden",
+    summary:
+      "Wen du bei Fragen zu Prüfungen, Geld, Wohnen oder Stress fragst, wo du lernen kannst und wie du Professoren schreibst.",
+    sections: [
+      {
+        id: "student-services",
+        title: "Wissen, wer wobei hilft",
+        answer:
+          "Die meiste Hilfe ist kostenlos und wirkt früh am besten. Fang bei der Fachschaft deines Fachs an.",
+        content: `| Du brauchst Hilfe bei | Frag |
+| --- | --- |
+| Kursen, alten Prüfungen, Erwartungen der Professoren | Fachschaft |
+| Credits, Studienplan, nicht bestandenen Prüfungen | Fachstudienberatung |
+| Ankommen, Einschreiben, Austauschsemester | International Office |
+| Wohnen, BAföG, rechtlicher oder psychologischer Beratung | Studierendenwerk |
+| Deutschkursen | Sprachenzentrum. Die Plätze sind schnell weg. |
+| Neuen Freundschaften | Hochschulgruppen, vom Raketenbau bis zum Fußball |`,
+      },
+      {
+        id: "libraries-and-study",
+        title: "Einen Lernplatz finden",
+        answer:
+          "Dein Studierendenausweis ist deine Bibliothekskarte. Unserer Erfahrung nach sind die bekannten Lesesäle vor Prüfungen früh voll, probier also ein paar ruhigere aus.",
+        content: `- **Bibliotheken der Hochschulen:** In manchen Häusern kannst du einen Platz reservieren.
+- **Bayerische Staatsbibliothek:** steht allen offen, in der Ludwigstraße. Zum Ausleihen brauchst du einen eigenen Ausweis.
+- **Dein Institut:** Viele Gebäude haben Räume, in denen Studierende arbeiten. Frag die Fachschaft.`,
+      },
+      {
+        id: "office-hours",
+        title: "Einem Professor schreiben",
+        answer:
+          "Schreib kurz und höflich. Sag, in welchem Kurs du bist, was du schon versucht hast und was du wissen willst.",
+        content: `Für solche Fragen haben Professoren eine Sprechstunde. Eine Mail könnte so aussehen:
+
+*Sehr geehrter Herr Professor Weber, ich besuche Ihre Vorlesung Analysis und komme bei Aufgabe 3 nicht weiter. Ich habe es mit Induktion versucht, aber der zweite Schritt klappt nicht. Darf ich am Dienstag in Ihre Sprechstunde kommen? Mit freundlichen Grüßen, Salma Amrani*
+
+Nimm deine Hochschuladresse. Unserer Erfahrung nach landen Mails von privaten Adressen manchmal im Spam.`,
       },
     ],
     faqs: [
@@ -1175,14 +1948,13 @@ Läuft es schlecht, handle früh. Dieser Guide zeigt, [wie du dein Studium wechs
         answer:
           "Die Mensa ist die Kantine der Hochschule und wird vom Studierendenwerk betrieben. Du zahlst bargeldlos, und Studierende zahlen mit gültigem Nachweis weniger als Gäste. Hinweise zeigen, welche Gerichte Schwein, Fleisch oder Alkohol enthalten, und es gibt immer etwas Vegetarisches oder Veganes.",
       },
-      {
-        id: "faq-student-3",
-        question: "Wird auf Deutsch oder auf Englisch gelehrt?",
-        answer:
-          "Das hängt vom Studiengang ab. Viele Masterstudiengänge, vor allem an der TUM, sind auf Englisch, die meisten Bachelorstudiengänge auf Deutsch. Auf der Seite deines Studiengangs stehen Sprache und nötiges Zertifikat.",
-      },
     ],
     resources: [
+      {
+        id: "res-student-3",
+        title: "Studierendenwerk München Oberbayern",
+        description: "Wohnen, Mensa, BAföG und kostenlose Beratung",
+      },
       {
         id: "res-student-1",
         title: "TUM für internationale Studierende",
@@ -1193,53 +1965,15 @@ Läuft es schlecht, handle früh. Dieser Guide zeigt, [wie du dein Studium wechs
         title: "LMU International Office",
         description: "Unterstützung für internationale Studierende an der LMU",
       },
-      {
-        id: "res-student-3",
-        title: "Studierendenwerk München Oberbayern",
-        description: "Wohnen, Mensa, BAföG und kostenlose Beratung",
-      },
-      {
-        id: "res-student-4",
-        title: "Ermäßigungsticket für Studierende (MVV)",
-        description: "Preis, Bedingungen und Bestellung",
-      },
     ],
     dossier: {
       facts: [
         {
-          id: "semester-fee",
-          value: "Der Semesterbeitrag beträgt 97 Euro an TUM, LMU und HM, in jedem Semester.",
-        },
-        {
-          id: "tuition",
+          id: "free-advice",
           value:
-            "TUM und HM verlangen von neuen Nicht-EU-Studierenden Studiengebühren. Die LMU für reguläre Studiengänge nicht.",
+            "Sozial-, Rechts- und psychologische Beratung des Studierendenwerks sind kostenlos.",
         },
-        {
-          id: "insurance-notice",
-          value:
-            "Lass die Krankenkasse deine Hochschule zwei Wochen vor Semesterbeginn informieren.",
-        },
-        {
-          id: "ticket",
-          value:
-            "Dein Studierendenausweis ist kein Ticket. Das Studierendenticket kostet ab 2027 46,80 Euro.",
-        },
-      ],
-      documents: [
-        { id: "admission", label: "Zulassungsbescheid" },
-        { id: "passport", label: "Reisepass oder Personalausweis" },
-        {
-          id: "certificates",
-          label: "Schul- und Studienzeugnisse",
-          note: "Originale oder beglaubigte Kopien, wie es im Zulassungsbescheid steht.",
-        },
-        {
-          id: "insurance",
-          label: "Krankenversicherung",
-          note: "Die Krankenkasse schickt die Meldung digital.",
-        },
-        { id: "fee", label: "Nachweis über den gezahlten Semesterbeitrag" },
+        { id: "first-stop", value: "Fang bei der Fachschaft deines Fachs an." },
       ],
     },
   },
@@ -1248,36 +1982,37 @@ Läuft es schlecht, handle früh. Dieser Guide zeigt, [wie du dein Studium wechs
     title: "So findest du einen Werkstudentenjob",
     metaTitle: "So findest du einen Werkstudentenjob in München",
     summary:
-      "Ein Werkstudentenjob zahlt deine Rechnungen und macht dich vor dem Abschluss bei einem Arbeitgeber bekannt. Hier steht, wo du suchst, wie du dich bewirbst und welche Grenzen gelten.",
-    updates: [
-      {
-        id: "minimum-wage-2027",
-        text: "Der Mindestlohn steigt von 13,90 auf 14,60 Euro pro Stunde, die Minijob-Grenze von 603 auf 633 Euro im Monat.",
-      },
-    ],
+      "Wie du dich auf einen Studierendenjob bewirbst, wie viele Tage du arbeiten darfst und was vom Lohn abgeht.",
+    sections: [],
+  },
+  "werkstudent-application": {
+    title: "Dich auf einen Werkstudentenjob bewerben",
+    metaTitle: "Auf einen Werkstudentenjob in München bewerben",
+    summary:
+      "Welche Art von Studierendenjob zu dir passt, wo Firmen Studierende suchen, was in eine deutsche Bewerbung gehört und was dir dein Vertrag geben muss.",
     sections: [
       {
         id: "what-is-werkstudent",
         title: "Die richtige Art von Job wählen",
         answer:
           "Ein Werkstudentenjob ist ein Teilzeitjob für Eingeschriebene, mit bis zu 20 Stunden pro Woche in der Vorlesungszeit. Dir bleibt mehr vom Lohn als normalen Arbeitnehmern.",
-        content: `| Job | Was das heißt |
+        content: `| Job | Gut, wenn |
 | --- | --- |
-| Werkstudent | Bis zu 20 Stunden pro Woche in der Vorlesungszeit. Du zahlst nur Rentenversicherung. |
-| Minijob | Bis zu 633 Euro im Monat ab Januar 2027. Gut für ein paar Stunden pro Woche. |
-| Studentische Hilfskraft (HiWi) | Ein Job an deiner Hochschule. Er zählt nicht zu den 140 Tagen deines Aufenthaltstitels. |
-| Pflichtpraktikum | Von deiner Studienordnung verlangt. Es zählt nicht zu den 140 Tagen. |
+| Werkstudent | Du Erfahrung in deinem Fach und ein festes Einkommen willst |
+| Minijob | Du nur ein paar Stunden pro Woche arbeiten willst, bis zu ${f.miniJob} Euro im Monat |
+| Studentische Hilfskraft (HiWi) | Du an deiner Hochschule arbeiten willst. Er zählt nicht zu den ${f.workDays} Tagen deines Aufenthaltstitels. |
+| Pflichtpraktikum | Deine Studienordnung eines verlangt. Auch das zählt nicht zu den ${f.workDays} Tagen. |
 
-Der Mindestlohn liegt ab Januar 2027 bei 14,60 Euro pro Stunde. Unserer Erfahrung nach zahlen die meisten Werkstudentenjobs in München zwischen 15 und 25 Euro.`,
+Der Mindestlohn liegt ab Januar 2027 bei ${f.minimumWage} Euro pro Stunde. Unserer Erfahrung nach zahlen die meisten Werkstudentenjobs in München zwischen 15 und 25 Euro.`,
       },
       {
         id: "where-to-find-jobs",
         title: "Dort suchen, wo Studierende gefragt sind",
         answer:
-          'Such nach "Werkstudent" und deinem Fach, und schau zuerst ins Jobportal deiner Hochschule. Die Firmen dort suchen schon Leute wie dich.',
+          'Such nach "Werkstudent" und deinem Fach, und schau zuerst ins Jobportal deiner Hochschule.',
         content: `- **Portale der Hochschulen:** die Career Services von TUM und LMU und die Aushänge deiner Lehrstühle.
 - **Jobbörsen:** LinkedIn, Stepstone, Indeed und Xing.
-- **Websites der Firmen:** viele große Unternehmen schreiben Studierendenjobs nur auf der eigenen Karriereseite aus.
+- **Websites der Firmen:** Viele große Unternehmen schreiben Studierendenjobs nur auf der eigenen Karriereseite aus.
 - **Menschen:** Karrieremessen, Professoren und marokkanische Berufs- und Studierendennetzwerke in München.
 
 In vielen Tech- und Forschungsfirmen kannst du auf Englisch arbeiten. Für Jobs mit Kundenkontakt ist oft B2 Deutsch verlangt.`,
@@ -1299,61 +2034,27 @@ In vielen Tech- und Forschungsfirmen kannst du auf Englisch arbeiten. Für Jobs 
 Hörst du nach zwei Wochen nichts, ist eine kurze, freundliche Mail in Ordnung.`,
       },
       {
-        id: "work-hours-rules",
-        title: "Zwei getrennte Grenzen einhalten",
+        id: "job-interview",
+        title: "Dich auf das Gespräch vorbereiten",
         answer:
-          "Zwei Regeln gelten gleichzeitig: 20 Stunden pro Woche für die Versicherung und 140 Tage im Jahr für den Aufenthaltstitel. Für EU-Bürger gilt nur die erste.",
-        content: `| Regel | Grenze | Was darüber passiert |
-| --- | --- | --- |
-| Versicherung | 20 Stunden pro Woche in der Vorlesungszeit | Du giltst als normaler Arbeitnehmer und zahlst volle Beiträge |
-| Aufenthaltstitel | 140 volle oder 280 halbe Tage im Jahr | Ein Bußgeld und Ärger mit deinem Aufenthalt |
+          "Such dir zwei Dinge aus, die du gemacht hast, und übe sie zu erklären: was das Problem war, was du getan hast und was dabei herauskam.",
+        content: `Ein Uniprojekt ist ein gutes Beispiel, wenn du sagen kannst, welcher Teil von dir war.
 
-**Mehr als 20 Stunden** sind in den Semesterferien kein Problem. In der Vorlesungszeit geht das nur nachts, abends oder am Wochenende, und höchstens 26 Wochen innerhalb eines Jahres.
+Wahrscheinlich fragt man dich nach deinem Stundenplan. Überleg dir vorher, an welchen Tagen du arbeiten kannst und wie viele Stunden in den Semesterferien. Frag selbst, wer dich einarbeitet und wie Überstunden bezahlt werden.
 
-**Für deinen Aufenthaltstitel** zählt jeder Job, auch in den Semesterferien, außer Jobs als studentische Hilfskraft und Pflichtpraktika. Eine Woche mit bis zu 20 Stunden in der Vorlesungszeit kann als 2,5 Tage zählen, wenn das besser für dich ist. Wie du zählst, erklärt unser [Guide zum Aufenthaltstitel](/guides/residence-permit-students).
-
-Freiberufliche Arbeit gehört nicht dazu. Dafür brauchst du vorher eine Erlaubnis der Ausländerbehörde.`,
-        warning:
-          "Wer ohne Erlaubnis über die 140 Tage hinaus arbeitet, riskiert bis zu 5.000 Euro Bußgeld und seinen Aufenthaltstitel.",
-      },
-      {
-        id: "taxes-and-insurance",
-        title: "Deine Gehaltsabrechnung lesen",
-        answer:
-          "Gib deinem Arbeitgeber Steuer-ID und Sozialversicherungsnummer. Du zahlst deinen Anteil zur Rentenversicherung und am Ende oft keine Einkommensteuer.",
-        content: `- **Steuer-ID:** kommt zwei bis vier Wochen nach der ersten Anmeldung per Post.
-- **Sozialversicherungsnummer:** schickt dir die Deutsche Rentenversicherung zum ersten Job.
-- **Rentenversicherung:** 9,3 Prozent vom Lohn. Unter 2.000 Euro im Monat zahlst du meist weniger.
-- **Krankenversicherung:** deine Studierendenversicherung zahlst du selbst weiter.
-- **Einkommensteuer:** keine, wenn dein zu versteuerndes Einkommen 2026 unter 12.348 Euro bleibt.
-
-Wurde Steuer vom Lohn abgezogen, bekommst du sie oft zurück. Siehe [deine erste Steuererklärung](/guides/first-tax-return). Heb jede Abrechnung auf.`,
+Fragen nach Schwangerschaft, Religion oder Familienplanung musst du nicht beantworten.`,
       },
       {
         id: "your-rights",
-        title: "Deine Rechte bei der Arbeit kennen",
+        title: "Wissen, was dir dein Vertrag geben muss",
         answer:
           "Studierendenjobs sind normale Jobs. Du hast bezahlten Urlaub, Lohn bei Krankheit und eine Kündigungsfrist wie alle anderen.",
         content: `- **Bezahlter Urlaub:** mindestens vier Wochen im Jahr, anteilig nach deinen Arbeitstagen.
 - **Lohn bei Krankheit:** bis zu sechs Wochen, sobald du vier Wochen dort arbeitest.
-- **Vertrag:** die wichtigsten Bedingungen müssen schriftlich vorliegen. Eine Mail oder ein PDF kann reichen.
+- **Vertrag:** Die wichtigsten Bedingungen müssen schriftlich vorliegen. Eine Mail oder ein PDF kann reichen.
 - **Kündigung:** nur gültig auf Papier mit Unterschrift. Du hast drei Wochen Zeit, vor Gericht dagegen vorzugehen.
 
 Kein seriöser Arbeitgeber will Geld von dir, deinen Zugang zum Online-Banking oder dass du Geld über dein Konto weiterleitest.`,
-      },
-    ],
-    faqs: [
-      {
-        id: "faq-werk-1",
-        question: "Kann ich zwei Jobs gleichzeitig haben?",
-        answer:
-          "Ja, aber rechne die Stunden zusammen. In der Vorlesungszeit sollten es insgesamt höchstens 20 pro Woche sein, sonst verlierst du die niedrigeren Beiträge. Für den Aufenthaltstitel zählen beide Jobs zu denselben 140 Tagen. Sag beiden Arbeitgebern Bescheid.",
-      },
-      {
-        id: "faq-werk-2",
-        question: "Wie viel bleibt am Monatsende übrig?",
-        answer:
-          "Bei 20 Stunden pro Woche und 16 Euro pro Stunde verdienst du rund 1.380 Euro brutto im Monat. Davon gehen Rentenversicherung und vielleicht etwas Einkommensteuer ab. Deine Studierendenversicherung zahlst du zusätzlich selbst.",
       },
     ],
     resources: [
@@ -1362,16 +2063,7 @@ Kein seriöser Arbeitgeber will Geld von dir, deinen Zugang zum Online-Banking o
         title: "TUM Career Service",
         description: "Jobportal und Bewerbungsberatung für TUM-Studierende",
       },
-      {
-        id: "res-werk-4",
-        title: "Arbeitsregeln für internationale Studierende (München)",
-        description: "Was zu den 140 Tagen zählt",
-      },
-      {
-        id: "res-werk-2",
-        title: "Stepstone Jobs",
-        description: 'Such nach "Werkstudent München"',
-      },
+      { id: "res-werk-2", title: "Stepstone Jobs", description: 'Such nach "Werkstudent München"' },
       {
         id: "res-werk-3",
         title: "LinkedIn Jobs",
@@ -1381,22 +2073,13 @@ Kein seriöser Arbeitgeber will Geld von dir, deinen Zugang zum Online-Banking o
     dossier: {
       facts: [
         {
-          id: "work-limit",
-          value:
-            "Nicht-EU-Studierende: 140 volle oder 280 halbe Tage pro Kalenderjahr, Ferien eingerechnet.",
-        },
-        {
           id: "twenty-hours",
           value:
             "Bis zu 20 Stunden pro Woche in der Vorlesungszeit zahlst du nur Rentenversicherung.",
         },
         {
           id: "minimum-wage",
-          value: "Der Mindestlohn beträgt ab Januar 2027 14,60 Euro pro Stunde.",
-        },
-        {
-          id: "tax-allowance",
-          value: "Keine Einkommensteuer bis 12.348 Euro zu versteuerndes Einkommen in 2026.",
+          value: `Der Mindestlohn beträgt ab Januar 2027 ${f.minimumWage} Euro pro Stunde.`,
         },
       ],
       documents: [
@@ -1411,25 +2094,210 @@ Kein seriöser Arbeitgeber will Geld von dir, deinen Zugang zum Online-Banking o
           note: "Dein Arbeitgeber braucht jedes Semester eine neue.",
         },
         {
+          id: "certificates",
+          label: "Zeugnisse und Notenübersicht",
+          note: "Im selben PDF wie der Lebenslauf.",
+        },
+        {
           id: "cover-letter",
           label: "Anschreiben",
           note: "Eine Seite, für genau diese Firma geschrieben.",
-        },
-        { id: "tax-id", label: "Steuer-ID", note: "Sobald du den Job hast." },
-        {
-          id: "social-security",
-          label: "Sozialversicherungsnummer",
-          note: "Sobald du den Job hast.",
         },
         {
           id: "residence-permit",
           label: "Dein Aufenthaltstitel mit Zusatzblatt",
           note: "Nur für Nicht-EU-Studierende.",
         },
+      ],
+    },
+  },
+  "student-work-rules": {
+    title: "Wissen, wie viel du arbeiten darfst",
+    metaTitle: "Wie viel internationale Studierende in Deutschland arbeiten dürfen",
+    summary:
+      "Zwei Grenzen gelten gleichzeitig, eine für die Versicherung und eine für den Aufenthaltstitel. Hier steht, wie du beide zählst.",
+    sections: [
+      {
+        id: "work-hours-rules",
+        title: "Zwei Grenzen auseinanderhalten",
+        answer: `Für die Versicherung zählen 20 Stunden pro Woche. Für den Aufenthaltstitel zählen ${f.workDays} Tage im Jahr. Für EU-Bürger gilt nur die erste Grenze.`,
+        content: `| Grenze | Was zählt | Was darüber passiert |
+| --- | --- | --- |
+| 20 Stunden pro Woche in der Vorlesungszeit | Alle Jobs zusammen | Du giltst als normaler Arbeitnehmer und zahlst volle Beiträge |
+| ${f.workDays} volle oder ${f.workHalfDays} halbe Tage pro Kalenderjahr | Fast jeder Job, auch in den Semesterferien | Ein Bußgeld und Ärger mit deinem Aufenthalt |
+
+**Mehr als 20 Stunden** sind für die Versicherung in den Semesterferien kein Problem. In der Vorlesungszeit geht das nur nachts, abends oder am Wochenende, und höchstens 26 Wochen innerhalb eines Jahres.`,
+      },
+      {
+        id: "working-as-student",
+        title: "Die Tage für deinen Aufenthaltstitel zählen",
+        answer:
+          "Du kannst nach Tagen oder nach Wochen zählen. In jeder Woche gilt, was für dich günstiger ist.",
+        content: `- **Nach Tagen:** Bis zu vier Stunden sind ein halber Tag. Alles darüber ist ein ganzer.
+- **Nach Wochen:** Eine Woche zählt als 2,5 Tage, wenn du in der Vorlesungszeit bis zu 20 Stunden arbeitest. In den Semesterferien gilt das unabhängig von den Stunden.
+
+| Deine Woche | Nach Tagen | Nach Wochen | Es zählen |
+| --- | --- | --- | --- |
+| 2 Tage mit 8 Stunden, Vorlesungszeit | 2 | 2,5 | 2 Tage |
+| 4 Tage mit 5 Stunden, Vorlesungszeit | 4 | 2,5 | 2,5 Tage |
+| 5 Tage mit 5 Stunden, Vorlesungszeit | 5 | Geht nicht, über 20 Stunden | 5 Tage |
+| 5 Tage mit 8 Stunden, Semesterferien | 5 | 2,5 | 2,5 Tage |
+
+Mit 2,5 Tagen pro Woche kommst du in 52 Wochen auf 130 Tage. Ein normaler Werkstudentenjob das ganze Jahr über bleibt also unter der Grenze.
+
+**Zählt nicht:** studentische Jobs an deiner Hochschule, Praktika, die deine Studienordnung verlangt, Urlaub und Krankheitstage. **Zählt:** freiwillige Praktika, bezahlt oder nicht.
+
+Schreib jede Woche deine Stunden auf. Die Seite der Stadt erklärt nur das Zählen nach Tagen, deine Liste hilft also, wenn jemand nachfragt. Das Konto beginnt jeden Januar neu, nicht mit der Verlängerung deines Titels.`,
+        warning:
+          "Wer ohne Erlaubnis mehr arbeitet, riskiert ein Bußgeld von bis zu 5.000 Euro und seinen Aufenthaltstitel.",
+      },
+      {
+        id: "ask-first",
+        title: "Fragen, bevor du mehr arbeitest",
+        answer:
+          "Willst du über die Grenze hinaus oder freiberuflich arbeiten, brauchst du vorher eine Erlaubnis der Ausländerbehörde.",
+        content: `Freiberuflich ist zum Beispiel Nachhilfe auf eigene Rechnung, Lieferfahren als Selbstständiger oder ein bezahlter Designauftrag. Lies das Zusatzblatt zu deinem Titel, denn dort steht, was du darfst.
+
+Frag schriftlich und warte die Antwort ab, bevor du anfängst.`,
+      },
+    ],
+    faqs: [
+      {
+        id: "faq-werk-1",
+        question: "Kann ich zwei Jobs gleichzeitig haben?",
+        answer: `Ja, aber rechne die Stunden zusammen. In der Vorlesungszeit sollten es insgesamt höchstens 20 pro Woche sein, sonst verlierst du die niedrigeren Beiträge. Für den Aufenthaltstitel zählen beide Jobs zu denselben ${f.workDays} Tagen. Sag beiden Arbeitgebern Bescheid.`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-permit-4",
+        title: "Arbeitsregeln für internationale Studierende (München)",
+        description: `Was zu den ${f.workDays} Tagen zählt`,
+      },
+      {
+        id: "res-rules-tk",
+        title: "Mehr als 20 Stunden pro Woche (TK)",
+        description: "Die Ausnahmen für Abende, Wochenenden und Ferien",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "work-limit",
+          value: `Nicht-EU-Studierende: ${f.workDays} volle oder ${f.workHalfDays} halbe Tage pro Kalenderjahr, Ferien eingerechnet.`,
+        },
+        {
+          id: "twenty-hours",
+          value:
+            "Bis zu 20 Stunden pro Woche in der Vorlesungszeit zahlst du nur Rentenversicherung.",
+        },
+        {
+          id: "over-limit",
+          value: "Wer ohne Erlaubnis mehr arbeitet, riskiert bis zu 5.000 Euro Bußgeld.",
+        },
+      ],
+      documents: [
+        {
+          id: "residence-permit",
+          label: "Dein Aufenthaltstitel mit Zusatzblatt",
+          note: "Dort steht, welche Arbeit erlaubt ist.",
+        },
         {
           id: "day-log",
-          label: "Eine Liste deiner Arbeitstage",
-          note: "Damit du belegen kannst, dass du unter 140 Tagen geblieben bist.",
+          label: "Eine Liste deiner Tage und Stunden",
+          note: `Damit du belegen kannst, dass du unter ${f.workDays} Tagen geblieben bist.`,
+        },
+      ],
+    },
+  },
+  "student-pay-and-taxes": {
+    title: "Deinen Lohn verstehen",
+    metaTitle: "Lohn, Steuern und Versicherung für Studierende in Deutschland",
+    summary:
+      "Was dein Arbeitgeber von dir braucht, was vom Lohn abgeht und wann ein Minijob die bessere Wahl ist.",
+    updates: [
+      {
+        id: "minimum-wage-2027",
+        text: `Der Mindestlohn steigt von 13,90 auf ${f.minimumWage} Euro pro Stunde, die Minijob-Grenze von 603 auf ${f.miniJob} Euro im Monat.`,
+      },
+    ],
+    sections: [
+      {
+        id: "taxes-and-insurance",
+        title: "Deine Gehaltsabrechnung lesen",
+        answer:
+          "Als Werkstudent zahlst du deinen Anteil zur Rentenversicherung und am Ende oft keine Einkommensteuer.",
+        content: `- **Rentenversicherung:** 9,3 Prozent vom Lohn. Unter 2.000 Euro im Monat zahlst du meist weniger.
+- **Krankenversicherung:** Deine Studierendenversicherung zahlst du selbst weiter.
+- **Einkommensteuer:** keine, wenn dein zu versteuerndes Einkommen 2026 unter ${f.taxAllowance} Euro bleibt.
+
+Dein Arbeitgeber braucht deine [Steuer-ID](/guides/registration-documents-and-tax-id) und deine Sozialversicherungsnummer. Die zweite schickt dir die Deutsche Rentenversicherung zum ersten Job.`,
+      },
+      {
+        id: "mini-job-or-werkstudent",
+        title: "Zwischen Minijob und Werkstudentenjob wählen",
+        answer: `Ein Minijob passt für ein paar Stunden pro Woche. Willst du mehr als ${f.miniJob} Euro im Monat verdienen, such dir einen Werkstudentenjob.`,
+        content: `| | Minijob | Werkstudent |
+| --- | --- | --- |
+| Lohn | Bis zu ${f.miniJob} Euro im Monat ab Januar 2027 | Keine Obergrenze |
+| Stunden | Etwa 43 im Monat zum Mindestlohn | Bis zu 20 pro Woche in der Vorlesungszeit |
+| Aufenthaltstitel | Zählt zu den ${f.workDays} Tagen | Zählt zu den ${f.workDays} Tagen |
+
+Der Mindestlohn von ${f.minimumWage} Euro pro Stunde gilt für beide. Hast du zwei Minijobs, wird der Lohn zusammengerechnet.`,
+      },
+      {
+        id: "tax-refund",
+        title: "Deine Steuer zurückholen",
+        answer:
+          "Wurde Steuer vom Lohn abgezogen, bekommst du sie mit einer Steuererklärung oft zurück. Heb jede Abrechnung auf.",
+        content:
+          "Nach Dezember oder wenn du gehst, schickt dir dein Arbeitgeber die Lohnsteuerbescheinigung. Die Zahlen darin brauchst du für [deine erste Steuererklärung](/guides/first-tax-return).",
+      },
+    ],
+    faqs: [
+      {
+        id: "faq-werk-2",
+        question: "Wie viel bleibt am Monatsende übrig?",
+        answer:
+          "Bei 20 Stunden pro Woche und 16 Euro pro Stunde verdienst du rund 1.380 Euro brutto im Monat. Davon gehen Rentenversicherung und vielleicht etwas Einkommensteuer ab. Deine Studierendenversicherung zahlst du zusätzlich selbst.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-pay-minijob",
+        title: "Minijob-Grenze 2027 (Minijob-Zentrale)",
+        description: "Was du verdienen darfst und wann es mehr sein kann",
+      },
+      {
+        id: "res-pay-wage",
+        title: "Mindestlohn ab Januar 2027 (BMAS)",
+        description: "Die Meldung des Arbeitsministeriums",
+      },
+    ],
+    dossier: {
+      facts: [
+        { id: "minimum-wage", value: `${f.minimumWage} Euro pro Stunde ab Januar 2027.` },
+        {
+          id: "mini-job",
+          value: `Ein Minijob bringt ab Januar 2027 höchstens ${f.miniJob} Euro im Monat.`,
+        },
+        {
+          id: "tax-allowance",
+          value: `Keine Einkommensteuer bis ${f.taxAllowance} Euro zu versteuerndes Einkommen in 2026.`,
+        },
+      ],
+      documents: [
+        { id: "tax-id", label: "Steuer-ID", note: "Kommt nach der ersten Anmeldung per Post." },
+        {
+          id: "social-security",
+          label: "Sozialversicherungsnummer",
+          note: "Bekommst du zum ersten Job zugeschickt.",
+        },
+        { id: "iban", label: "IBAN deines Kontos" },
+        {
+          id: "enrolment",
+          label: "Immatrikulationsbescheinigung",
+          note: "Jedes Semester eine neue.",
         },
       ],
     },
@@ -1438,7 +2306,7 @@ Kein seriöser Arbeitgeber will Geld von dir, deinen Zugang zum Online-Banking o
   "stay-after-graduation": {
     title: "Nach dem Abschluss in Deutschland bleiben",
     summary:
-      "Mit einem deutschen Abschluss hast du gute Chancen zu bleiben. Welchen Titel du brauchst, hängt an einer Frage: Hast du schon ein Jobangebot?",
+      "Mit einem deutschen Abschluss hast du gute Chancen zu bleiben. Welchen Titel du brauchst, hängt davon ab, ob du schon ein Jobangebot hast.",
     updates: [
       {
         id: "blue-card-2027",
@@ -1471,7 +2339,7 @@ Stell den Antrag, bevor dein Studientitel endet. EU-Bürger brauchen nichts davo
 2. Bereite Reisepass, digitales biometrisches Foto, Nachweis der Krankenversicherung, Finanzierungsnachweis und deine Miete vor.
 3. [Stell den Antrag online](https://service.muenchen.de/intelliform/forms/01/02/02/kontaktabhaufenthaltfuerstudienzwecke/index), bevor dein Studientitel endet.
 
-Er kostet 100 Euro und kann bis zu sechs Monate dauern. Der Titel lässt sich nicht verlängern. Wechsle also in einen Arbeitstitel, sobald du einen Vertrag unterschreibst.
+Er kostet 100 Euro und kann bis zu sechs Monate dauern. Der Titel lässt sich nicht verlängern. Wechsle also in einen Titel zum Arbeiten, sobald du einen Vertrag unterschreibst.
 
 Nicht alle Behörden zählen die 18 Monate ab demselben Tag. Frag, welches Datum für dich gilt, bevor du die letzten Wochen verplanst.
 
@@ -1536,7 +2404,7 @@ Unterschreib erst den neuen Vertrag und behalte den alten Job, bis der Wechsel g
 | Blaue Karte EU | 21 Monaten | B1 |
 | Blaue Karte EU | 27 Monaten | A1 |
 
-**Die Einbürgerung** ist meist nach fünf Jahren rechtmäßigem Aufenthalt möglich. Von deutscher Seite aus darfst du deine bisherige Staatsangehörigkeit behalten. Die Gebühr beträgt 255 Euro für Erwachsene, und laut Stadt München dauert es 18 Monate oder länger. Mit einem Titel fürs Studium oder zur Jobsuche geht es nicht. Wechsle also vorher in einen Arbeitstitel.`,
+**Die Einbürgerung** ist meist nach fünf Jahren rechtmäßigem Aufenthalt möglich. Von deutscher Seite aus darfst du deine bisherige Staatsangehörigkeit behalten. Die Gebühr beträgt 255 Euro für Erwachsene, und laut Stadt München dauert es 18 Monate oder länger. Mit einem Titel fürs Studium oder zur Jobsuche geht es nicht. Wechsle also vorher in einen Titel zum Arbeiten.`,
       },
     ],
     resources: [
@@ -1588,7 +2456,7 @@ Unterschreib erst den neuen Vertrag und behalte den alten Job, bis der Wechsel g
         {
           id: "contract",
           label: "Arbeitsvertrag oder verbindliches Angebot",
-          note: "Für die Blaue Karte oder einen Arbeitstitel.",
+          note: "Für die Blaue Karte oder einen Titel zum Arbeiten.",
         },
       ],
       action: { title: "Online beantragen" },
@@ -1611,7 +2479,7 @@ Unterschreib erst den neuen Vertrag und behalte den alten Job, bis der Wechsel g
         title: "Prüfen, ob es sich lohnt",
         answer:
           'Schau auf deine Lohnsteuerbescheinigung. Steht bei "Lohnsteuer" ein Betrag, lohnt sich die Steuererklärung meist.',
-        content: `Für 2026 zahlst du keine Einkommensteuer auf ein zu versteuerndes Einkommen bis 12.348 Euro. Dein Arbeitgeber zieht trotzdem jeden Monat Steuer ab, als würdest du das ganze Jahr so viel verdienen. Hast du nur ein paar Monate gearbeitet oder schwankte dein Lohn, hast du wahrscheinlich zu viel gezahlt.
+        content: `Für 2026 zahlst du keine Einkommensteuer auf ein zu versteuerndes Einkommen bis ${f.taxAllowance} Euro. Dein Arbeitgeber zieht trotzdem jeden Monat Steuer ab, als würdest du das ganze Jahr so viel verdienen. Hast du nur ein paar Monate gearbeitet oder schwankte dein Lohn, hast du wahrscheinlich zu viel gezahlt.
 
 Rentenbeiträge bekommst du so nicht zurück. Sie sind keine Steuer.`,
       },
@@ -1727,7 +2595,7 @@ Führ eine Liste der Tage im Büro und der Tage zu Hause. Arbeitgeber schicken d
         { id: "cost", value: "Kostenlos mit ELSTER." },
         {
           id: "allowance",
-          value: "Keine Einkommensteuer bis 12.348 Euro zu versteuerndes Einkommen in 2026.",
+          value: `Keine Einkommensteuer bis ${f.taxAllowance} Euro zu versteuerndes Einkommen in 2026.`,
         },
       ],
       documents: [
@@ -1757,8 +2625,7 @@ Führ eine Liste der Tage im Büro und der Tage zu Hause. Arbeitgeber schicken d
       {
         id: "broadcasting-fee",
         title: "Den Brief zum Rundfunkbeitrag beantworten",
-        answer:
-          "Der Rundfunkbeitrag ist echt: 18,36 Euro im Monat pro Wohnung, auch ohne Fernseher. In einer WG zahlt nur eine Person.",
+        answer: `Der Rundfunkbeitrag ist echt: ${f.broadcastingFee} Euro im Monat pro Wohnung, auch ohne Fernseher. In einer WG zahlt nur eine Person.`,
         content: `- **In deiner Wohnung zahlt schon jemand?** Melde die Beitragsnummer über die [offizielle Website](https://www.rundfunkbeitrag.de/welcome/english).
 - **Noch zahlt niemand?** Meldet eine Person an und teilt die Kosten.
 - **Wohnheim?** Ein Zimmer an einem Flur, den alle betreten können, zählt als eigene Wohnung. Zimmer in einer gemeinsamen Wohneinheit zählen zusammen als eine.
@@ -1822,7 +2689,7 @@ Die Handy-, Gepäck- oder Unfallversicherungen, die dir Läden und Apps anbieten
 - **"Leichter Job" mit deinem Konto:** wenn du Geld bekommst und weiterleitest, hilfst du vielleicht bei Geldwäsche. Du kannst bestraft werden, auch wenn du nur leichtsinnig warst.
 - **Falsche Job-Prüfungen:** jemand bittet dich, "zum Test" ein Konto zu eröffnen oder dich per Video auszuweisen. Mit dem Konto wird dann in deinem Namen betrogen.
 - **Links in Nachrichten:** eine Paketgebühr, ein "Sicherheitsupdate" der Bank. Öffne stattdessen selbst die App oder Website.
-- **Eine Wohnung, die du nicht besichtigen kannst:** siehe unseren [Guide zur Wohnungssuche](/guides/find-apartment-munich).
+- **Eine Wohnung, die du nicht besichtigen kannst:** siehe [so erkennst du Mietbetrug](/guides/rental-viewing-and-scams).
 
 **Ist es passiert:** sperr deine Karten unter 116 116, ruf deine Bank an, ändere deine Passwörter und [erstatte online Anzeige](https://portal.onlinewache.polizei.de/de/by/). Du bist nicht schuld, und schnelles Melden hilft.`,
       },
@@ -1873,7 +2740,7 @@ Ziehst du nur innerhalb Deutschlands um, meldest du dich nicht ab. Du meldest di
         { id: "withdrawal", value: "Einen online geschlossenen Vertrag widerrufen: 14 Tage." },
         {
           id: "broadcasting",
-          value: "Der Rundfunkbeitrag beträgt 18,36 Euro im Monat pro Wohnung, nicht pro Person.",
+          value: `Der Rundfunkbeitrag beträgt ${f.broadcastingFee} Euro im Monat pro Wohnung, nicht pro Person.`,
         },
         { id: "block-cards", value: "Bankkarten sperren, Tag und Nacht: 116 116." },
       ],
@@ -1897,11 +2764,18 @@ Ziehst du nur innerhalb Deutschlands um, meldest du dich nicht ab. Du meldest di
     title: "Wichtige Apps für den Alltag",
     metaTitle: "Wichtige Apps für den Alltag in München",
     summary:
-      "Die wenigen Apps, die dir die ersten Monate erleichtern, von Tickets und Bankkonto bis zu Ärzten und deutschen Briefen, mit Kosten und Fallstricken.",
+      "Die Apps und Konten, die du jede Woche brauchst: Tickets, Bank, Handy, Einkauf und Papierkram.",
+    sections: [],
+  },
+  "public-transport-apps": {
+    title: "Mit dem richtigen Ticket unterwegs sein",
+    metaTitle: "Nahverkehr in München: Apps und Tickets",
+    summary:
+      "Zwei Apps zeigen dir jede Verbindung und verkaufen Tickets. Welches Ticket am günstigsten ist, hängt davon ab, wie oft du fährst.",
     updates: [
       {
         id: "tickets-2027",
-        text: "Das Deutschlandticket steigt von 63 auf 66,80 Euro im Monat, die Version für Studierende in Bayern von 43 auf 46,80 Euro.",
+        text: `Das Deutschlandticket steigt von 63 auf ${f.deutschlandticket} Euro im Monat, die Version für Studierende in Bayern von 43 auf ${f.studentTicket} Euro.`,
       },
       {
         id: "u-bahn-2027",
@@ -1911,28 +2785,157 @@ Ziehst du nur innerhalb Deutschlands um, meldest du dich nicht ab. Du meldest di
     sections: [
       {
         id: "transport-apps",
-        title: "In der Stadt unterwegs sein",
+        title: "Eine der zwei Apps installieren",
         answer:
-          "Installiere die MVV-App oder MVGO. Beide zeigen Verbindungen und verkaufen Tickets. Fährst du fast jeden Tag, ist ein Abo günstiger.",
-        content: `- **MVV-App:** das ganze Münchner Netz. Die Swipe-Funktion berechnet den Fahrpreis für dich: beim Einsteigen einchecken, beim Aussteigen auschecken.
+          "Nimm die MVV-App oder MVGO. Beide zeigen Verbindungen und verkaufen Tickets für das ganze Münchner Netz.",
+        content: `- **MVV-App:** Die Swipe-Funktion berechnet den Fahrpreis für dich. Beim Einsteigen einchecken, beim Aussteigen auschecken.
 - **MVGO:** dieselben Tickets, dazu Räder und Roller in der Nähe.
 - **DB Navigator:** für Züge über München hinaus.
-- **MyRadl:** die Leihräder der Stadt. 1 Euro pro 30 Minuten, höchstens 9 Euro für 24 Stunden. Gib das Rad an einer offiziellen Station zurück, sonst zahlst du 20 Euro extra.
-
-**Abos ab Januar 2027:** das Deutschlandticket kostet 66,80 Euro im Monat. Studierende in Bayern zahlen 46,80 Euro. Hier steht, [wie du es bestellst](/guides/student-life-munich).`,
+- **MyRadl:** die Leihräder der Stadt. 1 Euro pro 30 Minuten, höchstens 9 Euro für 24 Stunden. Gib das Rad an einer offiziellen Station zurück, sonst zahlst du 20 Euro extra.`,
       },
       {
-        id: "banking-apps",
-        title: "Ein Bankkonto eröffnen",
+        id: "which-ticket",
+        title: "Dein Ticket wählen",
         answer:
-          "Für Miete, Gehalt und Versicherung brauchst du ein Konto mit IBAN. Vergleiche die monatliche Gebühr und wo du kostenlos Geld abheben kannst.",
-        content: `- **Online-Banken** wie N26 oder DKB eröffnen Konten per App oder Videoanruf.
-- **Filialbanken** wie die Stadtsparkasse München lassen dich mit einem Menschen sprechen. Das hilft, wenn deine Papiere ungewöhnlich sind.
-- **Basiskonto:** wer sich rechtmäßig in der EU aufhält, kann eines verlangen, auch ohne feste Adresse. Die Bank muss es innerhalb von zehn Geschäftstagen anbieten. Ablehnen darf sie, wenn du schon ein funktionierendes Konto in Deutschland hast.
-- **Sperrkonto:** es zahlt nur jeden Monat einen festen Betrag auf dein normales Konto. Du brauchst beide.
+          "Fährst du an fünf oder mehr Tagen im Monat, ist das Studierendenticket schon günstiger als Tageskarten für die Zone M.",
+        content: `**Preise ab Januar 2027:**
 
-**Geld nach Hause schicken:** vergleiche Gebühr und Wechselkurs zusammen. Dienste wie Wise zeigen beides vorher an.`,
+| Du fährst | Nimm | Preis |
+| --- | --- | --- |
+| Fast jeden Tag, mit Studierendenstatus | [Deutschlandticket für Studierende](/guides/student-deutschlandticket) | ${f.studentTicket} Euro im Monat |
+| Fast jeden Tag, ohne Studierendenstatus | Deutschlandticket | ${f.deutschlandticket} Euro im Monat |
+| Viel an einem Tag | Tageskarte, Zone M | 10,80 Euro |
+| Ab und zu | Streifenkarte | 21 Euro, oder 19,50 Euro in der App |
+
+Die Zone M deckt die Stadt ab. Für Ziele weiter draußen, zum Beispiel den Flughafen, brauchst du mehr Zonen. Die App rechnet sie für dich aus.
+
+Stempel eine Streifenkarte aus Papier vor der Fahrt. Unserer Erfahrung nach lassen Kontrolleure eine ungestempelte nicht gelten.`,
       },
+    ],
+    resources: [
+      {
+        id: "res-apps-1",
+        title: "MVV",
+        description: "Verbindungen, Tickets und Preise für München",
+      },
+      {
+        id: "res-apps-5",
+        title: "MyRadl",
+        description: "Münchens Leihräder, Stationen und Preise",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "ticket",
+          value: `Deutschlandticket: ${f.deutschlandticket} Euro im Monat ab 2027. Studierende in Bayern: ${f.studentTicket} Euro.`,
+        },
+        { id: "day-ticket", value: "Eine Tageskarte für die Zone M kostet ab 2027 10,80 Euro." },
+      ],
+    },
+  },
+  "banking-and-transfers": {
+    title: "Ein Konto eröffnen und Geld senden",
+    metaTitle: "Konto in München eröffnen und Geld nach Marokko senden",
+    summary:
+      "Was du vor der Wahl einer Bank vergleichst, was du tust, wenn eine Bank ablehnt, und wie du Geld nach Marokko schickst, ohne beim Wechselkurs zu verlieren.",
+    sections: [
+      {
+        id: "banking-apps",
+        title: "Eine Bank wählen",
+        answer:
+          "Für Miete, Gehalt und Versicherung brauchst du ein Konto mit IBAN. Prüfe zuerst, ob die Bank deinen Reisepass und deinen Aufenthaltsstatus akzeptiert.",
+        content: `| | Gut für | Zuerst prüfen |
+| --- | --- | --- |
+| Online-Bank wie N26 oder DKB | Eröffnung per App oder Videoanruf | Ob dein Reisepass auf der Liste der Bank steht. Du siehst sie bei der Anmeldung. |
+| Filialbank wie die Stadtsparkasse München | Ungewöhnliche Papiere und ein persönliches Gespräch | Die monatliche Gebühr |
+
+Vergleiche dann die monatliche Gebühr, bis wann das Konto kostenlos bleibt und wo du Geld abheben kannst. Manche Konten sind nur bis zu einem bestimmten Alter oder mit regelmäßigem Einkommen kostenlos. Der offizielle [Kontenvergleich](https://kontenvergleich.bafin.de/) stellt die Gebühren nebeneinander.
+
+Ein **Sperrkonto** zahlt nur jeden Monat einen festen Betrag auf dein normales Konto. Du brauchst beide.`,
+      },
+      {
+        id: "basic-account",
+        title: "Ein Basiskonto verlangen, wenn eine Bank ablehnt",
+        answer:
+          "Wer sich rechtmäßig in der EU aufhält, hat ein Recht auf ein Basiskonto, auch ohne feste Adresse.",
+        content: `1. Frag die Bank nach dem Antrag für ein Basiskonto. Sie muss es dir innerhalb von zehn Geschäftstagen anbieten.
+2. Bring deinen Reisepass mit. Eine Fiktionsbescheinigung gilt nicht als Ausweis.
+3. Lehnt die Bank ab, verlange den Grund schriftlich. Ablehnen darf sie, wenn du schon ein funktionierendes Konto in Deutschland hast.
+4. Bei der Finanzaufsicht BaFin kannst du dich kostenlos beschweren.`,
+      },
+      {
+        id: "send-money-home",
+        title: "Geld nach Marokko senden",
+        answer:
+          "Vergleiche, wie viele Dirham ankommen, nicht nur die Gebühr. Ein schlechter Wechselkurs kostet mehr als die meisten Gebühren.",
+        content: `1. Frag deine Familie nach der 24-stelligen Kontonummer (RIB) und nach dem Namen, genau wie ihn die Bank führt.
+2. Gib am selben Tag denselben Betrag bei zwei oder drei Anbietern ein. Dienste wie Wise zeigen Gebühr und Kurs vor dem Senden an.
+3. Vergleiche den Betrag in Dirham, der ankommt. Die Bank in Marokko kann bis zu 20 Dirham zusätzlich nehmen.
+4. Schick zuerst einen kleinen Betrag.`,
+        warning:
+          "Leite nie Geld für jemanden weiter, den du nicht kennst, auch nicht gegen Provision. Das kann Geldwäsche sein, und die Bank kann dein Konto schließen.",
+      },
+    ],
+    resources: [
+      {
+        id: "res-bank-bafin",
+        title: "Basiskonto (BaFin)",
+        description: "Deine Rechte, der Antrag und die Beschwerde, auf Englisch",
+      },
+      {
+        id: "res-bank-compare",
+        title: "Kontenvergleich (BaFin)",
+        description: "Konten und Gebühren, von der Finanzaufsicht",
+      },
+      {
+        id: "res-bank-n26",
+        title: "Akzeptierte Ausweise (N26)",
+        description: "Welche Papiere bei deiner Staatsangehörigkeit gehen, auf Englisch",
+      },
+      {
+        id: "res-bank-wise",
+        title: "Geld nach Marokko senden (Wise)",
+        description: "Zeigt Gebühr und Kurs vor dem Senden",
+      },
+    ],
+    dossier: {
+      facts: [
+        {
+          id: "bank",
+          value: "Wer sich rechtmäßig in der EU aufhält, kann ein Basiskonto verlangen.",
+        },
+        {
+          id: "bank-deadline",
+          value: "Die Bank muss ein Basiskonto innerhalb von zehn Geschäftstagen anbieten.",
+        },
+        {
+          id: "transfer",
+          value: "Vergleiche den Betrag, der in Dirham ankommt, nicht nur die Gebühr.",
+        },
+      ],
+      documents: [
+        { id: "passport", label: "Reisepass" },
+        {
+          id: "registration",
+          label: "Meldebestätigung von der Anmeldung",
+          note: "Viele Banken fragen danach. Fürs Basiskonto nicht nötig.",
+        },
+        {
+          id: "residence-permit",
+          label: "Aufenthaltstitel oder Visum",
+          note: "Viele Banken fragen danach.",
+        },
+        { id: "tax-id", label: "Steuer-ID", note: "Kannst du meist nachreichen." },
+      ],
+    },
+  },
+  "mobile-and-communication": {
+    title: "Eine SIM-Karte holen und erreichbar sein",
+    metaTitle: "SIM-Karte in Deutschland holen und erreichbar sein",
+    summary:
+      "Mit welchem Tarif du anfängst, wie du das Netz an deiner Adresse prüfst und wann eine Nachricht nicht reicht.",
+    sections: [
       {
         id: "mobile-contracts",
         title: "Einen Handytarif wählen",
@@ -1944,6 +2947,53 @@ Die Netze sind Telekom, Vodafone, O2 und 1&1. Günstigere Marken nutzen dieselbe
         warning:
           "Aus einem 24-Monats-Vertrag mit Handy kommst du meist nicht früher heraus, auch wenn du Deutschland verlässt.",
       },
+      {
+        id: "coverage-check",
+        title: "Das Netz an deiner Adresse prüfen",
+        answer:
+          "Such deine Wohnung und deinen Campus auf der offiziellen Netzkarte, bevor du dich lange bindest.",
+        content: `Die [Karte der Bundesnetzagentur](https://www.bundesnetzagentur.de/GIGA/DE/MobilfunkMonitoring/Vollbild/start.html) vergleicht alle Netze. Sie zeigt den Empfang im Freien. Dicke Wände und Keller können also trotzdem stören.
+
+Am sichersten testest du es einen Monat lang mit einer Prepaid-SIM in diesem Netz.`,
+      },
+      {
+        id: "right-channel",
+        title: "Zwischen Nachricht, Mail und Brief wählen",
+        answer:
+          "Freunde und Mitbewohner schreiben auf WhatsApp. Ämter, Professoren und Arbeitgeber erwarten eine Mail, und manches gilt nur auf Papier.",
+        content: `| Was | Wie |
+| --- | --- |
+| Mitbewohner, Lerngruppen, Community | WhatsApp |
+| Professoren, Arbeitgeber, Vermieter | E-Mail, mit vollem Namen und klarem Betreff |
+| Ämter | Ihr Online-Formular, wenn es eines gibt. Die Antwort kommt oft per Post. |
+| Die Wohnung kündigen | Brief auf Papier mit Unterschrift |
+
+Schreib deinen vollen Namen auf den Briefkasten, sonst gehen Briefe zurück. Willst du einen Vertrag beenden oder auf eine Forderung antworten, lies [Briefe und Verträge](/guides/letters-contracts-scams).`,
+      },
+    ],
+    resources: [
+      {
+        id: "res-mobile-map",
+        title: "Mobilfunkkarte (Bundesnetzagentur)",
+        description: "Alle Netze an jeder Adresse",
+      },
+    ],
+    dossier: {
+      facts: [
+        { id: "identity", value: "Für eine SIM-Karte musst du deine Identität nachweisen." },
+        {
+          id: "long-contract",
+          value: "Ein 24-Monats-Vertrag endet nicht, nur weil du Deutschland verlässt.",
+        },
+      ],
+    },
+  },
+  "daily-life-apps": {
+    title: "Einkaufen, essen und Papiere ordnen",
+    metaTitle: "Nützliche Apps für den Alltag in München",
+    summary:
+      "Die Apps, die wir selbst für Einkauf, Ärzte, Scans und deutsche Briefe nutzen, und worauf du bei jeder achtest.",
+    sections: [
       {
         id: "food-apps",
         title: "Essen bestellen und beim Einkauf sparen",
@@ -1969,22 +3019,10 @@ Nimm etwas Bargeld mit. Kleine Cafés, Bäckereien und manche Ämter nehmen kein
 - **App deiner Krankenkasse:** Bescheinigungen, Krankschreibungen und Nachrichten.
 - **Doctolib:** Arzttermine, mit Filter nach Sprache.
 - **NINA oder KATWARN:** Warnungen vor Unwettern und Großbränden.
-- **Deutsch lernen:** die Deutsche Welle hat kostenlose Kurse ab dem Anfängerniveau. Kombiniere sie mit einem Kurs, in dem du sprichst.
-
-**Post zählt weiterhin.** Ämter schreiben Briefe, also gehört dein voller Name auf den Briefkasten. Siehe [Briefe und Verträge](/guides/letters-contracts-scams).`,
+- **Deutsch lernen:** Die Deutsche Welle hat kostenlose Kurse ab dem Anfängerniveau. Kombiniere sie mit einem Kurs, in dem du sprichst.`,
       },
     ],
     resources: [
-      {
-        id: "res-apps-1",
-        title: "MVV",
-        description: "Verbindungen, Tickets und Preise für München",
-      },
-      {
-        id: "res-apps-5",
-        title: "MyRadl",
-        description: "Münchens Leihräder, Stationen und Preise",
-      },
       {
         id: "res-apps-4",
         title: "Deutschkurse der Deutschen Welle",
@@ -1993,31 +3031,10 @@ Nimm etwas Bargeld mit. Kleine Cafés, Bäckereien und manche Ämter nehmen kein
     ],
     dossier: {
       facts: [
+        { id: "sunday", value: "Sonntags und an Feiertagen sind die Läden zu." },
         {
-          id: "ticket",
-          value:
-            "Deutschlandticket: 66,80 Euro im Monat ab 2027. Studierende in Bayern: 46,80 Euro.",
-        },
-        {
-          id: "bank",
-          value: "Wer sich rechtmäßig in der EU aufhält, kann ein Basiskonto verlangen.",
-        },
-      ],
-      documents: [
-        {
-          id: "passport",
-          label: "Reisepass",
-          note: "Zum Freischalten einer SIM-Karte und für die Kontoeröffnung.",
-        },
-        {
-          id: "registration",
-          label: "Meldebestätigung von der Anmeldung",
-          note: "Viele Banken fragen danach. Fürs Basiskonto nicht nötig.",
-        },
-        {
-          id: "enrolment",
-          label: "Immatrikulationsbescheinigung",
-          note: "Für das Studierendenticket. Höchstens zwei Monate alt.",
+          id: "sensitive-papers",
+          value: "Lass Passnummern und medizinische Angaben aus Übersetzungs-Apps heraus.",
         },
       ],
     },

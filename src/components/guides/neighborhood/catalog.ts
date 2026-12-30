@@ -96,29 +96,3 @@ export const objectIcons = new Map([
   ["letters-contracts-scams", Mail],
   ["essential-apps-munich", Ticket],
 ]);
-
-export const arrivalStops = [
-  { id: "housing", slug: "find-apartment-munich", documents: ["cover-letter", "job-or-enrolment"] },
-  {
-    id: "insurance",
-    slug: "student-health-insurance",
-    documents: ["passport", "admission", "address"],
-  },
-  {
-    id: "registration",
-    slug: "anmeldung-city-registration",
-    documents: ["valid-id", "wohnungsgeberbestaetigung"],
-  },
-  { id: "banking", slug: "essential-apps-munich", documents: ["passport", "registration"] },
-  {
-    id: "university",
-    slug: "student-life-munich",
-    documents: ["admission", "certificates", "fee"],
-  },
-  {
-    id: "permit",
-    slug: "residence-permit-students",
-    documents: ["passport", "admission", "health-insurance"],
-  },
-  { id: "post", slug: "letters-contracts-scams", documents: ["letters", "contracts"] },
-] as const;

@@ -1,4 +1,7 @@
 import type { FaqTranslation } from "@/types";
+import { figuresIn } from "./facts";
+
+const f = figuresIn("fr");
 
 // French overlay for faqs.ts, keyed by id. Addresses the reader as "vous",
 // like the guides. Keep it in step with the English answers: a test fails
@@ -12,8 +15,7 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   },
   "faq-general-2": {
     question: "De combien d'argent ai-je besoin par mois pour vivre à Munich ?",
-    answer:
-      "Le service de l'immigration retient 992 euros par mois comme minimum pour un étudiant, et à Munich c'est juste. Tout dépend du loyer : une chambre en résidence étudiante coûte en moyenne environ 400 euros, alors que l'indice des loyers de la ville situe un logement normal à 15,38 euros par mètre carré, sans les charges. Ajoutez l'assurance maladie étudiante (environ 140 à 160 euros), un abonnement de transport (46,80 euros pour les étudiants dès janvier 2027), la nourriture, le téléphone et votre part de la redevance audiovisuelle (18,36 euros par logement).",
+    answer: `La LMU estime le budget à environ 1 500 euros par mois. Le loyer en prend la plus grande part : 700 à 1 000 euros pour une chambre ou un logement privé, 400 à 600 euros pour une résidence étudiante, charges comprises. L'office des étrangers ne demande de prouver que ${f.monthlyFunds} euros par mois, et à Munich c'est juste. L'assurance maladie étudiante coûte environ 140 à 160 euros, l'abonnement étudiant ${f.studentTicket} euros dès janvier 2027 et la redevance audiovisuelle ${f.broadcastingFee} euros par logement. Pour le premier mois, prévoyez aussi la caution, qui peut atteindre trois mois de loyer hors charges.`,
   },
   "faq-general-3": {
     question: "Munich est-elle une bonne ville pour les étudiants internationaux ?",
@@ -23,7 +25,7 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   "faq-housing-1": {
     question: "Est-il difficile de trouver un appartement à Munich ?",
     answer:
-      "C'est difficile, mais faisable. La demande dépasse largement l'offre. D'après notre expérience, il faut commencer deux à trois mois avant la date voulue, avoir un dossier prêt dans un seul PDF et répondre aux nouvelles annonces en quelques heures. Inscrivez-vous le plus tôt possible sur la liste d'attente du Studierendenwerk, et voyez la sous-location (Zwischenmiete) comme une bonne première étape, pas comme un échec.",
+      "C'est difficile, mais faisable. D'après notre expérience, il faut commencer deux à trois mois avant la date voulue et répondre aux nouvelles annonces en quelques heures. Gardez votre dossier prêt en un seul PDF, mais n'envoyez la preuve de revenus qu'une fois que le propriétaire vous a choisi. Demandez une résidence étudiante le plus tôt possible, car l'attente est d'un à sept semestres. Une sous-location (Zwischenmiete) est une bonne première étape si vous pouvez y déclarer votre adresse.",
   },
   "faq-housing-3": {
     question: "Quel montant de caution (Kaution) est normal ?",
@@ -43,7 +45,7 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   "faq-kvr-1": {
     question: "Qu'est-ce que le KVR ?",
     answer:
-      "Le KVR (Kreisverwaltungsreferat) est le service de la ville qui gère l'essentiel de vos démarches. Deux de ses bureaux vous concernent. Le Bürgerbüro enregistre votre adresse, sur six sites. La Servicestelle für Zuwanderung und Einbürgerung, que beaucoup appellent encore Ausländerbehörde, s'occupe des titres de séjour à la Ruppertstraße 19.",
+      "Le KVR (Kreisverwaltungsreferat) est le service de la ville qui gère l'essentiel de vos démarches. Deux de ses bureaux vous concernent. Le Bürgerbüro enregistre votre adresse, sur six sites. La Servicestelle für Zuwanderung und Einbürgerung, que beaucoup appellent encore Ausländerbehörde, s'occupe des titres de séjour à la Ruppertstraße 19. Si vous habitez hors de la ville, par exemple à Garching, le KVR n'est pas votre service : vous vous déclarez dans votre commune, et le Landratsamt München s'occupe de votre titre.",
   },
   "faq-kvr-2": {
     question: "Comment prendre rendez-vous au Bürgerbüro pour mon Anmeldung ?",
@@ -58,12 +60,12 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   "faq-kvr-4": {
     question: "Quels documents faut-il pour l'Anmeldung ?",
     answer:
-      "Deux choses : un passeport ou une carte d'identité en cours de validité pour chaque personne à déclarer, et la Wohnungsgeberbestätigung signée par votre bailleur. Le formulaire de déclaration (Meldeschein) est facultatif, mais le remplir à l'avance fait gagner du temps. S'il vous manque l'attestation du bailleur, apportez la déclaration de la ville qui explique pourquoi et remettez l'attestation plus tard. Un contrat de location ne la remplace pas.",
+      "Deux choses : un passeport ou une carte d'identité en cours de validité pour chaque personne à déclarer, et la Wohnungsgeberbestätigung signée par votre bailleur. Le formulaire de déclaration (Meldeschein) est facultatif, mais le remplir à l'avance fait gagner du temps. S'il vous manque l'attestation du bailleur, apportez la déclaration de la ville qui explique pourquoi et remettez l'attestation signée dans les deux semaines. Un contrat de location ne la remplace pas.",
   },
   "faq-kvr-5": {
     question: "Qu'est-ce qu'une Wohnungsgeberbestätigung ?",
     answer:
-      "C'est l'attestation écrite, signée par la personne qui vous loge, que vous avez bien emménagé. La loi l'oblige à vous la donner dans les deux semaines suivant l'emménagement. Demandez-la dès la signature du contrat. En cas de refus ou de retard, prévenez tout de suite le bureau d'enregistrement : à Munich, vous pouvez quand même vous déclarer grâce au formulaire de la ville sur l'attestation manquante.",
+      "C'est l'attestation écrite que vous avez bien emménagé. La personne qui vous loge doit la signer dans les deux semaines suivant l'emménagement : le propriétaire, la gérance ou le locataire principal qui vous loue la chambre. Demandez-la dès la signature du contrat. En cas de refus ou de retard, vous pouvez quand même vous déclarer à Munich avec la déclaration de la ville sur l'attestation manquante. Vous avez ensuite deux semaines pour remettre l'attestation signée. Prévenez donc le bureau si le propriétaire refuse toujours.",
   },
   "faq-kvr-6": {
     question: "Comment demander un titre de séjour étudiant ?",
@@ -72,18 +74,16 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   },
   "faq-kvr-7": {
     question: "Quels documents faut-il pour un titre de séjour ?",
-    answer:
-      "Le formulaire de demande complété, votre passeport valide, une photo biométrique numérique, votre lettre d'admission ou certificat d'inscription, une preuve d'assurance maladie valable au moins un an et une preuve de financement. Pour une première demande, c'est le plus souvent un compte bloqué de 11 904 euros. Une bourse, l'engagement d'un garant (Verpflichtungserklärung) ou une déclaration notariée de vos parents conviennent aussi. Ajoutez votre visa d'entrée si vous en aviez besoin.",
+    answer: `Le formulaire de demande complété, votre passeport valide, une photo biométrique numérique, votre lettre d'admission ou certificat d'inscription, une preuve d'assurance maladie valable au moins un an et une preuve de financement. Pour une première demande, c'est le plus souvent un compte bloqué de ${f.blockedAccount} euros. Une bourse, l'engagement d'un garant (Verpflichtungserklärung) ou une déclaration notariée de vos parents conviennent aussi. Ajoutez votre visa d'entrée si vous en aviez besoin.`,
   },
   "faq-kvr-8": {
     question: "Combien de temps faut-il pour un titre de séjour, et combien coûte-t-il ?",
-    answer:
-      "Le traitement peut durer jusqu'à 10 mois, et la TUM dit à ses étudiants de compter environ un an. Faites donc la demande le plus tôt possible. Un premier titre coûte 100 euros. Une prolongation coûte 93 euros, ou 96 euros si elle est de trois mois au plus. C'est gratuit si votre bourse vient de fonds publics allemands, d'une fondation allemande ou d'un programme financé par l'UE. À Munich, un titre étudiant est en général accordé pour trois ans, ou pour la durée de vos études si elle est plus courte.",
+    answer: `Le traitement peut durer jusqu'à 10 mois, et la TUM dit à ses étudiants de compter environ un an. Faites donc la demande le plus tôt possible. Un premier titre coûte ${f.permitFirst} euros. Une prolongation coûte ${f.permitExtension} euros, ou ${f.permitShortExtension} euros si elle est de trois mois au plus. C'est gratuit si votre bourse vient de fonds publics allemands, d'une fondation allemande ou d'un programme financé par l'UE. À Munich, un titre étudiant est en général accordé pour trois ans, ou pour la durée de vos études si elle est plus courte.`,
   },
   "faq-kvr-9": {
     question: "Qu'est-ce qu'une Fiktionsbescheinigung ?",
     answer:
-      "C'est un papier qui indique que votre séjour est considéré comme légal pendant l'examen de votre demande. Si vous avez fait votre demande à temps à Munich, la confirmation à enregistrer après l'envoi du formulaire en ligne précise déjà que votre ancien visa ou titre reste valable et que vous pouvez continuer à travailler comme avant. Ne voyagez pas avec cette seule confirmation. Si votre visa ou titre a expiré, il vous faut la Fiktionsbescheinigung elle-même pour revenir, et l'une de ses formes (§ 81, al. 3, pour les personnes entrées sans visa) ne permet pas du tout le retour. Demandez à la Servicestelle bien avant de réserver.",
+      "C'est un papier qui indique que votre séjour est considéré comme légal pendant l'examen de votre demande. Si vous avez fait votre demande à temps à Munich, la confirmation à enregistrer après l'envoi du formulaire en ligne précise déjà que votre ancien visa ou titre reste valable et que vous pouvez continuer à travailler comme avant. Ne voyagez pas avec cette seule confirmation. Si votre visa ou titre a expiré, il vous faut la Fiktionsbescheinigung elle-même pour revenir, et l'une de ses formes (§ 81, al. 3, pour les personnes entrées sans visa) ne permet pas du tout le retour. Demandez-la à l'office bien avant de réserver. La loi l'oblige à vous en donner une.",
   },
   "faq-kvr-10": {
     question: "Quand faut-il prolonger mon titre de séjour ?",
@@ -93,7 +93,7 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   "faq-kvr-11": {
     question: "Mon dossier de séjour est urgent. Que faire ?",
     answer:
-      "Si votre titre est sur le point d'expirer, envoyez la demande en ligne maintenant au lieu d'attendre un dossier parfait. La confirmation protège votre séjour à partir de ce moment. Si vous devez voyager ou risquez de perdre un emploi, écrivez à la Servicestelle für Zuwanderung und Einbürgerung avec le formulaire de contact de sa page, ou appelez le +49 89 233-96010, et joignez une preuve, par exemple une lettre de votre employeur. Le service ne reçoit que sur rendez-vous.",
+      "Si votre titre est sur le point d'expirer, envoyez la demande en ligne maintenant au lieu d'attendre un dossier parfait. La confirmation protège votre séjour à partir de ce moment. Pour une urgence prouvée, comme un voyage urgent ou un emploi que vous perdriez, la ville a un service d'urgence pour étudiants et diplômés. Il faut un rendez-vous, la réservation est gratuite, et vous devez apporter une preuve. Commencer un nouvel emploi n'est pas une urgence. Pour le reste, écrivez avec le formulaire de contact de la Servicestelle ou appelez le +49 89 233-96010.",
   },
   "faq-kvr-12": {
     question: "Dois-je me déclarer si je loge dans un endroit provisoire ?",
@@ -103,7 +103,7 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   "faq-kvr-13": {
     question: "Comment contacter le service de l'immigration ?",
     answer:
-      "Il s'appelle Servicestelle für Zuwanderung und Einbürgerung et fait partie du KVR. Il se trouve à la Ruppertstraße 19, 80337 Munich, entrée C, uniquement sur rendez-vous. Le numéro est le +49 89 233-96010, et sa page sur stadt.muenchen.de propose un formulaire de contact. Pour déclarer votre adresse, c'est au Bürgerbüro qu'il faut aller.",
+      "Si vous êtes déclaré dans la ville, c'est la Servicestelle für Zuwanderung und Einbürgerung, qui fait partie du KVR. Elle se trouve à la Ruppertstraße 19, 80337 Munich, entrée C, uniquement sur rendez-vous. Le numéro est le +49 89 233-96010, et sa page sur stadt.muenchen.de propose un formulaire de contact. Si vous êtes déclaré à Garching ou dans une autre commune de l'arrondissement de Munich, contactez le Landratsamt München. Pour déclarer votre adresse, c'est au Bürgerbüro qu'il faut aller.",
   },
   "faq-health-1": {
     question: "Me faut-il une assurance maladie avant de m'inscrire à l'université ?",
@@ -122,8 +122,7 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   },
   "faq-uni-1": {
     question: "Le ticket semestriel existe-t-il encore ?",
-    answer:
-      "Non. Il a pris fin avec le semestre d'hiver 2023/24, et votre carte d'étudiant n'est pas un titre de transport. À la place, les étudiants en Bavière peuvent prendre le Deutschlandticket à tarif réduit (Bayerisches Ermäßigungsticket), à 46,80 euros par mois dès janvier 2027 (43 euros avant). C'est un abonnement mensuel valable dans les transports locaux et régionaux de toute l'Allemagne. Il se commande en ligne, par exemple auprès de MVG, avec un certificat d'inscription de moins de deux mois. Le Deutschlandticket normal coûte 66,80 euros dès janvier 2027.",
+    answer: `Non. Il a pris fin avec le semestre d'hiver 2023/24, et votre carte d'étudiant n'est pas un titre de transport. À la place, les étudiants en Bavière peuvent prendre le Deutschlandticket à tarif réduit (Bayerisches Ermäßigungsticket), à ${f.studentTicket} euros par mois dès janvier 2027 (43 euros avant). C'est un abonnement mensuel valable dans les transports locaux et régionaux de toute l'Allemagne. Il se commande en ligne, par exemple auprès de MVG, avec un certificat de scolarité de moins de deux mois, et vous en envoyez un nouveau tous les six mois. Le Deutschlandticket normal coûte ${f.deutschlandticket} euros dès janvier 2027.`,
   },
   "faq-uni-2": {
     question: "Quand faut-il m'inscrire à l'université ?",
@@ -132,8 +131,7 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   },
   "faq-uni-4": {
     question: "Les études à Munich sont-elles gratuites pour les étudiants hors UE ?",
-    answer:
-      "À la LMU, les cursus ordinaires sont sans frais de scolarité. La TUM en demande aux étudiants hors UE qui ont commencé au semestre d'hiver 2024/25 ou après : en général 2 000 ou 3 000 euros par semestre en licence (Bachelor) et 4 000 ou 6 000 euros en master. Les tarifs des nouveaux étudiants augmentent à partir du semestre d'hiver 2027/28. La Hochschule München demande aux étudiants hors UE inscrits pour la première fois au semestre d'hiver 2026/27 ou après 500 euros par semestre en Bachelor et 700 euros en master. Il existe des exonérations et des bourses avec leurs propres délais : consultez la page de votre cursus. Tout le monde paie aussi les frais de semestre, 97 euros dans les trois établissements.",
+    answer: `À la LMU, les cursus ordinaires sont sans frais de scolarité. La TUM en demande aux étudiants hors UE qui ont commencé au semestre d'hiver 2024/25 ou après : en général 2 000 ou 3 000 euros par semestre en licence (Bachelor) et 4 000 ou 6 000 euros en master. Les tarifs des nouveaux étudiants augmentent à partir du semestre d'hiver 2027/28. La Hochschule München demande aux étudiants hors UE inscrits pour la première fois au semestre d'hiver 2026/27 ou après 500 euros par semestre en Bachelor et 700 euros en master. Il existe des exonérations et des bourses avec leurs propres délais : consultez la page de votre cursus. Tout le monde paie aussi les frais de semestre, ${f.semesterFee} euros dans les trois établissements.`,
   },
   "faq-uni-3": {
     question: "Qu'est-ce que le Studierendenwerk ?",
@@ -157,18 +155,15 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   },
   "faq-career-1": {
     question: "Les étudiants internationaux peuvent-ils travailler en Allemagne ?",
-    answer:
-      "Oui. Les étudiants de l'UE travaillent sans restriction. Hors UE, avec un titre de séjour étudiant, vous pouvez travailler 140 jours complets ou 280 demi-journées par année civile (§ 16b (3) AufenthG), et le travail pendant les vacances de semestre compte dans cette limite. Les emplois étudiants dans votre université (HiWi, tuteur) et les stages obligatoires ne comptent pas. Pour travailler davantage, il faut d'abord l'autorisation du service de l'immigration.",
+    answer: `Oui. Les étudiants de l'UE travaillent sans restriction. Hors UE, avec un titre de séjour étudiant, vous pouvez travailler ${f.workDays} jours complets ou ${f.workHalfDays} demi-journées par année civile (§ 16b (3) AufenthG). Un jour de quatre heures au maximum est une demi-journée. Vous pouvez aussi compter par semaine : une semaine de 20 heures au maximum pendant les cours, ou toute semaine pendant les vacances universitaires, compte alors pour 2,5 jours. Les emplois étudiants dans votre université (HiWi, tuteur) et les stages obligatoires ne comptent pas. Pour travailler davantage, il faut d'abord l'autorisation de l'office des étrangers.`,
   },
   "faq-career-2": {
     question: "Qu'est-ce qu'un Werkstudent ?",
-    answer:
-      "Un étudiant salarié à temps partiel : 20 heures par semaine au maximum pendant les cours, davantage pendant les vacances. En échange, rien n'est prélevé sur votre salaire pour l'assurance maladie, dépendance ou chômage, seulement pour la retraite. Pour les étudiants hors UE, chaque jour travaillé, même pendant les vacances, compte dans la limite annuelle de 140 jours du titre de séjour.",
+    answer: `Un étudiant salarié à temps partiel : 20 heures par semaine au maximum pendant les cours, davantage pendant les vacances. En échange, rien n'est prélevé sur votre salaire pour l'assurance maladie, dépendance ou chômage, seulement pour la retraite. Pour les étudiants hors UE, l'emploi compte aussi dans la limite de ${f.workDays} jours du titre de séjour, même pendant les vacances. À 20 heures par semaine, il prend 2,5 jours par semaine au maximum. Vous restez donc sous la limite toute l'année.`,
   },
   "faq-career-5": {
     question: "Quel est le salaire minimum, et combien puis-je gagner avec un mini-job ?",
-    answer:
-      "Le salaire minimum est de 13,90 euros de l'heure en 2026 et passe à 14,60 euros le 1er janvier 2027. Le plafond du mini-job augmente avec lui, de 603 à 633 euros par mois en moyenne. Jusqu'à ce plafond, il n'y a en général ni impôt ni cotisations prélevés sur votre salaire, à part la retraite, dont vous pouvez demander à être dispensé.",
+    answer: `Le salaire minimum est de 13,90 euros de l'heure en 2026 et passe à ${f.minimumWage} euros le 1er janvier 2027. Le plafond du mini-job augmente avec lui, de 603 à ${f.miniJob} euros par mois en moyenne. Jusqu'à ce plafond, il n'y a en général ni impôt ni cotisations prélevés sur votre salaire, à part la retraite, dont vous pouvez demander à être dispensé.`,
   },
   "faq-career-3": {
     question: "Comment trouver un job étudiant à Munich ?",
@@ -187,17 +182,15 @@ export const faqTranslations: Record<string, FaqTranslation> = {
   },
   "faq-apps-2": {
     question: "Comment acheter des titres de transport ?",
-    answer:
-      "Dans la MVV-App, MVGO ou DB Navigator, ou aux automates de chaque station. Si vous voyagez presque tous les jours, le Deutschlandticket est en général plus avantageux : 63 euros par mois jusqu'à fin 2026, puis 66,80 euros, et moins cher pour les étudiants en Bavière. Un ticket papier acheté à l'automate doit souvent être composté avant le trajet.",
+    answer: `Dans la MVV-App, MVGO ou DB Navigator, ou aux automates de chaque station. Si vous voyagez presque tous les jours, le Deutschlandticket est en général plus avantageux : 63 euros par mois jusqu'à fin 2026, puis ${f.deutschlandticket} euros, et moins cher pour les étudiants en Bavière. Un ticket papier acheté à l'automate doit souvent être composté avant le trajet.`,
   },
   "faq-apps-3": {
     question: "Puis-je ouvrir un compte bancaire sans adresse fixe ?",
     answer:
-      "Oui. Toute personne en séjour légal dans l'UE a droit à un compte de base (Basiskonto), même sans adresse fixe, et la banque doit le proposer dans les dix jours ouvrables suivant une demande complète (§ 31 ZKG). Pour leurs comptes habituels, beaucoup de banques demandent quand même votre attestation de domicile. C'est donc plus simple une fois l'Anmeldung faite.",
+      "Oui. Toute personne en séjour légal dans l'UE a droit à un compte de base (Basiskonto), même sans adresse fixe, et la banque doit le proposer dans les dix jours ouvrables suivant une demande complète (§ 31 ZKG). Apportez votre passeport, car une Fiktionsbescheinigung n'est pas acceptée comme pièce d'identité. Pour leurs comptes habituels, beaucoup de banques demandent quand même votre attestation de domicile. C'est donc plus simple une fois l'Anmeldung faite.",
   },
   "faq-apps-4": {
     question: "J'ai reçu une lettre sur le Rundfunkbeitrag. Dois-je payer ?",
-    answer:
-      "Oui, elle est authentique. La redevance audiovisuelle est de 18,36 euros par mois et par logement, pas par personne, que vous ayez une télévision ou non. En colocation, une seule personne paie et les autres indiquent son numéro de cotisant. En résidence étudiante, une chambre qui donne sur un couloir commun ouvert à tous compte comme un logement à part. Si vous recevez le BAföG, vous pouvez demander une exonération.",
+    answer: `Oui, elle est authentique. La redevance audiovisuelle est de ${f.broadcastingFee} euros par mois et par logement, pas par personne, que vous ayez une télévision ou non. En colocation, une seule personne paie et les autres indiquent son numéro de cotisant. En résidence étudiante, une chambre qui donne sur un couloir commun ouvert à tous compte comme un logement à part. Si vous recevez le BAföG, vous pouvez demander une exonération.`,
   },
 };

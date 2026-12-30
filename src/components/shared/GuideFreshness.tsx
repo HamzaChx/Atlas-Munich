@@ -18,7 +18,6 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 
-import { cn } from "@/lib/utils";
 import { fmtLongDate, freshnessAt, type Freshness } from "@/lib/date";
 
 /** Server value first, then the reader's clock once mounted. */
@@ -34,50 +33,45 @@ interface GuideFreshnessProps {
   verifiedAt: string;
   source: { title: string; url: string };
   initial: Freshness;
-  className?: string;
 }
 
-/** The line at the top of a guide: date (or age, once stale) and the source. */
-export function GuideFreshness({ verifiedAt, source, initial, className }: GuideFreshnessProps) {
+/** Date (or age, once stale) and source, as two items of the line under a
+    guide's title. */
+export function GuideFreshness({ verifiedAt, source, initial }: GuideFreshnessProps) {
   const t = useTranslations("guidePage");
   const locale = useLocale();
   const { stale, months } = useFreshness(verifiedAt, initial);
 
   return (
-    <div className={className}>
-      <p className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[0.9375rem] text-zinc-700">
-        <span className="inline-flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className={cn("h-2 w-2 rounded-full", stale ? "bg-acc-saffron" : "bg-acc-green")}
-          />
-          {/* Stale: the age is the news, so it replaces the date (kept in the
-              tooltip). The warning lives on this one line, not in a box that
-              greeted an anxious reader with doubt before any help. */}
-          <time
-            dateTime={verifiedAt}
-            title={stale ? fmtLongDate(verifiedAt, locale) : undefined}
-            className={cn(stale && "font-semibold text-zinc-800")}
-          >
-            {stale
-              ? t("checkedAgo", { months })
-              : t("lastVerified", { date: fmtLongDate(verifiedAt, locale) })}
-          </time>
-        </span>
-        <span>
-          {stale ? t("checkSource") : t("officialSource")}:{" "}
-          <a
-            href={source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-zinc-800 underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current"
-          >
-            {source.title}
-            <ArrowUpRightIcon className="ml-0.5 inline h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </span>
-      </p>
-    </div>
+    <>
+      <span className="inline-flex items-center gap-2">
+        {/* Stale: the age is the news, so it replaces the date (kept in the
+            tooltip). The warning lives on this one line, not in a box that
+            greeted an anxious reader with doubt before any help. */}
+        {stale && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-acc-saffron" />}
+        <time
+          dateTime={verifiedAt}
+          title={stale ? fmtLongDate(verifiedAt, locale) : undefined}
+          className={stale ? "font-semibold text-zinc-800" : undefined}
+        >
+          {stale
+            ? t("checkedAgo", { months })
+            : t("lastVerified", { date: fmtLongDate(verifiedAt, locale) })}
+        </time>
+      </span>
+      <span>
+        {stale ? t("checkSource") : t("officialSource")}:{" "}
+        <a
+          href={source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-zinc-800 underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current"
+        >
+          {source.title}
+          <ArrowUpRightIcon className="ml-0.5 inline h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </span>
+    </>
   );
 }
 

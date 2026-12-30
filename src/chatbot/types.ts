@@ -280,7 +280,6 @@ export const SECTION_TO_CHATBOT: Record<string, ChatbotType> = {
   "/guides": "zellija",
   "/guides/": "zellija",
   "/category": "zellija",
-  "/community": "zellija",
   "/map": "jmila",
   "/map/": "jmila",
   "/about": "hamza",

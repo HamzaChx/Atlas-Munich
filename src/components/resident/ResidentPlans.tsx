@@ -17,11 +17,6 @@ export const stories = [
       "https://creativecommons.org/licenses/by-sa/3.0/",
     ],
     time: "2–3 hours · Library free, dinner extra",
-    landmarks: [
-      { place: "Halle E", cue: "Set out" },
-      { place: "Flaucher", cue: "River detour", optional: true },
-      { place: "El Nador", cue: "X marks dinner" },
-    ],
     chapters: [
       [
         "An afternoon that starts indoors",
@@ -51,10 +46,6 @@ export const stories = [
     image: "/illustrations/study.webp",
     alt: "",
     time: "About 2 hours · €1 Pinakothek Sunday admission",
-    landmarks: [
-      { place: "Pinakothek", cue: "Set out" },
-      { place: "NS-Doku", cue: "One more stop", optional: true },
-    ],
     chapters: [
       [
         "Give yourself one place to start",
@@ -85,10 +76,6 @@ export const stories = [
     image: "/illustrations/map.webp",
     alt: "",
     time: "About 3 hours · Film ticket and dinner",
-    landmarks: [
-      { place: "Museum Lichtspiele", cue: "Set out" },
-      { place: "La Fantasia", cue: "X marks dinner" },
-    ],
     chapters: [
       [
         "Let the screening set the evening",

@@ -3,7 +3,6 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { stories, StoryImage, StoryPractical } from "@/components/resident/ResidentPlans";
-import { TreasureTrail } from "@/components/resident/TreasureTrail";
 
 export const metadata: Metadata = {
   title: "Plans for Munich",
@@ -54,14 +53,14 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
               <p className="mt-3 max-w-2xl text-lg text-zinc-600">{story.deck}</p>
             </header>
             <StoryImage story={story} />
-            <TreasureTrail
-              id={story.id}
-              stops={story.landmarks.map((landmark, stopIndex) => {
-                const [title, text] = story.chapters[stopIndex];
-                return { ...landmark, title, text, href: story.sources[stopIndex][1] };
-              })}
-            />
-            <div className="mx-auto mt-6 max-w-[645px]">
+            <div className="mx-auto mt-6 max-w-[610px] space-y-4">
+              {story.chapters.map(([title, text]) => (
+                <section key={title}>
+                  <p className="text-lg leading-relaxed text-zinc-700">{text}</p>
+                </section>
+              ))}
+            </div>
+            <div className="mx-auto mt-6 max-w-[610px]">
               <StoryPractical story={story} />
             </div>
           </article>

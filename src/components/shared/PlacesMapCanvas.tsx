@@ -737,8 +737,10 @@ export interface PlacesMapCanvasProps {
   onClearTrip?: () => void;
   /** Real road total distance, paired with `tripLegDistanceKm`. */
   totalRoadKm?: number | null;
-  /** Offsets top overlay stacks below mobile floating badges and hides duplicate mobile legend bar. */
-  mobileSheetLayout?: boolean;
+  /** Centers the map on a specific place and opens its popup when requested from a list view. */
+  focusRequest?: { slug: string; seq: number } | null;
+  /** Hides the duplicate mobile legend bar on `< sm`. */
+  hideMobileLegend?: boolean;
   className?: string;
 }
 
@@ -776,7 +778,8 @@ export default function PlacesMapCanvas({
   onRemoveTripStop,
   onClearTrip,
   totalRoadKm = null,
-  mobileSheetLayout = false,
+  focusRequest = null,
+  hideMobileLegend = false,
   className,
 }: PlacesMapCanvasProps) {
   const t = useTranslations("places");
@@ -784,6 +787,7 @@ export default function PlacesMapCanvas({
 
   const [map, setMap] = useState<L.Map | null>(null);
   const [selected, setSelected] = useState<Place | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   /* Which place "Directions" was last tapped for, so the popup's loading and
      error states (driven by the shared trip route below) only ever apply to
@@ -857,13 +861,26 @@ export default function PlacesMapCanvas({
   }, [isFullscreen]);
 
   // Leaflet caches its container size at construction; toggling fullscreen
-  // resizes that container without firing a window resize event, so the tile
-  // grid has to be told explicitly once the new layout has painted.
+  // or flipping between List and Map views resizes or unhides that container
+  // without firing a window resize event, so tell the tile grid to repaint.
   useEffect(() => {
     if (!map) return;
     const id = requestAnimationFrame(() => map.invalidateSize());
     return () => cancelAnimationFrame(id);
   }, [map, isFullscreen]);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!map || !el) return;
+    const observer = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (rect && rect.width > 0 && rect.height > 0) {
+        map.invalidateSize();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [map]);
 
   const mapped = useMemo(
     () => places.filter((place) => typeof place.lat === "number" && typeof place.lng === "number"),
@@ -959,6 +976,19 @@ export default function PlacesMapCanvas({
     }
   }, [map, scrollZoomActive]);
 
+  // Focus a specific place requested from the mobile List view ("Show on map").
+  useEffect(() => {
+    if (!map || !focusRequest) return;
+    const target = mapped.find((place) => place.slug === focusRequest.slug);
+    if (!target) return;
+    const id = requestAnimationFrame(() => {
+      map.invalidateSize();
+      map.setView([target.lat!, target.lng!], 16, { animate: true });
+      setSelected(target);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [map, focusRequest, mapped]);
+
   // A fixed-position fullscreen overlay only escapes to the real viewport
   // when nothing between it and <body> creates a CSS containing block (a
   // transform, filter, backdrop-filter, or contain). Chat message bubbles
@@ -974,6 +1004,7 @@ export default function PlacesMapCanvas({
       )}
     >
       <div
+        ref={containerRef}
         className={cn("relative w-full", isFullscreen ? "min-h-0 flex-1" : className)}
         onClick={() => setScrollZoomActive(true)}
         onMouseLeave={() => setScrollZoomActive(false)}
@@ -1123,11 +1154,7 @@ export default function PlacesMapCanvas({
           <div
             className={cn(
               "pointer-events-none absolute left-4 z-10 flex max-h-[calc(100%-2rem)] flex-col items-start gap-3",
-              isFullscreen
-                ? "top-[max(1rem,env(safe-area-inset-top))]"
-                : mobileSheetLayout
-                  ? "top-4 max-sm:left-3 max-sm:top-[4.25rem]"
-                  : "top-4"
+              isFullscreen ? "top-[max(1rem,env(safe-area-inset-top))]" : "top-4"
             )}
           >
             {legendRows.length > 0 && (
@@ -1155,11 +1182,7 @@ export default function PlacesMapCanvas({
         <div
           className={cn(
             "absolute right-4 z-10 flex flex-col gap-1 rounded-2xl bg-card p-1 shadow-[0_8px_30px_rgb(0_0_0/0.10)]",
-            isFullscreen
-              ? "top-[max(1rem,env(safe-area-inset-top))]"
-              : mobileSheetLayout
-                ? "top-4 max-sm:right-3 max-sm:top-[4.25rem]"
-                : "top-4"
+            isFullscreen ? "top-[max(1rem,env(safe-area-inset-top))]" : "top-4"
           )}
         >
           <button
@@ -1238,7 +1261,7 @@ export default function PlacesMapCanvas({
         <div
           className={cn(
             "shrink-0 px-5 py-4 md:hidden",
-            mobileSheetLayout && !isFullscreen && "max-sm:hidden",
+            hideMobileLegend && !isFullscreen && "max-sm:hidden",
             isFullscreen && "pb-[max(1rem,env(safe-area-inset-bottom))]"
           )}
         >

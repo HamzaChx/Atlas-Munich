@@ -259,17 +259,9 @@
   --rail: #e1e7d9;
   --insert: #fbf6e8;
 }
-.sheetCap {
-  flex: none;
-}
-.sheetHandle {
+.mobileSwitch,
+.stageMobileCard {
   display: none;
-}
-.sheetPill {
-  width: 40px;
-  height: 4px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--paper) 65%, transparent);
 }
 .sign {
   position: relative;
@@ -521,93 +513,158 @@
 }
 
 @media (max-width: 860px) {
-  /* 3A on phones/tablets: edge-to-edge 3D diorama with GPU-composited multi-detent bottom sheet */
+  /* G1 on phones/tablets: zero-drag segmented flip between native-scrolling List and unobstructed 3D Town */
   .workspace {
-    position: relative;
     display: block;
-    height: clamp(560px, calc(100dvh - var(--header-h) - 8.75rem), 760px);
-    overflow: hidden;
-    overflow: clip;
+    height: auto;
+    overflow: visible;
+  }
+  .mobileSwitch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 12px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid #d5dbe6;
+    background: #eef1f5;
+  }
+  .mobileSwitch button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 760;
+    color: var(--muted);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .mobileSwitch button[aria-pressed="true"] {
+    background: var(--paper);
+    color: var(--blue);
+    box-shadow: 0 2px 8px rgb(17 36 69 / 12%);
+  }
+  .workspace[data-mobile-mode="list"] .stage {
+    display: none;
+  }
+  .workspace[data-mobile-mode="list"] .cabinet {
+    height: auto;
+    overflow: visible;
     border-radius: 18px;
   }
-  .stage {
+  .workspace[data-mobile-mode="list"] .drawer {
+    overflow: visible;
+    padding: 14px 13px 20px;
+  }
+  .workspace[data-mobile-mode="scene"] .cabinet {
+    display: none;
+  }
+  .workspace[data-mobile-mode="scene"] .stage {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: clamp(460px, calc(100dvh - var(--header-h) - 11.25rem), 680px);
     border-radius: 18px;
   }
   .stageBottom {
-    bottom: 88px;
+    display: none;
   }
-  .cabinet {
+  .stageMobileCard {
+    display: flex;
+    justify-content: center;
     position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    z-index: 12;
-    height: 88%;
-    border-radius: 22px 22px 0 0;
-    box-shadow:
-      0 -12px 32px -10px rgb(17 36 69 / 26%),
-      inset 0 0 0 4px var(--rail);
-    transform: translate3d(0, 46%, 0);
-    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-    contain: layout style;
-    overflow: hidden;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 6;
+    pointer-events: none;
   }
-  .cabinet[data-sheet="peek"] {
-    transform: translate3d(0, calc(100% - 76px), 0);
-  }
-  .cabinet[data-sheet="half"] {
-    transform: translate3d(0, 46%, 0);
-  }
-  .cabinet[data-sheet="full"] {
-    transform: translate3d(0, 0%, 0);
-  }
-  .sheetCap {
-    background: var(--frame);
-    touch-action: none;
-    user-select: none;
-    cursor: grab;
-  }
-  .sheetCap:active {
-    cursor: grabbing;
-  }
-  .sheetHandle {
+  .stageCardBox {
+    pointer-events: auto;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 10px;
     width: 100%;
-    height: 26px;
-    flex: none;
-    background: transparent;
-    touch-action: none;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--topic, #174fc5) 28%, #d5dbe6);
+    border-left: 4px solid var(--topic, #174fc5);
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 0 12px 28px -10px rgb(17 36 69 / 32%);
   }
-  .sign {
-    min-height: 44px;
-    padding: 0 24px 10px;
-    border-radius: 0;
-    background: transparent;
-  }
-  .drawer {
+  .stageCardText {
+    min-width: 0;
     flex: 1;
-    min-height: 0;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
   }
-  .cabinet[data-sheet="half"] .drawer {
-    padding-bottom: clamp(220px, 38dvh, 320px);
+  .stageCardOverline {
+    display: block;
+    color: var(--topic, #174fc5);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
-  .cabinet[data-sheet="full"] .drawer {
-    padding-bottom: 24px;
+  .stageCardText strong {
+    display: block;
+    margin-top: 1px;
+    font-size: 0.9375rem;
+    font-weight: 760;
+    line-height: 1.22;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stageCardActions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .stageCardCta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 11px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  .stageCardClose {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: #eef1f5;
+    color: var(--ink);
+  }
+  .stageHintPill {
+    pointer-events: auto;
+    padding: 8px 14px;
+    border: 1px solid #34453726;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    box-shadow: 0 6px 18px -8px rgb(17 36 69 / 24%);
   }
 }
 @media (max-width: 650px) {
   .workspace,
-  .stage {
-    border-radius: 14px;
-  }
+  .stage,
   .cabinet {
-    border-radius: 20px 20px 0 0;
+    border-radius: 16px;
   }
   .stageTop,
   .stageBottom {

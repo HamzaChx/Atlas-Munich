@@ -4,7 +4,9 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { track } from "@vercel/analytics";
 import {
+  ArrowRight,
   ArrowUpRight,
+  Box,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
@@ -13,6 +15,7 @@ import {
   MessageSquareText,
   Route,
   Signpost,
+  X,
 } from "lucide-react";
 
 import { GuideFreshness } from "@/components/shared/GuideFreshness";
@@ -194,20 +197,8 @@ export function Neighborhood({
   const [route, setRoute] = useState(false);
   const [stopIndex, setStopIndex] = useState<number | null>(null);
   const [hoverIndex, setHoverIndex] = useState<number>();
-  const [sheetState, setSheetState] = useState<"peek" | "half" | "full">("half");
-  const cabinetRef = useRef<HTMLElement>(null);
-  const sheetDrag = useRef<{
-    pointerId: number;
-    startY: number;
-    startOffset: number;
-    lastY: number;
-    lastTime: number;
-    velocityY: number;
-    offsets: { full: number; half: number; peek: number };
-    currentOffset: number;
-    moved: boolean;
-  } | null>(null);
-  const suppressSheetClickUntil = useRef(0);
+  // G1 on phones: clean 1-tap segmented flip between native-scrolling List and full-height 3D Town.
+  const [mobileMode, setMobileMode] = useState<"list" | "scene">("list");
   const drawer = useRef<HTMLDivElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
   const focusDrawer = useRef<"drawer" | "checklist" | false>(false);
@@ -351,7 +342,6 @@ export function Neighborhood({
   function openBuilding(index: number, fromScene: boolean) {
     const entry = districts[index];
     if (!entry?.stations.length) return;
-    if (sheetState === "peek") setSheetState("half");
     const first = route ? plan.findIndex((point) => point.building.key === entry.key) : -1;
     if (first >= 0) {
       showStop(first);
@@ -361,114 +351,11 @@ export function Neighborhood({
     choose({ topic: entry.key, guide: null }, fromScene ? "scene" : "drawer");
   }
 
-  function openStation(index: number) {
+  function openStation(index: number, fromScene = false) {
     const entry = district?.stations[index];
     if (!entry) return;
-    if (sheetState === "peek") setSheetState("half");
     const slug = entry.guides.length === 1 ? entry.guides[0].slug : entry.id;
-    choose({ topic: district.key, guide: slug });
-  }
-
-  function cycleSheet() {
-    setSheetState((current) =>
-      current === "peek" ? "half" : current === "half" ? "full" : "peek"
-    );
-  }
-
-  function startSheetDrag(event: React.PointerEvent<HTMLDivElement>) {
-    if (!event.isPrimary || event.button !== 0) return;
-    if (!window.matchMedia("(max-width: 860px)").matches) return;
-    const cabinet = cabinetRef.current;
-    if (!cabinet) return;
-    const height = cabinet.offsetHeight;
-    if (height <= 0) return;
-    const offsets = {
-      full: 0,
-      half: Math.round(height * 0.46),
-      peek: Math.max(0, height - 76),
-    };
-    const startOffset = offsets[sheetState];
-    event.currentTarget.setPointerCapture(event.pointerId);
-    cabinet.style.transition = "none";
-    cabinet.style.transform = `translate3d(0, ${startOffset}px, 0)`;
-    sheetDrag.current = {
-      pointerId: event.pointerId,
-      startY: event.clientY,
-      startOffset,
-      lastY: event.clientY,
-      lastTime: performance.now(),
-      velocityY: 0,
-      offsets,
-      currentOffset: startOffset,
-      moved: false,
-    };
-  }
-
-  function moveSheetDrag(event: React.PointerEvent<HTMLDivElement>) {
-    const drag = sheetDrag.current;
-    const cabinet = cabinetRef.current;
-    if (!drag || !cabinet || event.pointerId !== drag.pointerId) return;
-    const now = performance.now();
-    const dt = now - drag.lastTime;
-    if (dt > 0) {
-      drag.velocityY = (event.clientY - drag.lastY) / dt;
-      drag.lastY = event.clientY;
-      drag.lastTime = now;
-    }
-    const deltaY = event.clientY - drag.startY;
-    if (Math.abs(deltaY) > 6) drag.moved = true;
-    const nextOffset = Math.max(0, Math.min(drag.offsets.peek, drag.startOffset + deltaY));
-    drag.currentOffset = nextOffset;
-    cabinet.style.transform = `translate3d(0, ${nextOffset}px, 0)`;
-  }
-
-  function endSheetDrag(event: React.PointerEvent<HTMLDivElement>, cancelled = false) {
-    const drag = sheetDrag.current;
-    const cabinet = cabinetRef.current;
-    if (!drag || !cabinet || event.pointerId !== drag.pointerId) return;
-    sheetDrag.current = null;
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-    cabinet.style.transition = "";
-    cabinet.style.transform = "";
-    suppressSheetClickUntil.current = performance.now() + 380;
-
-    if (cancelled) return;
-    if (!drag.moved) {
-      cycleSheet();
-      return;
-    }
-
-    const { full, half, peek } = drag.offsets;
-    const vy = drag.velocityY;
-    let next: "peek" | "half" | "full" = sheetState;
-    if (vy < -0.35) {
-      next =
-        vy < -1.1 || drag.currentOffset < half * 0.85
-          ? "full"
-          : sheetState === "peek"
-            ? "half"
-            : "full";
-    } else if (vy > 0.35) {
-      next =
-        vy > 1.1 || drag.currentOffset > (half + peek) * 0.5
-          ? "peek"
-          : sheetState === "full"
-            ? "half"
-            : "peek";
-    } else {
-      const projected = drag.currentOffset + vy * 120;
-      const candidates: Array<["full" | "half" | "peek", number]> = [
-        ["full", full],
-        ["half", half],
-        ["peek", peek],
-      ];
-      next = candidates.reduce((best, item) =>
-        Math.abs(projected - item[1]) < Math.abs(projected - best[1]) ? item : best
-      )[0];
-    }
-    setSheetState(next);
+    choose({ topic: district.key, guide: slug }, fromScene ? "scene" : "drawer");
   }
 
   useEffect(() => {
@@ -568,8 +455,122 @@ export function Neighborhood({
     );
   };
 
+  const mobileStageCard = (
+    <div className={styles.stageMobileCard} style={palette(district)}>
+      {guide && station && district ? (
+        <div className={styles.stageCardBox}>
+          <div className={styles.stageCardText}>
+            <span className={styles.stageCardOverline}>{objectName(station.id)}</span>
+            <strong>{guide.title}</strong>
+          </div>
+          <div className={styles.stageCardActions}>
+            <button
+              type="button"
+              className={styles.stageCardCta}
+              onClick={() => setMobileMode("list")}
+            >
+              {tm("viewDetails")} <ArrowRight aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className={styles.stageCardClose}
+              aria-label={t("backTown")}
+              onClick={() => choose({ topic: district.key, guide: null }, "stay")}
+            >
+              <X aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      ) : groupedStation && district ? (
+        <div className={styles.stageCardBox}>
+          <div className={styles.stageCardText}>
+            <span className={styles.stageCardOverline}>{objectName(groupedStation.id)}</span>
+            <strong>{objectLabel(groupedStation.id, groupedStation.guides[0].title)}</strong>
+          </div>
+          <div className={styles.stageCardActions}>
+            <button
+              type="button"
+              className={styles.stageCardCta}
+              onClick={() => setMobileMode("list")}
+            >
+              {guidesCopy("guides", { count: groupedStation.guides.length })}{" "}
+              <ArrowRight aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className={styles.stageCardClose}
+              aria-label={t("backTown")}
+              onClick={() => choose({ topic: district.key, guide: null }, "stay")}
+            >
+              <X aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      ) : stop && district && stopIndex !== null ? (
+        <div className={styles.stageCardBox}>
+          <div className={styles.stageCardText}>
+            <span className={styles.stageCardOverline}>
+              {t("stop", {
+                current: stopIndex + 1,
+                total: plan.length,
+                building: buildingName(district),
+              })}
+            </span>
+            <strong>{t(`stops.${stop.id}.title`)}</strong>
+          </div>
+          <button
+            type="button"
+            className={styles.stageCardCta}
+            onClick={() => setMobileMode("list")}
+          >
+            {tm("viewDetails")} <ArrowRight aria-hidden="true" />
+          </button>
+        </div>
+      ) : district ? (
+        <div className={styles.stageCardBox}>
+          <div className={styles.stageCardText}>
+            <span className={styles.stageCardOverline}>{buildingName(district)}</span>
+            <strong>
+              {category(`${district.key}.title`)} ·{" "}
+              {guidesCopy("guides", { count: district.stations.length })}
+            </strong>
+          </div>
+          <button
+            type="button"
+            className={styles.stageCardCta}
+            onClick={() => setMobileMode("list")}
+          >
+            {tm("openList")} <ArrowRight aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+        <div className={styles.stageHintPill}>{tm("tapBuildingHint")}</div>
+      )}
+    </div>
+  );
+
   return (
-    <div ref={workspace} className={styles.workspace}>
+    <div ref={workspace} className={styles.workspace} data-mobile-mode={mobileMode}>
+      {/* G1 on phones: crisp segmented toggle flipping between native-scrolling List and 3D Town */}
+      <div className={styles.mobileSwitch} role="group" aria-label={t("viewLabel")}>
+        <button
+          type="button"
+          aria-pressed={mobileMode === "list"}
+          onClick={() => setMobileMode("list")}
+        >
+          <List aria-hidden="true" />
+          {tm("browseList")}
+        </button>
+        <button
+          type="button"
+          aria-pressed={mobileMode === "scene"}
+          onClick={() => setMobileMode("scene")}
+        >
+          <Box aria-hidden="true" />
+          {tm("town3d")}
+        </button>
+      </div>
+
       <Stage
         districts={districts}
         active={districtIndex < 0 ? null : districtIndex}
@@ -579,43 +580,21 @@ export function Neighborhood({
         hint={district ? t(`buildings.${district.theme}.hint`) : ""}
         pins={pins}
         route={route}
-        onSelect={(index) => (district ? openStation(index) : openBuilding(index, true))}
+        onSelect={(index) => (district ? openStation(index, true) : openBuilding(index, true))}
         onHover={setHoverIndex}
         onTown={() => showTown("stay")}
         onUnavailable={onUnavailable}
+        mobileFooter={mobileStageCard}
       />
       <aside
-        ref={cabinetRef}
         className={styles.cabinet}
         style={palette(district)}
         data-theme={district?.theme ?? "street"}
-        data-sheet={sheetState}
         aria-label={t("directory")}
       >
-        <div
-          className={styles.sheetCap}
-          onPointerDown={startSheetDrag}
-          onPointerMove={moveSheetDrag}
-          onPointerUp={(event) => endSheetDrag(event, false)}
-          onPointerCancel={(event) => endSheetDrag(event, true)}
-        >
-          <button
-            type="button"
-            className={styles.sheetHandle}
-            aria-label={sheetState === "full" ? tm("sheetCollapse") : tm("sheetExpand")}
-            onClick={() => {
-              if (performance.now() < suppressSheetClickUntil.current) return;
-              cycleSheet();
-            }}
-          >
-            <span className={styles.sheetPill} aria-hidden="true" />
-          </button>
-          <div className={styles.sign}>
-            <Signpost aria-hidden="true" />
-            {district
-              ? t(`buildings.${district.theme}.station`)
-              : t(route ? "arrival" : "directory")}
-          </div>
+        <div className={styles.sign}>
+          <Signpost aria-hidden="true" />
+          {district ? t(`buildings.${district.theme}.station`) : t(route ? "arrival" : "directory")}
         </div>
         <div className={styles.toolbar}>{toolbar}</div>
         <div className={styles.drawer} ref={drawer}>

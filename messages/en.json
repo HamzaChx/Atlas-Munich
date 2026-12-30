@@ -342,94 +342,148 @@
     "viewLabel": "Choose a guide view",
     "buildingLabel": "{topic} · {building}",
     "routeBuildingLabel": "{topic} · {building} · Stops {stops}",
-    "guideItems": "Guide objects",
+    "guideItems": "Guide scenes",
     "buildings": {
       "flat": {
         "name": "The Shared Flat",
-        "station": "Entryway noticeboard",
-        "hint": "Check the notice by the keys",
+        "station": "Inside the shared flat",
+        "hint": "Choose a scene in the flat",
         "collection": "House notes"
       },
       "civic": {
         "name": "The Town Hall",
-        "station": "Records wall",
-        "hint": "Choose a records bay",
+        "station": "Town Hall counters",
+        "hint": "Choose a counter or scene",
         "collection": "Public records"
       },
       "clinic": {
         "name": "The Health Centre",
-        "station": "Waiting-room leaflets",
-        "hint": "Pick a leaflet from the rack",
+        "station": "Waiting room",
+        "hint": "Select the waiting-room scene",
         "collection": "Patient information"
       },
       "lecture": {
         "name": "The University",
-        "station": "Semester planner",
-        "hint": "Open the chalkboard planner",
+        "station": "Lecture hall",
+        "hint": "Choose a campus scene",
         "collection": "Student handbook"
       },
       "loft": {
         "name": "The Job Centre",
-        "station": "Workshop directory",
-        "hint": "Choose an item in the workshop",
+        "station": "Career workshop",
+        "hint": "Choose a station in the workshop",
         "collection": "Career resources"
       },
       "market": {
         "name": "The Corner Shop",
-        "station": "Market wayfinding",
-        "hint": "Try the letterbox or ticket machine",
+        "station": "Market stalls",
+        "hint": "Choose a stall or kiosk",
         "collection": "Pocket guides"
       }
     },
     "objects": {
-      "find-apartment-munich": {
-        "label": "Finding a flat",
-        "name": "Rental notice"
+      "find-a-room": {
+        "label": "Find a room",
+        "name": "Couch & city map"
+      },
+      "rental-application": {
+        "label": "Rental application",
+        "name": "Application table"
+      },
+      "rental-viewing-and-scams": {
+        "label": "Viewings & scams",
+        "name": "Entryway noticeboard"
+      },
+      "rental-contract": {
+        "label": "Contract & keys",
+        "name": "Kitchen table & keys"
       },
       "first-30-days-munich": {
         "label": "First 30 days",
-        "name": "Welcome envelope"
+        "name": "Suitcase & arrival board"
       },
-      "anmeldung-city-registration": {
-        "label": "Anmeldung",
-        "name": "Registration forms"
+      "anmeldung-registration": {
+        "label": "Address registration",
+        "name": "Registration counter"
       },
-      "residence-permit-students": {
+      "registration-documents-and-tax-id": {
+        "label": "Certificates & tax ID",
+        "name": "Mail slots & tax letter"
+      },
+      "student-permit-application": {
         "label": "Residence permit",
-        "name": "Permit booklet"
+        "name": "Permit counter & card"
+      },
+      "permit-travel-and-next": {
+        "label": "Travel & next steps",
+        "name": "Departure gate & slip"
       },
       "change-or-leave-studies": {
         "label": "Changing studies",
-        "name": "Records binders"
+        "name": "Advisory desk"
       },
       "student-health-insurance": {
-        "label": "Health insurance",
-        "name": "Patient leaflet"
+        "label": "Health & doctors",
+        "name": "Waiting room & doctor call"
       },
-      "student-life-munich": {
-        "label": "Student life",
-        "name": "Chalkboard planner"
+      "university-enrollment": {
+        "label": "Enrolment",
+        "name": "Enrolment desk & ID"
       },
-      "find-werkstudent-job": {
+      "university-courses-and-exams": {
+        "label": "Courses & exams",
+        "name": "Chalkboard & lecture"
+      },
+      "student-deutschlandticket": {
+        "label": "Student transit pass",
+        "name": "Transit pass terminal"
+      },
+      "university-campus-services": {
+        "label": "Campus & study",
+        "name": "Study table & canteen tray"
+      },
+      "werkstudent-application": {
         "label": "Student jobs",
-        "name": "Jobs board"
+        "name": "Jobs wire board & CV"
+      },
+      "student-work-rules": {
+        "label": "Work hour rules",
+        "name": "Time clock & cards"
+      },
+      "pay-and-taxes": {
+        "label": "Pay & taxes",
+        "name": "Tax desk & filing cabinet"
       },
       "stay-after-graduation": {
         "label": "After graduation",
-        "name": "Portfolio case"
-      },
-      "first-tax-return": {
-        "label": "Tax return",
-        "name": "Filing cabinet"
+        "name": "Graduate & briefcase"
       },
       "letters-contracts-scams": {
         "label": "Letters & contracts",
-        "name": "Letterbox"
+        "name": "Postbox & official mail"
       },
-      "essential-apps-munich": {
-        "label": "Essential apps",
+      "public-transport-apps": {
+        "label": "Public transport",
         "name": "Ticket machine"
+      },
+      "daily-life-apps": {
+        "label": "Daily life & food",
+        "name": "Market produce stall"
+      },
+      "mobile-and-communication": {
+        "label": "SIM & mobile",
+        "name": "SIM & ID kiosk"
+      },
+      "banking-and-transfers": {
+        "label": "Banking & transfers",
+        "name": "Bank terminal & card"
       }
+    },
+    "groups": {
+      "anmeldung-registration": "Standard address registration and what to do if your landlord or schedule complicates it.",
+      "student-permit-application": "Applying for your first student residence permit or renewing an existing card.",
+      "permit-travel-and-next": "Travelling while your application is pending and planning your next permit step.",
+      "pay-and-taxes": "Understanding your payslip deductions and filing your first student tax return."
     },
     "stops": {
       "housing": {

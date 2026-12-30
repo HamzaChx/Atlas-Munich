@@ -740,9 +740,148 @@ function couch(g, x, z, width, color) {
   }
 }
 
-function guideObject(layer, slug, x, y, z, pinHeight) {
+function chair(g, x, z, rotY = 0, color = "#8b694d") {
+  const seat = groupAt(g, x, 0, z);
+  seat.rotation.y = rotY;
+  box(seat, color, 0, 0.46, 0, 0.48, 0.075, 0.46);
+  box(seat, color, 0, 0.72, -0.2, 0.48, 0.46, 0.075).rotation.x = -0.1;
+  for (const dx of [-0.19, 0.19]) {
+    for (const dz of [-0.18, 0.18]) box(seat, "#6d503c", dx, 0.23, dz, 0.055, 0.45, 0.055);
+  }
+}
+
+function laptop(g, x, y, z, rotY = 0, screenColor = "#8fb8ac") {
+  const computer = groupAt(g, x, y, z);
+  computer.rotation.y = rotY;
+  box(computer, "#404f4c", 0, 0.018, 0.02, 0.44, 0.032, 0.31);
+  box(computer, "#667470", 0, 0.036, 0.03, 0.34, 0.008, 0.18);
+  const lid = box(computer, "#404f4c", 0, 0.16, -0.135, 0.44, 0.29, 0.028);
+  lid.rotation.x = -0.18;
+  const screen = box(computer, screenColor, 0, 0.16, -0.118, 0.38, 0.23, 0.012);
+  screen.rotation.x = -0.18;
+}
+
+function suitcase(g, x, y, z, rotY = 0, color = "#b68360") {
+  const bag = groupAt(g, x, y, z);
+  bag.rotation.y = rotY;
+  box(bag, color, 0, 0.42, 0, 0.54, 0.64, 0.28);
+  box(bag, "#8c5c42", 0, 0.42, 0, 0.56, 0.075, 0.3);
+  box(bag, cream, 0.1, 0.52, 0.152, 0.17, 0.12, 0.018);
+  rod(bag, "#404f4c", [-0.1, 0.74, -0.05], [-0.1, 1.08, -0.05], 0.019);
+  rod(bag, "#404f4c", [0.1, 0.74, -0.05], [0.1, 1.08, -0.05], 0.019);
+  box(bag, dark, 0, 1.09, -0.05, 0.26, 0.05, 0.05);
+  for (const dx of [-0.18, 0.18]) piece(bag, cylinder, dark, dx, 0.06, 0, 0.055, 0.065, 0.055);
+}
+
+function figure(parent, opts) {
+  const {
+    x = 0,
+    y = 0,
+    z = 0,
+    rotY = 0,
+    shirt = "#b06d52",
+    pants = "#445058",
+    skin = "#b9855f",
+    hair = "#3e3129",
+    pose = "stand",
+    seatY = 0.49,
+    backpack = false,
+    scarf = null,
+    hijab = null,
+    labCoat = false,
+    gradCap = false,
+  } = opts;
+
+  const root = groupAt(parent, x, y, z);
+  root.rotation.y = rotY;
+  const seated = pose === "sit" || pose === "phone";
+  const hipY = seated ? seatY : 0.68;
+
+  if (seated) {
+    const kneeZ = 0.34;
+    const shinH = Math.max(0.18, seatY - 0.1);
+    for (const side of [-1, 1]) {
+      const dx = side * 0.115;
+      box(root, pants, dx, seatY + 0.02, 0.17, 0.135, 0.13, 0.36);
+      box(root, pants, dx, 0.09 + shinH / 2, kneeZ, 0.125, shinH, 0.13);
+      box(root, dark, dx, 0.075, kneeZ + 0.06, 0.14, 0.11, 0.23);
+    }
+  } else {
+    const stride = pose === "walk" ? 0.14 : 0.035;
+    for (const side of [-1, 1]) {
+      const dx = side * 0.11;
+      const dz = side * stride;
+      rod(root, pants, [dx, 0.11, dz], [dx, hipY, 0], 0.064);
+      box(root, dark, dx, 0.08, dz + 0.055, 0.14, 0.11, 0.24);
+    }
+  }
+
+  const upper = groupAt(root, 0, hipY, 0);
+  const bodyColor = labCoat ? "#f2efe4" : shirt;
+  box(upper, bodyColor, 0, 0.28, 0, 0.35, 0.52, 0.23);
+  if (labCoat) {
+    box(upper, shirt, 0, 0.33, 0.12, 0.11, 0.38, 0.025);
+    box(upper, "#f2efe4", 0, -0.05, -0.02, 0.36, 0.22, 0.24);
+  }
+  if (scarf) {
+    box(upper, scarf, 0, 0.54, 0.015, 0.38, 0.11, 0.27);
+    box(upper, scarf, 0.1, 0.4, 0.14, 0.11, 0.26, 0.05);
+  }
+  if (backpack) {
+    box(upper, "#bd9265", 0, 0.3, -0.17, 0.29, 0.38, 0.14);
+    box(upper, "#966b4c", 0, 0.37, -0.245, 0.2, 0.14, 0.035);
+  }
+
+  const head = groupAt(upper, 0, 0.69, 0);
+  piece(head, ball, skin, 0, 0, 0, 0.15, 0.168, 0.15);
+  if (hijab) {
+    piece(head, ball, hijab, 0, 0.032, -0.026, 0.172, 0.18, 0.17);
+    box(head, hijab, 0, -0.12, -0.018, 0.28, 0.13, 0.22);
+  } else {
+    piece(head, ball, hair, 0, 0.064, -0.025, 0.158, 0.125, 0.155);
+  }
+  if (gradCap) {
+    box(head, dark, 0, 0.17, 0, 0.34, 0.04, 0.34, 0.32);
+    piece(head, cylinder, dark, 0, 0.125, 0, 0.115, 0.08, 0.115);
+    rod(head, "#d4ad67", [0.14, 0.17, 0.11], [0.2, 0.04, 0.16], 0.018);
+  }
+
+  const armCol = labCoat ? "#f2efe4" : shirt;
+  const rArm = groupAt(upper, 0.21, 0.47, 0);
+  const lArm = groupAt(upper, -0.21, 0.47, 0);
+
+  if (pose === "phone") {
+    rod(rArm, armCol, [0, 0, 0], [0.1, -0.1, 0.13], 0.05);
+    rod(rArm, armCol, [0.1, -0.1, 0.13], [-0.02, 0.18, 0.13], 0.047);
+    box(rArm, dark, -0.04, 0.22, 0.15, 0.055, 0.155, 0.09);
+    rod(lArm, armCol, [0, 0, 0], [-0.03, -0.19, 0.25], 0.048);
+  } else if (pose === "handover") {
+    rod(rArm, armCol, [0, 0, 0], [0.02, -0.14, 0.33], 0.048);
+    rod(lArm, armCol, [0, 0, 0], [-0.02, -0.17, 0.27], 0.048);
+  } else if (pose === "point") {
+    rod(rArm, armCol, [0, 0, 0], [0.16, 0.22, 0.27], 0.048);
+    rod(lArm, armCol, [0, 0, 0], [-0.05, -0.28, 0.08], 0.048);
+  } else if (pose === "readLetter") {
+    rod(rArm, armCol, [0, 0, 0], [-0.04, -0.11, 0.3], 0.048);
+    rod(lArm, armCol, [0, 0, 0], [0.04, -0.11, 0.3], 0.048);
+  } else if (pose === "celebrate") {
+    rod(rArm, armCol, [0, 0, 0], [0.13, 0.31, 0.12], 0.048);
+    rod(lArm, armCol, [0, 0, 0], [-0.06, -0.14, 0.26], 0.048);
+  } else if (pose === "sit") {
+    rod(rArm, armCol, [0, 0, 0], [-0.02, -0.19, 0.29], 0.048);
+    rod(lArm, armCol, [0, 0, 0], [0.02, -0.19, 0.29], 0.048);
+  } else {
+    const swing = pose === "walk" ? 0.13 : 0.05;
+    rod(rArm, armCol, [0, 0, 0], [0.06, -0.3, -swing], 0.048);
+    rod(lArm, armCol, [0, 0, 0], [-0.06, -0.3, swing], 0.048);
+  }
+
+  return root;
+}
+
+function guideObject(layer, id, x, y, z, pinHeight) {
   const object = groupAt(layer, x, y, z);
-  layer.userData.guides.set(slug, { object, anchor: new T.Vector3(x, pinHeight, z) });
+  layer.userData.guides.set(id, { object, anchor: new T.Vector3(x, pinHeight, z) });
   return object;
 }
 
@@ -753,79 +892,178 @@ function printedLines(g, x, y, z, width, count, color = "#8b978a") {
 }
 
 function flatRoom(g, targets) {
-  floor(g, -0.5, 0, 8.8, 6.9, "#ad7a5e", "#d9ab84");
-  floor(g, 3.1, -1.65, 3.25, 3.6, "#ad7a5e", "#dac2a0");
-  tileFloor(g, 3.1, -1.65, 3.25, 3.6, 0.35, ["#e9d8b8", "#aeaaa0"]);
-  for (let i = 0; i < 28; i++)
-    box(g, i % 2 ? "#dfb28c" : "#d4a47f", -4.74 + i * 0.223, 0.064, 0, 0.208, 0.015, 6.87);
-  box(g, "#f1d9b5", -0.57, 1.15, -3.4, 8.7, 2.3, 0.23);
-  box(g, "#e5b69a", -4.86, 1.15, -0.92, 0.22, 2.3, 4.97);
-  box(g, "#e2b199", 1.38, 0.86, -2.12, 0.2, 1.71, 2.4);
-  box(g, cream, 1.38, 1.76, -2.12, 0.3, 0.1, 2.43);
-  windowAt(g, -2.79, 1.7, -3.259, 1.47, 1.02, 0, "#7b9276");
-  windowAt(g, 3.32, 1.73, -3.259, 1.36, 0.89);
-  couch(g, -2.61, -2.4, 2.85, "#5b826d");
-  bookshelf(g, 0.1, -3.02, "#65917e");
-  box(g, "#a65f4d", -2.19, 0.091, 0.21, 3.44, 0.028, 2.5);
-  for (let i = 0; i < 8; i++) box(g, "#e3b477", -3.55 + i * 0.38, 0.11, 0.21, 0.052, 0.008, 2.32);
-  piece(g, cylinder, wood, -2.32, 0.41, 0.12, 0.78, 0.12, 0.57);
-  for (const x of [-2.64, -1.99]) box(g, wood, x, 0.21, 0.12, 0.07, 0.37, 0.48);
-  for (const x of [2.05, 2.87, 3.69, 4.26]) {
-    box(g, "#748b71", x, 0.46, -2.87, 0.77, 0.83, 0.92);
-    box(g, cream, x, 0.91, -2.87, 0.83, 0.119, 1.01);
-    box(g, wood, x, 0.61, -2.38, 0.19, 0.043, 0.052);
+  floor(g, 0, 0, 11.4, 7.8, "#ad7a5e", "#d9ab84");
+  tileFloor(g, 3.6, -1.8, 4.0, 4.0, 0.42, ["#e9d8b8", "#b9b4a7"]);
+  for (let i = 0; i < 31; i++)
+    box(g, i % 2 ? "#dfb28c" : "#d4a47f", -5.52 + i * 0.228, 0.064, 0, 0.212, 0.015, 7.75);
+  for (let i = 0; i < 18; i++)
+    box(g, i % 2 ? "#dfb28c" : "#d4a47f", 1.66 + i * 0.228, 0.064, 2.05, 0.212, 0.015, 3.62);
+  box(g, "#f1d9b5", 0, 1.25, -3.82, 11.4, 2.5, 0.23);
+  box(g, "#e5b69a", -5.6, 1.25, -1.05, 0.22, 2.5, 5.5);
+  box(g, "#e2b199", 1.55, 0.9, -2.35, 0.2, 1.8, 2.75);
+  box(g, cream, 1.55, 1.84, -2.35, 0.3, 0.1, 2.8);
+  windowAt(g, -3.15, 1.78, -3.68, 1.55, 1.04, 0, "#7b9276");
+  windowAt(g, 3.65, 1.78, -3.68, 1.45, 0.94);
+  bookshelf(g, 0.12, -3.42, "#65917e");
+  box(g, "#a65f4d", -2.95, 0.091, -0.25, 3.85, 0.026, 2.95);
+  for (let i = 0; i < 9; i++) box(g, "#e3b477", -4.55 + i * 0.4, 0.109, -0.25, 0.052, 0.008, 2.75);
+  for (const x of [2.25, 3.15, 4.05, 4.95]) {
+    box(g, "#748b71", x, 0.46, -3.26, 0.84, 0.83, 0.92);
+    box(g, cream, x, 0.91, -3.26, 0.89, 0.115, 1.0);
+    box(g, wood, x, 0.61, -2.77, 0.19, 0.043, 0.052);
   }
-  box(g, "#697d76", 2.88, 0.979, -2.81, 0.48, 0.016, 0.49);
-  rod(g, "#789186", [3.15, 0.97, -3.15], [3.15, 1.25, -3.15], 0.033);
-  rod(g, "#789186", [3.15, 1.25, -3.15], [2.91, 1.25, -3.05], 0.028);
-  herbPot(g, -4.16, -2.8);
-  // Entryway rail with a pinned rental notice and the apartment keys.
-  const entry = guideObject(targets, "find-apartment-munich", 1.45, 0, -0.29, 2.46);
-  box(entry, "#d5a284", 0, 0.1, 0.025, 1.89, 0.15, 0.52);
-  box(entry, "#e1b599", 0, 0.98, 0.02, 1.7, 1.92, 0.2);
-  box(entry, cream, 0, 1.95, 0.025, 1.79, 0.11, 0.29);
-  box(entry, "#94694e", -0.12, 1.38, 0.157, 1.26, 0.92, 0.1);
-  box(entry, "#b6916e", -0.12, 1.39, 0.214, 1.15, 0.81, 0.025);
-  box(entry, "#fff3d4", -0.27, 1.41, 0.239, 0.51, 0.66, 0.024).rotation.z = 0.11;
-  box(entry, "#a96853", -0.3, 1.62, 0.257, 0.31, 0.105, 0.013);
-  printedLines(entry, -0.28, 1.46, 0.257, 0.32, 3);
-  piece(entry, ball, "#9d6352", -0.29, 1.71, 0.268, 0.046, 0.046, 0.027);
-  const keys = groupAt(entry, 0.31, 1.47, 0.258);
-  piece(keys, new T.TorusGeometry(0.083, 0.017, 8, 18), "#b28b49", 0, 0, 0);
-  box(keys, "#c49b58", -0.025, -0.145, 0, 0.053, 0.21, 0.033).rotation.z = -0.21;
-  box(keys, "#c49b58", 0.006, -0.234, 0, 0.091, 0.037, 0.033);
-  box(entry, "#855b44", 0, 0.28, 0.152, 1.54, 0.24, 0.092);
+  box(g, "#697d76", 3.16, 0.979, -3.2, 0.48, 0.016, 0.49);
+  rod(g, "#789186", [3.43, 0.97, -3.52], [3.43, 1.26, -3.52], 0.033);
+  rod(g, "#789186", [3.43, 1.26, -3.52], [3.18, 1.26, -3.42], 0.028);
+  herbPot(g, -4.92, -3.15);
+
+  // 1. Late-night room search on the couch with a laptop and pinned city map.
+  const hunt = guideObject(targets, "find-a-room", -3.15, 0, -0.85, 2.6);
+  couch(hunt, 0, -1.65, 2.85, "#5b826d");
+  figure(hunt, {
+    x: -0.22,
+    z: -1.42,
+    rotY: 0.12,
+    shirt: "#b06d52",
+    pose: "sit",
+    seatY: 0.62,
+    skin: "#c99772",
+  });
+  box(hunt, wood, 0, 0.42, 0.52, 1.72, 0.11, 1.14);
+  for (const dx of [-0.66, 0.66]) box(hunt, "#7c523c", dx, 0.21, 0.52, 0.1, 0.4, 0.9);
+  laptop(hunt, -0.36, 0.48, 0.42, 0.16, "#8fb8ac");
+  box(hunt, "#f5ead0", 0.36, 0.486, 0.56, 0.82, 0.025, 0.72);
+  box(hunt, "#78a5a1", 0.36, 0.504, 0.56, 0.74, 0.014, 0.12, 0.18);
+  for (const [px, pz, col] of [
+    [0.14, 0.38, "#a85d55"],
+    [0.42, 0.72, "#d4ad67"],
+    [0.62, 0.42, "#5b826d"],
+  ]) {
+    piece(hunt, cylinder, "#404f4c", px, 0.57, pz, 0.018, 0.14, 0.018);
+    piece(hunt, ball, col, px, 0.66, pz, 0.056, 0.056, 0.056);
+  }
+  piece(hunt, cylinder, cream, -0.68, 0.55, 0.82, 0.06, 0.12, 0.06);
+
+  // 2. Flatshare viewing & application folder handover across a small table.
+  const apply = guideObject(targets, "rental-application", -0.65, 0, 2.25, 2.45);
+  box(apply, "#c8956a", 0, 0.7, 0, 1.16, 0.09, 0.82);
+  for (const dx of [-0.46, 0.46]) {
+    for (const dz of [-0.3, 0.3]) box(apply, "#7c523c", dx, 0.35, dz, 0.07, 0.7, 0.07);
+  }
+  figure(apply, {
+    x: -0.9,
+    z: 0.1,
+    rotY: Math.PI / 2 - 0.12,
+    shirt: "#5d7287",
+    pose: "handover",
+    backpack: true,
+    skin: "#b9855f",
+  });
+  figure(apply, {
+    x: 0.88,
+    z: -0.05,
+    rotY: -Math.PI / 2 + 0.12,
+    shirt: "#d0a754",
+    pose: "handover",
+    skin: "#c99772",
+    hair: "#544033",
+  });
+  box(apply, "#a65f4d", -0.1, 0.775, 0.06, 0.5, 0.065, 0.38, 0.14);
+  box(apply, "#dae5c9", 0.2, 0.77, -0.06, 0.38, 0.032, 0.46, -0.12);
+  box(apply, "#5b826d", 0.2, 0.794, -0.04, 0.14, 0.016, 0.14);
+
+  // 3. Entryway corkboard with warning checklist and a newcomer checking a clipboard.
+  const viewing = guideObject(targets, "rental-viewing-and-scams", 1.65, 0, -0.25, 2.75);
+  box(viewing, "#d5a284", -0.1, 0.1, 0.02, 1.85, 0.15, 0.5);
+  box(viewing, "#e1b599", -0.1, 1.0, 0.02, 1.7, 1.94, 0.2);
+  box(viewing, cream, -0.1, 1.98, 0.02, 1.78, 0.11, 0.28);
+  box(viewing, "#94694e", -0.12, 1.4, 0.155, 1.28, 0.92, 0.09);
+  box(viewing, "#b6916e", -0.12, 1.41, 0.21, 1.16, 0.8, 0.025);
+  box(viewing, "#fff3d4", -0.34, 1.43, 0.236, 0.48, 0.62, 0.024).rotation.z = 0.08;
+  box(viewing, "#5b826d", -0.36, 1.62, 0.254, 0.3, 0.09, 0.013);
+  printedLines(viewing, -0.35, 1.47, 0.254, 0.3, 3);
+  box(viewing, "#f3ded1", 0.22, 1.38, 0.236, 0.44, 0.52, 0.024).rotation.z = -0.07;
+  box(viewing, "#a85d55", 0.22, 1.54, 0.254, 0.28, 0.11, 0.013);
+  box(viewing, "#a85d55", 0.22, 1.36, 0.254, 0.055, 0.17, 0.013);
+  piece(viewing, ball, "#a85d55", 0.22, 1.22, 0.254, 0.032, 0.032, 0.016);
+  figure(viewing, {
+    x: 0.72,
+    z: 0.68,
+    rotY: -0.78,
+    shirt: "#69759b",
+    pose: "readLetter",
+    hijab: "#d8bc85",
+    skin: "#c99772",
+  });
+  box(viewing, "#8f654b", 0.45, 1.04, 0.44, 0.28, 0.36, 0.032, -0.78);
+  box(viewing, "#fff3d4", 0.44, 1.04, 0.46, 0.22, 0.28, 0.02, -0.78);
+
+  // 4. Kitchen table contract signing, moving box, and brass key handover.
+  const contract = guideObject(targets, "rental-contract", 3.65, 0, 1.9, 2.4);
+  box(contract, "#c88f64", 0, 0.7, 0, 1.52, 0.1, 1.08);
+  for (const dx of [-0.62, 0.62]) {
+    for (const dz of [-0.42, 0.42]) box(contract, "#7c523c", dx, 0.35, dz, 0.08, 0.7, 0.08);
+  }
+  box(contract, "#fff4d9", -0.26, 0.768, 0.04, 0.48, 0.024, 0.62, 0.08);
+  box(contract, "#a65f4d", -0.28, 0.786, -0.16, 0.32, 0.012, 0.08, 0.08);
+  for (let i = 0; i < 3; i++)
+    box(contract, "#8b978a", -0.26, 0.785, -0.02 + i * 0.1, 0.34, 0.01, 0.026, 0.08);
+  box(contract, "#c9a072", 1.24, 0.29, 0.45, 0.64, 0.56, 0.58, 0.2);
+  box(contract, "#a87e54", 1.24, 0.575, 0.45, 0.66, 0.036, 0.12, 0.2);
+  figure(contract, {
+    x: 0.72,
+    z: -0.75,
+    rotY: -0.52,
+    shirt: "#5f7c64",
+    pose: "handover",
+    skin: "#c99772",
+    hair: "#8c8982",
+  });
+  figure(contract, {
+    x: -0.82,
+    z: 0.62,
+    rotY: 2.38,
+    shirt: "#92584d",
+    pose: "handover",
+    skin: "#b9855f",
+  });
+  const keys = groupAt(contract, 0.24, 0.84, 0.06);
+  piece(keys, new T.TorusGeometry(0.11, 0.022, 8, 18), "#c89958", 0, 0.02, 0).rotation.x =
+    Math.PI / 2;
+  box(keys, "#d4ad67", 0.15, 0.02, 0.02, 0.24, 0.035, 0.045, -0.15);
+  box(keys, "#d4ad67", 0.24, 0.02, 0.07, 0.055, 0.035, 0.09, -0.15);
+  contract.userData.reveal = keys;
 }
 
 function civicRoom(g, targets) {
-  floor(g, 0, 0, 10.64, 7.04, "#979384", "#d5c7b1");
-  tileFloor(g, 0, 0, 10.64, 7.04, 0.46, ["#e5d6be", "#a9a39a"]);
-  box(g, "#b29183", 0, 1.78, -3.38, 10.6, 3.53, 0.24);
-  box(g, "#e1cbb0", 0, 3.52, -3.34, 10.6, 0.15, 0.32);
-  for (const x of [-3.88, -1.3, 1.3, 3.88]) {
-    box(g, "#7d6968", x, 1.4, -3.24, 1.54, 2.72, 0.05);
-    arch(g, "#e6d5bd", x, 0.09, -3.18, 1.32, 2.11, 0.2, true);
-    for (let i = -2; i <= 2; i++) box(g, "#b78b6e", x + i * 0.23, 1.12, -3.13, 0.19, 1.2, 0.12);
+  floor(g, 0, 0, 13.0, 8.8, "#979384", "#d5c7b1");
+  tileFloor(g, 0, 0, 13.0, 8.8, 0.58, ["#e5d6be", "#b5aea4"]);
+  box(g, "#b29183", 0, 1.85, -4.25, 13.0, 3.68, 0.24);
+  box(g, "#e1cbb0", 0, 3.68, -4.21, 13.0, 0.16, 0.34);
+  for (const x of [-4.65, -1.55, 1.55, 4.65]) {
+    box(g, "#7d6968", x, 1.45, -4.11, 1.72, 2.76, 0.05);
+    arch(g, "#e6d5bd", x, 0.09, -4.05, 1.48, 2.15, 0.22, true);
+    for (let i = -2; i <= 2; i++) box(g, "#b78b6e", x + i * 0.26, 1.15, -4.0, 0.2, 1.24, 0.12);
   }
   for (const [x, z] of [
-    [-5.0, -0.3],
-    [4.96, -2.0],
+    [-6.05, -0.35],
+    [6.05, -1.95],
   ]) {
-    piece(g, cylinder, "#e6d3b9", x, 1.54, z, 0.18, 2.98, 0.18);
-    box(g, "#d9c2aa", x, 0.23, z, 0.5, 0.31, 0.5);
-    box(g, "#d9c2aa", x, 3.02, z, 0.48, 0.21, 0.48);
-    rod(g, "#d2ae8a", [x, 3.05, z], [x, 3.55, -3.36], 0.064);
+    piece(g, cylinder, "#e6d3b9", x, 1.56, z, 0.2, 3.04, 0.2);
+    box(g, "#d9c2aa", x, 0.23, z, 0.52, 0.32, 0.52);
+    box(g, "#d9c2aa", x, 3.06, z, 0.5, 0.22, 0.5);
+    rod(g, "#d2ae8a", [x, 3.08, z], [x, 3.68, -4.2], 0.064);
   }
-  for (const x of [-1.4, 0, 1.4]) {
-    piece(g, cylinder, "#a78050", x, 0.35, 2.47, 0.04, 0.57, 0.04);
-    piece(g, cylinder, "#8d744e", x, 0.09, 2.47, 0.13, 0.07, 0.13);
-    piece(g, ball, "#b79b65", x, 0.66, 2.47, 0.075, 0.075, 0.075);
+  for (const x of [-1.55, 0, 1.55]) {
+    piece(g, cylinder, "#a78050", x, 0.35, 3.65, 0.042, 0.58, 0.042);
+    piece(g, cylinder, "#8d744e", x, 0.09, 3.65, 0.135, 0.07, 0.135);
+    piece(g, ball, "#b79b65", x, 0.67, 3.65, 0.075, 0.075, 0.075);
   }
-  for (const x of [-0.7, 0.7]) {
+  for (const x of [-0.775, 0.775]) {
     const points = [
-      new T.Vector3(x - 0.7, 0.61, 2.47),
-      new T.Vector3(x, 0.44, 2.47),
-      new T.Vector3(x + 0.7, 0.61, 2.47),
+      new T.Vector3(x - 0.775, 0.62, 3.65),
+      new T.Vector3(x, 0.45, 3.65),
+      new T.Vector3(x + 0.775, 0.62, 3.65),
     ];
     piece(
       g,
@@ -836,206 +1074,486 @@ function civicRoom(g, targets) {
       0
     );
   }
-  // Four recessed records bays are part of a single wall, with a different item in each.
-  const records = [
-    { slug: "first-30-days-munich", x: -3.88, y: 1.38, pin: 2.45, color: "#b68360" },
-    { slug: "anmeldung-city-registration", x: -1.3, y: 1.4, pin: 2.42, color: "#758c75" },
-    { slug: "residence-permit-students", x: 1.3, y: 1.32, pin: 2.35, color: "#966b6d" },
-    { slug: "change-or-leave-studies", x: 3.88, y: 1.46, pin: 2.52, color: "#72878a" },
-  ];
-  records.forEach(({ slug, x, y, pin, color }, i) => {
-    const bay = guideObject(targets, slug, x, y, -2.849, pin);
-    box(bay, "#725a4e", 0, -0.05, 0, 1.38, 1.32, 0.32);
-    box(bay, "#554a45", 0, 0.11, 0.182, 1.24, 0.87, 0.04);
-    box(bay, "#b58e70", 0, -0.31, 0.245, 1.43, 0.15, 0.44);
-    box(bay, "#a47d61", 0, 0.55, 0.23, 1.41, 0.13, 0.43);
-    box(bay, color, 0, -0.56, 0.196, 1.23, 0.25, 0.09);
-    if (i === 0) {
-      box(bay, "#e5c7a2", 0, 0.08, 0.26, 0.87, 0.62, 0.16).rotation.z = -0.1;
-      rod(bay, "#b3896a", [-0.46, 0.33, 0.35], [0, -0.01, 0.35], 0.024);
-      rod(bay, "#b3896a", [0.41, 0.33, 0.35], [0, -0.01, 0.35], 0.024);
-      piece(bay, ball, "#98665e", 0, -0.01, 0.367, 0.07, 0.07, 0.035);
-    } else if (i === 1) {
-      for (let j = 0; j < 3; j++) {
-        const form = groupAt(bay, (j - 1) * 0.21, 0.08 + j * 0.038, 0.249 + j * 0.034);
-        form.rotation.z = (j - 1) * 0.23;
-        box(form, j % 2 ? "#dae5c9" : "#f4e3bf", 0, 0, 0, 0.46, 0.62, 0.049);
-        printedLines(form, 0, 0.1, 0.035, 0.29, 3, color);
-      }
-    } else if (i === 2) {
-      box(bay, "#694f61", 0, 0.1, 0.268, 0.54, 0.71, 0.14).rotation.z = 0.12;
-      piece(bay, new T.TorusGeometry(0.105, 0.019, 8, 19), "#d8bc85", -0.026, 0.12, 0.349);
-      box(bay, "#d8bc85", -0.01, -0.057, 0.348, 0.28, 0.024, 0.012);
-    } else {
-      for (let j = 0; j < 4; j++) {
-        const binder = groupAt(bay, -0.35 + j * 0.218, 0.1, 0.263);
-        binder.rotation.z = -j * 0.045;
-        box(binder, j % 2 ? "#ad8d65" : color, 0, 0, 0, 0.173, 0.59, 0.19);
-        box(binder, cream, 0, 0.038, 0.105, 0.085, 0.3, 0.014);
-      }
-    }
+  box(g, "#945f62", 0, 0.093, 1.05, 4.1, 0.023, 3.6);
+  for (const x of [-1.85, 1.85]) box(g, "#d1a878", x, 0.11, 1.05, 0.056, 0.009, 3.4);
+
+  // 1. Newly arrived traveler with backpack and rolling suitcase beside a 4-step arrival board.
+  const arrival = guideObject(targets, "first-30-days-munich", -4.25, 0, 2.25, 2.65);
+  for (const px of [-0.88, 0.34]) box(arrival, "#7c5c4a", px, 0.96, -0.52, 0.1, 1.86, 0.1);
+  box(arrival, "#7c5c4a", -0.27, 1.48, -0.52, 1.38, 0.96, 0.12);
+  box(arrival, "#f5ead0", -0.27, 1.48, -0.45, 1.24, 0.82, 0.03);
+  box(arrival, "#5b4e83", -0.27, 1.79, -0.43, 1.18, 0.15, 0.02);
+  const stepColors = ["#a85d55", "#d4ad67", "#5b826d", "#54749a"];
+  for (let i = 0; i < 4; i++) {
+    const sy = 1.61 - i * 0.155;
+    box(arrival, stepColors[i], -0.71, sy, -0.428, 0.11, 0.1, 0.022);
+    box(arrival, "#6f7b76", -0.18, sy, -0.428, 0.78 - (i % 2) * 0.12, 0.042, 0.016);
+  }
+  figure(arrival, {
+    x: 0.22,
+    z: 0.48,
+    rotY: Math.PI - 0.35,
+    shirt: "#a97846",
+    pose: "walk",
+    backpack: true,
+    skin: "#b9855f",
   });
-  box(g, "#945f62", 0, 0.093, 0.85, 3.9, 0.023, 3.16);
-  for (const x of [-1.77, 1.77]) box(g, "#d1a878", x, 0.11, 0.86, 0.054, 0.009, 3.0);
+  suitcase(arrival, 0.86, 0, 0.56, 0.35, "#b68360");
+
+  // 2. Arch 1: Staffed address registration counter with glowing queue display and waiting bench.
+  const anm = guideObject(targets, "anmeldung-registration", -4.65, 0, -2.25, 3.0);
+  box(anm, "#8c7262", 0, 0.56, -0.58, 1.8, 1.06, 0.74);
+  box(anm, "#e1cbb0", 0, 1.11, -0.58, 1.9, 0.1, 0.82);
+  box(anm, dark, 0, 2.48, -1.3, 1.5, 0.46, 0.16);
+  box(anm, "#354b4d", 0, 2.48, -1.21, 1.36, 0.34, 0.02);
+  for (let i = 0; i < 3; i++) box(anm, "#e3b477", -0.4 + i * 0.26, 2.48, -1.19, 0.18, 0.22, 0.02);
+  box(anm, "#a85d55", 0.42, 2.48, -1.19, 0.24, 0.22, 0.02);
+  box(anm, "#725a4e", 0.36, 1.24, -0.46, 0.14, 0.16, 0.14);
+  piece(anm, cylinder, "#a65f4d", 0.36, 1.38, -0.46, 0.045, 0.15, 0.045);
+  box(anm, "#445058", 0.6, 1.18, -0.48, 0.22, 0.04, 0.18);
+  figure(anm, {
+    x: -0.08,
+    z: -1.12,
+    rotY: 0,
+    shirt: "#5d7287",
+    pose: "stand",
+    skin: "#c99772",
+    hair: "#7a756e",
+  });
+  box(anm, wood, 0, 0.4, 0.98, 1.55, 0.1, 0.54);
+  for (const dx of [-0.62, 0.62]) box(anm, "#7c523c", dx, 0.2, 0.98, 0.09, 0.4, 0.46);
+  figure(anm, {
+    x: -0.15,
+    z: 0.92,
+    rotY: Math.PI,
+    shirt: "#5b826d",
+    pose: "sit",
+    seatY: 0.45,
+    skin: "#b9855f",
+  });
+  box(anm, cream, -0.15, 0.95, 0.56, 0.32, 0.38, 0.03);
+  printedLines(anm, -0.15, 1.04, 0.54, 0.22, 3, "#5b826d");
+
+  // 3. Arch 2: Brass mail pigeonhole wall with sliding white tax-ID letter and student.
+  const taxMail = guideObject(targets, "registration-documents-and-tax-id", -1.55, 0, -2.55, 2.95);
+  box(taxMail, "#725a4e", 0, 1.28, -1.02, 1.54, 1.62, 0.38);
+  box(taxMail, "#b58e70", 0, 2.13, -1.0, 1.62, 0.1, 0.44);
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      box(taxMail, "#d4ad67", -0.44 + c * 0.44, 0.8 + r * 0.44, -0.82, 0.36, 0.34, 0.05);
+      box(taxMail, "#554a45", -0.44 + c * 0.44, 0.88 + r * 0.44, -0.785, 0.24, 0.045, 0.02);
+    }
+  }
+  const taxLetter = groupAt(taxMail, -0.44, 1.32, -0.64);
+  box(taxLetter, "#fff8ea", 0, 0, 0, 0.34, 0.035, 0.26).rotation.x = -0.08;
+  box(taxLetter, "#758c75", -0.08, 0.024, 0.04, 0.12, 0.01, 0.08);
+  taxMail.userData.reveal = taxLetter;
+  figure(taxMail, {
+    x: 0.32,
+    z: 0.38,
+    rotY: -2.4,
+    shirt: "#d0a754",
+    pose: "readLetter",
+    skin: "#c99772",
+    hijab: "#92584d",
+  });
+  box(taxMail, "#fff8ea", 0.06, 1.08, 0.12, 0.36, 0.25, 0.03, -2.4);
+  box(taxMail, "#dae5c9", 0.09, 1.05, 0.15, 0.32, 0.22, 0.022, -2.25);
+
+  // 4. Arch 3: Biometric residence permit counter, fingerprint pad, and rose/sky permit card.
+  const permit = guideObject(targets, "student-permit-application", 1.55, 0, -2.45, 3.0);
+  box(permit, "#8c7262", 0, 0.56, -0.58, 1.8, 1.06, 0.74);
+  box(permit, "#e1cbb0", 0, 1.11, -0.58, 1.9, 0.1, 0.82);
+  box(permit, "#404f4c", -0.48, 1.2, -0.46, 0.3, 0.085, 0.36);
+  box(permit, "#8eaab3", -0.48, 1.25, -0.46, 0.2, 0.022, 0.24);
+  figure(permit, {
+    x: 0.08,
+    z: -1.14,
+    rotY: 0,
+    shirt: "#694f61",
+    pose: "handover",
+    skin: "#c99772",
+  });
+  figure(permit, {
+    x: 0.06,
+    z: 0.56,
+    rotY: Math.PI,
+    shirt: "#3d6299",
+    pose: "handover",
+    backpack: true,
+    skin: "#9a6847",
+  });
+  const eatCard = groupAt(permit, 0.1, 1.22, -0.26);
+  box(eatCard, "#cf9fa2", 0, 0, 0, 0.44, 0.032, 0.29);
+  box(eatCard, "#8eaab3", 0, 0.022, -0.09, 0.42, 0.015, 0.08);
+  box(eatCard, "#d4ad67", 0.12, 0.024, 0.03, 0.095, 0.015, 0.075);
+  permit.userData.reveal = eatCard;
+
+  // 5. Front-right: Departure gate podium, carry-on suitcase, and tri-fold sage travel slip.
+  const travel = guideObject(targets, "permit-travel-and-next", 4.25, 0, 2.15, 2.6);
+  box(travel, "#5d7287", 0.78, 0.65, -0.35, 0.82, 1.26, 0.68);
+  box(travel, cream, 0.78, 1.31, -0.35, 0.88, 0.08, 0.74);
+  box(travel, "#5d7287", 0.78, 1.84, -0.58, 0.96, 0.62, 0.12);
+  box(travel, "#f4e3bf", 0.78, 1.84, -0.5, 0.84, 0.5, 0.025);
+  box(travel, "#5b826d", 0.78, 1.84, -0.478, 0.44, 0.08, 0.02, 0.35);
+  box(travel, "#5b826d", 0.76, 1.84, -0.478, 0.12, 0.36, 0.02, 0.35);
+  figure(travel, {
+    x: -0.22,
+    z: 0.24,
+    rotY: 0.88,
+    shirt: "#92584d",
+    pose: "readLetter",
+    skin: "#b9855f",
+  });
+  suitcase(travel, -0.88, 0, 0.46, 0.45, "#5d7287");
+  const fikt = groupAt(travel, 0.06, 1.04, 0.02);
+  fikt.rotation.y = 0.88;
+  box(fikt, "#9bc1a8", -0.15, 0, 0, 0.16, 0.28, 0.026, 0.26);
+  box(fikt, "#82ab9b", 0, 0, 0.02, 0.16, 0.28, 0.026);
+  box(fikt, "#9bc1a8", 0.15, 0, 0, 0.16, 0.28, 0.026, -0.26);
+
+  // 6. Arch 4: Consultation desk with advisor, student, twin diverging trays, and mortarboard.
+  const change = guideObject(targets, "change-or-leave-studies", 4.65, 0, -2.15, 2.85);
+  box(change, "#a67e5e", 0, 0.68, 0, 1.46, 0.09, 0.94);
+  for (const dx of [-0.58, 0.58]) {
+    for (const dz of [-0.36, 0.36]) box(change, "#7c523c", dx, 0.34, dz, 0.075, 0.68, 0.075);
+  }
+  chair(change, 0.12, -0.84, 0, "#7c523c");
+  chair(change, -0.08, 0.84, Math.PI, "#7c523c");
+  figure(change, {
+    x: 0.12,
+    z: -0.82,
+    rotY: 0,
+    shirt: "#72878a",
+    pose: "sit",
+    seatY: 0.49,
+    skin: "#c99772",
+  });
+  figure(change, {
+    x: -0.08,
+    z: 0.82,
+    rotY: Math.PI,
+    shirt: "#b68360",
+    pose: "sit",
+    seatY: 0.49,
+    backpack: true,
+    skin: "#b9855f",
+  });
+  box(change, "#a85d55", -0.36, 0.76, 0.04, 0.44, 0.07, 0.46, 0.16);
+  box(change, "#5b826d", 0.34, 0.76, 0.04, 0.44, 0.07, 0.46, -0.16);
+  box(change, "#d4ad67", 0, 0.79, 0.04, 0.36, 0.03, 0.075);
+  box(change, dark, -0.5, 0.82, -0.26, 0.24, 0.03, 0.24, 0.45);
 }
 
 function clinicRoom(g, targets) {
-  floor(g, 0, 0, 9.71, 6.43, "#829387", "#bdc0a9");
-  tileFloor(g, 0, 0, 9.71, 6.43, 0.43, ["#d9ddd0", "#acc4b7"]);
-  box(g, "#c6ddd0", 0, 1.25, -3.13, 9.72, 2.51, 0.21);
-  box(g, "#6d9a89", 0, 0.66, -2.999, 9.72, 1.303, 0.075);
-  box(g, "#f0e5c8", 0, 1.31, -2.949, 9.72, 0.073, 0.085);
-  windowAt(g, -2.66, 1.74, -2.924, 2.1, 1.03);
-  windowAt(g, 2.15, 1.74, -2.924, 2.03, 1.03);
-  for (const x of [-3.7, -2.8, -1.9]) {
-    box(g, "#78988b", x, 0.48, -1.65, 0.66, 0.13, 0.63);
-    box(g, "#78988b", x, 0.79, -1.92, 0.68, 0.55, 0.14).rotation.x = -0.12;
-    for (const dx of [-0.22, 0.22]) {
-      for (const dz of [-0.2, 0.2]) box(g, "#82918b", x + dx, 0.28, -1.65 + dz, 0.046, 0.46, 0.046);
-    }
-  }
-  herbPot(g, -4.28, 1.91);
+  floor(g, 0, 0, 11.2, 7.2, "#829387", "#bdc0a9");
+  tileFloor(g, 0, 0, 11.2, 7.2, 0.48, ["#d9ddd0", "#acc4b7"]);
+  box(g, "#c6ddd0", 0, 1.32, -3.5, 11.2, 2.64, 0.22);
+  box(g, "#6d9a89", 0, 0.68, -3.36, 11.2, 1.34, 0.075);
+  box(g, "#f0e5c8", 0, 1.36, -3.31, 11.2, 0.075, 0.085);
+  windowAt(g, -3.75, 1.88, -3.28, 1.7, 0.96);
+  windowAt(g, 2.95, 1.88, -3.28, 1.95, 0.96);
+  herbPot(g, -4.95, 2.45);
   for (const [x, z] of [
-    [1.32, -2.6],
-    [1.32, -0.3],
-    [4.14, -2.6],
+    [1.45, -3.0],
+    [1.45, 0.15],
+    [4.85, -3.0],
   ])
-    rod(g, "#859994", [x, 0.08, z], [x, 2.48, z], 0.035);
-  rod(g, "#859994", [1.32, 2.48, -0.3], [1.32, 2.48, -2.6], 0.037);
-  rod(g, "#859994", [1.32, 2.48, -2.6], [4.14, 2.48, -2.6], 0.037);
-  for (let i = 0; i < 18; i++)
+    rod(g, "#859994", [x, 0.08, z], [x, 2.52, z], 0.036);
+  rod(g, "#859994", [1.45, 2.52, 0.15], [1.45, 2.52, -3.0], 0.038);
+  rod(g, "#859994", [1.45, 2.52, -3.0], [4.85, 2.52, -3.0], 0.038);
+  for (let i = 0; i < 20; i++)
     box(
       g,
       i % 2 ? "#89ab9b" : "#a8c4ac",
-      1.32 + (i % 2) * 0.046,
-      1.51,
-      -2.54 + i * 0.125,
+      1.45 + (i % 2) * 0.046,
+      1.54,
+      -2.9 + i * 0.155,
       0.082,
-      1.81,
-      0.131
+      1.86,
+      0.158
     );
-  const stretcher = groupAt(g, 2.92, 0, -1.24);
-  box(stretcher, "#638d80", 0, 0.49, 0, 1.1, 0.19, 2.33);
-  box(stretcher, "#dce9d9", 0, 0.65, 0, 1.08, 0.17, 2.26);
-  box(stretcher, cream, 0, 0.81, -0.82, 0.86, 0.15, 0.44).rotation.x = 0.12;
-  for (const x of [-0.39, 0.39]) {
-    for (const z of [-0.76, 0.76]) {
+
+  // Ambient examination bay (non-clickable scene dressing): stretcher + doctor with clipboard.
+  const stretcher = groupAt(g, 3.65, 0, -1.25);
+  box(stretcher, "#638d80", 0, 0.49, 0, 1.14, 0.19, 2.38);
+  box(stretcher, "#dce9d9", 0, 0.65, 0, 1.1, 0.17, 2.3);
+  box(stretcher, cream, 0, 0.81, -0.82, 0.88, 0.15, 0.44).rotation.x = 0.12;
+  for (const x of [-0.41, 0.41]) {
+    for (const z of [-0.78, 0.78]) {
       box(stretcher, "#879d91", x, 0.31, z, 0.085, 0.44, 0.085);
       piece(stretcher, ball, dark, x, 0.11, z, 0.075, 0.07, 0.068);
     }
   }
-  // Upright leaflet rack in the waiting area.
-  const rack = guideObject(targets, "student-health-insurance", -0.48, 0, 1.14, 2.43);
-  box(rack, "#629283", 0, 0.13, 0.11, 1.48, 0.14, 0.58);
-  for (const x of [-0.65, 0.65]) rod(rack, "#748f88", [x, 0.18, 0.14], [x, 1.91, -0.19], 0.041);
-  const face = groupAt(rack, 0, 1.11, -0.04);
-  face.rotation.x = -0.16;
-  box(face, "#82ab9b", 0, 0, 0, 1.47, 1.66, 0.12);
-  box(face, "#e0ead8", 0, 0.63, 0.072, 1.31, 0.25, 0.04);
-  box(face, "#528579", 0, 0.632, 0.101, 0.257, 0.057, 0.014);
-  box(face, "#528579", 0, 0.632, 0.101, 0.057, 0.17, 0.014);
-  for (const y of [-0.46, 0.075]) {
-    for (const x of [-0.43, 0, 0.43]) {
-      box(face, "#e8ead5", x, y + 0.081, 0.092, 0.32, 0.43, 0.07);
-      box(face, x === 0 ? "#719f89" : "#a5ba93", x, y + 0.194, 0.134, 0.24, 0.11, 0.013);
-      printedLines(face, x, y + 0.08, 0.136, 0.23, 2);
+  figure(g, {
+    x: 2.35,
+    z: -0.45,
+    rotY: 0.75,
+    shirt: "#528579",
+    labCoat: true,
+    pose: "readLetter",
+    skin: "#c99772",
+    hair: "#59483b",
+  });
+  box(g, "#8f654b", 2.66, 1.05, -0.22, 0.28, 0.36, 0.032, 0.75);
+  box(g, cream, 2.67, 1.05, -0.2, 0.22, 0.28, 0.02, 0.75);
+
+  // 1. Waiting-room student in a scarf calling a doctor with health card & leaflet rack.
+  const care = guideObject(targets, "student-health-insurance", -1.75, 0, -0.15, 2.72);
+  for (const cx of [-1.85, -0.8, 0.25]) {
+    box(care, "#78988b", cx, 0.48, -1.45, 0.72, 0.13, 0.66);
+    box(care, "#78988b", cx, 0.82, -1.73, 0.72, 0.58, 0.14).rotation.x = -0.12;
+    for (const dx of [-0.25, 0.25]) {
+      for (const dz of [-0.22, 0.22])
+        box(care, "#82918b", cx + dx, 0.26, -1.45 + dz, 0.048, 0.46, 0.048);
     }
-    box(face, "#55887b", 0, y - 0.085, 0.16, 1.39, 0.12, 0.18);
+  }
+  // Framed clinic wall notice with medical cross emblem on solid wall between windows.
+  box(care, "#528579", 0.65, 1.92, -3.14, 1.48, 0.92, 0.08);
+  box(care, "#f0f4ea", 0.65, 1.92, -3.08, 1.34, 0.78, 0.03);
+  box(care, "#a85d55", 0.33, 1.92, -3.05, 0.36, 0.1, 0.02);
+  box(care, "#a85d55", 0.33, 1.92, -3.05, 0.1, 0.36, 0.02);
+  printedLines(care, 0.95, 2.04, -3.05, 0.52, 3, "#528579");
+  figure(care, {
+    x: -0.8,
+    z: -1.38,
+    rotY: 0.12,
+    shirt: "#5d7287",
+    scarf: "#a85d55",
+    pose: "phone",
+    seatY: 0.53,
+    skin: "#b9855f",
+  });
+  const healthCard = groupAt(care, -1.04, 0.96, -0.88);
+  box(healthCard, "#528579", 0, 0, 0, 0.34, 0.22, 0.03, 0.32);
+  box(healthCard, "#d4ad67", 0.06, 0.01, 0.018, 0.09, 0.07, 0.015, 0.32);
+  care.userData.reveal = healthCard;
+  // Upright leaflet rack stocked with patient brochures.
+  const rack = groupAt(care, 1.55, 0, 1.35);
+  box(rack, "#629283", 0, 0.13, 0.1, 1.44, 0.14, 0.56);
+  for (const x of [-0.63, 0.63]) rod(rack, "#748f88", [x, 0.18, 0.13], [x, 1.88, -0.18], 0.041);
+  const face = groupAt(rack, 0, 1.09, -0.04);
+  face.rotation.x = -0.16;
+  box(face, "#82ab9b", 0, 0, 0, 1.44, 1.62, 0.12);
+  box(face, "#e0ead8", 0, 0.62, 0.072, 1.28, 0.24, 0.04);
+  box(face, "#528579", 0, 0.622, 0.101, 0.25, 0.056, 0.014);
+  box(face, "#528579", 0, 0.622, 0.101, 0.056, 0.168, 0.014);
+  for (const y of [-0.45, 0.075]) {
+    for (const x of [-0.42, 0, 0.42]) {
+      box(face, "#e8ead5", x, y + 0.08, 0.092, 0.31, 0.42, 0.07);
+      box(face, x === 0 ? "#719f89" : "#a5ba93", x, y + 0.19, 0.134, 0.23, 0.105, 0.013);
+      printedLines(face, x, y + 0.08, 0.136, 0.22, 2);
+    }
+    box(face, "#55887b", 0, y - 0.085, 0.16, 1.36, 0.12, 0.18);
   }
 }
 
 function lectureRoom(g, targets) {
-  floor(g, 0, 0, 10.1, 7.28, "#ba8864", "#d5ad84");
-  box(g, "#ead0a4", 0, 1.53, -3.46, 9.99, 3.04, 0.23);
-  box(g, "#d5b48a", -4.93, 1.32, -0.98, 0.2, 2.65, 4.73);
-  for (const z of [-2.64, -1.51, -0.46]) windowAt(g, -4.81, 1.82, z, 0.68, 1.1, Math.PI / 2);
-  for (const x of [-3.33, -1.14, 1.14, 3.33]) {
-    box(g, "#d6bb92", x, 2.79, -3.29, 1.74, 0.26, 0.24);
-    rod(g, "#dfc292", [x, 2.79, -3.34], [x, 2.79, -2.94], 0.036);
+  floor(g, 0, 0, 12.6, 8.4, "#ba8864", "#d5ad84");
+  box(g, "#ead0a4", 0, 1.56, -4.08, 12.56, 3.12, 0.23);
+  box(g, "#d5b48a", -6.18, 1.38, -1.0, 0.22, 2.74, 6.1);
+  for (const z of [-2.9, -1.65, -0.4]) windowAt(g, -6.05, 1.88, z, 0.74, 1.12, Math.PI / 2);
+  for (const x of [-4.2, -1.45, 1.45, 4.2]) {
+    box(g, "#d6bb92", x, 2.86, -3.9, 1.74, 0.26, 0.24);
+    rod(g, "#dfc292", [x, 2.86, -3.94], [x, 2.86, -3.5], 0.036);
   }
-  const chalkboard = guideObject(targets, "student-life-munich", 0, 1.6, -3.22, 2.98);
-  box(chalkboard, "#8f654b", 0, 0, 0, 6.88, 1.81, 0.14);
-  box(chalkboard, "#41675c", 0, 0, 0.09, 6.59, 1.6, 0.055);
-  box(chalkboard, "#b38e63", 0, -0.75, 0.17, 6.71, 0.076, 0.225);
-  for (const [x, y, width] of [
-    [-2.16, 0.5, 1.08],
-    [-2.09, 0.3, 1.23],
-    [-2.28, 0.085, 0.85],
-    [-2.13, -0.14, 1.15],
-    [-2.28, -0.37, 0.85],
-  ]) {
-    box(chalkboard, "#b8c2a8", x, y, 0.125, width, 0.029, 0.017);
-  }
-  for (const x of [-0.73, 0.04, 0.81, 1.58, 2.35, 3.04])
-    box(chalkboard, "#97b496", x, -0.1, 0.125, 0.024, 1.04, 0.016);
-  for (const y of [-0.62, -0.27, 0.08, 0.42])
-    box(chalkboard, "#97b496", 1.155, y, 0.125, 3.77, 0.023, 0.016);
-  for (const [x, y] of [
-    [-0.37, 0.26],
-    [0.44, -0.095],
-    [1.18, -0.42],
-    [1.97, 0.26],
-    [2.67, -0.1],
-  ]) {
-    box(chalkboard, "#d4c38d", x, y, 0.133, 0.28, 0.066, 0.013).rotation.z = -0.07;
-  }
-  box(chalkboard, "#eed8a8", -1.48, -0.69, 0.21, 0.18, 0.039, 0.047).rotation.y = 0.12;
-  box(g, "#ba8760", 0, 0.16, -2.2, 8.86, 0.22, 2.1);
+  box(g, "#ba8760", 0, 0.15, -2.72, 11.4, 0.22, 2.35);
   for (let row = 0; row < 3; row++) {
-    const z = -0.29 + row * 1.11;
-    const elevation = 0.1 + row * 0.2;
-    for (const x of [-2.61, 2.61]) {
-      box(g, "#bd956e", x, elevation / 2, z, 3.58, elevation, 1.1);
-      for (let i = 0; i < 5; i++) {
-        const seat = x - 1.29 + i * 0.64;
-        box(g, "#a86153", seat, elevation + 0.3, z + 0.13, 0.49, 0.115, 0.48);
-        box(g, "#985147", seat, elevation + 0.52, z + 0.36, 0.49, 0.47, 0.12).rotation.x = -0.12;
-        box(g, "#736050", seat + 0.27, elevation + 0.32, z + 0.19, 0.055, 0.31, 0.36);
+    const z = -0.35 + row * 1.06;
+    const elevation = 0.12 + row * 0.2;
+    for (const x of [-3.75, 3.75]) {
+      box(g, "#bd956e", x, elevation / 2, z, 3.6, elevation, 0.98);
+      for (let i = 0; i < 4; i++) {
+        const seat = x - 1.14 + i * 0.76;
+        box(g, "#a86153", seat, elevation + 0.29, z + 0.12, 0.5, 0.115, 0.46);
+        box(g, "#985147", seat, elevation + 0.51, z + 0.34, 0.5, 0.46, 0.12).rotation.x = -0.12;
+        box(g, "#736050", seat + 0.28, elevation + 0.31, z + 0.18, 0.055, 0.3, 0.34);
       }
     }
   }
+
+  // 1. Left dais: Enrolment desk where registrar hands a student ID card to a newcomer.
+  const enrol = guideObject(targets, "university-enrollment", -4.35, 0.26, -2.55, 2.82);
+  box(enrol, "#8f654b", 0, 0.5, -0.35, 1.56, 0.96, 0.72);
+  box(enrol, "#b38e63", 0, 1.0, -0.35, 1.66, 0.09, 0.8);
+  box(enrol, "#8f654b", 0, 1.92, -1.36, 1.72, 0.62, 0.09);
+  box(enrol, "#f4e3bf", 0, 1.92, -1.3, 1.58, 0.48, 0.025);
+  box(enrol, "#76551d", 0, 2.08, -1.28, 1.48, 0.11, 0.018);
+  printedLines(enrol, 0, 1.93, -1.28, 1.05, 2, "#76551d");
+  figure(enrol, {
+    x: 0.12,
+    z: -0.94,
+    rotY: 0,
+    shirt: "#76551d",
+    pose: "handover",
+    skin: "#c99772",
+  });
+  figure(enrol, {
+    x: -0.05,
+    z: 0.58,
+    rotY: Math.PI,
+    shirt: "#54749a",
+    pose: "handover",
+    backpack: true,
+    skin: "#b9855f",
+  });
+  const idCard = groupAt(enrol, 0.04, 1.1, -0.18);
+  box(idCard, "#f4e3bf", 0, 0, 0, 0.44, 0.032, 0.28);
+  box(idCard, "#54749a", 0, 0.02, -0.085, 0.42, 0.014, 0.085);
+  box(idCard, "#b68360", -0.12, 0.02, 0.03, 0.11, 0.014, 0.11);
+  enrol.userData.reveal = idCard;
+
+  // 2. Center dais: Green chalkboard with course grid, exam warning blocks, and lecturer.
+  const exams = guideObject(targets, "university-courses-and-exams", 0, 0, -2.95, 3.12);
+  const board = groupAt(exams, 0, 1.72, -0.95);
+  box(board, "#8f654b", 0, 0, 0, 4.95, 1.82, 0.14);
+  box(board, "#41675c", 0, 0, 0.09, 4.68, 1.6, 0.055);
+  box(board, "#b38e63", 0, -0.76, 0.17, 4.8, 0.076, 0.22);
+  for (const [x, y, width] of [
+    [-1.52, 0.5, 1.05],
+    [-1.46, 0.28, 1.18],
+    [-1.62, 0.05, 0.85],
+    [-1.5, -0.18, 1.1],
+    [-1.6, -0.42, 0.88],
+  ]) {
+    box(board, "#b8c2a8", x, y, 0.125, width, 0.032, 0.017);
+  }
+  for (const x of [-0.55, 0.12, 0.79, 1.46, 2.13])
+    box(board, "#97b496", x, -0.06, 0.125, 0.024, 1.08, 0.016);
+  for (const y of [-0.6, -0.24, 0.12, 0.48])
+    box(board, "#97b496", 0.79, y, 0.125, 2.7, 0.023, 0.016);
+  for (const [x, y, col] of [
+    [-0.22, 0.3, "#d4c38d"],
+    [0.45, -0.06, "#d4c38d"],
+    [1.12, 0.3, "#d4c38d"],
+    [1.12, -0.42, "#c97462"],
+    [1.79, -0.06, "#c97462"],
+  ]) {
+    box(board, col, x, y, 0.133, 0.38, 0.14, 0.015);
+  }
+  box(board, "#eed8a8", -1.1, -0.69, 0.21, 0.18, 0.039, 0.047).rotation.y = 0.12;
+  figure(exams, {
+    x: -1.18,
+    y: 0.26,
+    z: 0.15,
+    rotY: Math.PI - 0.48,
+    shirt: "#694f61",
+    pose: "point",
+    skin: "#c99772",
+    hair: "#8c8982",
+  });
+
+  // 3. Right dais: Campus transit-pass terminal with sculpted QR pattern and student scanning phone.
+  const pass = guideObject(targets, "student-deutschlandticket", 4.35, 0.26, -2.4, 2.75);
+  box(pass, "#54749a", 0.36, 0.84, -0.34, 0.92, 1.66, 0.62);
+  box(pass, "#b38e63", 0.36, 1.71, -0.34, 1.0, 0.11, 0.68);
+  box(pass, "#f4e3bf", 0.36, 1.24, -0.015, 0.68, 0.68, 0.04);
+  for (const [qx, qy] of [
+    [-0.18, 0.18],
+    [0.18, 0.18],
+    [-0.18, -0.1],
+  ]) {
+    box(pass, dark, 0.36 + qx, 1.24 + qy, 0.012, 0.18, 0.18, 0.016);
+    box(pass, "#f4e3bf", 0.36 + qx, 1.24 + qy, 0.022, 0.1, 0.1, 0.01);
+    box(pass, dark, 0.36 + qx, 1.24 + qy, 0.028, 0.05, 0.05, 0.01);
+  }
+  for (const [qx, qy] of [
+    [0.02, 0.04],
+    [0.16, -0.06],
+    [0.03, -0.12],
+  ]) {
+    box(pass, dark, 0.36 + qx, 1.24 + qy, 0.014, 0.09, 0.09, 0.016);
+  }
+  box(pass, "#a85d55", 0.36, 0.95, 0.014, 0.58, 0.11, 0.016);
+  figure(pass, {
+    x: -0.48,
+    z: 0.48,
+    rotY: 2.38,
+    shirt: "#5b826d",
+    pose: "handover",
+    backpack: true,
+    skin: "#9a6847",
+  });
+  box(pass, dark, -0.2, 1.05, 0.16, 0.085, 0.16, 0.03, 0.72);
+
+  // 4. Center aisle: Library oak study table, books, banker lamp, canteen tray, and two students.
+  const campus = guideObject(targets, "university-campus-services", 0, 0, 2.95, 2.4);
+  box(campus, "#b38e63", 0, 0.7, 0, 2.15, 0.1, 1.06);
+  for (const dx of [-0.92, 0.92]) box(campus, "#8f654b", dx, 0.35, 0, 0.12, 0.7, 0.88);
+  box(campus, "#76551d", -0.66, 0.82, -0.12, 0.44, 0.14, 0.5);
+  box(campus, "#5b826d", -0.64, 0.94, -0.1, 0.36, 0.11, 0.42);
+  box(campus, "#c89958", 0.76, 0.98, -0.22, 0.08, 0.44, 0.08);
+  box(campus, "#ecd6a5", 0.68, 1.22, -0.18, 0.32, 0.16, 0.28);
+  box(campus, "#8eaab3", 0.14, 0.77, 0.14, 0.56, 0.04, 0.4);
+  piece(campus, cylinder, cream, 0.05, 0.82, 0.14, 0.12, 0.08, 0.12);
+  piece(campus, cylinder, "#a85d55", 0.3, 0.84, 0.14, 0.06, 0.12, 0.06);
+  chair(campus, -0.45, 0.86, Math.PI, "#8f654b");
+  chair(campus, 0.42, -0.84, 0, "#8f654b");
+  figure(campus, {
+    x: -0.45,
+    z: 0.84,
+    rotY: Math.PI,
+    shirt: "#d0a754",
+    pose: "sit",
+    seatY: 0.49,
+    skin: "#c99772",
+  });
+  figure(campus, {
+    x: 0.42,
+    z: -0.82,
+    rotY: 0,
+    shirt: "#69759b",
+    pose: "sit",
+    seatY: 0.49,
+    skin: "#b9855f",
+    hijab: "#5b826d",
+  });
 }
 
 function loftRoom(g, targets) {
-  floor(g, 0, 0, 10.36, 7.57, "#808683", "#abaeaa");
-  for (let i = -4; i <= 4; i++) box(g, "#929995", i * 1.11, 0.068, 0, 0.025, 0.012, 7.51);
-  box(g, "#b78871", 0, 1.62, -3.66, 10.35, 3.25, 0.23);
-  box(g, "#ae816d", -5.08, 1.34, -1.45, 0.23, 2.7, 4.23);
+  floor(g, 0, 0, 12.4, 8.4, "#808683", "#abaeaa");
+  for (let i = -5; i <= 5; i++) box(g, "#929995", i * 1.12, 0.068, 0, 0.025, 0.012, 8.34);
+  box(g, "#b78871", 0, 1.68, -4.08, 12.38, 3.36, 0.24);
+  box(g, "#ae816d", -6.08, 1.4, -1.45, 0.24, 2.8, 5.1);
   for (let i = 0; i < 14; i++) {
-    const y = 0.14 + i * 0.211;
-    box(g, "#d1a996", 0, y, -3.536, 10.28, 0.025, 0.009);
-    for (let j = 0; j < 17; j++)
-      box(g, "#d1a996", -4.82 + j * 0.57 + (i % 2) * 0.26, y + 0.105, -3.535, 0.024, 0.204, 0.009);
+    const y = 0.14 + i * 0.22;
+    box(g, "#d1a996", 0, y, -3.95, 12.28, 0.025, 0.009);
+    for (let j = 0; j < 20; j++)
+      box(g, "#d1a996", -5.78 + j * 0.59 + (i % 2) * 0.28, y + 0.11, -3.95, 0.024, 0.21, 0.009);
   }
-  for (const x of [-3.14, 0, 3.14]) {
-    windowAt(g, x, 2.08, -3.5, 2.24, 1.51);
-    box(g, "#557475", x, 2.08, -3.39, 0.06, 1.5, 0.071);
+  for (const x of [-3.7, 0, 3.7]) {
+    windowAt(g, x, 2.48, -3.92, 2.26, 1.12);
+    box(g, "#557475", x, 2.48, -3.81, 0.06, 1.11, 0.071);
   }
-  for (const x of [-4.78, 0, 4.78]) {
-    box(g, "#465e60", x, 1.63, -3.38, 0.13, 3.24, 0.23);
-    rod(g, "#536969", [x, 3.18, -3.39], [x + 1.25, 3.92, -3.38], 0.068);
+  for (const x of [-5.72, 0, 5.72]) {
+    box(g, "#465e60", x, 1.69, -3.8, 0.14, 3.34, 0.23);
+    rod(g, "#536969", [x, 3.28, -3.8], [x + 1.3, 4.02, -3.8], 0.068);
   }
-  rod(g, "#536969", [-4.87, 3.24, -3.39], [4.89, 3.24, -3.39], 0.1);
-  // Job listings on a freestanding wire grid.
-  const jobs = guideObject(targets, "find-werkstudent-job", -3.21, 0, -0.59, 2.74);
+  rod(g, "#536969", [-5.8, 3.34, -3.8], [5.8, 3.34, -3.8], 0.1);
+  for (const x of [-3.2, 3.2]) {
+    box(g, "#bd9b58", x, 0.083, 3.35, 2.1, 0.014, 0.105);
+    rod(g, "#bd9b58", [x - 1.05, 0.085, 3.35], [x - 1.05, 0.085, 2.68], 0.041);
+  }
+
+  // 1. Wire jobs grid with pinned CV sheet & student applicant.
+  const jobs = guideObject(targets, "werkstudent-application", -3.85, 0, -0.55, 2.85);
   const steel = "#526c69";
   for (const x of [-1.13, 1.13]) {
     box(jobs, steel, x, 0.15, 0.13, 0.28, 0.15, 0.88);
-    rod(jobs, steel, [x, 0.17, 0], [x, 2.31, 0], 0.053);
+    rod(jobs, steel, [x, 0.17, 0], [x, 2.34, 0], 0.053);
   }
   for (let i = 0; i < 10; i++) {
     const x = -1.11 + i * 0.247;
-    rod(jobs, steel, [x, 0.62, 0], [x, 2.26, 0], 0.023);
+    rod(jobs, steel, [x, 0.62, 0], [x, 2.28, 0], 0.023);
   }
   for (let i = 0; i < 8; i++) {
     const y = 0.63 + i * 0.235;
     rod(jobs, steel, [-1.13, y, 0], [1.13, y, 0], 0.027);
   }
   for (const [x, y, color, angle] of [
-    [-0.65, 1.69, "#ecd6a5", 0.11],
-    [0.037, 1.45, "#9eb4ad", -0.12],
-    [0.64, 1.85, cream, 0.075],
-    [-0.63, 1.02, "#c48d74", -0.06],
+    [-0.65, 1.72, "#ecd6a5", 0.1],
+    [0.64, 1.84, cream, 0.075],
+    [-0.63, 1.04, "#c48d74", -0.06],
   ]) {
     const listing = groupAt(jobs, x, y, 0.052);
     listing.rotation.z = angle;
@@ -1043,118 +1561,285 @@ function loftRoom(g, targets) {
     printedLines(listing, 0, 0.1, 0.029, 0.29, 3, steel);
     box(listing, "#9c7756", 0, 0.275, 0.029, 0.097, 0.07, 0.038);
   }
+  // Highlighted CV sheet with portrait square and ruled lines.
+  const cv = groupAt(jobs, 0.05, 1.48, 0.064);
+  box(cv, "#fff4d9", 0, 0, 0, 0.5, 0.66, 0.042);
+  box(cv, "#54749a", 0.11, 0.17, 0.028, 0.15, 0.18, 0.015);
+  printedLines(cv, -0.04, -0.04, 0.028, 0.34, 3, "#404f4c");
+  box(cv, "#a85d55", 0, 0.33, 0.03, 0.1, 0.07, 0.036);
+  figure(jobs, {
+    x: 0.22,
+    z: 0.92,
+    rotY: Math.PI - 0.16,
+    shirt: "#54749a",
+    pose: "point",
+    backpack: true,
+    skin: "#b9855f",
+  });
 
-  // A portfolio case stands open beside the workshop tool wall.
-  const portfolio = guideObject(targets, "stay-after-graduation", -0.14, 0, 1.52, 1.56);
-  box(portfolio, "#617b78", 0, 0.33, 0.095, 1.25, 0.54, 0.9);
-  box(portfolio, "#ae9a77", 0, 0.61, 0.11, 1.18, 0.074, 0.82);
-  box(portfolio, "#55706e", 0, 0.91, -0.4, 1.31, 0.65, 0.14).rotation.x = -0.19;
-  box(portfolio, "#d1b278", 0, 0.94, -0.297, 1.1, 0.33, 0.029).rotation.x = -0.19;
-  for (let i = 0; i < 3; i++) {
-    const portfolioSheet = box(
-      portfolio,
-      i % 2 ? "#e5cfa5" : cream,
-      (i - 1) * 0.22,
-      0.658 + i * 0.018,
-      0.1,
-      0.45,
-      0.024,
-      0.61
-    );
-    portfolioSheet.rotation.y = (i - 1) * 0.23;
-  }
-  for (const x of [-0.44, 0.44]) box(portfolio, "#d0ad67", x, 0.49, 0.562, 0.082, 0.14, 0.042);
-
-  // The tax file is stored in a tall metal cabinet.
-  const tax = guideObject(targets, "first-tax-return", 3.53, 0, -0.95, 2.31);
-  box(tax, "#81908b", 0, 0.93, 0, 1.39, 1.82, 0.72);
-  for (const y of [0.36, 0.86, 1.37]) {
-    box(tax, "#708781", 0, y, 0.402, 1.24, 0.44, 0.105);
-    box(tax, "#d6c59e", 0, y + 0.1, 0.462, 0.32, 0.083, 0.037);
-    rod(tax, "#ba9d67", [-0.13, y - 0.052, 0.48], [0.13, y - 0.052, 0.48], 0.039);
-  }
-  box(tax, "#617671", 0, 1.64, 0.54, 1.24, 0.19, 0.42);
-  box(tax, "#e1ce9b", 0, 1.75, 0.63, 0.81, 0.07, 0.43).rotation.y = -0.12;
-
-  box(g, "#aa835f", 0.08, 1.43, -3.228, 2.71, 1.31, 0.082);
-  for (let i = 0; i < 5; i++) {
-    const x = -0.98 + i * 0.52;
-    rod(g, "#4e6460", [x, 1.14 + (i % 2) * 0.23, -3.15], [x, 1.72, -3.15], 0.047);
-    piece(g, new T.TorusGeometry(0.13, 0.034, 7, 16), "#536b66", x, 1.72, -3.13);
-  }
-  for (const x of [-2.7, 2.7]) {
-    box(g, "#bd9b58", x, 0.083, 2.63, 2.0, 0.014, 0.105);
-    rod(g, "#bd9b58", [x - 1.0, 0.085, 2.63], [x - 1.0, 0.085, 2.0], 0.041);
-  }
-}
-
-function marketRoom(g, targets, awnings) {
-  floor(g, 0, 0, 9.86, 6.68, "#a29e83", "#c7bda0");
-  tileFloor(g, 0, 0, 9.86, 6.68, 0.34, ["#cfc2a7", "#d8cbb1", "#cbbd9e", "#bcb39c"]);
-  box(g, "#e2d3b5", 0, 0.095, 3.18, 9.87, 0.18, 0.31);
-  for (let i = 0; i < 12; i++) box(g, "#b7ad93", -4.61 + i * 0.83, 0.193, 3.18, 0.019, 0.011, 0.29);
-  canopy(g, awnings, -2.62, 2.29, -1.61, 3.45, 2.47, "#5b8569");
-  canopy(g, awnings, 2.51, 2.43, -1.87, 3.35, 2.39, "#a05f5c");
-  for (let i = 0; i < 5; i++) {
-    const x = -3.93 + i * 0.62;
-    box(g, "#a78360", x, 0.48, -1.82, 0.57, 0.75, 0.77);
-    box(g, "#cba87c", x, 0.89, -1.82, 0.56, 0.18, 0.78);
-    for (let j = 0; j < 12; j++) {
-      piece(
-        g,
-        ball,
-        ["#bf7650", "#d29b53", "#8b9a64", "#b96b5d", "#95a165"][i],
-        x - 0.18 + (j % 3) * 0.171,
-        1.015 + (j % 2) * 0.022,
-        -2.1 + Math.floor(j / 3) * 0.17,
-        0.093,
-        0.091,
-        0.092
+  // 2. Back-wall industrial punch clock & timecard rack with student clocking in.
+  const rules = guideObject(targets, "student-work-rules", 0.05, 0, -3.05, 2.75);
+  box(rules, "#aa835f", 0, 1.24, -0.78, 2.75, 1.18, 0.1);
+  const clockFace = groupAt(rules, -0.66, 1.28, -0.66);
+  piece(clockFace, cylinder, steel, 0, 0, 0, 0.42, 0.14, 0.42).rotation.x = Math.PI / 2;
+  piece(clockFace, cylinder, cream, 0, 0, 0.07, 0.34, 0.04, 0.34).rotation.x = Math.PI / 2;
+  box(clockFace, dark, 0, 0.11, 0.11, 0.042, 0.22, 0.024);
+  box(clockFace, "#a85d55", 0.09, 0, 0.11, 0.18, 0.042, 0.024);
+  piece(clockFace, ball, "#d4ad67", 0, 0, 0.12, 0.045, 0.045, 0.03);
+  box(rules, "#526c69", 0.56, 1.24, -0.68, 1.12, 0.88, 0.1);
+  for (let row = 0; row < 3; row++) {
+    const ry = 0.96 + row * 0.26;
+    box(rules, "#725a4e", 0.56, ry, -0.62, 1.0, 0.065, 0.08);
+    for (let c = 0; c < 4; c++) {
+      box(
+        rules,
+        c === 2 && row === 1 ? "#c97462" : cream,
+        0.22 + c * 0.22,
+        ry + 0.1,
+        -0.61,
+        0.16,
+        0.16,
+        0.025
       );
     }
   }
-  for (const z of [-2.27, -1.46, -0.65]) {
-    box(g, "#925f59", 3.75, 0.76, z, 0.38, 1.37, 0.74);
-    for (let i = 0; i < 4; i++) box(g, cream, 3.535, 0.33 + i * 0.27, z, 0.055, 0.17, 0.52);
+  figure(rules, {
+    x: 0.48,
+    z: 0.36,
+    rotY: Math.PI - 0.18,
+    shirt: "#d0a754",
+    pose: "handover",
+    skin: "#c99772",
+  });
+  box(rules, cream, 0.38, 1.06, -0.02, 0.16, 0.24, 0.025);
+
+  // 3. Tall metal filing cabinet (sliding tax drawer) + steel-leg desk with payslip & refund coins.
+  const tax = guideObject(targets, "pay-and-taxes", 3.75, 0, -0.75, 2.65);
+  box(tax, "#81908b", 0.62, 0.93, -0.32, 1.34, 1.82, 0.72);
+  for (const y of [0.36, 0.86, 1.37]) {
+    box(tax, "#708781", 0.62, y, 0.08, 1.2, 0.43, 0.1);
+    box(tax, "#d6c59e", 0.62, y + 0.1, 0.14, 0.32, 0.08, 0.036);
+    rod(tax, "#ba9d67", [0.49, y - 0.05, 0.16], [0.75, y - 0.05, 0.16], 0.038);
   }
-  box(g, "#415b51", 0.02, 0.62, -1.58, 0.85, 0.98, 0.092).rotation.x = 0.11;
-  for (let i = 0; i < 4; i++)
-    box(g, "#c3bb9d", 0.02, 0.45 + i * 0.14, -1.48 - i * 0.013, 0.47 - i * 0.07, 0.018, 0.013);
-  // A letterbox and a transit ticket machine sit at opposite ends of the market.
-  const mail = guideObject(targets, "letters-contracts-scams", -2.59, 0, 1.34, 2.16);
+  const drawer = groupAt(tax, 0.62, 1.63, 0.22);
+  box(drawer, "#617671", 0, 0, 0, 1.2, 0.19, 0.44);
+  box(drawer, "#e1ce9b", -0.1, 0.11, 0.06, 0.76, 0.065, 0.42).rotation.y = -0.1;
+  box(drawer, "#52757c", 0.14, 0.145, 0.02, 0.56, 0.055, 0.38).rotation.y = 0.06;
+  tax.userData.reveal = drawer;
+
+  box(tax, "#947b66", -0.76, 0.7, 0.42, 1.24, 0.09, 0.86);
+  for (const dx of [-1.28, -0.24]) box(tax, "#465e60", dx, 0.35, 0.42, 0.08, 0.7, 0.74);
+  laptop(tax, -0.94, 0.75, 0.34, 0.18, "#8fb8ac");
+  box(tax, cream, -0.4, 0.76, 0.5, 0.34, 0.03, 0.46, -0.15);
+  for (let i = 0; i < 3; i++)
+    piece(
+      tax,
+      cylinder,
+      "#d4ad67",
+      -0.3 + i * 0.11,
+      0.79 + i * 0.035,
+      0.18,
+      0.07,
+      0.08 + i * 0.06,
+      0.07
+    );
+  chair(tax, -0.76, 1.18, Math.PI, "#526c69");
+  figure(tax, {
+    x: -0.76,
+    z: 1.14,
+    rotY: Math.PI,
+    shirt: "#5f7c64",
+    pose: "sit",
+    seatY: 0.49,
+    skin: "#9a6847",
+  });
+
+  // 4. Foreground: Open portfolio briefcase with permit card & celebrating graduate with diploma scroll.
+  const grad = guideObject(targets, "stay-after-graduation", -0.15, 0, 2.25, 2.5);
+  box(grad, "#617b78", -0.58, 0.33, 0.12, 1.22, 0.52, 0.86);
+  box(grad, "#ae9a77", -0.58, 0.6, 0.13, 1.14, 0.07, 0.78);
+  box(grad, "#55706e", -0.58, 0.9, -0.36, 1.26, 0.62, 0.13).rotation.x = -0.19;
+  box(grad, "#3d6299", -0.58, 0.92, -0.26, 0.88, 0.34, 0.032).rotation.x = -0.19;
+  box(grad, "#d8bc85", -0.58, 0.98, -0.235, 0.62, 0.075, 0.015).rotation.x = -0.19;
+  for (let i = 0; i < 3; i++) {
+    const sheet = box(
+      grad,
+      i % 2 ? "#e5cfa5" : cream,
+      -0.58 + (i - 1) * 0.21,
+      0.648 + i * 0.018,
+      0.12,
+      0.43,
+      0.024,
+      0.58
+    );
+    sheet.rotation.y = (i - 1) * 0.22;
+  }
+  for (const x of [-1.0, -0.16]) box(grad, "#d0ad67", x, 0.48, 0.56, 0.08, 0.14, 0.04);
+  figure(grad, {
+    x: 0.64,
+    z: 0.18,
+    rotY: -0.35,
+    shirt: "#3d6299",
+    pose: "celebrate",
+    gradCap: true,
+    skin: "#b9855f",
+  });
+  const scroll = groupAt(grad, 0.96, 1.48, 0.26);
+  scroll.rotation.z = 0.62;
+  piece(scroll, cylinder, cream, 0, 0, 0, 0.065, 0.48, 0.065);
+  piece(scroll, cylinder, "#a85d55", 0, 0, 0, 0.074, 0.085, 0.074);
+}
+
+function marketRoom(g, targets, awnings) {
+  floor(g, 0, 0, 12.2, 8.0, "#a29e83", "#c7bda0");
+  tileFloor(g, 0, 0, 12.2, 8.0, 0.44, ["#cfc2a7", "#d8cbb1", "#cbbd9e", "#bcb39c"]);
+  box(g, "#e2d3b5", 0, 0.095, 3.84, 12.2, 0.18, 0.32);
+  for (let i = 0; i < 14; i++) box(g, "#b7ad93", -5.65 + i * 0.87, 0.193, 3.84, 0.02, 0.011, 0.3);
+  canopy(g, awnings, -3.55, 2.38, -2.05, 3.9, 2.7, "#5b8569");
+  canopy(g, awnings, 3.55, 2.45, -2.05, 3.8, 2.65, "#a05f5c");
+
+  // 1. Front-left: Red postbox with sliding envelope & puzzled newcomer reading an official letter.
+  const mail = guideObject(targets, "letters-contracts-scams", -3.55, 0, 1.95, 2.45);
   const red = "#a85d55";
-  box(mail, "#8c7c64", 0, 0.123, 0, 0.82, 0.15, 0.63);
-  for (const x of [-0.24, 0.24]) box(mail, "#6a6660", x, 0.43, 0, 0.13, 0.7, 0.21);
-  box(mail, red, 0, 1.094, 0, 1.02, 0.81, 0.54);
-  box(mail, "#ba7861", 0, 1.532, 0.005, 1.1, 0.12, 0.61);
-  box(mail, "#714f47", 0, 1.284, 0.276, 0.72, 0.111, 0.047);
-  const envelope = groupAt(mail, -0.08, 1.286, 0.366);
+  box(mail, "#8c7c64", -0.58, 0.123, 0, 0.82, 0.15, 0.63);
+  for (const x of [-0.82, -0.34]) box(mail, "#6a6660", x, 0.43, 0, 0.13, 0.7, 0.21);
+  box(mail, red, -0.58, 1.094, 0, 1.02, 0.81, 0.54);
+  box(mail, "#ba7861", -0.58, 1.532, 0.005, 1.1, 0.12, 0.61);
+  box(mail, "#714f47", -0.58, 1.284, 0.276, 0.72, 0.111, 0.047);
+  const envelope = groupAt(mail, -0.66, 1.286, 0.366);
   box(envelope, cream, 0, 0, 0, 0.47, 0.029, 0.27).rotation.x = -0.13;
   for (const x of [-0.21, 0.21]) {
     rod(envelope, "#c7a983", [x, 0.022, -0.11], [0, 0.026, 0.074], 0.008);
   }
   mail.userData.reveal = envelope;
-  box(mail, "#eed7b2", -0.03, 1.014, 0.283, 0.33, 0.18, 0.02);
-  rod(mail, red, [-0.18, 1.085, 0.301], [-0.03, 0.984, 0.301], 0.013);
-  rod(mail, red, [0.12, 1.085, 0.301], [-0.03, 0.984, 0.301], 0.013);
+  box(mail, "#eed7b2", -0.61, 1.014, 0.283, 0.33, 0.18, 0.02);
+  rod(mail, red, [-0.76, 1.085, 0.301], [-0.61, 0.984, 0.301], 0.013);
+  rod(mail, red, [-0.46, 1.085, 0.301], [-0.61, 0.984, 0.301], 0.013);
+  figure(mail, {
+    x: 0.56,
+    z: 0.2,
+    rotY: -0.95,
+    shirt: "#69759b",
+    pose: "readLetter",
+    skin: "#b9855f",
+  });
+  box(mail, "#fff4d9", 0.22, 1.06, 0.42, 0.42, 0.32, 0.028, -0.35);
+  box(mail, red, 0.22, 1.15, 0.436, 0.34, 0.065, 0.012, -0.35);
+  printedLines(mail, 0.22, 1.05, 0.438, 0.3, 2, "#404f4c");
 
-  const ticket = guideObject(targets, "essential-apps-munich", 2.67, 0, 1.17, 2.5);
-  box(ticket, "#777d70", 0, 0.13, 0, 0.9, 0.15, 0.6);
-  box(ticket, "#4f7772", 0, 0.95, 0, 0.89, 1.71, 0.57);
-  box(ticket, "#c7cfad", 0, 1.53, 0.297, 0.72, 0.37, 0.054);
-  box(ticket, "#638f86", 0, 1.548, 0.328, 0.54, 0.265, 0.021);
+  // 2. Front-right: Teal transit ticket kiosk with route map & backpacked commuter.
+  const ticket = guideObject(targets, "public-transport-apps", 3.55, 0, 1.85, 2.65);
+  box(ticket, "#777d70", 0.58, 0.13, -0.15, 0.9, 0.15, 0.6);
+  box(ticket, "#4f7772", 0.58, 0.95, -0.15, 0.89, 1.71, 0.57);
+  box(ticket, "#c7cfad", 0.58, 1.53, 0.147, 0.72, 0.37, 0.054);
+  box(ticket, "#638f86", 0.58, 1.548, 0.178, 0.54, 0.265, 0.021);
   const path = [
-    [-0.207, 1.493, 0.344],
-    [-0.07, 1.557, 0.344],
-    [0.056, 1.519, 0.344],
-    [0.196, 1.603, 0.344],
+    [0.373, 1.493, 0.194],
+    [0.51, 1.557, 0.194],
+    [0.636, 1.519, 0.194],
+    [0.776, 1.603, 0.194],
   ];
   for (let i = 1; i < path.length; i++) rod(ticket, "#e8d3a6", path[i - 1], path[i], 0.012);
   for (const mark of path) piece(ticket, ball, "#ddd6a9", ...mark, 0.026, 0.026, 0.012);
-  box(ticket, "#b6c1a8", 0.16, 1.183, 0.313, 0.24, 0.11, 0.044);
-  box(ticket, "#404f4c", -0.12, 1.015, 0.313, 0.42, 0.092, 0.04);
-  box(ticket, cream, -0.11, 0.974, 0.355, 0.29, 0.1, 0.013);
-  box(ticket, "#728a7f", 0, 1.853, 0, 0.98, 0.133, 0.63);
+  box(ticket, "#b6c1a8", 0.74, 1.183, 0.163, 0.24, 0.11, 0.044);
+  box(ticket, "#404f4c", 0.46, 1.015, 0.163, 0.42, 0.092, 0.04);
+  const paperTicket = groupAt(ticket, 0.47, 0.974, 0.205);
+  box(paperTicket, cream, 0, 0, 0, 0.29, 0.1, 0.014);
+  box(paperTicket, "#4f7772", 0, 0.02, 0.01, 0.22, 0.022, 0.008);
+  ticket.userData.reveal = paperTicket;
+  box(ticket, "#728a7f", 0.58, 1.853, -0.15, 0.98, 0.133, 0.63);
+  figure(ticket, {
+    x: -0.42,
+    z: 0.42,
+    rotY: 2.25,
+    shirt: "#b06d52",
+    pose: "handover",
+    backpack: true,
+    skin: "#c99772",
+  });
+
+  // 3. Back-left under green awning: Produce crates with vendor handing a paper bag to a student.
+  const groc = guideObject(targets, "daily-life-apps", -3.55, 0, -1.95, 2.85);
+  for (let i = 0; i < 4; i++) {
+    const bx = -1.14 + i * 0.76;
+    box(groc, "#a78360", bx, 0.47, -0.18, 0.66, 0.76, 0.78);
+    box(groc, "#cba87c", bx, 0.88, -0.18, 0.66, 0.16, 0.8);
+    for (let j = 0; j < 9; j++) {
+      piece(
+        groc,
+        ball,
+        ["#bf7650", "#d29b53", "#8b9a64", "#b96b5d"][i],
+        bx - 0.17 + (j % 3) * 0.17,
+        1.01 + (j % 2) * 0.02,
+        -0.36 + Math.floor(j / 3) * 0.18,
+        0.095,
+        0.092,
+        0.095
+      );
+    }
+  }
+  figure(groc, {
+    x: -0.22,
+    z: -0.96,
+    rotY: 0,
+    shirt: "#5b8569",
+    pose: "handover",
+    skin: "#c99772",
+  });
+  figure(groc, {
+    x: 0.16,
+    z: 0.84,
+    rotY: Math.PI - 0.15,
+    shirt: "#d0a754",
+    pose: "handover",
+    skin: "#b9855f",
+    hijab: "#a85d55",
+  });
+  box(groc, "#d8b482", -0.02, 1.18, 0.18, 0.36, 0.44, 0.24);
+  piece(groc, trees, "#5b8569", -0.04, 1.44, 0.18, 0.14, 0.12, 0.12);
+
+  // 4. Back-center: SIM starter-pack stand with student holding smartphone & passport for ID check.
+  const sim = guideObject(targets, "mobile-and-communication", 0, 0, -1.75, 2.62);
+  box(sim, "#415b51", 0, 0.78, -0.35, 1.24, 1.46, 0.36);
+  box(sim, "#f4e3bf", 0, 1.66, -0.24, 1.24, 0.42, 0.14);
+  box(sim, "#d4ad67", -0.34, 1.66, -0.155, 0.22, 0.24, 0.025);
+  box(sim, "#415b51", -0.34, 1.66, -0.14, 0.12, 0.14, 0.015);
+  printedLines(sim, 0.16, 1.73, -0.155, 0.56, 2, "#415b51");
+  for (let i = -1; i <= 1; i++)
+    box(sim, [cream, "#83a79f", "#e3b477"][i + 1], i * 0.34, 0.96, -0.15, 0.23, 0.36, 0.04);
+  figure(sim, {
+    x: 0.05,
+    z: 0.68,
+    rotY: Math.PI,
+    shirt: "#5d7287",
+    pose: "readLetter",
+    skin: "#9a6847",
+  });
+  box(sim, dark, -0.13, 1.06, 0.34, 0.095, 0.17, 0.032);
+  box(sim, "#694f61", 0.15, 1.06, 0.34, 0.17, 0.23, 0.034);
+  box(sim, "#d4ad67", 0.15, 1.08, 0.318, 0.075, 0.075, 0.01);
+
+  // 5. Back-right under terracotta awning: Bank ATM terminal with protruding card & student.
+  const bank = guideObject(targets, "banking-and-transfers", 3.55, 0, -1.95, 2.85);
+  box(bank, "#54749a", 0.2, 0.92, -0.45, 1.24, 1.82, 0.72);
+  box(bank, "#c89958", 0.2, 1.88, -0.45, 1.32, 0.14, 0.78);
+  box(bank, "#e9eee2", 0.2, 1.38, -0.075, 0.88, 0.54, 0.04);
+  box(bank, "#54749a", 0.02, 1.46, -0.045, 0.34, 0.08, 0.018);
+  box(bank, "#c89958", 0.36, 1.28, -0.045, 0.34, 0.08, 0.018);
+  box(bank, "#404f4c", -0.04, 0.98, -0.075, 0.34, 0.16, 0.04);
+  box(bank, "#404f4c", 0.42, 0.98, -0.075, 0.3, 0.075, 0.04);
+  const bankCard = groupAt(bank, 0.42, 0.98, 0.05);
+  box(bankCard, "#d4ad67", 0, 0, 0, 0.24, 0.032, 0.32);
+  box(bankCard, "#54749a", 0, 0.02, -0.05, 0.22, 0.012, 0.07);
+  bank.userData.reveal = bankCard;
+  figure(bank, {
+    x: 0.15,
+    z: 0.72,
+    rotY: Math.PI,
+    shirt: "#92584d",
+    pose: "handover",
+    skin: "#b9855f",
+  });
 }
 
 const roomBuilders = [flatRoom, civicRoom, clinicRoom, lectureRoom, loftRoom, marketRoom];
@@ -1170,8 +1855,8 @@ function interior(scene, district, index) {
   awnings.children.forEach((fabric) => bake(fabric));
 
   const objects = [];
-  const stations = district.guides.map((guide, guideIndex) => {
-    const target = targets.userData.guides.get(guide.slug);
+  const stations = district.stations.map((station, stationIndex) => {
+    const target = targets.userData.guides.get(station.id);
     if (!target) return null;
     const reveal = target.object.userData.reveal;
     reveal?.removeFromParent();
@@ -1183,7 +1868,7 @@ function interior(scene, district, index) {
     const surfaces = [];
     target.object.traverse((mesh) => {
       if (!mesh.isMesh) return;
-      mesh.userData.index = guideIndex;
+      mesh.userData.index = stationIndex;
       mesh.userData.originalMaterial = mesh.material;
       surfaces.push(mesh);
       objects.push(mesh);
@@ -1275,12 +1960,12 @@ export function startScene(host, districts, events) {
   const marketIndex = districts.findIndex(({ key }) => key === "useful-apps");
   const townAwnings = openings[marketIndex].roof.children;
   const roomAngles = [
-    [6.2, 10.2, 15.4],
-    [6.8, 11.6, 15.0],
-    [8, 12.1, 14.8],
-    [7, 11.7, 15.4],
-    [8.9, 10.6, 16.0],
-    [6.7, 12.7, 14.4],
+    [7.2, 11.4, 16.8],
+    [7.6, 13.0, 17.2],
+    [8.2, 12.6, 15.8],
+    [7.6, 12.8, 17.0],
+    [9.2, 11.8, 17.2],
+    [7.2, 13.2, 16.0],
   ];
 
   let active = null;
@@ -1335,7 +2020,7 @@ export function startScene(host, districts, events) {
 
   function fit() {
     const aspect = width / Math.max(1, height);
-    const span = active === null ? Math.max(36.8, 23.8 * aspect) : Math.max(13.8, 10.1 * aspect);
+    const span = active === null ? Math.max(36.8, 23.8 * aspect) : Math.max(15.6, 11.4 * aspect);
     camera.left = -span / 2;
     camera.right = span / 2;
     camera.top = span / aspect / 2;

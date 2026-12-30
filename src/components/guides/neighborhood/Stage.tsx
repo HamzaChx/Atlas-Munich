@@ -31,7 +31,7 @@ const offsets = [0, -26, 26, -54, 54, -82, 82, -111, 111]
 
 function placePins(root: HTMLElement, points: (ScenePoint | null)[]) {
   const { clientWidth: width, clientHeight: height } = root;
-  const compact = width < 525;
+  const bottomMargin = width <= 650 ? 94 : 58;
   const pins = Array.from(root.querySelectorAll<HTMLButtonElement>("button"));
   const visible = pins.flatMap((pin, index) => {
     const point = points[index];
@@ -47,29 +47,27 @@ function placePins(root: HTMLElement, points: (ScenePoint | null)[]) {
     halfWidth: pin.offsetWidth / 2,
     pinHeight: pin.offsetHeight,
   }));
-  if (compact) sizes.sort((a, b) => b.halfWidth - a.halfWidth);
+  sizes.sort((a, b) => b.halfWidth - a.halfWidth);
   const placed: { x: number; y: number; halfWidth: number; pinHeight: number }[] = [];
   for (const { pin, point, halfWidth, pinHeight } of sizes) {
     let x = point.x;
     let y = point.y;
-    if (compact) {
-      for (const offset of offsets) {
-        const candidateX = Math.max(halfWidth + 6, Math.min(width - halfWidth - 6, x + offset.x));
-        const candidateY = Math.max(pinHeight + 54, Math.min(height - 94, y + offset.y));
-        if (
-          placed.some(
-            (other) =>
-              Math.abs(other.x - candidateX) < other.halfWidth + halfWidth + 4 &&
-              candidateY > other.y - other.pinHeight - 4 &&
-              candidateY - pinHeight < other.y + 4
-          )
-        ) {
-          continue;
-        }
-        x = candidateX;
-        y = candidateY;
-        break;
+    for (const offset of offsets) {
+      const candidateX = Math.max(halfWidth + 6, Math.min(width - halfWidth - 6, x + offset.x));
+      const candidateY = Math.max(pinHeight + 54, Math.min(height - bottomMargin, y + offset.y));
+      if (
+        placed.some(
+          (other) =>
+            Math.abs(other.x - candidateX) < other.halfWidth + halfWidth + 4 &&
+            candidateY > other.y - other.pinHeight - 4 &&
+            candidateY - pinHeight < other.y + 4
+        )
+      ) {
+        continue;
       }
+      x = candidateX;
+      y = candidateY;
+      break;
     }
     placed.push({ x, y, halfWidth, pinHeight });
     const deltaX = point.x - x;

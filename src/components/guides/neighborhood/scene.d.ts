@@ -2,7 +2,7 @@ export interface SceneDistrict {
   key: string;
   position: readonly [number, number];
   marker: number;
-  guides: readonly { slug: string }[];
+  stations: readonly { id: string }[];
 }
 
 export interface ScenePoint {

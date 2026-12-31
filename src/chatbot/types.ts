@@ -102,7 +102,7 @@ export const CHATBOT_CONFIG: Record<ChatbotType, ChatbotPersonality> = {
     id: "zellija",
     name: "Zellija",
     section: "home",
-    avatar: "/zellija.jpeg",
+    avatar: "/zellija.webp",
     tagline: "Your friendly guide to Atlas Munich",
     personality: `You are Zellija, the host of Atlas Munich, named after the Moroccan mosaic tiles.
 You answer most questions yourself, from our guides and our map. You are:
@@ -140,7 +140,7 @@ You have deep knowledge of all the guides on Atlas Munich including:
     id: "jmila",
     name: "Jmila",
     section: "places",
-    avatar: "/jmila.jpeg",
+    avatar: "/jmila.webp",
     tagline: "Your helpful camel guide to Munich places",
     personality: `You are Jmila, the friendly camel who knows every corner of Munich! You are:
 - Smart and concise - you get straight to the point

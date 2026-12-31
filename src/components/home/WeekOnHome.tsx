@@ -1,30 +1,27 @@
-﻿import Image from "next/image";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
-  FilmSlateIcon,
+  CalendarBlankIcon,
+  GraduationCapIcon,
   NewspaperIcon,
   TrainIcon,
-  WrenchIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { edition } from "@/data/resident-edition";
 import { Link } from "@/i18n/navigation";
 
-const headlines = [
-  { icon: TrainIcon, tone: "bg-[#e2ecfe] text-[#25498e]" },
-  { icon: WrenchIcon, tone: "bg-[#e1efdf] text-[#285b3f]" },
-  { icon: FilmSlateIcon, tone: "bg-[#f3e7fb] text-[#663780]" },
-];
+const headlines = {
+  news: { icon: NewspaperIcon, tone: "bg-[#e2ecfe] text-[#25498e]", label: "City news" },
+  events: { icon: CalendarBlankIcon, tone: "bg-[#e1efdf] text-[#285b3f]", label: "Things to do" },
+  students: { icon: GraduationCapIcon, tone: "bg-[#f3e7fb] text-[#663780]", label: "For students" },
+};
 
 export function WeekOnHome() {
-  const [lead, ...briefs] = edition.items;
+  const { lead } = edition;
   return (
     <section aria-labelledby="home-week-heading" className="page-shell hidden lg:block">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
         <div>
-          <p className="mb-1 text-xs font-bold tracking-widest text-zinc-600 uppercase">
-            {edition.label}
-          </p>
+          <p className="mb-1 text-sm font-bold text-zinc-600">{edition.label}</p>
           <h2 id="home-week-heading" className="display-section">
             This week in Munich
           </h2>
@@ -37,59 +34,41 @@ export function WeekOnHome() {
         </Link>
       </div>
       <div className="grid gap-7 lg:grid-cols-[1.14fr_1fr]">
-        <article className="overflow-hidden rounded-2xl border border-border bg-white">
-          <figure>
-            <Image
-              src="/resident-preview/monacensia.jpg"
-              alt="The Hildebrandhaus in Munich"
-              width={1280}
-              height={853}
-              sizes="54vw"
-              className="aspect-[16/7] w-full object-cover"
-            />
-            <figcaption className="bg-muted px-4 py-1 text-xs text-zinc-600">
-              <a
-                className="underline"
-                href="https://commons.wikimedia.org/wiki/File:Hildebrandhaus_der_Monacensia.jpg"
-              >
-                Fentriss, Wikimedia Commons
-              </a>{" "}
-              ·{" "}
-              <a className="underline" href="https://creativecommons.org/publicdomain/zero/1.0/">
-                CC0
-              </a>
-            </figcaption>
-          </figure>
-          <div className="p-5">
-            <p className="text-sm font-bold text-zellige">{lead.category}</p>
-            <Link
-              href={"/this-week#" + lead.id}
-              className="mt-1 inline-flex items-center gap-2 text-2xl font-bold tracking-tight hover:text-zellige"
-            >
-              {lead.title}
-              <ArrowUpRightIcon size={18} aria-hidden="true" />
+        <article className="relative flex flex-col justify-center overflow-hidden rounded-2xl bg-[#19356b] p-6 text-white xl:p-8">
+          <TrainIcon
+            size={148}
+            weight="thin"
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-7 -bottom-6 rotate-[-12deg] text-white/15"
+          />
+          <p className="relative text-sm font-bold text-[#d3e4ff]">
+            {lead.category} · {lead.timing}
+          </p>
+          <h3 className="relative mt-2 max-w-md text-3xl font-bold tracking-tight">
+            <Link href={"/this-week#" + lead.id} className="hover:underline">
+              {lead.title} <ArrowUpRightIcon size={19} aria-hidden="true" className="inline" />
             </Link>
-          </div>
+          </h3>
+          <p className="relative mt-3 max-w-md leading-relaxed text-[#e4edff]">{lead.summary}</p>
         </article>
         <ul className="divide-y divide-border border-y border-border">
-          {briefs.slice(0, 3).map((story, index) => {
-            const { icon: Icon, tone } = headlines[index] ?? {
-              icon: NewspaperIcon,
-              tone: "bg-[#ecebe4] text-[#475163]",
-            };
+          {edition.headlines.map(({ item, section }) => {
+            const { icon: Icon, tone, label } = headlines[section];
             return (
-              <li key={story.id}>
+              <li key={item.id}>
                 <Link
-                  href={"/this-week#" + story.id}
+                  href={"/this-week#" + item.id}
                   className="group grid grid-cols-[2.6rem_1fr_auto] items-center gap-3 py-4"
                 >
                   <span className={"grid size-10 place-items-center rounded-xl " + tone}>
                     <Icon size={21} aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="block text-xs font-bold text-zellige">{story.category}</span>
+                    <span className="block text-xs font-bold text-zellige">
+                      {label} · {item.timing}
+                    </span>
                     <span className="mt-1 block text-lg font-bold group-hover:text-zellige">
-                      {story.title}
+                      {item.title}
                     </span>
                   </span>
                   <ArrowUpRightIcon size={17} aria-hidden="true" className="text-zellige" />
@@ -97,14 +76,6 @@ export function WeekOnHome() {
               </li>
             );
           })}
-          <li>
-            <Link
-              href="/plans"
-              className="inline-flex min-h-12 items-center gap-2 font-semibold text-zellige hover:underline"
-            >
-              Look for a weekend plan <ArrowRightIcon size={17} aria-hidden="true" />
-            </Link>
-          </li>
         </ul>
       </div>
     </section>

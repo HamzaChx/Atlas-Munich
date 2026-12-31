@@ -4,6 +4,7 @@
   CloudRainIcon,
   CompassIcon,
   FilmSlateIcon,
+  LightningIcon,
   MapPinIcon,
   PaletteIcon,
   SlidersHorizontalIcon,
@@ -12,7 +13,14 @@
   UsersThreeIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@/i18n/navigation";
-import { planAreas, planHref, themes, type ResidentPlan } from "@/data/resident-plans";
+import {
+  planAreas,
+  planDuration,
+  planHref,
+  residentPlans,
+  themes,
+  type ResidentPlan,
+} from "@/data/resident-plans";
 
 const moods = {
   Culture: { icon: PaletteIcon, tone: "bg-[#f3e7fb] text-[#663780]" },
@@ -21,6 +29,73 @@ const moods = {
   Family: { icon: UsersThreeIcon, tone: "bg-[#e2ecfe] text-[#25498e]" },
   "Free entry": { icon: TicketIcon, tone: "bg-[#e1efdf] text-[#285b3f]" },
 };
+
+const spotlights = [
+  {
+    id: "giesing-library-park",
+    label: "A quiet afternoon",
+    icon: TreeIcon,
+    tone: "border-[#c5ddc2] bg-[#edf6eb] text-[#285b3f]",
+    summary: "Meet at the library, then see if there’s enough daylight for Weißenseepark.",
+  },
+  {
+    id: "lehel-two-museums",
+    label: "When it rains",
+    icon: CloudRainIcon,
+    tone: "border-[#d2d7f0] bg-[#eef0fc] text-[#343c79]",
+    summary:
+      "Make time for one room of costumes or craft, then compare the paintings at Sammlung Schack.",
+  },
+  {
+    id: "werksviertel-makers",
+    label: "Something different",
+    icon: LightningIcon,
+    tone: "border-[#e8d6a8] bg-[#fbf2da] text-[#664712]",
+    summary: "Explore Werksviertel and build the afternoon around a public WERK1 event.",
+  },
+];
+
+export function PlanSpotlight() {
+  return (
+    <section aria-labelledby="plan-spotlight-heading" className="mb-12">
+      <h2 id="plan-spotlight-heading" className="display-section mb-4">
+        Three ways to spend the afternoon
+      </h2>
+      <ul className="grid gap-3 md:grid-cols-3">
+        {spotlights.map(({ id, label, icon: Icon, tone, summary }) => {
+          const plan = residentPlans.find((candidate) => candidate.id === id);
+          if (!plan) return null;
+          return (
+            <li key={id}>
+              <Link
+                href={planHref(id)}
+                className={
+                  "group flex h-full flex-col rounded-2xl border p-5 hover:border-current focus-visible:outline-2 focus-visible:outline-offset-2 " +
+                  tone
+                }
+              >
+                <span className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2 text-sm font-bold">
+                    <Icon size={21} weight="duotone" aria-hidden="true" />
+                    {label}
+                  </span>
+                  <ArrowRightIcon size={18} aria-hidden="true" />
+                </span>
+                <span className="mt-4 text-xl font-bold leading-tight tracking-tight group-hover:underline">
+                  {plan.title}
+                </span>
+                <span className="mt-2 mb-4 text-sm leading-relaxed">{summary}</span>
+                <span className="mt-auto block border-t border-current/20 pt-3 text-xs font-bold">
+                  {plan.area} · {planDuration(plan.minutes)} · {plan.cost}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
 
 export type CatalogQuery = {
   area?: string;
@@ -62,7 +137,7 @@ export function PlanQuickFilters({ query }: { query: CatalogQuery }) {
   );
 }
 
-function filterParams(query: CatalogQuery) {
+export function filterParams(query: CatalogQuery) {
   const search = new URLSearchParams();
   for (const key of ["q", "area", "theme", "time", "free", "indoors"] as const) {
     if (typeof query[key] === "string" && query[key]) search.set(key, query[key]);
@@ -223,7 +298,7 @@ export function PlanCatalog({
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <ClockIcon size={14} aria-hidden="true" />
-                      {plan.minutes} min
+                      {planDuration(plan.minutes)}
                     </span>
                     <span>{plan.cost}</span>
                     {plan.weather === "Works indoors" && (

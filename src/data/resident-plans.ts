@@ -1,8 +1,11 @@
-﻿type Cost = "Free entry" | "Paid entry" | "Pay for purchases";
+import { additionalOutings, moreVenues } from "./resident-plans-expansion";
+
+type Cost = "Free entry" | "Paid entry" | "Pay for purchases" | "Check event price";
 type Setting = "Indoors" | "Outdoors" | "Mixed";
-type Venue = { name: string; source: string; cost: Cost; setting: Setting; note: string };
+export type Venue = { name: string; source: string; cost: Cost; setting: Setting; note: string };
 
 export const venues = {
+  ...moreVenues,
   hp8: {
     name: "Halle E at Gasteig HP8",
     source: "https://www.muenchner-stadtbibliothek.de/stadtbibliothek-im-hp8",
@@ -302,7 +305,9 @@ function outing(
       ? "Free core route"
       : stops.some((stop) => !stop.optional && stop.cost === "Paid entry")
         ? "Tickets needed"
-        : "Pay for purchases",
+        : stops.some((stop) => !stop.optional && stop.cost === "Check event price")
+          ? "Check event price"
+          : "Pay for purchases",
     weather: stops.every((stop) => stop.optional || stop.setting === "Indoors")
       ? "Works indoors"
       : stops.every((stop) => stop.optional || stop.setting === "Outdoors")
@@ -754,6 +759,9 @@ export const residentPlans = [
     "Choose a museum exhibition as the main event. Pause at the market and make the garden the extra bit if the afternoon is still going.",
     "hofgarten"
   ),
+  ...additionalOutings.map(([id, area, title, theme, minutes, route, story, optional]) =>
+    outing(id, area, title, theme, minutes, route, story, optional)
+  ),
 ];
 
 export type ResidentPlan = (typeof residentPlans)[number];
@@ -761,4 +769,11 @@ export const planAreas = [...new Set(residentPlans.map((plan) => plan.area))].so
 
 export function planHref(id: string) {
   return "/plans?plan=" + encodeURIComponent(id) + "#selected-plan";
+}
+
+export function planDuration(minutes: number) {
+  const hours = Math.floor(minutes / 60);
+  const remaining = minutes % 60;
+  if (!hours) return remaining + " min";
+  return hours + " hr" + (remaining ? " " + remaining + " min" : "");
 }

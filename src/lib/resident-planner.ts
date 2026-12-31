@@ -2,30 +2,27 @@
 
 export type PlanPreferences = { area: string; minutes: number; free: boolean; indoors: boolean };
 
+function normalizeSearch(text: string) {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("ß", "ss");
+}
+
 export function matchPlans(
   preferences: PlanPreferences,
   question = "",
   theme = "",
   requireMatch = false
 ) {
-  const tokens =
-    question
-      .normalize("NFD")
-      .replace(/\p{M}/gu, "")
-      .toLowerCase()
-      .match(/[\p{L}\p{N}]{3,}/gu) ?? [];
+  const tokens = normalizeSearch(question).match(/[\p{L}\p{N}]{3,}/gu) ?? [];
   const score = (plan: ResidentPlan) => {
-    const index = [
-      plan.area,
-      plan.title,
-      plan.theme,
-      plan.weather,
-      ...plan.stops.map((stop) => stop.name),
-    ]
-      .join(" ")
-      .normalize("NFD")
-      .replace(/\p{M}/gu, "")
-      .toLowerCase();
+    const index = normalizeSearch(
+      [
+        plan.area,
+        plan.title,
+        plan.theme,
+        plan.weather,
+        ...plan.stops.map((stop) => stop.name),
+      ].join(" ")
+    );
     return tokens.reduce((sum, token) => sum + Number(index.includes(token)), 0);
   };
   return residentPlans

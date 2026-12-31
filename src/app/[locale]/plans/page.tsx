@@ -10,9 +10,14 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@/i18n/navigation";
 import { PlanAssistant } from "@/components/resident/PlanAssistant";
-import { PlanCatalog, PlanQuickFilters } from "@/components/resident/PlanCatalog";
+import {
+  filterParams,
+  PlanCatalog,
+  PlanQuickFilters,
+  PlanSpotlight,
+} from "@/components/resident/PlanCatalog";
 import { stories, StoryImage } from "@/components/resident/ResidentPlans";
-import { planAreas, residentPlans, type ResidentPlan } from "@/data/resident-plans";
+import { planAreas, planDuration, residentPlans, type ResidentPlan } from "@/data/resident-plans";
 import { matchPlans } from "@/lib/resident-planner";
 
 export const metadata: Metadata = {
@@ -42,7 +47,7 @@ function PlanDetail({ plan, showStory }: { plan: ResidentPlan; showStory: boolea
   const optional = plan.stops.find((stop) => stop.optional);
   const base = "/plans?plan=" + plan.id;
   const facts = [
-    ["Duration", "About " + plan.minutes + " min", ClockIcon],
+    ["Duration", "About " + planDuration(plan.minutes), ClockIcon],
     ["Cost", plan.id === "sunday-art" ? "€1 on Sunday" : plan.cost, CalendarBlankIcon],
     ["Start here", start.name, MapPinIcon],
   ] as const;
@@ -112,13 +117,14 @@ function PlanDetail({ plan, showStory }: { plan: ResidentPlan; showStory: boolea
         {showStory ? (
           <div className="mx-auto max-w-[640px] space-y-4">
             {editorial && <StoryImage story={editorial} />}
-            {(editorial ? editorial.chapters.map((chapter) => chapter[1]) : [plan.story]).map(
-              (text) => (
-                <p key={text} className="text-lg leading-relaxed text-zinc-700">
-                  {text}
-                </p>
-              )
-            )}
+            {(editorial
+              ? editorial.chapters.map((chapter) => chapter[1])
+              : plan.story.split("\n\n")
+            ).map((text) => (
+              <p key={text} className="text-lg leading-relaxed text-zinc-700">
+                {text}
+              </p>
+            ))}
             <Link
               href={base + "#selected-plan"}
               className="inline-flex min-h-11 items-center gap-2 font-semibold text-zellige hover:underline"
@@ -169,6 +175,20 @@ function PlanDetail({ plan, showStory }: { plan: ResidentPlan; showStory: boolea
   );
 }
 
+function interleaveAreas(plans: ResidentPlan[]) {
+  const groups = new Map<string, ResidentPlan[]>();
+  for (const plan of plans) {
+    const group = groups.get(plan.area);
+    if (group) group.push(plan);
+    else groups.set(plan.area, [plan]);
+  }
+  const areas = [...groups.values()];
+  const rounds = Math.max(0, ...areas.map((area) => area.length));
+  return Array.from({ length: rounds }, (_, index) =>
+    areas.flatMap((area) => area.slice(index, index + 1))
+  ).flat();
+}
+
 export default async function PlansPage({
   params,
   searchParams,
@@ -195,7 +215,9 @@ export default async function PlansPage({
   );
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
   const page = Math.min(pages, Math.max(1, Math.floor(Number(query.page) || 1)));
-  const visible = matches.slice((page - 1) * pageSize, page * pageSize);
+  const isDefaultBrowse = filterParams(query).size === 0;
+  const ordered = isDefaultBrowse ? interleaveAreas(matches) : matches;
+  const visible = ordered.slice((page - 1) * pageSize, page * pageSize);
 
   return (
     <div className="page-shell py-9 lg:py-14">
@@ -212,6 +234,7 @@ export default async function PlansPage({
       </p>
       <PlanAssistant areas={planAreas} selected={query.plan && active ? active.id : undefined} />
       <PlanQuickFilters query={query} />
+      {!active && isDefaultBrowse && page === 1 && <PlanSpotlight />}
       {active && <PlanDetail plan={active} showStory={query.view === "story"} />}
       <PlanCatalog
         query={query}

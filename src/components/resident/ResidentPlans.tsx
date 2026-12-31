@@ -1,6 +1,4 @@
 ﻿import Image from "next/image";
-import { Link } from "@/i18n/navigation";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 export const stories = [
   {
@@ -31,12 +29,6 @@ export const stories = [
         "End at El Nador for a Moroccan dinner. Look at the restaurant’s menu before you go. If you have tickets for a concert at HP8, the restaurant asks you to reserve your table well before the show. That gives the afternoon a natural finish even if you skip the riverside detour.",
       ],
     ],
-    sources: [
-      ["Halle E library", "https://www.muenchner-stadtbibliothek.de/stadtbibliothek-im-hp8"],
-      ["Flaucher visitor information", "https://www.muenchen.de/en/living/various-places/flaucher"],
-      ["El Nador menu and reservations", "https://elnadormunich.de/"],
-    ],
-    mapQuery: "Stadtbibliothek im Gasteig HP8",
   },
   {
     id: "sunday-art",
@@ -56,17 +48,6 @@ export const stories = [
         "When you come out, compare what each of you would go back to see. You can spend the rest of the afternoon on that conversation or continue to the nearby NS-Dokumentationszentrum for a different visit. The documentation centre is free and deals with the history of National Socialism in Munich.",
       ],
     ],
-    sources: [
-      [
-        "Pinakothek visitor information",
-        "https://www.pinakothek-der-moderne.de/en/planning-your-visit/",
-      ],
-      [
-        "NS-Dokumentationszentrum visitor information",
-        "https://www.nsdoku.de/besuch/allgemeine-infos",
-      ],
-    ],
-    mapQuery: "Pinakothek der Moderne",
   },
   {
     id: "haidhausen",
@@ -86,11 +67,6 @@ export const stories = [
         "If you want a nearby dinner option, try La Fantasia OST on Seeriederstraße. It advertises halal meat and vegan pizzas, and its own menu is the place to check individual dishes. Leave enough time to talk about the film before the evening becomes a dash for the last tram.",
       ],
     ],
-    sources: [
-      ["Museum Lichtspiele programme", "https://www.museum-lichtspiele.de/programm"],
-      ["La Fantasia OST menu and address", "https://lafantasiamuenchen.de/"],
-    ],
-    mapQuery: "Museum Lichtspiele",
   },
 ];
 
@@ -126,34 +102,5 @@ export function StoryImage({
         </figcaption>
       )}
     </figure>
-  );
-}
-
-export function StoryPractical({ story }: { story: (typeof stories)[number] }) {
-  return (
-    <details className="rounded-2xl border border-border bg-white px-5 py-3">
-      <summary className="min-h-8 cursor-pointer font-semibold text-zellige">
-        Practical details and visitor links
-      </summary>
-      <p className="mt-2 text-sm text-zinc-600">{story.time}</p>
-      <ul className="mt-2">
-        {story.sources.map(([label, href]) => (
-          <li key={label}>
-            <a
-              className="inline-flex min-h-10 items-center gap-2 font-semibold text-zellige hover:underline"
-              href={href}
-            >
-              {label} <ArrowUpRightIcon size={15} aria-hidden="true" />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <Link
-        href={"/map?q=" + encodeURIComponent(story.mapQuery)}
-        className="inline-flex min-h-10 items-center font-semibold text-zellige hover:underline"
-      >
-        Find a stop on the Atlas map
-      </Link>
-    </details>
   );
 }

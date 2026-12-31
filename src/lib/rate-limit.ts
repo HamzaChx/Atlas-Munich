@@ -14,6 +14,7 @@
  * a whole student residence can share one address.
  */
 const LIMITS = {
+  plans: { windowMs: 10 * 60 * 1000, max: 20 },
   chat: { windowMs: 10 * 60 * 1000, max: 20 },
   directions: { windowMs: 60 * 1000, max: 30 },
   search: { windowMs: 60 * 1000, max: 120 },

@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { JoinPanel } from "@/components/community/JoinPanel";
 import { stories } from "@/components/resident/ResidentPlans";
 import { edition } from "@/data/resident-edition";
+import { planHref } from "@/data/resident-plans";
 
 export const metadata: Metadata = {
   title: "This week in Munich",
@@ -45,7 +46,7 @@ function WeekendStories() {
         {stories.map((story) => (
           <Link
             key={story.id}
-            href={"/plans#" + story.id}
+            href={planHref(story.id)}
             className="block rounded-xl border border-border bg-white p-4 hover:border-zellige"
           >
             <span className="text-sm font-bold text-zellige">{story.area}</span>

@@ -8,6 +8,7 @@ import {
   CalendarBlankIcon,
   ClockIcon,
   MapPinIcon,
+  TrainIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@/i18n/navigation";
 import { PlanAssistant } from "@/components/resident/PlanAssistant";
@@ -35,7 +36,7 @@ type Search = CatalogQuery & {
 const pageSize = 12;
 
 function directions(name: string) {
-  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " Munich");
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name);
 }
 
 function PlanDetail({
@@ -54,7 +55,7 @@ function PlanDetail({
   const optional = plan.stops.find((stop) => stop.optional);
   const quickHref = catalogPlanHref(query, page, plan.id);
   const facts = [
-    ["Duration", "About " + planDuration(plan.minutes), ClockIcon],
+    [plan.travel ? "Time on site" : "Duration", "About " + planDuration(plan.minutes), ClockIcon],
     ["Cost", plan.id === "sunday-art" ? "€1 on Sunday" : plan.cost, CalendarBlankIcon],
     ["Start here", start.name, MapPinIcon],
   ] as const;
@@ -96,11 +97,31 @@ function PlanDetail({
           {optional && <span>Optional: {optional.name}</span>}
           <a
             className="inline-flex min-h-9 items-center gap-1 font-semibold text-zellige hover:underline"
-            href={directions(start.name)}
+            href={directions(plan.travel ? start.name : start.name + ", Munich")}
           >
             Directions to the first stop <ArrowUpRightIcon size={15} aria-hidden="true" />
           </a>
         </div>
+        {plan.travel && (
+          <div className="mt-4 rounded-xl bg-zellige-soft p-4 text-sm">
+            <p className="flex items-center gap-2 font-bold text-zellige">
+              <TrainIcon size={18} aria-hidden="true" /> Getting there from Munich
+            </p>
+            <p className="mt-1">
+              Take the {plan.travel.service} from München Hbf to {plan.travel.arrival}. About{" "}
+              {planDuration(plan.travel.railMinutes)} by train each way. {plan.travel.onward}
+            </p>
+            <p className="mt-1 text-zinc-700">
+              Travel time and fares are separate from the outing estimates.
+            </p>
+            <a
+              href={plan.travel.href}
+              className="mt-1 inline-flex min-h-9 items-center gap-1 font-semibold text-zellige hover:underline"
+            >
+              Check trains and connections <ArrowUpRightIcon size={15} aria-hidden="true" />
+            </a>
+          </div>
+        )}
       </header>
       <nav aria-label="Plan view" className="flex gap-2 border-y border-border px-5 py-2 sm:px-8">
         <Link
@@ -221,6 +242,7 @@ export default async function PlansPage({
       minutes: Number(query.time) || 0,
       free: query.free === "on",
       indoors: query.indoors === "on",
+      nearby: query.nearby === "on",
     },
     search,
     typeof query.theme === "string" ? query.theme : "",
@@ -242,8 +264,8 @@ export default async function PlansPage({
       </Link>
       <h1 className="display-title">Plans for Munich</h1>
       <p className="mt-4 mb-7 text-lg text-zinc-600">
-        {residentPlans.length} ready-made outings around Munich. Pick one to see the cost, starting
-        point and stops.
+        {residentPlans.length} ready-made outings in and around Munich. Pick one to see the cost,
+        starting point and stops.
       </p>
       <PlanAssistant areas={planAreas} selected={query.plan && active ? active.id : undefined} />
       <PlanQuickFilters query={query} />

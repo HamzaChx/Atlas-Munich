@@ -9,6 +9,7 @@
   PaletteIcon,
   SlidersHorizontalIcon,
   TicketIcon,
+  TrainIcon,
   TreeIcon,
   UsersThreeIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -105,9 +106,11 @@ export type CatalogQuery = {
   time?: string;
   free?: string;
   indoors?: string;
+  nearby?: string;
 };
 const quickPicks = [
   ["All plans", "", CompassIcon, "bg-[#ecebe4] text-[#475163]"],
+  ["Near Munich", "nearby=on", TrainIcon, "bg-[#f3e7fb] text-[#663780]"],
   ["Indoor", "indoors=on", CloudRainIcon, "bg-[#e2ecfe] text-[#25498e]"],
   ["Free entry", "free=on", TicketIcon, "bg-[#e1efdf] text-[#285b3f]"],
   ["Up to 90 min", "time=90", ClockIcon, "bg-[#faeecf] text-[#725016]"],
@@ -139,7 +142,7 @@ export function PlanQuickFilters({ query }: { query: CatalogQuery }) {
 
 export function filterParams(query: CatalogQuery) {
   const search = new URLSearchParams();
-  for (const key of ["q", "area", "theme", "time", "free", "indoors"] as const) {
+  for (const key of ["q", "area", "theme", "time", "free", "indoors", "nearby"] as const) {
     if (typeof query[key] === "string" && query[key]) search.set(key, query[key]);
   }
   return search;
@@ -183,7 +186,7 @@ export function PlanCatalog({
     <section id="catalog" className="scroll-mt-24" aria-labelledby="catalog-heading">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-3">
         <h2 id="catalog-heading" className="display-section">
-          Browse the plans
+          {query.nearby === "on" ? "Outings near Munich" : "Browse the plans"}
         </h2>
         <p className="text-sm font-semibold text-zinc-600">
           {count} {count === 1 ? "match" : "matches"}
@@ -240,7 +243,7 @@ export function PlanCatalog({
             </select>
           </label>
           <label className="grid gap-1 text-sm font-bold">
-            Time
+            Outing time
             <select
               name="time"
               defaultValue={query.time}
@@ -258,6 +261,10 @@ export function PlanCatalog({
           <label className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
             <input name="indoors" type="checkbox" defaultChecked={query.indoors === "on"} /> Indoor
             option
+          </label>
+          <label className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
+            <input name="nearby" type="checkbox" defaultChecked={query.nearby === "on"} /> Near
+            Munich
           </label>
           <button
             type="submit"
@@ -311,6 +318,7 @@ export function PlanCatalog({
                     <span className="inline-flex items-center gap-1">
                       <ClockIcon size={14} aria-hidden="true" />
                       {planDuration(plan.minutes)}
+                      {plan.travel && " on site"}
                     </span>
                     <span>{plan.cost}</span>
                     {plan.weather === "Works indoors" && (
@@ -320,6 +328,13 @@ export function PlanCatalog({
                       </span>
                     )}
                   </span>
+                  {plan.travel && (
+                    <span className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-zellige">
+                      <TrainIcon size={16} aria-hidden="true" />
+                      About {planDuration(plan.travel.railMinutes)} by train each way
+                      {plan.travel.bus ? ", plus bus" : ""} · {plan.travel.service}
+                    </span>
+                  )}
                   <span className="mt-2 hidden text-sm leading-relaxed text-zinc-700 md:block">
                     {plan.stops.map((stop, index) => (
                       <span key={stop.id}>

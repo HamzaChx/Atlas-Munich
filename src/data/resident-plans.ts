@@ -1,4 +1,10 @@
 import { additionalOutings, moreVenues } from "./resident-plans-expansion";
+import {
+  dayTripOutings,
+  dayTripTravel,
+  dayTripVenues,
+  type DayTripTravel,
+} from "./resident-day-trips";
 
 type Cost = "Free entry" | "Paid entry" | "Pay for purchases" | "Check event price";
 type Setting = "Indoors" | "Outdoors" | "Mixed";
@@ -6,6 +12,7 @@ export type Venue = { name: string; source: string; cost: Cost; setting: Setting
 
 export const venues = {
   ...moreVenues,
+  ...dayTripVenues,
   hp8: {
     name: "Halle E at Gasteig HP8",
     source: "https://www.muenchner-stadtbibliothek.de/stadtbibliothek-im-hp8",
@@ -288,7 +295,8 @@ function outing(
   minutes: number,
   route: Route,
   story: string,
-  optional?: VenueId
+  optional?: VenueId,
+  travel?: DayTripTravel
 ) {
   const stops = route
     .filter((stop): stop is VenueId => Boolean(stop))
@@ -301,6 +309,7 @@ function outing(
     minutes,
     story,
     stops,
+    travel,
     cost: stops.every((stop) => stop.optional || stop.cost === "Free entry")
       ? "Free core route"
       : stops.some((stop) => !stop.optional && stop.cost === "Paid entry")
@@ -761,6 +770,9 @@ export const residentPlans = [
   ),
   ...additionalOutings.map(([id, area, title, theme, minutes, route, story, optional]) =>
     outing(id, area, title, theme, minutes, route, story, optional)
+  ),
+  ...dayTripOutings.map(([id, area, title, theme, minutes, route, story, optional]) =>
+    outing(id, area, title, theme, minutes, route, story, optional, dayTripTravel[area])
   ),
 ];
 

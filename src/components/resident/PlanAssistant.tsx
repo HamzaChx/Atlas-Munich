@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react";
 import { Link } from "@/i18n/navigation";
 import { AtlasSun } from "@/components/shared/AtlasSun";
+import type { DayTripTravel } from "@/data/resident-day-trips";
 
 type Match = { title: string; area: string; time: number; href: string };
 type Result = {
@@ -21,6 +22,7 @@ type Result = {
   plan?: {
     title: string;
     area: string;
+    travel?: DayTripTravel;
     stops: { id: string; name: string; note: string; source: string; optional: boolean }[];
   };
 };
@@ -252,6 +254,16 @@ export function PlanAssistant({ areas, selected }: { areas: string[]; selected?:
             <div className="mt-4">
               <p className="text-sm font-bold text-zellige">{result.plan.area}</p>
               <h3 className="text-xl font-bold">{result.plan.title}</h3>
+              {result.plan.travel && (
+                <a
+                  href={result.plan.travel.href}
+                  className="mt-1 inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-zellige hover:underline"
+                >
+                  {result.plan.travel.service} to {result.plan.travel.arrival}
+                  {result.plan.travel.bus ? ", then bus" : ""}. Check connections
+                  <ArrowUpRightIcon size={15} aria-hidden="true" />
+                </a>
+              )}
               <ol className="mt-2 divide-y divide-border">
                 {result.plan.stops.map((stop, index) => (
                   <li key={stop.id} className="grid grid-cols-[1.7rem_1fr] gap-2 py-2">

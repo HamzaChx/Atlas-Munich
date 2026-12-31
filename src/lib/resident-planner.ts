@@ -1,6 +1,12 @@
 ﻿import { residentPlans, type ResidentPlan } from "@/data/resident-plans";
 
-export type PlanPreferences = { area: string; minutes: number; free: boolean; indoors: boolean };
+export type PlanPreferences = {
+  area: string;
+  minutes: number;
+  free: boolean;
+  indoors: boolean;
+  nearby?: boolean;
+};
 
 function normalizeSearch(text: string) {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("ß", "ss");
@@ -20,6 +26,7 @@ export function matchPlans(
         plan.title,
         plan.theme,
         plan.weather,
+        plan.travel ? "day trip near Munich " + plan.travel.service : "",
         ...plan.stops.map((stop) => stop.name),
       ].join(" ")
     );
@@ -32,6 +39,7 @@ export function matchPlans(
         (!preferences.minutes || plan.minutes <= preferences.minutes) &&
         (!preferences.free || plan.cost === "Free core route") &&
         (!preferences.indoors || plan.weather === "Works indoors") &&
+        (!preferences.nearby || !!plan.travel) &&
         (!theme || plan.theme === theme)
     )
     .map((plan) => ({ plan, score: score(plan) }))

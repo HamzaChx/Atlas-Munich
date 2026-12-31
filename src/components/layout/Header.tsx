@@ -16,6 +16,11 @@ const pages = [
   ["map", "/map"],
 ] as const;
 
+const residentPages = [
+  ["This Week", "/this-week"],
+  ["Plans", "/plans"],
+] as const;
+
 export function Header({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const t = useTranslations("nav");
@@ -40,6 +45,24 @@ export function Header({ locale }: { locale: Locale }) {
                 )}
               >
                 {t(key)}
+              </Link>
+            );
+          })}
+          {residentPages.map(([label, href]) => {
+            const active = locale === "en" && pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                locale={locale === "en" ? undefined : "en"}
+                hrefLang="en"
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 text-base font-semibold transition-colors lg:inline-flex xl:px-4",
+                  active ? "bg-zellige-soft text-zellige" : "text-zinc-700 hover:bg-muted"
+                )}
+              >
+                {label}
               </Link>
             );
           })}

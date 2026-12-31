@@ -2,6 +2,7 @@
   label: "Sample edition",
   items: [
     {
+      id: "literary-archive",
       category: "City life · Bogenhausen",
       title: "Inside a Munich literary archive",
       summary:
@@ -10,6 +11,7 @@
       href: "https://ru.muenchen.de/2026/239",
     },
     {
+      id: "tram",
       category: "Getting around",
       title: "Check the tram before you leave",
       summary: "Check current U-Bahn, tram and bus changes with MVG before heading out.",
@@ -17,6 +19,7 @@
       href: "https://www.mvg.de/verbindungen/betriebsmeldungen?lang=de",
     },
     {
+      id: "tech-calendar",
       category: "Tech & makers",
       title: "A calendar for Munich’s tech scene",
       summary: "Browse public workshops, demo days and meetups from UnternehmerTUM.",
@@ -24,6 +27,7 @@
       href: "https://www.unternehmertum.de/events/?lang=de",
     },
     {
+      id: "shoufli",
       category: "Culture",
       title: "A Munich film collective tells stories of home",
       summary:

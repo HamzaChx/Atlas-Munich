@@ -18,7 +18,7 @@ type Item = (typeof edition.items)[number];
 
 function NewsItem({ item, large = false }: { item: Item; large?: boolean }) {
   return (
-    <article className={large ? "p-5 sm:p-7" : "p-5"}>
+    <article id={item.id} className={large ? "scroll-mt-24 p-5 sm:p-7" : "scroll-mt-24 p-5"}>
       <p className="text-sm font-bold text-zellige">{item.category}</p>
       <h2
         className={"mt-1 font-bold tracking-tight " + (large ? "text-3xl sm:text-4xl" : "text-xl")}

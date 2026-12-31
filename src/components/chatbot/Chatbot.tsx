@@ -217,6 +217,7 @@ export function Chatbot() {
 
   const shouldHideChatbot =
     pathname === "/" ||
+    pathname === "/plans" ||
     pathname === "/faq" ||
     pathname.startsWith("/faq/") ||
     pathname.startsWith("/chat") ||

@@ -10,14 +10,9 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@/i18n/navigation";
 import { PlanAssistant } from "@/components/resident/PlanAssistant";
+import { PlanCatalog, PlanQuickFilters } from "@/components/resident/PlanCatalog";
 import { stories, StoryImage } from "@/components/resident/ResidentPlans";
-import {
-  planAreas,
-  planHref,
-  residentPlans,
-  themes,
-  type ResidentPlan,
-} from "@/data/resident-plans";
+import { planAreas, residentPlans, type ResidentPlan } from "@/data/resident-plans";
 import { matchPlans } from "@/lib/resident-planner";
 
 export const metadata: Metadata = {
@@ -174,15 +169,6 @@ function PlanDetail({ plan, showStory }: { plan: ResidentPlan; showStory: boolea
   );
 }
 
-function catalogHref(query: Search, page: number) {
-  const keep = new URLSearchParams();
-  for (const key of ["q", "area", "theme", "time", "free", "indoors"] as const) {
-    if (typeof query[key] === "string" && query[key]) keep.set(key, query[key]);
-  }
-  keep.set("page", String(page));
-  return "/plans?" + keep + "#catalog";
-}
-
 export default async function PlansPage({
   params,
   searchParams,
@@ -194,12 +180,7 @@ export default async function PlansPage({
   if (locale !== "en") notFound();
   setRequestLocale(locale);
   const query = await searchParams;
-  const filtering = ["q", "area", "theme", "time", "free", "indoors", "page"].some(
-    (key) => query[key as keyof Search]
-  );
-  const active =
-    residentPlans.find((plan) => plan.id === query.plan) ??
-    (!filtering && !query.plan ? residentPlans[0] : undefined);
+  const active = residentPlans.find((plan) => plan.id === query.plan);
   const search = typeof query.q === "string" ? query.q.slice(0, 100).trim() : "";
   const matches = matchPlans(
     {
@@ -230,128 +211,16 @@ export default async function PlansPage({
         point and stops.
       </p>
       <PlanAssistant areas={planAreas} selected={query.plan && active ? active.id : undefined} />
+      <PlanQuickFilters query={query} />
       {active && <PlanDetail plan={active} showStory={query.view === "story"} />}
-      <section id="catalog" className="scroll-mt-24" aria-labelledby="catalog-heading">
-        <h2 id="catalog-heading" className="display-section">
-          Browse the plans
-        </h2>
-        <form action="/plans#catalog" className="my-4 flex flex-wrap items-end gap-3">
-          <label className="grid gap-1 text-sm font-bold">
-            Search
-            <input
-              name="q"
-              maxLength={100}
-              defaultValue={search}
-              placeholder="Area, venue or activity"
-              className="min-h-11 rounded-lg border border-border bg-white px-3"
-            />
-          </label>
-          <label className="grid gap-1 text-sm font-bold">
-            Area
-            <select
-              name="area"
-              defaultValue={query.area}
-              className="min-h-11 rounded-lg border border-border bg-white px-3"
-            >
-              <option value="">Any area</option>
-              {planAreas.map((area) => (
-                <option key={area}>{area}</option>
-              ))}
-            </select>
-          </label>
-          <label className="grid gap-1 text-sm font-bold">
-            Theme
-            <select
-              name="theme"
-              defaultValue={query.theme}
-              className="min-h-11 rounded-lg border border-border bg-white px-3"
-            >
-              <option value="">Any theme</option>
-              {themes.map((theme) => (
-                <option key={theme}>{theme}</option>
-              ))}
-            </select>
-          </label>
-          <label className="grid gap-1 text-sm font-bold">
-            Time
-            <select
-              name="time"
-              defaultValue={query.time}
-              className="min-h-11 rounded-lg border border-border bg-white px-3"
-            >
-              <option value="">Any duration</option>
-              <option value="90">Up to 90 min</option>
-              <option value="120">Up to 2 hr</option>
-              <option value="180">Up to 3 hr</option>
-            </select>
-          </label>
-          <label className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
-            <input name="free" type="checkbox" defaultChecked={query.free === "on"} /> Free entry
-          </label>
-          <label className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
-            <input name="indoors" type="checkbox" defaultChecked={query.indoors === "on"} /> Indoor
-            option
-          </label>
-          <button
-            className="min-h-11 rounded-lg bg-zellige px-4 font-bold text-white"
-            type="submit"
-          >
-            Show plans
-          </button>
-        </form>
-        <p className="mt-4 mb-2 text-sm font-semibold text-zinc-600">
-          {matches.length} {matches.length === 1 ? "match" : "matches"}
-          {pages > 1 ? " · Page " + page + " of " + pages : ""}
-        </p>
-        {matches.length === 0 && (
-          <p>
-            No plans match those filters.{" "}
-            <Link className="font-semibold text-zellige underline" href="/plans#catalog">
-              Reset filters
-            </Link>
-            .
-          </p>
-        )}
-        <ul className="divide-y divide-border border-y border-border">
-          {visible.map((plan) => (
-            <li key={plan.id} className="flex flex-wrap items-center justify-between gap-2 py-4">
-              <div>
-                <p className="text-sm font-bold text-zellige">
-                  {plan.area} · {plan.theme}
-                </p>
-                <h3 className="mt-1 text-xl font-bold tracking-tight">{plan.title}</h3>
-                <p className="mt-1 text-sm text-zinc-600">
-                  About {plan.minutes} min · {plan.cost} · {plan.weather}
-                </p>
-              </div>
-              <Link
-                href={planHref(plan.id)}
-                className="inline-flex min-h-11 items-center gap-2 font-semibold text-zellige hover:underline"
-              >
-                Open plan <ArrowRightIcon size={17} aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <nav className="mt-4 flex gap-4" aria-label="Catalog pages">
-          {page > 1 && (
-            <Link
-              className="inline-flex min-h-11 items-center font-semibold text-zellige hover:underline"
-              href={catalogHref(query, page - 1)}
-            >
-              Previous page
-            </Link>
-          )}
-          {page < pages && (
-            <Link
-              className="inline-flex min-h-11 items-center font-semibold text-zellige hover:underline"
-              href={catalogHref(query, page + 1)}
-            >
-              Next page
-            </Link>
-          )}
-        </nav>
-      </section>
+      <PlanCatalog
+        query={query}
+        search={search}
+        count={matches.length}
+        page={page}
+        pages={pages}
+        visible={visible}
+      />
     </div>
   );
 }

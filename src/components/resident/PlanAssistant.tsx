@@ -1,32 +1,92 @@
 ﻿"use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRightIcon, SparkleIcon } from "@phosphor-icons/react";
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  CloudRainIcon,
+  CompassIcon,
+  FilmSlateIcon,
+  PaperPlaneTiltIcon,
+  TicketIcon,
+} from "@phosphor-icons/react";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { AtlasSun } from "@/components/shared/AtlasSun";
 
 type Match = { title: string; area: string; time: number; href: string };
 type Result = {
   mode: "ai" | "catalog";
   answer: string;
   suggestions: Match[];
-  plan?: Match & {
+  plan?: {
+    title: string;
+    area: string;
     stops: { id: string; name: string; note: string; source: string; optional: boolean }[];
   };
 };
 
-const ideas = ["A rainy afternoon", "A free outing", "Dinner and a film"];
+const starters = [
+  {
+    id: "rain",
+    label: "Rainy day",
+    question: "An outing that works indoors",
+    icon: CloudRainIcon,
+    color: "bg-[#e2ecfe] text-[#25498e]",
+    indoors: true,
+  },
+  {
+    id: "free",
+    label: "Free to do",
+    question: "A free Munich outing",
+    icon: TicketIcon,
+    color: "bg-[#e1efdf] text-[#285b3f]",
+    free: true,
+  },
+  {
+    id: "film",
+    label: "Dinner & film",
+    question: "Dinner and a film",
+    icon: FilmSlateIcon,
+    color: "bg-[#f3e7fb] text-[#663780]",
+    theme: "Food & film",
+  },
+  {
+    id: "explore",
+    label: "Surprise me",
+    question: "Suggest a Munich outing",
+    icon: CompassIcon,
+    color: "bg-[#faeecf] text-[#725016]",
+  },
+] as const;
+const times = [
+  [90, "90 min"],
+  [120, "2 hours"],
+  [180, "3 hours"],
+  [0, "I’m flexible"],
+] as const;
 
 export function PlanAssistant({ areas, selected }: { areas: string[]; selected?: string }) {
   const [question, setQuestion] = useState("");
+  const [starterId, setStarterId] = useState("");
+  const [minutes, setMinutes] = useState<number | null>(null);
+  const [area, setArea] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
+  const starter = starters.find((item) => item.id === starterId);
+  const request = question.trim() || starter?.question;
+
+  function reset() {
+    setStarterId("");
+    setMinutes(null);
+    setArea("");
+    setResult(null);
+    setError("");
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy) return;
-    const form = new FormData(event.currentTarget);
-    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    if (busy || !request) return;
     setBusy(true);
     setError("");
     setResult(null);
@@ -35,23 +95,22 @@ export function PlanAssistant({ areas, selected }: { areas: string[]; selected?:
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          question,
+          question: request,
           plan: selected,
-          area: form.get("area"),
-          minutes: Number(form.get("minutes")),
-          free: form.has("free"),
-          indoors: form.has("indoors"),
-          mode: submitter instanceof HTMLButtonElement ? submitter.value : "ask",
+          guided: Boolean(starter),
+          area,
+          minutes,
+          free: starter && "free" in starter,
+          indoors: starter && "indoors" in starter,
+          theme: starter && "theme" in starter ? starter.theme : undefined,
         }),
       });
       const data = await response.json();
       if (!response.ok)
-        throw new Error(
-          data.error ?? "The assistant is unavailable. You can still browse all plans below."
-        );
+        throw new Error(data.error ?? "Delicia is unavailable. The plans below are still open.");
       setResult(data);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "The assistant is unavailable.");
+      setError(reason instanceof Error ? reason.message : "Delicia is unavailable.");
     } finally {
       setBusy(false);
     }
@@ -60,131 +119,179 @@ export function PlanAssistant({ areas, selected }: { areas: string[]; selected?:
   return (
     <section
       aria-labelledby="plan-assistant"
-      className="mb-9 rounded-2xl border border-zellige/20 bg-zellige-soft p-5 sm:p-7"
+      className="mb-9 overflow-hidden rounded-[1.4rem] border border-[#dfd9cf] bg-[#fbf6eb]"
     >
-      <div className="flex items-center gap-2">
-        <SparkleIcon size={22} aria-hidden="true" className="text-zellige" />
-        <h2 id="plan-assistant" className="text-2xl font-bold tracking-tight">
-          Ask about a plan
-        </h2>
-      </div>
-      <p className="mt-1 text-zinc-700">
-        Tell Atlas what you have time for, ask about a stop, or get an outing tailored from the
-        catalog.
-      </p>
-      <form className="mt-4" onSubmit={submit}>
-        <label htmlFor="plan-question" className="block text-sm font-bold">
-          Your question
-        </label>
-        <input
-          id="plan-question"
-          className="mt-1 min-h-11 w-full rounded-lg border border-border bg-white px-3"
-          value={question}
-          onChange={(event) => setQuestion(event.target.value)}
-          maxLength={280}
-          placeholder="What can we do in Sendling if it rains?"
-        />
-        <div className="mt-2 flex flex-wrap gap-2">
-          {ideas.map((idea) => (
+      <div className="p-5 sm:p-7">
+        <div className="flex items-start gap-3">
+          <div className="grid size-11 shrink-0 place-items-center rounded-full bg-[#eedff6] text-[#71408b]">
+            <AtlasSun size={24} />
+          </div>
+          <div>
+            <h2 id="plan-assistant" className="text-xl font-bold tracking-tight">
+              Delicia
+            </h2>
+            <p className="text-zinc-700">What sounds good today?</p>
+          </div>
+        </div>
+        <form className="mt-4" onSubmit={submit}>
+          <div className="flex min-h-14 items-center gap-1 rounded-xl border border-[#d9d3c8] bg-white p-1.5 pl-3.5 focus-within:ring-2 focus-within:ring-zellige">
+            <label htmlFor="plan-question" className="sr-only">
+              Ask Delicia about a Munich plan
+            </label>
+            <input
+              id="plan-question"
+              className="min-w-0 flex-1 bg-transparent py-2 outline-none"
+              value={question}
+              onChange={(event) => setQuestion(event.target.value)}
+              maxLength={280}
+              placeholder="A film and dinner, somewhere near Ostbahnhof…"
+            />
             <button
-              key={idea}
-              type="button"
-              className="min-h-9 rounded-full border border-zellige/20 bg-white px-3 text-sm font-semibold text-zellige hover:bg-zellige-soft"
-              onClick={() => setQuestion(idea)}
+              type="submit"
+              disabled={busy || !request}
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-zellige px-3 font-semibold text-white disabled:bg-[#e6e9ed] disabled:text-[#566173] sm:px-4"
+              aria-label={starter ? "Make my plan with Delicia" : "Send to Delicia"}
             >
-              {idea}
+              <span className="hidden sm:inline">{starter ? "Make my plan" : "Send"}</span>
+              <PaperPlaneTiltIcon size={20} aria-hidden="true" />
             </button>
-          ))}
-        </div>
-        <div className="mt-4 flex flex-wrap items-end gap-3">
-          <label className="grid gap-1 text-sm font-bold">
-            Area
-            <select className="min-h-11 rounded-lg border border-border bg-white px-3" name="area">
-              <option value="">Any area</option>
-              {areas.map((area) => (
-                <option key={area}>{area}</option>
-              ))}
-            </select>
-          </label>
-          <label className="grid gap-1 text-sm font-bold">
-            Time available
-            <select
-              className="min-h-11 rounded-lg border border-border bg-white px-3"
-              name="minutes"
-            >
-              <option value="0">Any duration</option>
-              <option value="90">Up to 90 minutes</option>
-              <option value="120">Up to 2 hours</option>
-              <option value="180">Up to 3 hours</option>
-              <option value="240">Up to 4 hours</option>
-            </select>
-          </label>
-          <label className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
-            <input name="free" type="checkbox" className="size-4" /> Free entry
-          </label>
-          <label className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
-            <input name="indoors" type="checkbox" className="size-4" /> Indoor option
-          </label>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button type="submit" value="ask" disabled={busy}>
-            Ask Atlas <ArrowRightIcon size={17} aria-hidden="true" />
-          </Button>
-          <Button type="submit" variant="outline" value="generate" disabled={busy}>
-            <SparkleIcon size={17} aria-hidden="true" /> Generate a plan
-          </Button>
-        </div>
-      </form>
-      {busy && (
-        <p className="mt-3" role="status">
-          Finding a plan…
-        </p>
-      )}
-      {error && (
-        <p className="mt-3 text-red-800" role="alert">
-          {error}
-        </p>
-      )}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Ideas to start with">
+            {starters.map(({ id, label, icon: Icon, color }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={starterId === id}
+                onClick={() => {
+                  if (starterId === id) {
+                    reset();
+                    return;
+                  }
+                  setStarterId(id);
+                  setMinutes(null);
+                  setArea("");
+                  setResult(null);
+                  setError("");
+                }}
+                className={
+                  "inline-flex min-h-10 items-center gap-1.5 rounded-full border border-transparent px-3 text-sm font-bold hover:border-current aria-pressed:border-current " +
+                  color
+                }
+              >
+                <Icon size={17} aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </div>
+          {starter && (
+            <div className="mt-4 space-y-3 rounded-xl border border-[#e5ddd0] bg-white/70 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-bold" id="plan-time-label">
+                  How much time do you have?
+                </p>
+                <button
+                  type="button"
+                  className="min-h-9 text-sm font-semibold text-zellige hover:underline"
+                  onClick={reset}
+                >
+                  Clear choices
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-2" role="group" aria-labelledby="plan-time-label">
+                {times.map(([value, name]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={minutes === value}
+                    onClick={() => setMinutes(value)}
+                    className="min-h-10 rounded-full border border-[#ddd7ca] bg-white px-3 text-sm font-semibold hover:border-zellige aria-pressed:border-zellige aria-pressed:bg-zellige-soft aria-pressed:text-zellige"
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+              {minutes !== null && (
+                <label className="flex flex-wrap items-center gap-2 text-sm font-bold">
+                  Any neighborhood in mind?
+                  <select
+                    value={area}
+                    onChange={(event) => setArea(event.target.value)}
+                    className="min-h-10 rounded-lg border border-border bg-white px-2 font-medium"
+                  >
+                    <option value="">Anywhere in Munich</option>
+                    {areas.map((item) => (
+                      <option key={item}>{item}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </div>
+          )}
+        </form>
+        {busy && (
+          <p className="mt-4" role="status">
+            Delicia is finding a plan…
+          </p>
+        )}
+        {error && (
+          <p className="mt-4 text-red-800" role="alert">
+            {error}
+          </p>
+        )}
+      </div>
       {result && (
-        <div role="status" className="mt-5 rounded-xl border border-border bg-white p-4">
-          <p className="text-xs font-bold tracking-wide text-zellige uppercase">
-            {result.mode === "ai" ? "AI suggestion" : "Catalog suggestion"}
+        <section
+          aria-label="Delicia’s reply"
+          className="border-t border-[#e5ddd0] bg-white p-5 sm:p-7"
+        >
+          <p role="status" className="text-xs font-bold tracking-wide text-zellige uppercase">
+            {result.mode === "ai" ? "Delicia · AI suggestion" : "Delicia · Catalog suggestion"}
           </p>
           <p className="mt-2">{result.answer}</p>
           {result.plan && (
-            <div className="mt-3">
-              <h3 className="text-lg font-bold">{result.plan.title}</h3>
-              <ol className="list-decimal space-y-2 pl-5">
-                {result.plan.stops.map((stop) => (
-                  <li key={stop.id}>
-                    <a href={stop.source} className="font-semibold text-zellige underline">
-                      {stop.name}
-                    </a>{" "}
-                    {stop.optional && <span className="text-sm text-zinc-600">· Optional</span>}
-                    <p className="text-zinc-600">{stop.note}</p>
+            <div className="mt-4">
+              <p className="text-sm font-bold text-zellige">{result.plan.area}</p>
+              <h3 className="text-xl font-bold">{result.plan.title}</h3>
+              <ol className="mt-2 divide-y divide-border">
+                {result.plan.stops.map((stop, index) => (
+                  <li key={stop.id} className="grid grid-cols-[1.7rem_1fr] gap-2 py-2">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-6 place-items-center rounded-full bg-zellige-soft text-sm font-bold text-zellige"
+                    >
+                      {index + 1}
+                    </span>
+                    <div>
+                      <a
+                        href={stop.source}
+                        className="inline-flex items-center gap-1 font-semibold text-zellige hover:underline"
+                      >
+                        {stop.name}
+                        <ArrowUpRightIcon size={14} aria-hidden="true" />
+                      </a>
+                      {stop.optional && <span className="text-sm text-zinc-600"> · Optional</span>}
+                      <p className="text-sm text-zinc-600">{stop.note}</p>
+                    </div>
                   </li>
                 ))}
               </ol>
             </div>
           )}
           {result.suggestions.length > 0 && (
-            <ul className="mt-3 space-y-1">
+            <div className="mt-3 flex flex-wrap gap-2">
               {result.suggestions.map((match) => (
-                <li key={match.href}>
-                  <Link
-                    href={match.href}
-                    className="inline-flex min-h-10 items-center font-semibold text-zellige hover:underline"
-                  >
-                    {match.title}
-                  </Link>
-                  <span className="ml-2 text-sm text-zinc-600">
-                    {match.area} · about {match.time} min
-                  </span>
-                </li>
+                <Link
+                  key={match.href}
+                  href={match.href}
+                  className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-border px-3 text-sm font-semibold text-zellige hover:border-zellige"
+                >
+                  {match.title}
+                  <ArrowRightIcon size={14} aria-hidden="true" />
+                </Link>
               ))}
-            </ul>
+            </div>
           )}
-        </div>
+        </section>
       )}
     </section>
   );

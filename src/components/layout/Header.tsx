@@ -16,10 +16,7 @@ const pages = [
   ["map", "/map"],
 ] as const;
 
-const residentPages = [
-  ["This Week", "/this-week"],
-  ["Plans", "/plans"],
-] as const;
+const residentPages = [["Plans", "/plans"]] as const;
 
 export function Header({ locale }: { locale: Locale }) {
   const pathname = usePathname();

@@ -11,30 +11,33 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const sectionTones = {
-  news: "bg-[#e2ecfe] text-[#25498e]",
-  events: "bg-[#e1efdf] text-[#285b3f]",
-  students: "bg-[#f3e7fb] text-[#663780]",
-};
-
-function NewsItem({ item, tone }: { item: EditionItem; tone: string }) {
+function NewsItem({ item, lead }: { item: EditionItem; lead: boolean }) {
   return (
     <article
       id={item.id}
-      className="flex h-full scroll-mt-24 flex-col rounded-2xl border border-border bg-white p-5"
+      className="grid scroll-mt-24 gap-y-3 py-5 sm:grid-cols-[minmax(0,1fr)_12rem] sm:gap-x-6 sm:py-7"
     >
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold">
-        <span className={"rounded-full px-2.5 py-1 " + tone}>{item.category}</span>
-        <span className="text-zinc-600">{item.timing}</span>
+      <div>
+        <p className="text-sm font-bold text-zellige">{item.category}</p>
+        <h3
+          className={
+            "mt-1 text-balance font-bold tracking-tight " +
+            (lead ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl")
+          }
+        >
+          {item.title}
+        </h3>
+        <p className="mt-2 max-w-prose leading-relaxed text-zinc-700">{item.summary}</p>
       </div>
-      <h3 className="mt-3 text-xl font-bold tracking-tight">{item.title}</h3>
-      <p className="mt-2 mb-3 max-w-prose text-zinc-600">{item.summary}</p>
-      <a
-        href={item.href}
-        className="mt-auto inline-flex min-h-10 items-center gap-2 self-start font-semibold text-zellige hover:underline"
-      >
-        {item.source} <ArrowUpRightIcon size={16} aria-hidden="true" />
-      </a>
+      <div className="flex flex-col items-start gap-1 text-sm sm:border-l sm:border-border sm:pl-4">
+        <p className="font-bold">{item.timing}</p>
+        <a
+          href={item.href}
+          className="inline-flex min-h-10 items-center gap-1.5 font-semibold text-zellige hover:underline"
+        >
+          {item.source} <ArrowUpRightIcon size={15} className="shrink-0" aria-hidden="true" />
+        </a>
+      </div>
     </article>
   );
 }
@@ -49,15 +52,15 @@ export default async function ThisWeekPage({ params }: { params: Promise<{ local
       <div className="page-shell py-9 lg:py-14">
         <p className="mb-3 text-sm font-bold text-zellige">{edition.label}</p>
         <h1 className="display-title">This week in Munich</h1>
-        <nav aria-label="In this edition" className="mt-5 flex flex-wrap gap-2">
+        <nav
+          aria-label="In this edition"
+          className="mt-6 flex flex-wrap gap-x-6 border-y border-border"
+        >
           {edition.sections.map(({ id, title }) => (
             <Link
               key={id}
               href={"/this-week#" + id}
-              className={
-                "inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-bold hover:underline " +
-                sectionTones[id]
-              }
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-zellige hover:underline"
             >
               {title} <ArrowDownIcon size={14} aria-hidden="true" />
             </Link>
@@ -65,23 +68,33 @@ export default async function ThisWeekPage({ params }: { params: Promise<{ local
         </nav>
 
         {edition.sections.map(({ id, title, items }) => (
-          <section key={id} id={id} className="mt-9 scroll-mt-24" aria-labelledby={id + "-heading"}>
-            <h2 id={id + "-heading"} className="display-section mb-4">
+          <section
+            key={id}
+            id={id}
+            className="mt-9 grid scroll-mt-24 gap-3 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[12rem_minmax(0,1fr)]"
+            aria-labelledby={id + "-heading"}
+          >
+            <h2
+              id={id + "-heading"}
+              className="text-2xl font-bold tracking-tight lg:pt-4 lg:text-3xl"
+            >
               {title}
             </h2>
-            <div className="grid gap-3 md:grid-cols-2">
-              {items.map((item) => (
-                <NewsItem key={item.id} item={item} tone={sectionTones[id]} />
-              ))}
+            <div>
+              <div className="divide-y divide-border border-y border-border">
+                {items.map((item) => (
+                  <NewsItem key={item.id} item={item} lead={item.id === edition.lead.id} />
+                ))}
+              </div>
+              {id === "events" && (
+                <Link
+                  href="/plans"
+                  className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-zellige hover:underline"
+                >
+                  Browse ready-made Munich plans <ArrowRightIcon size={17} aria-hidden="true" />
+                </Link>
+              )}
             </div>
-            {id === "events" && (
-              <Link
-                href="/plans"
-                className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-zellige hover:underline"
-              >
-                Browse ready-made Munich plans <ArrowRightIcon size={17} aria-hidden="true" />
-              </Link>
-            )}
           </section>
         ))}
       </div>

@@ -1,25 +1,14 @@
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  CalendarBlankIcon,
-  GraduationCapIcon,
-  NewspaperIcon,
-  TrainIcon,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { edition } from "@/data/resident-edition";
 import { Link } from "@/i18n/navigation";
 
-const headlines = {
-  news: { icon: NewspaperIcon, tone: "bg-[#e2ecfe] text-[#25498e]", label: "City news" },
-  events: { icon: CalendarBlankIcon, tone: "bg-[#e1efdf] text-[#285b3f]", label: "Things to do" },
-  students: { icon: GraduationCapIcon, tone: "bg-[#f3e7fb] text-[#663780]", label: "For students" },
-};
+const sectionTitles = Object.fromEntries(edition.sections.map(({ id, title }) => [id, title]));
 
 export function WeekOnHome() {
   const { lead } = edition;
   return (
     <section aria-labelledby="home-week-heading" className="page-shell hidden lg:block">
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-foreground/30 pb-4">
         <div>
           <p className="mb-1 text-sm font-bold text-zinc-600">{edition.label}</p>
           <h2 id="home-week-heading" className="display-section">
@@ -33,49 +22,37 @@ export function WeekOnHome() {
           Read the edition <ArrowRightIcon size={18} aria-hidden="true" />
         </Link>
       </div>
-      <div className="grid gap-7 lg:grid-cols-[1.14fr_1fr]">
-        <article className="relative flex flex-col justify-center overflow-hidden rounded-2xl bg-[#19356b] p-6 text-white xl:p-8">
-          <TrainIcon
-            size={148}
-            weight="thin"
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-7 -bottom-6 rotate-[-12deg] text-white/15"
-          />
-          <p className="relative text-sm font-bold text-[#d3e4ff]">
+      <div className="grid grid-cols-[1.1fr_1fr] border-b border-border py-5">
+        <article className="pr-8 pt-2">
+          <p className="text-sm font-bold text-zellige">
             {lead.category} · {lead.timing}
           </p>
-          <h3 className="relative mt-2 max-w-md text-3xl font-bold tracking-tight">
-            <Link href={"/this-week#" + lead.id} className="hover:underline">
-              {lead.title} <ArrowUpRightIcon size={19} aria-hidden="true" className="inline" />
+          <h3 className="mt-2 max-w-lg text-balance text-3xl font-bold tracking-tight xl:text-4xl">
+            <Link href={"/this-week#" + lead.id} className="hover:text-zellige hover:underline">
+              {lead.title}
             </Link>
           </h3>
-          <p className="relative mt-3 max-w-md leading-relaxed text-[#e4edff]">{lead.summary}</p>
+          <p className="mt-3 max-w-prose leading-relaxed text-zinc-700">{lead.summary}</p>
         </article>
-        <ul className="divide-y divide-border border-y border-border">
-          {edition.headlines.map(({ item, section }) => {
-            const { icon: Icon, tone, label } = headlines[section];
-            return (
-              <li key={item.id}>
-                <Link
-                  href={"/this-week#" + item.id}
-                  className="group grid grid-cols-[2.6rem_1fr_auto] items-center gap-3 py-4"
-                >
-                  <span className={"grid size-10 place-items-center rounded-xl " + tone}>
-                    <Icon size={21} aria-hidden="true" />
+        <ul className="divide-y divide-border border-l border-border pl-7">
+          {edition.headlines.map(({ item, section }) => (
+            <li key={item.id}>
+              <Link
+                href={"/this-week#" + item.id}
+                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3"
+              >
+                <span>
+                  <span className="block text-xs font-bold text-zellige">
+                    {sectionTitles[section]} · {item.timing}
                   </span>
-                  <span>
-                    <span className="block text-xs font-bold text-zellige">
-                      {label} · {item.timing}
-                    </span>
-                    <span className="mt-1 block text-lg font-bold group-hover:text-zellige">
-                      {item.title}
-                    </span>
+                  <span className="mt-1 block text-lg font-bold group-hover:text-zellige">
+                    {item.title}
                   </span>
-                  <ArrowUpRightIcon size={17} aria-hidden="true" className="text-zellige" />
-                </Link>
-              </li>
-            );
-          })}
+                </span>
+                <ArrowRightIcon size={17} aria-hidden="true" className="text-zellige" />
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

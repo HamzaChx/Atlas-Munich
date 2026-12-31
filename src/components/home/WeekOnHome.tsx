@@ -19,7 +19,7 @@ export function WeekOnHome() {
           href="/this-week"
           className="inline-flex min-h-11 items-center gap-2 font-semibold text-zellige hover:underline"
         >
-          Read the edition <ArrowRightIcon size={18} aria-hidden="true" />
+          Start reading <ArrowRightIcon size={18} aria-hidden="true" />
         </Link>
       </div>
       <div className="grid grid-cols-[1.1fr_1fr] border-b border-border py-5">
@@ -34,13 +34,17 @@ export function WeekOnHome() {
           </h3>
           <p className="mt-3 max-w-prose leading-relaxed text-zinc-700">{lead.summary}</p>
         </article>
-        <ul className="divide-y divide-border border-l border-border pl-7">
+        <ul className="relative divide-y divide-border border-l border-border pl-7 before:absolute before:inset-y-6 before:left-8 before:w-0.5 before:bg-[#9baabc]">
           {edition.headlines.map(({ item, section }) => (
             <li key={item.id}>
               <Link
                 href={"/this-week#" + item.id}
-                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3"
+                className="group relative grid grid-cols-[0.75rem_minmax(0,1fr)_auto] items-start gap-3 py-3"
               >
+                <span
+                  aria-hidden="true"
+                  className="mt-1 size-3 rounded-full border-2 border-zellige bg-background group-hover:bg-zellige motion-safe:transition-colors"
+                />
                 <span>
                   <span className="block text-xs font-bold text-zellige">
                     {sectionTitles[section]} · {item.timing}
@@ -49,7 +53,11 @@ export function WeekOnHome() {
                     {item.title}
                   </span>
                 </span>
-                <ArrowRightIcon size={17} aria-hidden="true" className="text-zellige" />
+                <ArrowRightIcon
+                  size={17}
+                  aria-hidden="true"
+                  className="mt-1 text-zellige motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+                />
               </Link>
             </li>
           ))}

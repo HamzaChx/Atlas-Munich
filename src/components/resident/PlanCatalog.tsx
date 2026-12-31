@@ -145,10 +145,22 @@ export function filterParams(query: CatalogQuery) {
   return search;
 }
 
-function catalogHref(query: CatalogQuery, page: number) {
+function browseParams(query: CatalogQuery, page: number) {
   const search = filterParams(query);
-  search.set("page", String(page));
-  return "/plans?" + search + "#catalog";
+  if (page > 1) search.set("page", String(page));
+  return search;
+}
+
+export function catalogHref(query: CatalogQuery, page: number) {
+  const search = browseParams(query, page).toString();
+  return "/plans" + (search ? "?" + search : "") + "#catalog";
+}
+
+export function catalogPlanHref(query: CatalogQuery, page: number, id: string, story = false) {
+  const search = browseParams(query, page);
+  search.set("plan", id);
+  if (story) search.set("view", "story");
+  return "/plans?" + search + "#selected-plan";
 }
 
 export function PlanCatalog({
@@ -278,7 +290,7 @@ export function PlanCatalog({
           return (
             <li key={plan.id} className="h-full">
               <Link
-                href={planHref(plan.id)}
+                href={catalogPlanHref(query, page, plan.id)}
                 className="group grid h-full grid-cols-[2.4rem_1fr_auto] items-start gap-3 rounded-xl border border-border bg-white p-4 hover:border-zellige"
               >
                 <span className={"grid size-9 place-items-center rounded-lg " + tone}>
@@ -307,6 +319,15 @@ export function PlanCatalog({
                         Indoor option
                       </span>
                     )}
+                  </span>
+                  <span className="mt-2 hidden text-sm leading-relaxed text-zinc-700 md:block">
+                    {plan.stops.map((stop, index) => (
+                      <span key={stop.id}>
+                        {index > 0 && <span className="px-1 text-zinc-500"> → </span>}
+                        {stop.name}
+                        {stop.optional && <span className="text-zinc-600"> (optional)</span>}
+                      </span>
+                    ))}
                   </span>
                 </span>
                 <ArrowRightIcon size={18} aria-hidden="true" className="mt-2 text-zellige" />

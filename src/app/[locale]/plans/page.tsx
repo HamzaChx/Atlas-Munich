@@ -2,6 +2,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import {
+  ArrowLeftIcon,
   ArrowRightIcon,
   ArrowUpRightIcon,
   CalendarBlankIcon,
@@ -11,10 +12,13 @@ import {
 import { Link } from "@/i18n/navigation";
 import { PlanAssistant } from "@/components/resident/PlanAssistant";
 import {
+  catalogHref,
+  catalogPlanHref,
   filterParams,
   PlanCatalog,
   PlanQuickFilters,
   PlanSpotlight,
+  type CatalogQuery,
 } from "@/components/resident/PlanCatalog";
 import { stories, StoryImage } from "@/components/resident/ResidentPlans";
 import { planAreas, planDuration, residentPlans, type ResidentPlan } from "@/data/resident-plans";
@@ -24,16 +28,9 @@ export const metadata: Metadata = {
   title: "Plans for Munich",
   robots: { index: false, follow: false },
 };
-type Search = {
+type Search = CatalogQuery & {
   plan?: string;
   view?: string;
-  area?: string;
-  theme?: string;
-  q?: string;
-  page?: string;
-  time?: string;
-  free?: string;
-  indoors?: string;
 };
 const pageSize = 12;
 
@@ -41,11 +38,21 @@ function directions(name: string) {
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " Munich");
 }
 
-function PlanDetail({ plan, showStory }: { plan: ResidentPlan; showStory: boolean }) {
+function PlanDetail({
+  plan,
+  showStory,
+  query,
+  page,
+}: {
+  plan: ResidentPlan;
+  showStory: boolean;
+  query: CatalogQuery;
+  page: number;
+}) {
   const editorial = stories.find((story) => story.id === plan.id);
   const start = plan.stops[0];
   const optional = plan.stops.find((stop) => stop.optional);
-  const base = "/plans?plan=" + plan.id;
+  const quickHref = catalogPlanHref(query, page, plan.id);
   const facts = [
     ["Duration", "About " + planDuration(plan.minutes), ClockIcon],
     ["Cost", plan.id === "sunday-art" ? "€1 on Sunday" : plan.cost, CalendarBlankIcon],
@@ -58,6 +65,12 @@ function PlanDetail({ plan, showStory }: { plan: ResidentPlan; showStory: boolea
       className="mb-12 scroll-mt-24 rounded-2xl border border-border bg-white"
     >
       <header className="p-5 sm:p-8">
+        <Link
+          href={catalogHref(query, page)}
+          className="mb-3 hidden min-h-9 items-center gap-2 text-sm font-semibold text-zellige hover:underline md:inline-flex"
+        >
+          <ArrowLeftIcon size={16} aria-hidden="true" /> Back to results
+        </Link>
         <p className="text-sm font-bold text-zellige">
           {plan.area} · {plan.theme}
         </p>
@@ -92,7 +105,7 @@ function PlanDetail({ plan, showStory }: { plan: ResidentPlan; showStory: boolea
       <nav aria-label="Plan view" className="flex gap-2 border-y border-border px-5 py-2 sm:px-8">
         <Link
           aria-current={showStory ? undefined : "page"}
-          href={base + "#selected-plan"}
+          href={quickHref}
           scroll={false}
           className={
             "inline-flex min-h-11 items-center rounded-lg px-4 font-bold " +
@@ -103,7 +116,7 @@ function PlanDetail({ plan, showStory }: { plan: ResidentPlan; showStory: boolea
         </Link>
         <Link
           aria-current={showStory ? "page" : undefined}
-          href={base + "&view=story#selected-plan"}
+          href={catalogPlanHref(query, page, plan.id, true)}
           scroll={false}
           className={
             "inline-flex min-h-11 items-center rounded-lg px-4 font-bold " +
@@ -126,7 +139,7 @@ function PlanDetail({ plan, showStory }: { plan: ResidentPlan; showStory: boolea
               </p>
             ))}
             <Link
-              href={base + "#selected-plan"}
+              href={quickHref}
               className="inline-flex min-h-11 items-center gap-2 font-semibold text-zellige hover:underline"
             >
               See the stops and sources <ArrowRightIcon size={17} aria-hidden="true" />
@@ -235,7 +248,9 @@ export default async function PlansPage({
       <PlanAssistant areas={planAreas} selected={query.plan && active ? active.id : undefined} />
       <PlanQuickFilters query={query} />
       {!active && isDefaultBrowse && page === 1 && <PlanSpotlight />}
-      {active && <PlanDetail plan={active} showStory={query.view === "story"} />}
+      {active && (
+        <PlanDetail plan={active} showStory={query.view === "story"} query={query} page={page} />
+      )}
       <PlanCatalog
         query={query}
         search={search}

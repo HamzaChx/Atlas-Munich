@@ -39,12 +39,12 @@ export async function ArrivalHero({ residentDesktop = false }: { residentDesktop
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 lg:mt-8">
           {residentDesktop && (
-            <Link
-              href="/this-week"
+            <a
+              href="#home-week"
               className={buttonVariants({ size: "lg", className: "max-lg:hidden" })}
             >
               This week in Munich <ArrowRightIcon size={18} aria-hidden="true" />
-            </Link>
+            </a>
           )}
           <Link
             href="/guides/first-30-days-munich"

@@ -5,23 +5,31 @@ import Image from "next/image";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { edition, type EditionItem } from "@/data/resident-edition";
 import { editionPhotos } from "@/data/resident-edition-photos";
+import { Link } from "@/i18n/navigation";
 
-const frames = edition.sections.flatMap(({ id, title, items }) =>
+const fullEdition = edition.sections.flatMap(({ id, title, items }) =>
   (items as readonly EditionItem[]).map((story) => ({ chapter: id, title, story }))
 );
+const homeStoryIds = new Set<string>([
+  edition.lead.id,
+  ...edition.headlines.filter(({ section }) => section !== "news").map(({ item }) => item.id),
+]);
+const homeStories = fullEdition.filter(({ story }) => homeStoryIds.has(story.id));
 const accent = {
   news: "bg-[#cee1f7] text-[#173c6d]",
   events: "bg-[#daebdd] text-[#235240]",
   students: "bg-[#eadcf3] text-[#58316a]",
 };
 
-export function EditionStories() {
+export function EditionStories({ preview = false }: { preview?: boolean }) {
+  const frames = preview ? homeStories : fullEdition;
   const [index, setIndex] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const { chapter, title, story } = frames[index];
   const photo = editionPhotos[story.id];
 
   useEffect(() => {
+    if (preview) return;
     function showLinkedStory() {
       const hash = window.location.hash.slice(1);
       const match = frames.findIndex((frame) => frame.story.id === hash || frame.chapter === hash);
@@ -30,12 +38,13 @@ export function EditionStories() {
     showLinkedStory();
     window.addEventListener("hashchange", showLinkedStory);
     return () => window.removeEventListener("hashchange", showLinkedStory);
-  }, []);
+  }, [frames, preview]);
 
   function goTo(next: number) {
     if (next < 0 || next >= frames.length || next === index) return;
     setIndex(next);
-    window.history.replaceState(window.history.state, "", "#" + frames[next].story.id);
+    if (!preview)
+      window.history.replaceState(window.history.state, "", "#" + frames[next].story.id);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
@@ -60,22 +69,24 @@ export function EditionStories() {
 
   return (
     <section
-      aria-label="Weekly story viewer"
+      aria-label={preview ? "Weekly story preview" : "Weekly story viewer"}
       onKeyDown={onKeyDown}
       tabIndex={0}
       className="relative"
     >
-      {edition.sections.map(({ id }) => (
-        <span key={id} id={id} aria-hidden="true" className="absolute top-0 scroll-mt-24" />
-      ))}
-      {frames.map(({ story: item }) => (
-        <span
-          key={item.id}
-          id={item.id}
-          aria-hidden="true"
-          className="absolute top-0 scroll-mt-24"
-        />
-      ))}
+      {!preview &&
+        edition.sections.map(({ id }) => (
+          <span key={id} id={id} aria-hidden="true" className="absolute top-0 scroll-mt-24" />
+        ))}
+      {!preview &&
+        frames.map(({ story: item }) => (
+          <span
+            key={item.id}
+            id={item.id}
+            aria-hidden="true"
+            className="absolute top-0 scroll-mt-24"
+          />
+        ))}
       <nav aria-label="Edition sections" className="mb-3 flex flex-wrap gap-2">
         {edition.sections.map(({ id, title: label }) => (
           <button
@@ -94,7 +105,10 @@ export function EditionStories() {
       </nav>
       <div className="overflow-hidden rounded-3xl border border-[#d6d3ca] bg-[#fffdf8] lg:grid lg:grid-cols-[1.25fr_1fr]">
         <figure
-          className="relative isolate min-h-[15rem] touch-pan-y overflow-hidden bg-[#142748] sm:min-h-[22rem] lg:min-h-[33rem]"
+          className={
+            "relative isolate min-h-[15rem] touch-pan-y overflow-hidden bg-[#142748] sm:min-h-[22rem] " +
+            (preview ? "lg:min-h-[24rem]" : "lg:min-h-[33rem]")
+          }
           onTouchStart={(event) => {
             const touch = event.touches[0];
             touchStart.current =
@@ -158,26 +172,45 @@ export function EditionStories() {
         <div className="flex min-w-0 flex-col px-5 pt-5 pb-3 sm:px-8 sm:pt-8 lg:pt-10">
           <article
             key={story.id}
-            aria-labelledby="edition-story-title"
+            aria-labelledby={preview ? "home-story-title" : "edition-story-title"}
             className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-200"
           >
             <p className="flex flex-wrap gap-x-2 gap-y-1 text-sm font-bold text-zinc-700">
               <span>{story.category}</span>
               <span className="text-zinc-600">{story.timing}</span>
             </p>
-            <h2
-              id="edition-story-title"
-              className="mt-3 text-pretty text-3xl leading-tight font-bold tracking-tight text-[#162849] sm:text-4xl xl:text-5xl"
-            >
-              {story.title}
-            </h2>
+            {preview ? (
+              <h3
+                id="home-story-title"
+                className="mt-3 text-pretty text-3xl leading-tight font-bold tracking-tight text-[#162849] xl:text-4xl"
+              >
+                {story.title}
+              </h3>
+            ) : (
+              <h2
+                id="edition-story-title"
+                className="mt-3 text-pretty text-3xl leading-tight font-bold tracking-tight text-[#162849] sm:text-4xl xl:text-5xl"
+              >
+                {story.title}
+              </h2>
+            )}
             <p className="mt-4 max-w-prose leading-relaxed text-zinc-700">{story.summary}</p>
-            <a
-              href={story.href}
-              className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-zellige hover:underline"
-            >
-              {story.source} <ArrowUpRightIcon size={16} aria-hidden="true" className="shrink-0" />
-            </a>
+            {preview ? (
+              <Link
+                href={"/this-week#" + story.id}
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-zellige hover:underline"
+              >
+                Open this story in the edition <ArrowRightIcon size={16} aria-hidden="true" />
+              </Link>
+            ) : (
+              <a
+                href={story.href}
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-zellige hover:underline"
+              >
+                {story.source}{" "}
+                <ArrowUpRightIcon size={16} aria-hidden="true" className="shrink-0" />
+              </a>
+            )}
           </article>
           <div className="mt-auto pt-6">
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-t border-border pt-1.5">

@@ -38,7 +38,7 @@ const CSP = [
   // React reconstructs server stacks with eval only during development.
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://tile.openstreetmap.org",
+  "img-src 'self' data: blob: https://*.basemaps.cartocdn.com",
   "font-src 'self' data:",
   "connect-src 'self'",
   "frame-ancestors 'none'",

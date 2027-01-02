@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import {
@@ -12,27 +12,29 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@/i18n/navigation";
 import { PlanAssistant } from "@/components/resident/PlanAssistant";
-import {
-  catalogHref,
-  catalogPlanHref,
-  PlanCatalog,
-  type CatalogQuery,
-} from "@/components/resident/PlanCatalog";
 import { PlanMap } from "@/components/resident/PlanMap";
 import { stories, StoryImage } from "@/components/resident/ResidentPlans";
 import { planAreas, planDuration, residentPlans, type ResidentPlan } from "@/data/resident-plans";
-import { planMapPins } from "@/data/resident-plan-map";
-import { matchPlans } from "@/lib/resident-planner";
+import {
+  planMapHref,
+  planMapPins,
+  type MapPlace,
+  type PlanMapSelection,
+} from "@/data/resident-plan-map";
 
 export const metadata: Metadata = {
   title: "Plans for Munich",
   robots: { index: false, follow: false },
 };
-type Search = CatalogQuery & {
+type Search = {
   plan?: string;
   view?: string;
+  nearby?: string;
+  group?: string;
+  place?: string;
+  guide?: string;
+  area?: string;
 };
-const pageSize = 12;
 
 function directions(name: string) {
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name);
@@ -41,18 +43,16 @@ function directions(name: string) {
 function PlanDetail({
   plan,
   showStory,
-  query,
-  page,
+  selection,
 }: {
   plan: ResidentPlan;
   showStory: boolean;
-  query: CatalogQuery;
-  page: number;
+  selection: PlanMapSelection;
 }) {
   const editorial = stories.find((story) => story.id === plan.id);
   const start = plan.stops[0];
   const optional = plan.stops.find((stop) => stop.optional);
-  const quickHref = catalogPlanHref(query, page, plan.id);
+  const quickHref = planMapHref({ ...selection, plan: plan.id });
   const facts = [
     [plan.travel ? "Time on site" : "Duration", "About " + planDuration(plan.minutes), ClockIcon],
     ["Cost", plan.id === "sunday-art" ? "€1 on Sunday" : plan.cost, CalendarBlankIcon],
@@ -66,10 +66,10 @@ function PlanDetail({
     >
       <header className="p-5 sm:p-8">
         <Link
-          href={catalogHref({ ...query, browse: "all" }, page)}
-          className="mb-3 hidden min-h-9 items-center gap-2 text-sm font-semibold text-zellige hover:underline md:inline-flex"
+          href={planMapHref(selection)}
+          className="mb-3 inline-flex min-h-9 items-center gap-2 text-sm font-semibold text-zellige hover:underline"
         >
-          <ArrowLeftIcon size={16} aria-hidden="true" /> Back to results
+          <ArrowLeftIcon size={16} aria-hidden="true" /> Back to the map
         </Link>
         <p className="text-sm font-bold text-zellige">
           {plan.area} · {plan.theme}
@@ -136,7 +136,7 @@ function PlanDetail({
         </Link>
         <Link
           aria-current={showStory ? "page" : undefined}
-          href={catalogPlanHref(query, page, plan.id, true)}
+          href={planMapHref({ ...selection, plan: plan.id, story: true })}
           scroll={false}
           className={
             "inline-flex min-h-11 items-center rounded-lg px-4 font-bold " +
@@ -208,18 +208,54 @@ function PlanDetail({
   );
 }
 
-function interleaveAreas(plans: ResidentPlan[]) {
-  const groups = new Map<string, ResidentPlan[]>();
-  for (const plan of plans) {
-    const group = groups.get(plan.area);
-    if (group) group.push(plan);
-    else groups.set(plan.area, [plan]);
-  }
-  const areas = [...groups.values()];
-  const rounds = Math.max(0, ...areas.map((area) => area.length));
-  return Array.from({ length: rounds }, (_, index) =>
-    areas.flatMap((area) => area.slice(index, index + 1))
-  ).flat();
+function placeKind(name: string, setting: string): MapPlace["kind"] {
+  if (/flugwerft/i.test(name)) return "aviation";
+  if (/bibliothek|library/i.test(name)) return "library";
+  if (/lichtspiele|cinema|kino/i.test(name)) return "cinema";
+  if (/markt/i.test(name)) return "market";
+  if (/caf[eé]/i.test(name)) return "cafe";
+  if (/museum|kunst|pinakothek|galerie|schack/i.test(name)) return "culture";
+  return setting === "Outdoors" ? "park" : "venue";
+}
+
+function mapRegions(outside: boolean) {
+  return planMapPins
+    .filter((pin) => Boolean(pin.outside) === outside)
+    .map((pin) => {
+      const outings = residentPlans.filter((plan) => pin.areas.includes(plan.area));
+      const places = new Map<string, MapPlace>();
+      for (const plan of outings) {
+        const start = plan.stops[0];
+        const place = places.get(start.id) ?? {
+          id: start.id,
+          label: start.name,
+          kind: placeKind(start.name, start.setting),
+          guides: [],
+        };
+        place.guides.push({
+          id: plan.id,
+          title: plan.title,
+          area: plan.area,
+          theme: plan.theme,
+          duration: planDuration(plan.minutes),
+          cost: plan.cost,
+          route: plan.stops
+            .map((stop) => stop.name + (stop.optional ? " (optional)" : ""))
+            .join(" → "),
+          travel:
+            plan.travel &&
+            plan.travel.service +
+              " to " +
+              plan.travel.arrival +
+              " · about " +
+              planDuration(plan.travel.railMinutes) +
+              " each way" +
+              (plan.travel.bus ? ", plus bus" : ""),
+        });
+        places.set(start.id, place);
+      }
+      return { id: pin.id, label: pin.label, count: outings.length, places: [...places.values()] };
+    });
 }
 
 export default async function PlansPage({
@@ -232,57 +268,22 @@ export default async function PlansPage({
   const { locale } = await params;
   if (locale !== "en") notFound();
   setRequestLocale(locale);
+
   const query = await searchParams;
   const active = residentPlans.find((plan) => plan.id === query.plan);
-  const group = planMapPins.find((pin) => pin.id === query.group);
-  const outside = group
-    ? Boolean(group.outside)
-    : query.nearby === "on" ||
-      (query.nearby !== "off" &&
-        (Boolean(active?.travel) ||
-          planMapPins.some((pin) => pin.outside && pin.areas.some((area) => area === query.area))));
-  const region = outside ? "on" : "off";
-  const search = typeof query.q === "string" ? query.q.slice(0, 100).trim() : "";
-  const matches = matchPlans(
-    {
-      area: typeof query.area === "string" ? query.area : "",
-      areas: group?.areas,
-      minutes: Number(query.time) || 0,
-      free: query.free === "on",
-      indoors: query.indoors === "on",
-      nearby: outside,
-    },
-    search,
-    typeof query.theme === "string" ? query.theme : "",
-    true
-  );
-  const pages = Math.max(1, Math.ceil(matches.length / pageSize));
-  const page = Math.min(pages, Math.max(1, Math.floor(Number(query.page) || 1)));
-  const ordered = group || search ? matches : interleaveAreas(matches);
-  const visible = ordered.slice((page - 1) * pageSize, page * pageSize);
+  const targetArea = active?.area ?? query.area;
+  const group =
+    planMapPins.find((pin) => pin.id === query.group) ??
+    planMapPins.find((pin) => targetArea && pin.areas.includes(targetArea));
+  const outside = group ? Boolean(group.outside) : query.nearby === "on";
   const outsideCount = residentPlans.filter((plan) => plan.travel).length;
-  const catalogQuery = { ...query, nearby: region, group: group?.id };
-  const showResults = Boolean(
-    group ||
-    search ||
-    query.area ||
-    query.browse === "all" ||
-    query.page ||
-    query.theme ||
-    query.time ||
-    query.free ||
-    query.indoors
-  );
-  const pins = planMapPins
-    .filter((pin) => Boolean(pin.outside) === outside)
-    .map((pin) => ({
-      ...pin,
-      count: residentPlans.filter((plan) => pin.areas.includes(plan.area)).length,
-      href: catalogHref({ ...catalogQuery, area: undefined, group: pin.id }, 1),
-    }));
-  const areas = group
-    ? [...group.areas].sort()
-    : planAreas.filter((area) => pins.some((pin) => pin.areas.includes(area)));
+  const regions = mapRegions(outside);
+  const selection = {
+    outside,
+    group: group?.id,
+    place: query.place ?? active?.stops[0].id,
+    guide: active?.id ?? query.guide,
+  };
 
   return (
     <div className="page-shell py-9 lg:py-14">
@@ -297,12 +298,7 @@ export default async function PlansPage({
         />
       </div>
       {active && (
-        <PlanDetail
-          plan={active}
-          showStory={query.view === "story"}
-          query={catalogQuery}
-          page={page}
-        />
+        <PlanDetail plan={active} showStory={query.view === "story"} selection={selection} />
       )}
       <section id="catalog" aria-labelledby="browse-start-heading" className="scroll-mt-24">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -338,26 +334,13 @@ export default async function PlansPage({
             </Link>
           </nav>
         </div>
-        <PlanMap pins={pins} active={group?.id} outside={outside} />
-        {!showResults && (
-          <Link
-            href={catalogHref({ nearby: region, browse: "all" }, 1)}
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-zellige hover:underline"
-          >
-            Browse all {outside ? "day trips" : "Munich outings"}{" "}
-            <ArrowRightIcon size={16} aria-hidden="true" />
-          </Link>
-        )}
-        <PlanCatalog
-          query={catalogQuery}
-          search={search}
-          count={matches.length}
-          page={page}
-          pages={pages}
-          visible={visible}
-          title={group?.label ?? (outside ? "Outings outside Munich" : "Outings in Munich")}
-          showResults={showResults}
-          areas={areas}
+        <PlanMap
+          key={JSON.stringify(selection)}
+          regions={regions}
+          outside={outside}
+          initialRegion={selection.group}
+          initialPlace={selection.place}
+          initialGuide={selection.guide}
         />
       </section>
       <Link

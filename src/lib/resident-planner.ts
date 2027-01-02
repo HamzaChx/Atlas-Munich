@@ -2,7 +2,6 @@
 
 export type PlanPreferences = {
   area: string;
-  areas?: readonly string[];
   minutes: number;
   free: boolean;
   indoors: boolean;
@@ -37,7 +36,6 @@ export function matchPlans(
     .filter(
       (plan) =>
         (!preferences.area || plan.area === preferences.area) &&
-        (!preferences.areas || preferences.areas.includes(plan.area)) &&
         (!preferences.minutes || plan.minutes <= preferences.minutes) &&
         (!preferences.free || plan.cost === "Free core route") &&
         (!preferences.indoors || plan.weather === "Works indoors") &&

@@ -1,18 +1,14 @@
 export type PlanMapPin = {
   id: string;
   label: string;
-  position: [number, number];
   areas: readonly string[];
   outside?: boolean;
-  radius?: number;
 };
 
 export const planMapPins: readonly PlanMapPin[] = [
   {
     id: "centre",
     label: "Altstadt & Lehel",
-    position: [48.136, 11.584],
-    radius: 1550,
     areas: [
       "City centre",
       "City centre & Lehel",
@@ -27,8 +23,6 @@ export const planMapPins: readonly PlanMapPin[] = [
   {
     id: "north",
     label: "Schwabing & north",
-    position: [48.166, 11.561],
-    radius: 2300,
     areas: [
       "Maxvorstadt",
       "Olympiapark",
@@ -41,8 +35,6 @@ export const planMapPins: readonly PlanMapPin[] = [
   {
     id: "west",
     label: "Pasing & west",
-    position: [48.149, 11.495],
-    radius: 2800,
     areas: [
       "Pasing",
       "Pasing & Obermenzing",
@@ -56,15 +48,11 @@ export const planMapPins: readonly PlanMapPin[] = [
   {
     id: "south",
     label: "Sendling & Giesing",
-    position: [48.105, 11.555],
-    radius: 2050,
     areas: ["Sendling", "Giesing"],
   },
   {
     id: "haidhausen",
     label: "Haidhausen & east",
-    position: [48.13, 11.624],
-    radius: 1850,
     areas: [
       "Haidhausen",
       "Isar & Haidhausen",
@@ -77,53 +65,82 @@ export const planMapPins: readonly PlanMapPin[] = [
   {
     id: "riem",
     label: "Riem & Trudering",
-    position: [48.132, 11.695],
-    radius: 2000,
     areas: ["Riem", "Riem & Trudering"],
   },
   {
     id: "oberschleissheim",
     label: "Oberschleißheim",
-    position: [48.253, 11.559],
     outside: true,
     areas: ["Oberschleißheim"],
   },
-  { id: "poing", label: "Poing", position: [48.17, 11.809], outside: true, areas: ["Poing"] },
+  { id: "poing", label: "Poing", outside: true, areas: ["Poing"] },
   {
     id: "starnberg",
     label: "Starnberg",
-    position: [47.998, 11.346],
     outside: true,
     areas: ["Starnberg"],
   },
   {
     id: "ammersee",
     label: "Herrsching & Andechs",
-    position: [47.997, 11.177],
     outside: true,
     areas: ["Herrsching", "Herrsching & Andechs"],
   },
-  { id: "dachau", label: "Dachau", position: [48.26, 11.434], outside: true, areas: ["Dachau"] },
+  { id: "dachau", label: "Dachau", outside: true, areas: ["Dachau"] },
   {
     id: "freising",
     label: "Freising",
-    position: [48.397, 11.743],
     outside: true,
     areas: ["Freising"],
   },
   {
     id: "bruck",
     label: "Fürstenfeldbruck",
-    position: [48.177, 11.256],
     outside: true,
     areas: ["Fürstenfeldbruck"],
   },
   {
     id: "tegernsee",
     label: "Tegernsee",
-    position: [47.713, 11.756],
     outside: true,
     areas: ["Tegernsee"],
   },
-  { id: "murnau", label: "Murnau", position: [47.678, 11.201], outside: true, areas: ["Murnau"] },
+  { id: "murnau", label: "Murnau", outside: true, areas: ["Murnau"] },
 ];
+
+export type MapGuide = {
+  id: string;
+  title: string;
+  area: string;
+  theme: string;
+  duration: string;
+  cost: string;
+  route: string;
+  travel?: string;
+};
+
+export type MapPlace = {
+  id: string;
+  label: string;
+  kind: "park" | "library" | "culture" | "venue" | "cinema" | "aviation" | "market" | "cafe";
+  guides: MapGuide[];
+};
+
+export type MapRegion = { id: string; label: string; count: number; places: MapPlace[] };
+
+export type PlanMapSelection = {
+  outside: boolean;
+  group?: string;
+  place?: string;
+  guide?: string;
+};
+
+export function planMapHref(selection: PlanMapSelection & { plan?: string; story?: boolean }) {
+  const params = new URLSearchParams({ nearby: selection.outside ? "on" : "off" });
+  if (selection.group) params.set("group", selection.group);
+  if (selection.place) params.set("place", selection.place);
+  if (selection.guide) params.set("guide", selection.guide);
+  if (selection.plan) params.set("plan", selection.plan);
+  if (selection.story) params.set("view", "story");
+  return "/plans?" + params + (selection.plan ? "#selected-plan" : "#catalog");
+}

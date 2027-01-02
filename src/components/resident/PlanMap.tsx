@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import {
   AirplaneTiltIcon,
   ArrowLeftIcon,
@@ -12,22 +11,23 @@ import {
   CoffeeIcon,
   ClockIcon,
   FilmSlateIcon,
-  ArrowUpRightIcon,
   PaletteIcon,
   StorefrontIcon,
   TrainIcon,
+  MapPinIcon,
   TreeIcon,
 } from "@phosphor-icons/react";
-import { Link } from "@/i18n/navigation";
-import { planMapHref, type MapGuide, type MapRegion } from "@/data/resident-plan-map";
+import type { MapGuide, MapRegion } from "@/data/resident-plan-map";
+import { DestinationPhoto, RegionalLegend } from "./RegionalMapTools";
+import { glyphFor, railBand } from "./trip-map-symbols";
 
-import { tripPhotos } from "@/data/resident-trip-photos";
+const GuideDialog = dynamic(() => import("./GuideDialog"), { ssr: false });
 
 const TripMapCanvas = dynamic(() => import("./TripMapCanvas"), {
   ssr: false,
   loading: () => (
     <div className="grid h-[23rem] place-items-center bg-[#e6ede7] text-sm font-medium sm:h-[29rem]">
-      Loading map?
+      Loading map…
     </div>
   ),
 });
@@ -43,18 +43,18 @@ const placeIcons = {
   cafe: CoffeeIcon,
 };
 
-function GuidePopup({
+function GuidePreview({
   guide,
   index,
   total,
   onPage,
-  href,
+  onOpen,
 }: {
   guide: MapGuide;
   index: number;
   total: number;
   onPage: (offset: number) => void;
-  href: string;
+  onOpen: () => void;
 }) {
   return (
     <div
@@ -80,12 +80,14 @@ function GuidePopup({
         )}
         <p className="mt-3 text-sm leading-relaxed text-zinc-700">{guide.route}</p>
       </div>
-      <Link
-        href={href}
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={onOpen}
         className="mt-4 inline-flex min-h-11 self-start items-center gap-1.5 rounded-lg bg-[#19335d] px-4 font-bold text-white hover:bg-[#254774]"
       >
         Open the guide <ArrowRightIcon size={16} aria-hidden="true" />
-      </Link>
+      </button>
       {total > 1 && (
         <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-2 text-sm">
           <button
@@ -113,6 +115,55 @@ function GuidePopup({
   );
 }
 
+const kindLabels = {
+  park: "Outdoors",
+  library: "Library",
+  culture: "Museum or art",
+  venue: "Venue",
+  cinema: "Cinema",
+  aviation: "Aviation",
+  market: "Market",
+  cafe: "Café",
+};
+
+function PlaceLegend({ current }: { current?: MapRegion }) {
+  const kinds = [
+    ...new Set(current?.places.filter((place) => place.position).map((place) => place.kind)),
+  ];
+  return (
+    <div
+      aria-label="Map legend"
+      role="group"
+      className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 pt-2 text-xs text-[#263d4e]"
+    >
+      <span className="font-bold">Map legend</span>
+      {current ? (
+        kinds.map((kind) => (
+          <span key={kind} className="inline-flex items-center gap-1">
+            <svg
+              aria-hidden="true"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d={glyphFor[kind]} />
+            </svg>
+            {kindLabels[kind]}
+          </span>
+        ))
+      ) : (
+        <span className="inline-flex items-center gap-1">
+          <MapPinIcon size={17} aria-hidden="true" /> Neighbourhood pins show the number of outings
+        </span>
+      )}
+    </div>
+  );
+}
 export function PlanMap({
   regions,
   initialRegion,
@@ -126,6 +177,8 @@ export function PlanMap({
   initialGuide?: string;
   outside: boolean;
 }) {
+  const [guideDialog, setGuideDialog] = useState<string>();
+  const [band, setBand] = useState<number | null>(null);
   const [regionId, setRegion] = useState(initialRegion);
   const [placeId, setPlace] = useState(initialPlace);
   const [guideIndex, setGuideIndex] = useState<number | undefined>();
@@ -133,7 +186,15 @@ export function PlanMap({
   const popup = useRef<HTMLDivElement>(null);
   const moveFocus = useRef(false);
   const current = regions.find((item) => item.id === regionId);
-  const photo = current && outside ? tripPhotos[current.id] : undefined;
+  const regionalOverview = outside && !current;
+  const visibleRegions =
+    regionalOverview && band !== null
+      ? regions.filter(({ minutes }) => minutes && railBand(minutes) === band)
+      : regions;
+  const spotlight =
+    [band === null ? "schliersee" : "starnberg", "landshut", "tegernsee"]
+      .map((id) => visibleRegions.find((region) => region.id === id))
+      .find(Boolean) ?? visibleRegions[0];
   const place = current?.places.find((item) => item.id === placeId) ?? current?.places[0];
   const initialIndex = place?.guides.findIndex((guide) => guide.id === initialGuide) ?? -1;
   const index = guideIndex ?? Math.max(0, initialIndex);
@@ -181,35 +242,64 @@ export function PlanMap({
             </h2>
           </div>
         ) : (
-          <label className="mb-3 flex w-fit flex-wrap items-center gap-2 text-sm font-semibold text-[#233b60]">
-            {outside ? "Destination" : "Neighbourhood"}
-            <select
-              data-region-select
-              value=""
-              onChange={(event) => chooseRegion(event.target.value)}
-              className="min-h-11 max-w-full rounded-xl border border-[#cbd7c4] bg-[#fffdf8] px-3"
-            >
-              <option value="" disabled>
-                {outside ? "Choose a destination" : "Choose a neighbourhood"}
-              </option>
-              {regions.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.label}
-                  {item.minutes ? " · " + item.minutes + " min" : ""}
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            {regionalOverview && (
+              <div>
+                <h3 className="text-xl font-bold tracking-tight text-[#163f35] sm:text-2xl">
+                  Day trips from Munich
+                </h3>
+                <p className="mt-1 text-sm text-[#365849]">
+                  Pick a pin to see photos and ready-made routes.
+                </p>
+              </div>
+            )}
+            <label className=" flex w-fit flex-wrap items-center gap-2 text-sm font-semibold text-[#233b60]">
+              {outside ? "Destination" : "Neighbourhood"}
+              <select
+                data-region-select
+                value=""
+                onChange={(event) => chooseRegion(event.target.value)}
+                className="min-h-11 max-w-full rounded-xl border border-[#cbd7c4] bg-[#fffdf8] px-3"
+              >
+                <option value="" disabled>
+                  {outside ? "Choose a destination" : "Choose a neighbourhood"}
                 </option>
-              ))}
-            </select>
-          </label>
+                {visibleRegions.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                    {item.minutes ? " · " + item.minutes + " min" : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
         )}
         <div
           className={
-            current ? "grid items-start gap-3 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]" : ""
+            current
+              ? "grid items-start gap-3 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]"
+              : regionalOverview
+                ? "grid gap-3 lg:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[minmax(0,1fr)_18rem]"
+                : ""
           }
         >
-          <div>
+          {regionalOverview && (
+            <aside className="contents lg:col-start-2 lg:row-start-1 lg:block lg:space-y-3">
+              <RegionalLegend regions={regions} band={band} onBandChange={setBand} />
+              {spotlight && (
+                <div className="row-start-3">
+                  <DestinationPhoto
+                    region={spotlight}
+                    onChoose={() => chooseRegion(spotlight.id)}
+                  />
+                </div>
+              )}
+            </aside>
+          )}
+          <div className={regionalOverview ? "lg:col-start-1 lg:row-start-1" : undefined}>
             <div className="overflow-hidden rounded-2xl border border-[#cbd7c4]">
               <TripMapCanvas
-                regions={regions}
+                regions={visibleRegions}
                 current={current}
                 activePlace={place?.id}
                 outside={outside}
@@ -217,6 +307,7 @@ export function PlanMap({
                 onPlace={choosePlace}
               />
             </div>
+            {!regionalOverview && <PlaceLegend current={current} />}
             {current && current.places.length > 1 && (
               <div
                 role="group"
@@ -249,61 +340,19 @@ export function PlanMap({
           </div>
           {current && place && guide && (
             <div ref={popup} className="scroll-mt-24 space-y-3">
-              {photo && (
-                <figure className="overflow-hidden rounded-2xl border border-[#cbd7c4] bg-[#fffdf8]">
-                  <div className="relative aspect-[2/1] bg-[#e0e9df]">
-                    <Image
-                      src={photo.src}
-                      alt={current.label}
-                      fill
-                      sizes="(max-width: 1023px) 90vw, 450px"
-                      className="object-cover"
-                    />
-                    <a
-                      href={
-                        "https://www.google.com/maps/search/?" +
-                        new URLSearchParams({
-                          api: "1",
-                          query:
-                            current.id === "ammersee"
-                              ? "Herrsching am Ammersee, Germany"
-                              : current.label + ", Germany",
-                        })
-                      }
-                      target="_blank"
-                      rel="noreferrer"
-                      className="absolute right-2 bottom-2 inline-flex min-h-11 items-center gap-1 rounded-full bg-[#fffdf8] px-3 text-sm font-bold text-[#19335d] shadow-sm hover:underline"
-                    >
-                      Google Maps <ArrowUpRightIcon size={15} aria-hidden="true" />
-                    </a>
-                  </div>
-                  <figcaption className="px-3 py-1.5 text-xs text-zinc-700">
-                    <a className="underline" href={photo.source}>
-                      {photo.author}
-                    </a>
-                    {" · "}
-                    {photo.licenseUrl ? (
-                      <a className="underline" href={photo.licenseUrl}>
-                        {photo.license}
-                      </a>
-                    ) : (
-                      photo.license
-                    )}
-                    {" · Cropped"}
-                  </figcaption>
-                </figure>
-              )}
-              <GuidePopup
+              {outside && <DestinationPhoto region={current} />}
+              <GuidePreview
                 guide={guide}
                 index={index}
                 total={place.guides.length}
                 onPage={(offset) => setGuideIndex(index + offset)}
-                href={planMapHref({ outside, group: current.id, place: place.id, plan: guide.id })}
+                onOpen={() => setGuideDialog(guide.id)}
               />
             </div>
           )}
         </div>
       </div>
+      {guideDialog && <GuideDialog id={guideDialog} onClose={() => setGuideDialog(undefined)} />}
     </div>
   );
 }

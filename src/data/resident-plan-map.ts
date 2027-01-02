@@ -106,6 +106,10 @@ export const planMapPins: readonly PlanMapPin[] = [
     areas: ["Tegernsee"],
   },
   { id: "murnau", label: "Murnau", outside: true, areas: ["Murnau"] },
+  { id: "augsburg", label: "Augsburg", outside: true, areas: ["Augsburg"] },
+  { id: "landshut", label: "Landshut", outside: true, areas: ["Landshut"] },
+  { id: "bad-toelz", label: "Bad Tölz", outside: true, areas: ["Bad Tölz"] },
+  { id: "schliersee", label: "Schliersee", outside: true, areas: ["Schliersee"] },
 ];
 
 export type MapGuide = {
@@ -124,9 +128,16 @@ export type MapPlace = {
   label: string;
   kind: "park" | "library" | "culture" | "venue" | "cinema" | "aviation" | "market" | "cafe";
   guides: MapGuide[];
+  position?: [number, number];
 };
 
-export type MapRegion = { id: string; label: string; count: number; places: MapPlace[] };
+export type MapRegion = {
+  id: string;
+  label: string;
+  count: number;
+  places: MapPlace[];
+  minutes?: number;
+};
 
 export type PlanMapSelection = {
   outside: boolean;

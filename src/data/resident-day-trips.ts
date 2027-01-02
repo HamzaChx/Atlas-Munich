@@ -48,6 +48,30 @@ export const dayTripTravel = {
   },
   Oberschleißheim: { service: "S1", arrival: "Oberschleißheim", railMinutes: 25, href: mvv },
   Poing: { service: "S2", arrival: "Poing", railMinutes: 30, href: mvv },
+  Augsburg: {
+    service: "Regional train",
+    arrival: "Augsburg Hbf",
+    railMinutes: 45,
+    href: "https://www.bahn.de/reisen/view/verbindung/augsburg/muenchen.shtml",
+  },
+  Landshut: {
+    service: "Regional train",
+    arrival: "Landshut (Bay) Hbf",
+    railMinutes: 45,
+    href: "https://www.bahn.de/reisen/view/verbindung/muenchen/landshut.shtml",
+  },
+  "Bad Tölz": {
+    service: "BRB RB 56",
+    arrival: "Bad Tölz",
+    railMinutes: 60,
+    href: "https://www.brb.de/en/fahrplaene/linienuebersicht-fahrplaene/line/rb-56",
+  },
+  Schliersee: {
+    service: "BRB RB 55",
+    arrival: "Schliersee",
+    railMinutes: 55,
+    href: "https://www.brb.de/de/fahrplaene/linienuebersicht-fahrplaene/linie/rb-55",
+  },
 } satisfies Record<string, DayTripTravel>;
 
 const venue = (
@@ -59,6 +83,90 @@ const venue = (
 ): Venue => ({ name, source, cost, setting, note });
 
 export const dayTripVenues = {
+  augsburgFuggerei: venue(
+    "Fuggerei, Augsburg",
+    "https://www.discover-bavaria.com/ausflugsziele/fuggerei-augsburg",
+    "Paid entry",
+    "Mixed",
+    "Check admission before heading to the historic housing complex. Stay within areas open to visitors."
+  ),
+  augsburgPalais: venue(
+    "Schaezlerpalais",
+    "https://kunstsammlungen-museen.augsburg.de/schaezlerpalais",
+    "Paid entry",
+    "Indoors",
+    "Check the collection hours and leave time for the palace rooms."
+  ),
+  augsburgSquare: venue(
+    "Augsburg Rathausplatz",
+    "https://www.augsburg.de/freizeit/veranstaltungen-auf-oeffentlichen-plaetzen",
+    "Free entry",
+    "Outdoors",
+    "Meet in the public square. Check separately for access to the town hall."
+  ),
+  landshutGate: venue(
+    "Ländtor, Landshut",
+    "https://erleben.landshut.de/blog/laendtor-das-tor-zur-stadt/",
+    "Free entry",
+    "Outdoors",
+    "Use the gate as a meeting point, then follow the older streets or the river."
+  ),
+  landshutGarden: venue(
+    "Hof- und Herzoggarten, Landshut",
+    "https://erleben.landshut.de/blog/ein-tag-im-hof-und-herzoggarten-landshut/",
+    "Free entry",
+    "Outdoors",
+    "Allow for uphill paths and keep the park portion flexible in poor weather."
+  ),
+  landshutCastle: venue(
+    "Burg Trausnitz",
+    "https://burg-trausnitz.de/englisch/tourist/opening.htm",
+    "Paid entry",
+    "Indoors",
+    "Check the next available tour and any seasonal closures before making the climb."
+  ),
+  toelzStreet: venue(
+    "Marktstraße, Bad Tölz",
+    "https://www.brb.de/de/freizeit/ausflugsziele/poi/bad-tolz",
+    "Free entry",
+    "Outdoors",
+    "Start in the historic pedestrian street and cross toward the river when ready."
+  ),
+  toelzIsar: venue(
+    "Isar riverfront, Bad Tölz",
+    "https://www.muenchen.de/umland/bad-toelz-beliebtes-ausflugsziel-im-voralpenland",
+    "Free entry",
+    "Outdoors",
+    "Use a public riverside path near town. Turn back if paths are icy or flooded."
+  ),
+  toelzMuseum: venue(
+    "Stadtmuseum Bad Tölz",
+    "https://stadt.bad-toelz.de/leben-bildung-freizeit/kultureinrichtungen-der-stadt/stadtmuseum",
+    "Paid entry",
+    "Indoors",
+    "Check holiday hours. The museum’s entrance is on Marktstraße."
+  ),
+  schlierseeShore: venue(
+    "Schliersee lakefront",
+    "https://www.muenchen.de/freizeit/seen/schliersee",
+    "Free entry",
+    "Outdoors",
+    "Stay on the public paths on the town side if you want to keep the afternoon short."
+  ),
+  schlierseeChurch: venue(
+    "St. Sixtus, Schliersee",
+    "https://www.schliersee.de/sommer/kultur-lebensart/kirchen/",
+    "Free entry",
+    "Indoors",
+    "Check visitor access and give services priority."
+  ),
+  schlierseeMuseum: venue(
+    "Markus Wasmeier Freilichtmuseum",
+    "https://www.wasmeier.de/besucherinfo/",
+    "Paid entry",
+    "Mixed",
+    "Check seasonal hours before planning the trip. The museum is in Neuhaus, one stop farther along the line at Fischhausen-Neuhaus."
+  ),
   schleissheimGardens: venue(
     "Hofgarten Schleißheim",
     "https://www.schloesser.bayern.de/deutsch/garten/objekte/schl_ns.htm",
@@ -272,6 +380,101 @@ export const dayTripVenues = {
 } as const;
 
 export const dayTripOutings = [
+  [
+    "augsburg-square-fuggerei",
+    "Augsburg",
+    "Old squares and a neighborhood with its own gates",
+    "Culture",
+    155,
+    ["augsburgSquare", "augsburgFuggerei"],
+    "Meet at Rathausplatz and take a few minutes to look at the buildings across the open square. Walk on to the Fuggerei and see how the scale changes inside its smaller streets and courtyards.",
+  ],
+  [
+    "augsburg-palace-square",
+    "Augsburg",
+    "Paintings above Maximilianstraße",
+    "Culture",
+    140,
+    ["augsburgPalais", "augsburgSquare"],
+    "Give one room in the Schaezlerpalais most of your time. When you leave, follow Maximilianstraße toward the town hall and look for the architectural details you might have walked past earlier.",
+    "augsburgSquare",
+  ],
+  [
+    "augsburg-fuggerei-palace",
+    "Augsburg",
+    "Two Augsburg interiors a short walk apart",
+    "Culture",
+    200,
+    ["augsburgFuggerei", "augsburgPalais"],
+    "Start with the everyday scale of the Fuggerei. Save the palace for the afternoon and compare how the two visits use rooms, courtyards and entrances.",
+  ],
+  [
+    "landshut-gate-garden",
+    "Landshut",
+    "From a riverside gate to a hillside garden",
+    "Free entry",
+    130,
+    ["landshutGate", "landshutGarden"],
+    "Start at the Ländtor and walk through the old town before going uphill. Give yourself the option to stop at the garden paths rather than turning the afternoon into a long hike.",
+  ],
+  [
+    "landshut-castle-garden",
+    "Landshut",
+    "A castle tour and a pause in the Hofgarten",
+    "Culture",
+    170,
+    ["landshutCastle", "landshutGarden"],
+    "Choose the castle tour first and take its time as the anchor. Leave the nearby garden as a flexible finish so you can stay outdoors as long as the weather allows.",
+    "landshutGarden",
+  ],
+  [
+    "landshut-gate-castle",
+    "Landshut",
+    "See Landshut from the river and above the roofs",
+    "Culture",
+    175,
+    ["landshutGate", "landshutCastle"],
+    "Start at the old gate and pick out the castle above the streets before going up. Once you get there, look back for the route you took through town.",
+  ],
+  [
+    "toelz-street-isar",
+    "Bad Tölz",
+    "Painted façades before a walk along the Isar",
+    "Free entry",
+    115,
+    ["toelzStreet", "toelzIsar"],
+    "Take your time along Marktstraße and choose one façade to look at closely. Then head to the river for a walk with a clear turnaround point and no indoor opening hours to plan around.",
+  ],
+  [
+    "toelz-museum-isar",
+    "Bad Tölz",
+    "The river as seen from the town museum",
+    "Culture",
+    150,
+    ["toelzMuseum", "toelzIsar"],
+    "Look for stories of timber rafting in the museum, then take that history outside to the Isar. Make the river section as short or long as conditions allow.",
+    "toelzIsar",
+  ],
+  [
+    "schliersee-shore-church",
+    "Schliersee",
+    "From the water to the village church",
+    "Free entry",
+    105,
+    ["schlierseeShore", "schlierseeChurch"],
+    "Begin by the lake and pick a nearby stretch you can take at your own pace. If St. Sixtus is open to visitors, end there for a quiet indoor stop.",
+    "schlierseeChurch",
+  ],
+  [
+    "schliersee-museum-shore",
+    "Schliersee",
+    "A farm village and a lakeside finish",
+    "Family",
+    195,
+    ["schlierseeMuseum", "schlierseeShore"],
+    "Start at the open-air museum in Neuhaus when it is in season. Give the village most of your time, then take the train one stop back to Schliersee for a short look at the lake if daylight remains.",
+    "schlierseeShore",
+  ],
   [
     "schleissheim-aircraft-and-gardens",
     "Oberschleißheim",

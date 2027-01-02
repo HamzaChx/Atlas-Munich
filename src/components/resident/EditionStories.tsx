@@ -1,11 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  PauseIcon,
+  PlayIcon,
+} from "@phosphor-icons/react";
 import { edition, type EditionItem } from "@/data/resident-edition";
 import { editionPhotos } from "@/data/resident-edition-photos";
 import { Link } from "@/i18n/navigation";
+import styles from "./edition-stories.module.css";
 
 const fullEdition = edition.sections.flatMap(({ id, title, items }) =>
   (items as readonly EditionItem[]).map((story) => ({ chapter: id, title, story }))
@@ -24,9 +31,42 @@ const accent = {
 export function EditionStories({ preview = false }: { preview?: boolean }) {
   const frames = preview ? homeStories : fullEdition;
   const [index, setIndex] = useState(0);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const viewer = useRef<HTMLElement>(null);
+  const gesture = useRef<{ x: number; y: number } | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [readingLink, setReadingLink] = useState(false);
+  const [foreground, setForeground] = useState(true);
+  const [motionAllowed, setMotionAllowed] = useState(false);
+  const [playOverride, setPlayOverride] = useState<boolean | null>(null);
+  const playing = playOverride ?? motionAllowed;
+  const advancing = playing && visible && foreground && !dragging && !readingLink;
   const { chapter, title, story } = frames[index];
   const photo = editionPhotos[story.id];
+
+  useEffect(() => {
+    const root = viewer.current;
+    if (!root) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setMotionAllowed(!motion.matches);
+    const updateForeground = () => setForeground(document.visibilityState === "visible");
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.intersectionRatio >= 0.3),
+      {
+        threshold: 0.3,
+      }
+    );
+    updateMotion();
+    updateForeground();
+    observer.observe(root);
+    motion.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateForeground);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateForeground);
+    };
+  }, []);
 
   useEffect(() => {
     if (preview) return;
@@ -55,13 +95,25 @@ export function EditionStories({ preview = false }: { preview?: boolean }) {
     }
   }
 
-  function onTouchEnd(event: TouchEvent<HTMLElement>) {
-    const start = touchStart.current;
-    touchStart.current = null;
-    const end = event.changedTouches[0];
-    if (!start || !end) return;
-    const dx = end.clientX - start.x;
-    const dy = end.clientY - start.y;
+  function onPointerDown(event: PointerEvent<HTMLElement>) {
+    if (!event.isPrimary || event.button !== 0 || (event.target as Element).closest("a, button"))
+      return;
+    gesture.current = { x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(true);
+  }
+
+  function clearGesture() {
+    gesture.current = null;
+    setDragging(false);
+  }
+
+  function onPointerUp(event: PointerEvent<HTMLElement>) {
+    const start = gesture.current;
+    clearGesture();
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
     if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
       goTo(index + (dx < 0 ? 1 : -1));
     }
@@ -69,8 +121,11 @@ export function EditionStories({ preview = false }: { preview?: boolean }) {
 
   return (
     <section
+      ref={viewer}
       aria-label={preview ? "Weekly story preview" : "Weekly story viewer"}
       onKeyDown={onKeyDown}
+      onFocus={(event) => setReadingLink((event.target as Element).matches("a"))}
+      onBlur={() => setReadingLink(false)}
       tabIndex={0}
       className="relative"
     >
@@ -106,24 +161,20 @@ export function EditionStories({ preview = false }: { preview?: boolean }) {
       <div className="overflow-hidden rounded-3xl border border-[#d6d3ca] bg-[#fffdf8] lg:grid lg:grid-cols-[1.25fr_1fr]">
         <figure
           className={
-            "relative isolate min-h-[15rem] touch-pan-y overflow-hidden bg-[#142748] sm:min-h-[22rem] " +
+            "relative isolate min-h-[15rem] touch-pan-y cursor-grab select-none overflow-hidden bg-[#142748] active:cursor-grabbing sm:min-h-[22rem] " +
             (preview ? "lg:min-h-[24rem]" : "lg:min-h-[33rem]")
           }
-          onTouchStart={(event) => {
-            const touch = event.touches[0];
-            touchStart.current =
-              event.touches.length === 1 && touch ? { x: touch.clientX, y: touch.clientY } : null;
-          }}
-          onTouchCancel={() => {
-            touchStart.current = null;
-          }}
-          onTouchEnd={onTouchEnd}
+          onPointerDown={onPointerDown}
+          onPointerCancel={clearGesture}
+          onLostPointerCapture={clearGesture}
+          onPointerUp={onPointerUp}
         >
           {photo && (
             <Image
               key={photo.src}
               src={photo.src}
               alt={photo.alt}
+              draggable={false}
               fill
               sizes="(min-width: 1024px) 57vw, 100vw"
               loading="eager"
@@ -143,17 +194,37 @@ export function EditionStories({ preview = false }: { preview?: boolean }) {
                 >
                   <span
                     className={
-                      "block h-1 w-full rounded-full group-hover:bg-white " +
-                      (position === index
-                        ? "bg-white"
-                        : position < index
-                          ? "bg-white/65"
-                          : "bg-white/35")
+                      "relative block h-1 w-full overflow-hidden rounded-full group-hover:bg-white/70 " +
+                      (position < index ? "bg-white/80" : "bg-white/35")
                     }
-                  />
+                  >
+                    {position === index && (
+                      <span
+                        key={story.id}
+                        data-story-progress
+                        className={"absolute inset-0 bg-white " + styles.progress}
+                        style={{ animationPlayState: advancing ? "running" : "paused" }}
+                        onAnimationEnd={() => {
+                          goTo((index + 1) % frames.length);
+                        }}
+                      />
+                    )}
+                  </span>
                 </button>
               ))}
             </div>
+            <button
+              type="button"
+              onClick={() => setPlayOverride(!playing)}
+              aria-label={playing ? "Pause stories" : "Play stories"}
+              className="ml-auto grid size-11 place-items-center rounded-full bg-black/55 text-white hover:bg-black/80"
+            >
+              {playing ? (
+                <PauseIcon size={18} weight="fill" aria-hidden="true" />
+              ) : (
+                <PlayIcon size={18} weight="fill" aria-hidden="true" />
+              )}
+            </button>
           </div>
           {photo && (
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-4 pt-12 pb-3 text-xs leading-relaxed text-white sm:px-5">
@@ -223,7 +294,7 @@ export function EditionStories({ preview = false }: { preview?: boolean }) {
                 <ArrowLeftIcon size={16} aria-hidden="true" className="shrink-0" /> Previous
               </button>
               <p
-                aria-live="polite"
+                aria-live={advancing ? "off" : "polite"}
                 aria-atomic="true"
                 className="text-center text-xs font-bold text-zinc-600"
               >

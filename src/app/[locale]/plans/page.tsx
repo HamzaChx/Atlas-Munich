@@ -21,6 +21,7 @@ import {
   type MapPlace,
   type PlanMapSelection,
 } from "@/data/resident-plan-map";
+import { tripPlacePositions } from "@/data/resident-trip-places";
 
 export const metadata: Metadata = {
   title: "Plans for Munich",
@@ -231,6 +232,7 @@ function mapRegions(outside: boolean) {
           label: start.name,
           kind: placeKind(start.name, start.setting),
           guides: [],
+          position: tripPlacePositions[start.id],
         };
         place.guides.push({
           id: plan.id,
@@ -242,19 +244,17 @@ function mapRegions(outside: boolean) {
           route: plan.stops
             .map((stop) => stop.name + (stop.optional ? " (optional)" : ""))
             .join(" → "),
-          travel:
-            plan.travel &&
-            plan.travel.service +
-              " to " +
-              plan.travel.arrival +
-              " · about " +
-              planDuration(plan.travel.railMinutes) +
-              " each way" +
-              (plan.travel.bus ? ", plus bus" : ""),
+          travel: plan.travel && "About " + plan.travel.railMinutes + " min from Munich",
         });
         places.set(start.id, place);
       }
-      return { id: pin.id, label: pin.label, count: outings.length, places: [...places.values()] };
+      return {
+        id: pin.id,
+        label: pin.label,
+        count: outings.length,
+        minutes: outings[0]?.travel?.railMinutes,
+        places: [...places.values()],
+      };
     });
 }
 

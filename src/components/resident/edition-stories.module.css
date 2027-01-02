@@ -1,0 +1,13 @@
+.progress {
+  animation: story-progress 12s linear both;
+  transform-origin: left center;
+}
+
+@keyframes story-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

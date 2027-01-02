@@ -519,7 +519,7 @@ export function AskLanding({ specialists }: { specialists: LandingSpecialist[] }
               </button>
             ) : (
               <span className="relative block h-10 w-10 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-acc-blue/25">
-                <Image src="/zellija.jpeg" alt="" fill sizes="40px" className="object-cover" />
+                <Image src="/zellija.webp" alt="" fill sizes="40px" className="object-cover" />
               </span>
             )}
 

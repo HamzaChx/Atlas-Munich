@@ -7,7 +7,6 @@ import { ArrowUp, HelpCircle } from "lucide-react";
 import { BookOpenIcon, MapTrifoldIcon, ListIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { getChatbotForPath } from "@/chatbot/types";
-import { AtlasSun } from "@/components/shared/AtlasSun";
 import { LanguageSwitcher } from "@/components/shared";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n";
@@ -121,10 +120,10 @@ export function MobileNav({ locale }: { locale: Locale }) {
           <button
             type="button"
             onClick={() => setAskOpen(true)}
-            className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-border bg-ground px-3 py-1.5 text-left text-sm font-medium text-zinc-600 transition-colors active:border-zellige"
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-border bg-ground py-1 pl-1.5 pr-1.5 text-left text-sm font-medium text-zinc-600 transition-colors active:border-zellige"
           >
-            <span className="text-zellige">
-              <AtlasSun size={20} />
+            <span className="relative block size-8 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-zellige/25">
+              <Image src="/zellija.webp" alt="" fill sizes="32px" className="object-cover" />
             </span>
             <span className="min-w-0 flex-1 truncate">{tm("askPlaceholder")}</span>
             <span

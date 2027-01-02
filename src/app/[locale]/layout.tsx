@@ -12,6 +12,7 @@ import { DevServiceWorkerCleanup } from "@/components/pwa/DevServiceWorkerCleanu
 import { routing, type Locale } from "@/i18n";
 import { hasLocale } from "next-intl";
 import { translatedMetadata } from "@/lib/metadata";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 import { BASE_URL } from "@/lib/urls";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -144,7 +145,7 @@ export default async function RootLayout({
         },
         contactPoint: {
           "@type": "ContactPoint",
-          email: "hamza.chaouki@tum.de",
+          email: CONTACT_EMAIL,
           contactType: "customer support",
         },
         sameAs: ["https://github.com/HamzaChx/Atlas-Munich"],

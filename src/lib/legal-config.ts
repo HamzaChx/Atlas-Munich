@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from "@/lib/site-config";
+
 /**
  * Single source of truth for the identity, dates and addresses that the legal
  * pages depend on. Keeping them here (instead of inside messages/*.json) means
@@ -26,7 +28,7 @@ export const LEGAL = {
   postalAddress: null as string[] | null,
 
   /** Contact address for general, privacy and security correspondence. */
-  email: "hamza.chaouki@tum.de",
+  email: CONTACT_EMAIL,
 
   site: "https://atlasmunich.de",
   repo: "https://github.com/HamzaChx/Atlas-Munich",

@@ -6,6 +6,7 @@ import { PageHead } from "@/components/shared/PageHead";
 import { JoinPanel } from "@/components/community/JoinPanel";
 import { cn } from "@/lib/utils";
 import { translatedMetadata } from "@/lib/metadata";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 
 /** The one link under each way to help. */
 const ACTION =
@@ -38,7 +39,7 @@ export default async function CommunityPage({ params }: PageProps) {
     {
       key: "suggestUpdates",
       action: (
-        <a href="mailto:hamza.chaouki@tum.de" className={cn(ACTION, "text-zellige")}>
+        <a href={`mailto:${CONTACT_EMAIL}`} className={cn(ACTION, "text-zellige")}>
           {a("contribute.contactUs")}
         </a>
       ),

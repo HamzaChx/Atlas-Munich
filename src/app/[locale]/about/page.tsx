@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { FounderPortrait, type Founder } from "@/components/about/FounderPortrait";
 import { HelpModeSwitch } from "@/components/shared/HelpModeSwitch";
 import { translatedMetadata } from "@/lib/metadata";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -58,10 +59,10 @@ export default async function AboutPage({ params }: PageProps) {
             {/* The footer's "Contact" link lands here. */}
             <div id="contact" className="mt-6 flex scroll-mt-40 flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
               <a
-                href="mailto:hamza.chaouki@tum.de"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className={buttonVariants({ className: "max-sm:min-h-12 max-sm:flex-1" })}
               >
-                hamza.chaouki@tum.de
+                {t("contact")}
               </a>
               <a
                 href="https://github.com/HamzaChx/Atlas-Munich"

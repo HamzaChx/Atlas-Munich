@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
 import { useActiveFilterRow } from "@/hooks/useActiveFilterRow";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { useRoadRoute } from "@/hooks/useRoadRoute";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 import { formatDistanceKm, haversineDistanceKm } from "@/lib/geo";
 import { planItinerary, itineraryPath, MAX_STOPS } from "@/lib/itinerary";
 import { multiStopDirectionsUrl, placeDirectionsUrl } from "@/lib/maps";
@@ -524,7 +525,7 @@ export function PlacesExplorer({ places, title }: { places: Place[]; title: stri
         <p className="text-zinc-700">
           {t("cta.title")}{" "}
           <a
-            href="mailto:hamza.chaouki@tum.de"
+            href={`mailto:${CONTACT_EMAIL}`}
             className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-zellige underline-offset-4 hover:underline"
           >
             {t("cta.button")} <ArrowRightIcon size={16} aria-hidden="true" />

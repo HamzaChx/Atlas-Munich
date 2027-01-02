@@ -39,7 +39,7 @@ export function matchPlans(
         (!preferences.minutes || plan.minutes <= preferences.minutes) &&
         (!preferences.free || plan.cost === "Free core route") &&
         (!preferences.indoors || plan.weather === "Works indoors") &&
-        (!preferences.nearby || !!plan.travel) &&
+        (preferences.nearby === undefined || preferences.nearby === Boolean(plan.travel)) &&
         (!theme || plan.theme === theme)
     )
     .map((plan) => ({ plan, score: score(plan) }))

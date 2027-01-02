@@ -1,11 +1,47 @@
 ﻿import { generateText, jsonSchema, Output } from "ai";
 import { hasModelCredentials, resolveModel } from "@/chatbot/models";
-import { planAreas, planHref, themes, venues, type VenueId } from "@/data/resident-plans";
+import {
+  planAreas,
+  planHref,
+  residentPlans,
+  themes,
+  venues,
+  type ResidentPlan,
+  type VenueId,
+} from "@/data/resident-plans";
 import { checkRateLimitDistributed, getClientIdentifier } from "@/lib/rate-limit";
 import { matchPlans, tailoredStops, type PlanPreferences } from "@/lib/resident-planner";
 
 export const maxDuration = 20;
 type Choice = { id: string; note: string; omitOptional: boolean; stops: string[] };
+
+function catalogAnswer(context: ResidentPlan, question: string) {
+  const { travel } = context;
+  if (travel && /\b(train|station|rail|transport|how (?:do i|to) get)\b/i.test(question)) {
+    return [
+      travel.service + " to " + travel.arrival + ".",
+      travel.onward,
+      "Check the transport link in the Quick plan.",
+    ]
+      .filter(Boolean)
+      .join(" ");
+  }
+  if (/\b(start|meet|first)\b/i.test(question)) {
+    return "Start at " + context.stops[0].name + ". The official venue link is in the Quick plan.";
+  }
+  if (/\b(optional|skip)\b/i.test(question)) {
+    const optional = context.stops.find((stop) => stop.optional);
+    return optional
+      ? "You can skip " + optional.name + "."
+      : "This route has no marked optional stop.";
+  }
+  if (/\b(price|cost|free|how much)\b/i.test(question)) {
+    return (
+      "Catalog cost for the stops: " + context.cost + ". Check the visitor links for exact prices."
+    );
+  }
+  return "The official links in the Quick plan have the venue’s current visitor information.";
+}
 
 export async function POST(request: Request) {
   const limit = await checkRateLimitDistributed("plans", getClientIdentifier(request.headers));
@@ -42,10 +78,14 @@ export async function POST(request: Request) {
     indoors: body.indoors === true || /\b(rain|raining|rainy|indoors|indoor)\b/i.test(question),
     nearby: /\b(day trips?|(?:near|outside) (?:of )?munich|out of (?:town|munich))\b/i.test(
       question
-    ),
+    )
+      ? true
+      : /\b(?:in|inside) (?:the city of )?munich\b/i.test(question)
+        ? false
+        : undefined,
   };
   const detailQuestion =
-    /\b(open|hours|price|cost|reserve|book|booking|accessible|skip|optional|start|meet|how (?:do i|to) get (?:to|there))\b/i.test(
+    /\b(open|hours|price|cost|how much|is (?:it|this|that) free|reserve|book|booking|accessible|skip|optional|start|meet|(?:which|what) (?:train|station)|how (?:do i|to) get (?:to|there))\b/i.test(
       question
     );
   const tailored =
@@ -58,11 +98,9 @@ export async function POST(request: Request) {
   );
   const context =
     !tailored && typeof body.plan === "string"
-      ? matches.find((plan) => plan.id === body.plan)
+      ? residentPlans.find((plan) => plan.id === body.plan)
       : undefined;
-  const shortlist = (
-    context ? [context, ...matches.filter((plan) => plan.id !== context.id)] : matches
-  ).slice(0, 8);
+  const shortlist = context ? [context] : matches.slice(0, 8);
   if (!shortlist.length) {
     return Response.json({
       mode: "catalog",
@@ -143,26 +181,12 @@ export async function POST(request: Request) {
   const stops = customized
     ? proposed.map((id) => ({ id, ...venues[id as VenueId], optional: false }))
     : tailoredStops(selected, (choice?.omitOptional ?? false) || (tailored && preferences.indoors));
-  const answer =
-    context?.travel && /\b(train|station|rail|transport|how (?:do i|to) get)\b/i.test(question)
-      ? context.travel.service +
-        " to " +
-        context.travel.arrival +
-        ". " +
-        (context.travel.onward ? context.travel.onward + " " : "") +
-        "Check the transport link in the Quick plan."
-      : context && /\b(start|meet|first)\b/i.test(question)
-        ? "Start at " + context.stops[0].name + ". The official venue link is in the Quick plan."
-        : context && /\b(rain|optional|skip)\b/i.test(question)
-          ? context.stops.find((stop) => stop.optional)?.name
-            ? "You can skip " + context.stops.find((stop) => stop.optional)?.name + "."
-            : "This route has no marked optional stop."
-          : "";
   return Response.json({
     mode: choice ? "ai" : "catalog",
+    planId: selected.id,
     answer:
       choice?.note.slice(0, 420) ||
-      answer ||
+      (context ? catalogAnswer(context, question) : "") ||
       (tailored
         ? "Here’s a starter plan from the catalog. Check the linked official pages for hours, bookings and prices."
         : "These catalog matches fit your filters. The visitor links have current hours, prices and bookings."),

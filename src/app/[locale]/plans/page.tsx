@@ -17,8 +17,6 @@ import {
   catalogPlanHref,
   filterParams,
   PlanCatalog,
-  PlanQuickFilters,
-  PlanSpotlight,
   type CatalogQuery,
 } from "@/components/resident/PlanCatalog";
 import { stories, StoryImage } from "@/components/resident/ResidentPlans";
@@ -242,7 +240,7 @@ export default async function PlansPage({
       minutes: Number(query.time) || 0,
       free: query.free === "on",
       indoors: query.indoors === "on",
-      nearby: query.nearby === "on",
+      nearby: query.nearby === "on" ? true : query.nearby === "off" ? false : undefined,
     },
     search,
     typeof query.theme === "string" ? query.theme : "",
@@ -253,6 +251,7 @@ export default async function PlansPage({
   const isDefaultBrowse = filterParams(query).size === 0;
   const ordered = isDefaultBrowse ? interleaveAreas(matches) : matches;
   const visible = ordered.slice((page - 1) * pageSize, page * pageSize);
+  const outsideCount = residentPlans.filter((plan) => plan.travel).length;
 
   return (
     <div className="page-shell py-9 lg:py-14">
@@ -263,13 +262,52 @@ export default async function PlansPage({
         This week in Munich
       </Link>
       <h1 className="display-title">Plans for Munich</h1>
-      <p className="mt-4 mb-7 text-lg text-zinc-600">
-        {residentPlans.length} ready-made outings in and around Munich. Pick one to see the cost,
-        starting point and stops.
-      </p>
-      <PlanAssistant areas={planAreas} selected={query.plan && active ? active.id : undefined} />
-      <PlanQuickFilters query={query} />
-      {!active && isDefaultBrowse && page === 1 && <PlanSpotlight />}
+      <div className="mt-6 mb-10 grid items-start gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <section
+          aria-labelledby="browse-start-heading"
+          className="rounded-3xl bg-[#16315b] px-5 pt-5 pb-3 text-white sm:px-7 sm:pt-7"
+        >
+          <h2 id="browse-start-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Pick a ready-made outing
+          </h2>
+          <p className="mt-2 max-w-prose text-[#deeaff]">
+            Each guide has a route to follow, with stops, costs and directions.
+          </p>
+          <div className="mt-4 divide-y divide-white/20 border-t border-white/20">
+            <Link
+              href="/plans?nearby=off#catalog"
+              className="group flex min-h-16 items-center gap-3 hover:underline"
+            >
+              <MapPinIcon
+                size={22}
+                weight="duotone"
+                className="shrink-0 text-[#9dc9ff]"
+                aria-hidden="true"
+              />
+              <span className="font-bold">In Munich</span>
+              <span className="ml-auto text-sm text-[#deeaff]">
+                {residentPlans.length - outsideCount} outings
+              </span>
+              <ArrowRightIcon size={17} aria-hidden="true" />
+            </Link>
+            <Link
+              href="/plans?nearby=on#catalog"
+              className="group flex min-h-16 items-center gap-3 hover:underline"
+            >
+              <TrainIcon
+                size={22}
+                weight="duotone"
+                className="shrink-0 text-[#a6e3d2]"
+                aria-hidden="true"
+              />
+              <span className="font-bold">Outside Munich</span>
+              <span className="ml-auto text-sm text-[#deeaff]">{outsideCount} day trips</span>
+              <ArrowRightIcon size={17} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+        <PlanAssistant areas={planAreas} selected={active?.id} />
+      </div>
       {active && (
         <PlanDetail plan={active} showStory={query.view === "story"} query={query} page={page} />
       )}

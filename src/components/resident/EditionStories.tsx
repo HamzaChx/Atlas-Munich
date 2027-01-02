@@ -1,122 +1,216 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import Image from "next/image";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
-import type { EditionItem } from "@/data/resident-edition";
+import { edition, type EditionItem } from "@/data/resident-edition";
+import { editionPhotos } from "@/data/resident-edition-photos";
 
-export function EditionStories({
-  items,
-  image,
-  tint,
-  reverse = false,
-}: {
-  items: readonly EditionItem[];
-  image: string;
-  tint: string;
-  reverse?: boolean;
-}) {
+const frames = edition.sections.flatMap(({ id, title, items }) =>
+  (items as readonly EditionItem[]).map((story) => ({ chapter: id, title, story }))
+);
+const accent = {
+  news: "bg-[#cee1f7] text-[#173c6d]",
+  events: "bg-[#daebdd] text-[#235240]",
+  students: "bg-[#eadcf3] text-[#58316a]",
+};
+
+export function EditionStories() {
   const [index, setIndex] = useState(0);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const { chapter, title, story } = frames[index];
+  const photo = editionPhotos[story.id];
 
   useEffect(() => {
     function showLinkedStory() {
-      const match = items.findIndex(({ id }) => "#" + id === window.location.hash);
-      if (match !== -1) setIndex(match);
+      const hash = window.location.hash.slice(1);
+      const match = frames.findIndex((frame) => frame.story.id === hash || frame.chapter === hash);
+      if (match >= 0) setIndex(match);
     }
     showLinkedStory();
     window.addEventListener("hashchange", showLinkedStory);
     return () => window.removeEventListener("hashchange", showLinkedStory);
-  }, [items]);
+  }, []);
 
-  const story = items[index];
-
-  function turnPage(offset: number) {
-    const next = index + offset;
-    if (next < 0 || next >= items.length) return;
+  function goTo(next: number) {
+    if (next < 0 || next >= frames.length || next === index) return;
     setIndex(next);
-    window.history.replaceState(window.history.state, "", "#" + items[next].id);
+    window.history.replaceState(window.history.state, "", "#" + frames[next].story.id);
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      goTo(index + (event.key === "ArrowLeft" ? -1 : 1));
+    }
+  }
+
+  function onTouchEnd(event: TouchEvent<HTMLElement>) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    const end = event.changedTouches[0];
+    if (!start || !end) return;
+    const dx = end.clientX - start.x;
+    const dy = end.clientY - start.y;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      goTo(index + (dx < 0 ? 1 : -1));
+    }
   }
 
   return (
-    <div className="relative">
-      {items.map(({ id }) => (
-        <span key={id} id={id} aria-hidden="true" className="absolute top-0 scroll-mt-44" />
+    <section
+      aria-label="Weekly story viewer"
+      onKeyDown={onKeyDown}
+      tabIndex={0}
+      className="relative"
+    >
+      {edition.sections.map(({ id }) => (
+        <span key={id} id={id} aria-hidden="true" className="absolute top-0 scroll-mt-24" />
       ))}
-      <div
-        className={
-          "grid min-w-0 overflow-hidden rounded-sm " +
-          (reverse
-            ? "sm:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)] "
-            : "sm:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] ") +
-          tint
-        }
-      >
-        <article
-          key={story.id}
-          aria-labelledby={story.id + "-title"}
-          className="px-4 pt-5 pb-3 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-200 sm:p-7"
-        >
-          <p className="text-sm font-bold text-zinc-700">
-            {story.category} · {story.timing}
-          </p>
-          <h3
-            id={story.id + "-title"}
-            className="mt-2 text-pretty text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl"
-          >
-            {story.title}
-          </h3>
-          <p className="mt-3 max-w-prose leading-relaxed text-zinc-800">{story.summary}</p>
-          <a
-            href={story.href}
-            className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-zellige hover:underline"
-          >
-            {story.source} <ArrowUpRightIcon size={16} className="shrink-0" aria-hidden="true" />
-          </a>
-        </article>
-        <div
+      {frames.map(({ story: item }) => (
+        <span
+          key={item.id}
+          id={item.id}
           aria-hidden="true"
-          className={
-            "hidden items-center justify-center p-8 sm:flex " + (reverse ? "sm:order-first" : "")
-          }
+          className="absolute top-0 scroll-mt-24"
+        />
+      ))}
+      <nav aria-label="Edition sections" className="mb-3 flex flex-wrap gap-2">
+        {edition.sections.map(({ id, title: label }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={id === chapter}
+            onClick={() => goTo(frames.findIndex((frame) => frame.chapter === id))}
+            className={
+              "inline-flex min-h-11 items-center rounded-full border border-transparent px-3 text-sm font-bold hover:border-current motion-safe:transition-colors sm:px-4 " +
+              (id === chapter ? accent[id] : "text-zinc-700")
+            }
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+      <div className="overflow-hidden rounded-3xl border border-[#d6d3ca] bg-[#fffdf8] lg:grid lg:grid-cols-[1.25fr_1fr]">
+        <figure
+          className="relative isolate min-h-[15rem] touch-pan-y overflow-hidden bg-[#142748] sm:min-h-[22rem] lg:min-h-[33rem]"
+          onTouchStart={(event) => {
+            const touch = event.touches[0];
+            touchStart.current =
+              event.touches.length === 1 && touch ? { x: touch.clientX, y: touch.clientY } : null;
+          }}
+          onTouchCancel={() => {
+            touchStart.current = null;
+          }}
+          onTouchEnd={onTouchEnd}
         >
-          <Image
-            src={image}
-            alt=""
-            width={256}
-            height={256}
-            sizes="(min-width: 1024px) 220px, 160px"
-            className="aspect-square w-full max-w-[13.75rem] rotate-[-6deg] object-contain"
-          />
+          {photo && (
+            <Image
+              key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(min-width: 1024px) 57vw, 100vw"
+              loading="eager"
+              className="object-cover motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
+            />
+          )}
+          <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 to-transparent px-3 pb-7 sm:px-5">
+            <div role="group" aria-label="Go to story" className="flex items-center gap-1">
+              {frames.map(({ story: item }, position) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-label={item.title}
+                  aria-current={position === index ? "step" : undefined}
+                  onClick={() => goTo(position)}
+                  className="group flex min-h-11 min-w-0 flex-1 items-center px-0.5 focus-visible:outline-white"
+                >
+                  <span
+                    className={
+                      "block h-1 w-full rounded-full group-hover:bg-white " +
+                      (position === index
+                        ? "bg-white"
+                        : position < index
+                          ? "bg-white/65"
+                          : "bg-white/35")
+                    }
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+          {photo && (
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-4 pt-12 pb-3 text-xs leading-relaxed text-white sm:px-5">
+              <a href={photo.source} className="underline underline-offset-2">
+                {photo.alt} · {photo.author}
+              </a>
+              {" · "}
+              <a href={photo.licenseUrl} className="underline underline-offset-2">
+                {photo.license}
+              </a>
+              {" · cropped"}
+            </figcaption>
+          )}
+        </figure>
+
+        <div className="flex min-w-0 flex-col px-5 pt-5 pb-3 sm:px-8 sm:pt-8 lg:pt-10">
+          <article
+            key={story.id}
+            aria-labelledby="edition-story-title"
+            className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-200"
+          >
+            <p className="flex flex-wrap gap-x-2 gap-y-1 text-sm font-bold text-zinc-700">
+              <span>{story.category}</span>
+              <span className="text-zinc-600">{story.timing}</span>
+            </p>
+            <h2
+              id="edition-story-title"
+              className="mt-3 text-pretty text-3xl leading-tight font-bold tracking-tight text-[#162849] sm:text-4xl xl:text-5xl"
+            >
+              {story.title}
+            </h2>
+            <p className="mt-4 max-w-prose leading-relaxed text-zinc-700">{story.summary}</p>
+            <a
+              href={story.href}
+              className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-zellige hover:underline"
+            >
+              {story.source} <ArrowUpRightIcon size={16} aria-hidden="true" className="shrink-0" />
+            </a>
+          </article>
+          <div className="mt-auto pt-6">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-t border-border pt-1.5">
+              <button
+                type="button"
+                aria-disabled={index === 0}
+                onClick={() => goTo(index - 1)}
+                className="inline-flex min-h-11 items-center justify-self-start gap-1 text-sm font-bold text-zellige hover:underline aria-disabled:text-zinc-500 aria-disabled:no-underline"
+              >
+                <ArrowLeftIcon size={16} aria-hidden="true" className="shrink-0" /> Previous
+              </button>
+              <p
+                aria-live="polite"
+                aria-atomic="true"
+                className="text-center text-xs font-bold text-zinc-600"
+              >
+                <span className="sr-only">
+                  {title}. {story.title}. Story{" "}
+                </span>
+                {index + 1} / {frames.length}
+              </p>
+              <button
+                type="button"
+                aria-disabled={index === frames.length - 1}
+                onClick={() => goTo(index + 1)}
+                className="inline-flex min-h-11 items-center justify-self-end gap-1 text-sm font-bold text-zellige hover:underline aria-disabled:text-zinc-500 aria-disabled:no-underline"
+              >
+                Next story <ArrowRightIcon size={16} aria-hidden="true" className="shrink-0" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-      {items.length > 1 && (
-        <div className="mt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-x-2 border-b border-border">
-          <button
-            type="button"
-            aria-disabled={index === 0}
-            onClick={() => turnPage(-1)}
-            className="inline-flex min-h-11 items-center justify-self-start gap-1 text-left text-sm font-bold text-zellige hover:underline aria-disabled:text-zinc-500 aria-disabled:no-underline"
-          >
-            <ArrowLeftIcon size={16} className="shrink-0" aria-hidden="true" /> Previous story
-          </button>
-          <span
-            aria-live="polite"
-            aria-atomic="true"
-            className="text-sm font-semibold text-zinc-600"
-          >
-            <span className="sr-only">{story.title}. Story </span>
-            {index + 1} of {items.length}
-          </span>
-          <button
-            type="button"
-            aria-disabled={index === items.length - 1}
-            onClick={() => turnPage(1)}
-            className="inline-flex min-h-11 items-center justify-self-end gap-1 text-right text-sm font-bold text-zellige hover:underline aria-disabled:text-zinc-500 aria-disabled:no-underline"
-          >
-            Next story <ArrowRightIcon size={16} className="shrink-0" aria-hidden="true" />
-          </button>
-        </div>
-      )}
-    </div>
+    </section>
   );
 }

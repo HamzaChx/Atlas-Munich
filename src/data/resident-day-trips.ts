@@ -46,6 +46,8 @@ export const dayTripTravel = {
     railMinutes: 60,
     href: "https://www.bahn.de/",
   },
+  Oberschleißheim: { service: "S1", arrival: "Oberschleißheim", railMinutes: 25, href: mvv },
+  Poing: { service: "S2", arrival: "Poing", railMinutes: 30, href: mvv },
 } satisfies Record<string, DayTripTravel>;
 
 const venue = (
@@ -57,6 +59,48 @@ const venue = (
 ): Venue => ({ name, source, cost, setting, note });
 
 export const dayTripVenues = {
+  schleissheimGardens: venue(
+    "Hofgarten Schleißheim",
+    "https://www.schloesser.bayern.de/deutsch/garten/objekte/schl_ns.htm",
+    "Free entry",
+    "Outdoors",
+    "Check the garden’s gate times before setting off. Palace interiors have separate tickets."
+  ),
+  schleissheimPalace: venue(
+    "Neues Schloss Schleißheim",
+    "https://schloesser.bayern.de/deutsch/schloss/objekte/schl_ns.htm",
+    "Paid entry",
+    "Indoors",
+    "Check the palace’s opening hours and prices before choosing a train."
+  ),
+  schleissheimHangar: venue(
+    "Flugwerft Schleißheim",
+    "https://www.deutsches-museum.de/en/flugwerft-schleissheim/visit",
+    "Paid entry",
+    "Indoors",
+    "Pick one part of the aviation museum to explore and check holiday hours."
+  ),
+  poingPark: venue(
+    "Bergfeldpark Poing",
+    "https://www.poing.de/leben-freizeit/sport-freizeit-erholung/bergfeldpark",
+    "Free entry",
+    "Outdoors",
+    "Pick a public path through the park towards the lake. There are play areas along the way."
+  ),
+  poingLake: venue(
+    "Bergfeldsee Poing",
+    "https://www.poing.de/leben-freizeit/sport-freizeit-erholung/badesee",
+    "Free entry",
+    "Outdoors",
+    "Use the lakeside paths for the outing. The kiosk is seasonal."
+  ),
+  poingWildpark: venue(
+    "Wildpark Poing",
+    "https://www.wildpark-poing.de/besucherinfo/",
+    "Paid entry",
+    "Outdoors",
+    "Check admissions and last entry before making this your first stop."
+  ),
   starnbergShore: venue(
     "Starnberg Seepromenade",
     "https://www.starnberg.de/kultur-freizeit/erholungsflaechen/gruenanlage-seepromenade/",
@@ -228,6 +272,53 @@ export const dayTripVenues = {
 } as const;
 
 export const dayTripOutings = [
+  [
+    "schleissheim-aircraft-and-gardens",
+    "Oberschleißheim",
+    "From a flight hangar to a palace garden",
+    "Family",
+    170,
+    ["schleissheimHangar", "schleissheimGardens"],
+    "At the Flugwerft, pick one aircraft everyone wants to see before trying to cover the museum. Then take the afternoon outside in the Hofgarten. If the light is going, leave the garden for a warmer day.",
+    "schleissheimGardens",
+  ],
+  [
+    "poing-park-and-lake",
+    "Poing",
+    "A park walk that ends by the lake",
+    "Free entry",
+    90,
+    ["poingPark", "poingLake"],
+    "Follow the paths north through Bergfeldpark, keeping time for the play areas or a slow walk. Make the lake your turnaround point and check the next train before leaving the shore.",
+  ],
+  [
+    "schleissheim-palace-and-gardens",
+    "Oberschleißheim",
+    "See the palace, then follow the garden axis",
+    "Culture",
+    150,
+    ["schleissheimPalace", "schleissheimGardens"],
+    "Choose one part of the palace as the indoor visit. Afterwards, follow the main line of the gardens and see how the perspective changes as you move away from the façade.",
+  ],
+  [
+    "poing-wildpark-and-lake",
+    "Poing",
+    "A wildlife morning with an optional lakeside finish",
+    "Family",
+    210,
+    ["poingWildpark", "poingLake"],
+    "Make the Wildpark the main outing and book it around the park’s last admission. The lake is across town, so only continue there if you still feel like another walk. Otherwise, head back to the station.",
+    "poingLake",
+  ],
+  [
+    "schleissheim-palace-and-aircraft",
+    "Oberschleißheim",
+    "Two very different collections on a rainy day",
+    "Culture",
+    200,
+    ["schleissheimPalace", "schleissheimHangar"],
+    "Look at the palace interiors first and save most of the afternoon for the hangars. The transfer between sites is outdoors, so pick a day when both are open and allow time for the walk.",
+  ],
   [
     "starnberg-shore-garden",
     "Starnberg",

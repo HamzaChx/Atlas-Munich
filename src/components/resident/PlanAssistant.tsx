@@ -1,22 +1,15 @@
-﻿"use client";
+"use client";
 
-import { useState, type FormEvent } from "react";
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  CloudRainIcon,
-  CompassIcon,
-  FilmSlateIcon,
-  PaperPlaneTiltIcon,
-  TicketIcon,
-} from "@phosphor-icons/react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowRightIcon, ArrowUpRightIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
 import { Link } from "@/i18n/navigation";
 import { AtlasSun } from "@/components/shared/AtlasSun";
 import type { DayTripTravel } from "@/data/resident-day-trips";
 
-type Match = { title: string; area: string; time: number; href: string };
+type Match = { title: string; href: string };
 type Result = {
   mode: "ai" | "catalog";
+  planId?: string;
   answer: string;
   suggestions: Match[];
   plan?: {
@@ -26,285 +19,258 @@ type Result = {
     stops: { id: string; name: string; note: string; source: string; optional: boolean }[];
   };
 };
+type Turn = { id: number; question: string; result?: Result; error?: string };
 
 const starters = [
-  {
-    id: "rain",
-    label: "Rainy day",
-    question: "An outing that works indoors",
-    icon: CloudRainIcon,
-    color: "bg-[#e2ecfe] text-[#25498e]",
-    indoors: true,
-  },
-  {
-    id: "free",
-    label: "Free to do",
-    question: "A free Munich outing",
-    icon: TicketIcon,
-    color: "bg-[#e1efdf] text-[#285b3f]",
-    free: true,
-  },
-  {
-    id: "film",
-    label: "Dinner & film",
-    question: "Dinner and a film",
-    icon: FilmSlateIcon,
-    color: "bg-[#f3e7fb] text-[#663780]",
-    theme: "Food & film",
-  },
-  {
-    id: "explore",
-    label: "Surprise me",
-    question: "Suggest a Munich outing",
-    icon: CompassIcon,
-    color: "bg-[#faeecf] text-[#725016]",
-  },
+  { id: "rain", label: "Rainy afternoon", question: "An outing that works indoors" },
+  { id: "free", label: "Free outing", question: "A free outing in Munich" },
+  { id: "outside", label: "Day trip by train", question: "A day trip outside Munich by train" },
 ] as const;
 const times = [
   [90, "90 min"],
-  [120, "2 hours"],
   [180, "3 hours"],
-  [0, "I’m flexible"],
+  [0, "Flexible"],
 ] as const;
+
+function Reply({ result }: { result: Result }) {
+  return (
+    <div className="rounded-2xl rounded-tl-sm bg-[#ecf0f8] px-4 py-3">
+      <p className="text-xs font-bold text-zellige">
+        {result.mode === "ai" ? "Delicia · AI" : "Delicia · From the catalog"}
+      </p>
+      <p className="mt-1 text-sm leading-relaxed">{result.answer}</p>
+      {result.plan && (
+        <div className="mt-2">
+          <h3 className="font-bold">{result.plan.title}</h3>
+          <p className="text-sm text-zinc-600">{result.plan.area}</p>
+          {result.plan.travel && (
+            <a
+              href={result.plan.travel.href}
+              className="inline-flex min-h-9 items-center gap-1 text-sm font-bold text-zellige hover:underline"
+            >
+              {result.plan.travel.service} to {result.plan.travel.arrival}
+              {result.plan.travel.bus ? ", then bus" : ""}
+              <ArrowUpRightIcon size={14} aria-hidden="true" />
+            </a>
+          )}
+          <details>
+            <summary className="mt-1 cursor-pointer text-sm font-semibold text-zellige hover:underline">
+              See the stops
+            </summary>
+            <ol className="mt-1 list-decimal space-y-2 pl-5 text-sm">
+              {result.plan.stops.map((stop) => (
+                <li key={stop.id}>
+                  <a href={stop.source} className="font-semibold text-zellige hover:underline">
+                    {stop.name}
+                  </a>
+                  {stop.optional && <span> · Optional</span>}
+                  <p className="text-zinc-600">{stop.note}</p>
+                </li>
+              ))}
+            </ol>
+          </details>
+        </div>
+      )}
+      {result.suggestions.length > 0 && (
+        <div className="mt-2 grid gap-1">
+          {result.suggestions.map((match, index) => (
+            <Link
+              key={match.href}
+              href={match.href}
+              className="flex min-h-9 items-center gap-1 text-sm font-bold text-zellige hover:underline"
+            >
+              {result.plan && index === 0 ? "Open the catalog guide" : match.title}
+              <ArrowRightIcon size={14} aria-hidden="true" className="shrink-0" />
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function PlanAssistant({ areas, selected }: { areas: string[]; selected?: string }) {
   const [question, setQuestion] = useState("");
-  const [starterId, setStarterId] = useState("");
+  const [starterId, setStarterId] = useState<(typeof starters)[number]["id"] | "">("");
   const [minutes, setMinutes] = useState<number | null>(null);
   const [area, setArea] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<Result | null>(null);
-  const [error, setError] = useState("");
-  const starter = starters.find((item) => item.id === starterId);
-  const request = question.trim() || starter?.question;
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [pending, setPending] = useState(false);
+  const sequence = useRef(0);
+  const transcript = useRef<HTMLDivElement>(null);
 
-  function reset() {
+  useEffect(() => {
+    if (transcript.current) transcript.current.scrollTop = transcript.current.scrollHeight;
+  }, [turns, pending]);
+
+  function clearChoices() {
     setStarterId("");
     setMinutes(null);
     setArea("");
-    setResult(null);
-    setError("");
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy || !request) return;
-    setBusy(true);
-    setError("");
-    setResult(null);
+    const message = question.trim();
+    if (pending || !message) return;
+
+    const id = ++sequence.current;
+    const context = selected ?? turns.findLast((turn) => turn.result?.planId)?.result?.planId;
+    setTurns((previous) => [...previous.slice(-7), { id, question: message }]);
+    setPending(true);
+    setQuestion("");
+    clearChoices();
+
     try {
       const response = await fetch("/api/plans", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          question: request,
-          plan: selected,
-          guided: Boolean(starter),
+          question: message,
+          plan: context,
+          guided: Boolean(starterId),
           area,
           minutes,
-          free: starter && "free" in starter,
-          indoors: starter && "indoors" in starter,
-          theme: starter && "theme" in starter ? starter.theme : undefined,
         }),
       });
       const data = await response.json();
-      if (!response.ok)
-        throw new Error(data.error ?? "Delicia is unavailable. The plans below are still open.");
-      setResult(data);
+      if (!response.ok) throw new Error(data.error ?? "Delicia is unavailable.");
+      setTurns((previous) =>
+        previous.map((turn) => (turn.id === id ? { ...turn, result: data } : turn))
+      );
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Delicia is unavailable.");
+      const error = reason instanceof Error ? reason.message : "Delicia is unavailable.";
+      setTurns((previous) => previous.map((turn) => (turn.id === id ? { ...turn, error } : turn)));
     } finally {
-      setBusy(false);
+      setPending(false);
     }
   }
 
   return (
     <section
+      id="ask-delicia"
       aria-labelledby="plan-assistant"
-      className="mb-9 overflow-hidden rounded-[1.4rem] border border-[#dfd9cf] bg-[#fbf6eb]"
+      className="scroll-mt-24 rounded-3xl border border-[#d6d3ca] bg-[#fffdf8] p-5 sm:p-6"
     >
-      <div className="p-5 sm:p-7">
-        <div className="flex items-start gap-3">
-          <div className="grid size-11 shrink-0 place-items-center rounded-full bg-[#eedff6] text-[#71408b]">
-            <AtlasSun size={24} />
+      <div className="flex items-center gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#eedff6] text-[#71408b]">
+          <AtlasSun size={22} />
+        </span>
+        <h2 id="plan-assistant" className="text-2xl font-bold tracking-tight">
+          Chat with Delicia
+        </h2>
+      </div>
+      <div
+        ref={transcript}
+        role="log"
+        aria-label="Delicia conversation"
+        aria-live="polite"
+        className="mt-3 max-h-[27rem] space-y-3 overflow-y-auto overscroll-contain"
+      >
+        <p className="mr-auto max-w-[90%] rounded-2xl rounded-tl-sm bg-[#ecf0f8] px-4 py-2.5 text-sm">
+          Tell me what you feel like doing, and I’ll find a plan.
+        </p>
+        {turns.map((turn) => (
+          <div key={turn.id} className="space-y-2">
+            <p className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-tr-sm bg-[#19335d] px-4 py-2.5 text-sm break-words text-white">
+              <span className="sr-only">You: </span>
+              {turn.question}
+            </p>
+            {turn.result && <Reply result={turn.result} />}
+            {turn.error && (
+              <p role="alert" className="text-sm text-red-800">
+                {turn.error}
+              </p>
+            )}
           </div>
-          <div>
-            <h2 id="plan-assistant" className="text-xl font-bold tracking-tight">
-              Delicia
-            </h2>
-            <p className="text-zinc-700">What sounds good today?</p>
-          </div>
+        ))}
+        {pending && (
+          <p role="status" className="text-sm text-zinc-600">
+            Delicia is looking for a plan…
+          </p>
+        )}
+      </div>
+      <form className="mt-3" onSubmit={submit}>
+        <div className="flex min-h-13 items-center gap-1 rounded-xl border border-[#cec9bf] bg-white p-1 pl-3 focus-within:ring-2 focus-within:ring-zellige">
+          <label htmlFor="plan-question" className="sr-only">
+            Message Delicia
+          </label>
+          <input
+            id="plan-question"
+            className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none"
+            value={question}
+            onChange={(event) => {
+              setQuestion(event.target.value);
+              if (starterId) clearChoices();
+            }}
+            maxLength={280}
+            placeholder={turns.length ? "Ask a follow-up…" : "What sounds good today?"}
+          />
+          <button
+            type="submit"
+            disabled={pending || !question.trim()}
+            aria-label="Send to Delicia"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-zellige px-3 text-sm font-bold text-white disabled:bg-[#e6e9ed] disabled:text-[#566173]"
+          >
+            Send <PaperPlaneTiltIcon size={17} aria-hidden="true" />
+          </button>
         </div>
-        <form className="mt-4" onSubmit={submit}>
-          <div className="flex min-h-14 items-center gap-1 rounded-xl border border-[#d9d3c8] bg-white p-1.5 pl-3.5 focus-within:ring-2 focus-within:ring-zellige">
-            <label htmlFor="plan-question" className="sr-only">
-              Ask Delicia about a Munich plan
-            </label>
-            <input
-              id="plan-question"
-              className="min-w-0 flex-1 bg-transparent py-2 outline-none"
-              value={question}
-              onChange={(event) => setQuestion(event.target.value)}
-              maxLength={280}
-              placeholder="A film and dinner, somewhere near Ostbahnhof…"
-            />
-            <button
-              type="submit"
-              disabled={busy || !request}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-zellige px-3 font-semibold text-white disabled:bg-[#e6e9ed] disabled:text-[#566173] sm:px-4"
-              aria-label={starter ? "Make my plan with Delicia" : "Send to Delicia"}
-            >
-              <span className="hidden sm:inline">{starter ? "Make my plan" : "Send"}</span>
-              <PaperPlaneTiltIcon size={20} aria-hidden="true" />
-            </button>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Ideas to start with">
-            {starters.map(({ id, label, icon: Icon, color }) => (
+        {turns.length === 0 && (
+          <div
+            role="group"
+            aria-label="Ideas to start with"
+            className="mt-2 flex flex-wrap gap-1.5"
+          >
+            {starters.map(({ id, label, question: prompt }) => (
               <button
                 key={id}
                 type="button"
                 aria-pressed={starterId === id}
                 onClick={() => {
-                  if (starterId === id) {
-                    reset();
-                    return;
-                  }
+                  clearChoices();
+                  setQuestion(prompt);
                   setStarterId(id);
-                  setMinutes(null);
-                  setArea("");
-                  setResult(null);
-                  setError("");
                 }}
-                className={
-                  "inline-flex min-h-10 items-center gap-1.5 rounded-full border border-transparent px-3 text-sm font-bold hover:border-current aria-pressed:border-current " +
-                  color
-                }
+                className="min-h-9 rounded-full border border-border px-2.5 text-xs font-bold text-zellige hover:border-current aria-pressed:bg-zellige-soft"
               >
-                <Icon size={17} aria-hidden="true" />
                 {label}
               </button>
             ))}
           </div>
-          {starter && (
-            <div className="mt-4 space-y-3 rounded-xl border border-[#e5ddd0] bg-white/70 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-bold" id="plan-time-label">
-                  How much time do you have?
-                </p>
+        )}
+        {starterId && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <div role="group" aria-label="Time available" className="flex flex-wrap gap-1.5">
+              {times.map(([value, name]) => (
                 <button
+                  key={value}
                   type="button"
-                  className="min-h-9 text-sm font-semibold text-zellige hover:underline"
-                  onClick={reset}
+                  aria-pressed={minutes === value}
+                  onClick={() => setMinutes(value)}
+                  className="min-h-9 rounded-lg border border-border px-2 text-xs font-bold hover:border-current aria-pressed:bg-zellige-soft"
                 >
-                  Clear choices
+                  {name}
                 </button>
-              </div>
-              <div className="flex flex-wrap gap-2" role="group" aria-labelledby="plan-time-label">
-                {times.map(([value, name]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={minutes === value}
-                    onClick={() => setMinutes(value)}
-                    className="min-h-10 rounded-full border border-[#ddd7ca] bg-white px-3 text-sm font-semibold hover:border-zellige aria-pressed:border-zellige aria-pressed:bg-zellige-soft aria-pressed:text-zellige"
-                  >
-                    {name}
-                  </button>
-                ))}
-              </div>
-              {minutes !== null && (
-                <label className="flex flex-wrap items-center gap-2 text-sm font-bold">
-                  Any neighborhood in mind?
-                  <select
-                    value={area}
-                    onChange={(event) => setArea(event.target.value)}
-                    className="min-h-10 rounded-lg border border-border bg-white px-2 font-medium"
-                  >
-                    <option value="">Anywhere in Munich</option>
-                    {areas.map((item) => (
-                      <option key={item}>{item}</option>
-                    ))}
-                  </select>
-                </label>
-              )}
-            </div>
-          )}
-        </form>
-        {busy && (
-          <p className="mt-4" role="status">
-            Delicia is finding a plan…
-          </p>
-        )}
-        {error && (
-          <p className="mt-4 text-red-800" role="alert">
-            {error}
-          </p>
-        )}
-      </div>
-      {result && (
-        <section
-          aria-label="Delicia’s reply"
-          className="border-t border-[#e5ddd0] bg-white p-5 sm:p-7"
-        >
-          <p role="status" className="text-xs font-bold tracking-wide text-zellige uppercase">
-            {result.mode === "ai" ? "Delicia · AI suggestion" : "Delicia · Catalog suggestion"}
-          </p>
-          <p className="mt-2">{result.answer}</p>
-          {result.plan && (
-            <div className="mt-4">
-              <p className="text-sm font-bold text-zellige">{result.plan.area}</p>
-              <h3 className="text-xl font-bold">{result.plan.title}</h3>
-              {result.plan.travel && (
-                <a
-                  href={result.plan.travel.href}
-                  className="mt-1 inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-zellige hover:underline"
-                >
-                  {result.plan.travel.service} to {result.plan.travel.arrival}
-                  {result.plan.travel.bus ? ", then bus" : ""}. Check connections
-                  <ArrowUpRightIcon size={15} aria-hidden="true" />
-                </a>
-              )}
-              <ol className="mt-2 divide-y divide-border">
-                {result.plan.stops.map((stop, index) => (
-                  <li key={stop.id} className="grid grid-cols-[1.7rem_1fr] gap-2 py-2">
-                    <span
-                      aria-hidden="true"
-                      className="grid size-6 place-items-center rounded-full bg-zellige-soft text-sm font-bold text-zellige"
-                    >
-                      {index + 1}
-                    </span>
-                    <div>
-                      <a
-                        href={stop.source}
-                        className="inline-flex items-center gap-1 font-semibold text-zellige hover:underline"
-                      >
-                        {stop.name}
-                        <ArrowUpRightIcon size={14} aria-hidden="true" />
-                      </a>
-                      {stop.optional && <span className="text-sm text-zinc-600"> · Optional</span>}
-                      <p className="text-sm text-zinc-600">{stop.note}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-          {result.suggestions.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {result.suggestions.map((match) => (
-                <Link
-                  key={match.href}
-                  href={match.href}
-                  className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-border px-3 text-sm font-semibold text-zellige hover:border-zellige"
-                >
-                  {match.title}
-                  <ArrowRightIcon size={14} aria-hidden="true" />
-                </Link>
               ))}
             </div>
-          )}
-        </section>
-      )}
+            {minutes !== null && starterId !== "outside" && (
+              <label className="flex items-center gap-1.5 text-xs font-bold">
+                Area
+                <select
+                  value={area}
+                  onChange={(event) => setArea(event.target.value)}
+                  className="min-h-9 min-w-0 max-w-48 rounded-lg border border-border bg-white px-2"
+                >
+                  <option value="">Any area</option>
+                  {areas.map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+        )}
+      </form>
     </section>
   );
 }

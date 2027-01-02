@@ -68,6 +68,7 @@ export async function POST(request: Request) {
   }
 
   const question = typeof body.question === "string" ? body.question.trim().slice(0, 280) : "";
+  const surprise = body.mode === "surprise";
   const preferences: PlanPreferences = {
     area: typeof body.area === "string" && planAreas.includes(body.area) ? body.area : "",
     minutes:
@@ -76,20 +77,23 @@ export async function POST(request: Request) {
         : 0,
     free: body.free === true || /\bfree\b/i.test(question),
     indoors: body.indoors === true || /\b(rain|raining|rainy|indoors|indoor)\b/i.test(question),
-    nearby: /\b(day trips?|(?:near|outside) (?:of )?munich|out of (?:town|munich))\b/i.test(
-      question
-    )
-      ? true
-      : /\b(?:in|inside) (?:the city of )?munich\b/i.test(question)
-        ? false
-        : undefined,
+    nearby:
+      surprise && typeof body.nearby === "boolean"
+        ? body.nearby
+        : /\b(day trips?|(?:near|outside) (?:of )?munich|out of (?:town|munich))\b/i.test(question)
+          ? true
+          : /\b(?:in|inside) (?:the city of )?munich\b/i.test(question)
+            ? false
+            : undefined,
   };
   const detailQuestion =
     /\b(open|hours|price|cost|how much|is (?:it|this|that) free|reserve|book|booking|accessible|skip|optional|start|meet|(?:which|what) (?:train|station)|how (?:do i|to) get (?:to|there))\b/i.test(
       question
     );
   const tailored =
-    body.mode === "generate" || (body.mode !== "ask" && (body.guided === true || !detailQuestion));
+    surprise ||
+    body.mode === "generate" ||
+    (body.mode !== "ask" && (body.guided === true || !detailQuestion));
   const theme =
     typeof body.theme === "string" && themes.some((item) => item === body.theme) ? body.theme : "";
   const needsFilm = tailored && /\b(film|cinema|screening)\b/i.test(question);
@@ -100,7 +104,13 @@ export async function POST(request: Request) {
     !tailored && typeof body.plan === "string"
       ? residentPlans.find((plan) => plan.id === body.plan)
       : undefined;
-  const shortlist = context ? [context] : matches.slice(0, 8);
+  const surpriseOptions =
+    surprise && matches.length > 1 ? matches.filter((plan) => plan.id !== body.plan) : matches;
+  const shortlist = context
+    ? [context]
+    : surprise && surpriseOptions.length > 0
+      ? [surpriseOptions[Math.floor(Math.random() * surpriseOptions.length)]]
+      : matches.slice(0, 8);
   if (!shortlist.length) {
     return Response.json({
       mode: "catalog",
@@ -111,7 +121,7 @@ export async function POST(request: Request) {
   }
 
   let choice: Choice | undefined;
-  if (hasModelCredentials()) {
+  if (!surprise && hasModelCredentials()) {
     try {
       const result = await generateText({
         model: resolveModel("default").model,
@@ -187,6 +197,7 @@ export async function POST(request: Request) {
     answer:
       choice?.note.slice(0, 420) ||
       (context ? catalogAnswer(context, question) : "") ||
+      (surprise ? "Try this ready-made outing." : "") ||
       (tailored
         ? "Here’s a starter plan from the catalog. Check the linked official pages for hours, bookings and prices."
         : "These catalog matches fit your filters. The visitor links have current hours, prices and bookings."),

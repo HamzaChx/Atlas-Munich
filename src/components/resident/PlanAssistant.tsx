@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRightIcon, ArrowUpRightIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  PaperPlaneTiltIcon,
+  ShuffleIcon,
+} from "@phosphor-icons/react";
 import { Link } from "@/i18n/navigation";
 import { AtlasSun } from "@/components/shared/AtlasSun";
 import type { DayTripTravel } from "@/data/resident-day-trips";
@@ -89,7 +94,15 @@ function Reply({ result }: { result: Result }) {
   );
 }
 
-export function PlanAssistant({ areas, selected }: { areas: string[]; selected?: string }) {
+export function PlanAssistant({
+  areas,
+  selected,
+  surpriseNearby,
+}: {
+  areas: string[];
+  selected?: string;
+  surpriseNearby?: boolean;
+}) {
   const [question, setQuestion] = useState("");
   const [starterId, setStarterId] = useState<(typeof starters)[number]["id"] | "">("");
   const [minutes, setMinutes] = useState<number | null>(null);
@@ -109,13 +122,12 @@ export function PlanAssistant({ areas, selected }: { areas: string[]; selected?:
     setArea("");
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const message = question.trim();
+  async function send(message: string, surprise = false) {
     if (pending || !message) return;
 
     const id = ++sequence.current;
-    const context = selected ?? turns.findLast((turn) => turn.result?.planId)?.result?.planId;
+    const recent = turns.findLast((turn) => turn.result?.planId)?.result?.planId;
+    const context = surprise ? (recent ?? selected) : (selected ?? recent);
     setTurns((previous) => [...previous.slice(-7), { id, question: message }]);
     setPending(true);
     setQuestion("");
@@ -128,9 +140,11 @@ export function PlanAssistant({ areas, selected }: { areas: string[]; selected?:
         body: JSON.stringify({
           question: message,
           plan: context,
-          guided: Boolean(starterId),
-          area,
-          minutes,
+          guided: !surprise && Boolean(starterId),
+          area: surprise ? undefined : area,
+          minutes: surprise ? undefined : minutes,
+          mode: surprise ? "surprise" : undefined,
+          nearby: surprise ? surpriseNearby : undefined,
         }),
       });
       const data = await response.json();
@@ -146,19 +160,31 @@ export function PlanAssistant({ areas, selected }: { areas: string[]; selected?:
     }
   }
 
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void send(question.trim());
+  }
+
   return (
     <section
       id="ask-delicia"
       aria-labelledby="plan-assistant"
-      className="scroll-mt-24 rounded-3xl border border-[#d6d3ca] bg-[#fffdf8] p-5 sm:p-6"
+      className="scroll-mt-24 rounded-3xl border border-[#d9cde3] bg-[#fbf6fc] p-5 sm:p-6"
     >
-      <div className="flex items-center gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#eedff6] text-[#71408b]">
-          <AtlasSun size={22} />
+      <div className="flex flex-col items-center text-center">
+        <span
+          role="img"
+          aria-label="Delicia logo"
+          className="grid size-16 place-items-center rounded-2xl bg-[#55317b] text-[#fff4cb] ring-4 ring-[#e9daee]"
+        >
+          <AtlasSun size={41} />
         </span>
-        <h2 id="plan-assistant" className="text-2xl font-bold tracking-tight">
-          Chat with Delicia
+        <h2 id="plan-assistant" className="mt-2 text-3xl font-bold tracking-tight text-[#3d2459]">
+          Delicia
         </h2>
+        <p className="mt-1 text-sm text-zinc-700">
+          Tell me what you feel like doing, and I’ll find a plan.
+        </p>
       </div>
       <div
         ref={transcript}
@@ -167,9 +193,6 @@ export function PlanAssistant({ areas, selected }: { areas: string[]; selected?:
         aria-live="polite"
         className="mt-3 max-h-[27rem] space-y-3 overflow-y-auto overscroll-contain"
       >
-        <p className="mr-auto max-w-[90%] rounded-2xl rounded-tl-sm bg-[#ecf0f8] px-4 py-2.5 text-sm">
-          Tell me what you feel like doing, and I’ll find a plan.
-        </p>
         {turns.map((turn) => (
           <div key={turn.id} className="space-y-2">
             <p className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-tr-sm bg-[#19335d] px-4 py-2.5 text-sm break-words text-white">
@@ -215,11 +238,21 @@ export function PlanAssistant({ areas, selected }: { areas: string[]; selected?:
             Send <PaperPlaneTiltIcon size={17} aria-hidden="true" />
           </button>
         </div>
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() => void send("Surprise me", true)}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#55317b] px-4 text-sm font-bold text-white hover:bg-[#402361] disabled:opacity-60"
+          >
+            <ShuffleIcon size={17} aria-hidden="true" /> Surprise me
+          </button>
+        </div>
         {turns.length === 0 && (
           <div
             role="group"
             aria-label="Ideas to start with"
-            className="mt-2 flex flex-wrap gap-1.5"
+            className="mt-2 flex flex-wrap justify-center gap-1.5"
           >
             {starters.map(({ id, label, question: prompt }) => (
               <button

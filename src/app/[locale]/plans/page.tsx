@@ -15,12 +15,13 @@ import { PlanAssistant } from "@/components/resident/PlanAssistant";
 import {
   catalogHref,
   catalogPlanHref,
-  filterParams,
   PlanCatalog,
   type CatalogQuery,
 } from "@/components/resident/PlanCatalog";
+import { PlanMap } from "@/components/resident/PlanMap";
 import { stories, StoryImage } from "@/components/resident/ResidentPlans";
 import { planAreas, planDuration, residentPlans, type ResidentPlan } from "@/data/resident-plans";
+import { planMapPins } from "@/data/resident-plan-map";
 import { matchPlans } from "@/lib/resident-planner";
 
 export const metadata: Metadata = {
@@ -65,7 +66,7 @@ function PlanDetail({
     >
       <header className="p-5 sm:p-8">
         <Link
-          href={catalogHref(query, page)}
+          href={catalogHref({ ...query, browse: "all" }, page)}
           className="mb-3 hidden min-h-9 items-center gap-2 text-sm font-semibold text-zellige hover:underline md:inline-flex"
         >
           <ArrowLeftIcon size={16} aria-hidden="true" /> Back to results
@@ -233,14 +234,23 @@ export default async function PlansPage({
   setRequestLocale(locale);
   const query = await searchParams;
   const active = residentPlans.find((plan) => plan.id === query.plan);
+  const group = planMapPins.find((pin) => pin.id === query.group);
+  const outside = group
+    ? Boolean(group.outside)
+    : query.nearby === "on" ||
+      (query.nearby !== "off" &&
+        (Boolean(active?.travel) ||
+          planMapPins.some((pin) => pin.outside && pin.areas.some((area) => area === query.area))));
+  const region = outside ? "on" : "off";
   const search = typeof query.q === "string" ? query.q.slice(0, 100).trim() : "";
   const matches = matchPlans(
     {
       area: typeof query.area === "string" ? query.area : "",
+      areas: group?.areas,
       minutes: Number(query.time) || 0,
       free: query.free === "on",
       indoors: query.indoors === "on",
-      nearby: query.nearby === "on" ? true : query.nearby === "off" ? false : undefined,
+      nearby: outside,
     },
     search,
     typeof query.theme === "string" ? query.theme : "",
@@ -248,77 +258,114 @@ export default async function PlansPage({
   );
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
   const page = Math.min(pages, Math.max(1, Math.floor(Number(query.page) || 1)));
-  const isDefaultBrowse = filterParams(query).size === 0;
-  const ordered = isDefaultBrowse ? interleaveAreas(matches) : matches;
+  const ordered = group || search ? matches : interleaveAreas(matches);
   const visible = ordered.slice((page - 1) * pageSize, page * pageSize);
   const outsideCount = residentPlans.filter((plan) => plan.travel).length;
+  const catalogQuery = { ...query, nearby: region, group: group?.id };
+  const showResults = Boolean(
+    group ||
+    search ||
+    query.area ||
+    query.browse === "all" ||
+    query.page ||
+    query.theme ||
+    query.time ||
+    query.free ||
+    query.indoors
+  );
+  const pins = planMapPins
+    .filter((pin) => Boolean(pin.outside) === outside)
+    .map((pin) => ({
+      ...pin,
+      count: residentPlans.filter((plan) => pin.areas.includes(plan.area)).length,
+      href: catalogHref({ ...catalogQuery, area: undefined, group: pin.id }, 1),
+    }));
+  const areas = group
+    ? [...group.areas].sort()
+    : planAreas.filter((area) => pins.some((pin) => pin.areas.includes(area)));
 
   return (
     <div className="page-shell py-9 lg:py-14">
-      <Link
-        href="/this-week"
-        className="mb-3 inline-flex min-h-11 items-center font-semibold text-zellige hover:underline"
-      >
-        This week in Munich
-      </Link>
-      <h1 className="display-title">Plans for Munich</h1>
-      <div className="mt-6 mb-10 grid items-start gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-        <section
-          aria-labelledby="browse-start-heading"
-          className="rounded-3xl bg-[#16315b] px-5 pt-5 pb-3 text-white sm:px-7 sm:pt-7"
-        >
-          <h2 id="browse-start-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Pick a ready-made outing
-          </h2>
-          <p className="mt-2 max-w-prose text-[#deeaff]">
-            Each guide has a route to follow, with stops, costs and directions.
-          </p>
-          <div className="mt-4 divide-y divide-white/20 border-t border-white/20">
+      <header className="mb-5 text-center">
+        <h1 className="display-title">Plans for Munich</h1>
+      </header>
+      <div className="mx-auto mb-10 max-w-3xl">
+        <PlanAssistant
+          areas={planAreas}
+          selected={active?.id}
+          surpriseNearby={query.nearby ? outside : undefined}
+        />
+      </div>
+      {active && (
+        <PlanDetail
+          plan={active}
+          showStory={query.view === "story"}
+          query={catalogQuery}
+          page={page}
+        />
+      )}
+      <section id="catalog" aria-labelledby="browse-start-heading" className="scroll-mt-24">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="browse-start-heading" className="display-section">
+              Pick a ready-made outing
+            </h2>
+            <p className="mt-2 text-zinc-700">
+              Each guide has a route to follow, with stops, costs and directions.
+            </p>
+          </div>
+          <nav
+            aria-label="Map area"
+            className="flex flex-wrap gap-1 rounded-xl border border-border bg-white p-1"
+          >
             <Link
               href="/plans?nearby=off#catalog"
-              className="group flex min-h-16 items-center gap-3 hover:underline"
+              aria-current={!outside ? "page" : undefined}
+              className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-zellige hover:bg-zellige-soft aria-[current=page]:bg-[#19335d] aria-[current=page]:text-white"
             >
-              <MapPinIcon
-                size={22}
-                weight="duotone"
-                className="shrink-0 text-[#9dc9ff]"
-                aria-hidden="true"
-              />
+              <MapPinIcon size={18} weight="duotone" aria-hidden="true" />
               <span className="font-bold">In Munich</span>
-              <span className="ml-auto text-sm text-[#deeaff]">
-                {residentPlans.length - outsideCount} outings
-              </span>
-              <ArrowRightIcon size={17} aria-hidden="true" />
+              <span>{residentPlans.length - outsideCount} outings</span>
             </Link>
             <Link
               href="/plans?nearby=on#catalog"
-              className="group flex min-h-16 items-center gap-3 hover:underline"
+              aria-current={outside ? "page" : undefined}
+              className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-zellige hover:bg-zellige-soft aria-[current=page]:bg-[#20644d] aria-[current=page]:text-white"
             >
-              <TrainIcon
-                size={22}
-                weight="duotone"
-                className="shrink-0 text-[#a6e3d2]"
-                aria-hidden="true"
-              />
+              <TrainIcon size={18} weight="duotone" aria-hidden="true" />
               <span className="font-bold">Outside Munich</span>
-              <span className="ml-auto text-sm text-[#deeaff]">{outsideCount} day trips</span>
-              <ArrowRightIcon size={17} aria-hidden="true" />
+              <span>{outsideCount} day trips</span>
             </Link>
-          </div>
-        </section>
-        <PlanAssistant areas={planAreas} selected={active?.id} />
-      </div>
-      {active && (
-        <PlanDetail plan={active} showStory={query.view === "story"} query={query} page={page} />
-      )}
-      <PlanCatalog
-        query={query}
-        search={search}
-        count={matches.length}
-        page={page}
-        pages={pages}
-        visible={visible}
-      />
+          </nav>
+        </div>
+        <PlanMap pins={pins} active={group?.id} outside={outside} />
+        {!showResults && (
+          <Link
+            href={catalogHref({ nearby: region, browse: "all" }, 1)}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-zellige hover:underline"
+          >
+            Browse all {outside ? "day trips" : "Munich outings"}{" "}
+            <ArrowRightIcon size={16} aria-hidden="true" />
+          </Link>
+        )}
+        <PlanCatalog
+          query={catalogQuery}
+          search={search}
+          count={matches.length}
+          page={page}
+          pages={pages}
+          visible={visible}
+          title={group?.label ?? (outside ? "Outings outside Munich" : "Outings in Munich")}
+          showResults={showResults}
+          areas={areas}
+        />
+      </section>
+      <Link
+        href="/this-week"
+        className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-zellige hover:underline"
+      >
+        This week in Munich <ArrowRightIcon size={16} aria-hidden="true" />
+      </Link>
     </div>
   );
 }

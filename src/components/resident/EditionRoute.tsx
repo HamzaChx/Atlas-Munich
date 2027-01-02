@@ -26,10 +26,8 @@ export function EditionRoute({ stops }: { stops: readonly Stop[] }) {
       frame = requestAnimationFrame(update);
     }
 
-    function revealLinkedStory() {
+    function jumpToHash() {
       const target = document.getElementById(window.location.hash.slice(1));
-      const story = target?.querySelector<HTMLDetailsElement>(":scope > details");
-      if (story) story.open = true;
       cancelAnimationFrame(jumpFrame);
       if (target) {
         jumpFrame = requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
@@ -37,14 +35,14 @@ export function EditionRoute({ stops }: { stops: readonly Stop[] }) {
       scheduleUpdate();
     }
 
-    revealLinkedStory();
-    window.addEventListener("hashchange", revealLinkedStory);
+    jumpToHash();
+    window.addEventListener("hashchange", jumpToHash);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     return () => {
       cancelAnimationFrame(frame);
       cancelAnimationFrame(jumpFrame);
-      window.removeEventListener("hashchange", revealLinkedStory);
+      window.removeEventListener("hashchange", jumpToHash);
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };

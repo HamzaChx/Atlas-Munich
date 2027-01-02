@@ -26,6 +26,7 @@ import type { HubKey } from "@/types";
  */
 export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: string }) {
   const hub = getHub(hubKey);
+  const isGuidesPage = hubKey === "lifestyle";
   const t = await getTranslations("hubs");
   const tTools = await getTranslations("tools");
   const tMap = await getTranslations("neighborhood");
@@ -34,11 +35,11 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
     guides.filter((guide) => hub.categoryKeys.includes(guide.categoryKey)),
     locale
   );
-  const helpers = getAssistantsForHub(hubKey).filter(isLive);
+  const helpers = isGuidesPage ? [] : getAssistantsForHub(hubKey).filter(isLive);
   const explorerTopics = hubGuides.length > 0 ? await getGuideExplorer(locale, hubKey) : [];
   /* The questions that belong to this stage of the move. They used to live on
      a single /faq page where a reader had to know to look for them. */
-  const hubFaqs = await localizeFaqs(getFaqsByHub(hubKey), locale);
+  const hubFaqs = isGuidesPage ? [] : await localizeFaqs(getFaqsByHub(hubKey), locale);
   const faqSchema = faqPageJsonLd(hubFaqs);
 
   return (
@@ -50,7 +51,7 @@ export async function HubPage({ hubKey, locale }: { hubKey: HubKey; locale: stri
         />
       )}
 
-      {hubKey === "lifestyle" ? (
+      {isGuidesPage ? (
         <PageHead
           title={
             <>
